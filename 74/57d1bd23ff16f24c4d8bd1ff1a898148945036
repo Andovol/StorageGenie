@@ -37,3 +37,5 @@ The release blocker is duplicate creation after a partial save: today each creat
 Read the `AGENTS.md` top section, the context pack, and its eight table-listed source files; deliberately did not use `STATE.md`, `docs/decisions/`, `docs/packets/SG-347*`, or other reviews. Database and restarts: none. I wrote nothing, committed nothing, and pushed nothing.
 Debug-Report-End
 moved=no
+
+Settings: coder=opencode coder_source=command model=openai/gpt-6.2-sol model_source=command effort=medium effort_source=command agent=plan agent_source=command
