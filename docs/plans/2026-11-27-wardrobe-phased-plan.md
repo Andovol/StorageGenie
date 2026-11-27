@@ -27,25 +27,26 @@
 
 **Not now:** modeled photos (stage G), live weather by location, an AI stylist, shopping or gap advice, tags, brand, material, season, price.
 
-## Decisions for the owner (final text)
+## Decisions for the owner (final text; reviewed by SG-343, SG-344 wording applied)
 
 **D48 · 🟡 Medium · Choose: what to do with stage D now that clothing comes first**
 
-Your recorded order is C → D → E (D21). Stage D holds three things: a common style for Pantry photos (needs your choice of a paid cloud photo provider), a web lookup for details per module, and the proof that a backup can be restored. Every option below first finishes stage C.
-- **Run only D's restore proof, then Wardrobe; park the Pantry photo style and web lookup.** *Gives:* Wardrobe starts after about 7–9 slices (stage C close plus the drill); real clothes photos go in only after restore is proven. *Costs:* Pantry photos stay as taken and Pantry web lookup waits; D21 changes to C → restore proof → Wardrobe → rest of D.
-- **Keep all of D before Wardrobe.** *Gives:* consistent Pantry photos, Pantry web lookup and the restore proof, in the recorded order. *Costs:* Wardrobe waits for your photo-provider choice, its cost, and D's own build; D also expects the Pantry used on real items first.
-- **Skip the restore proof for now.** *Gives:* Wardrobe soonest. *Costs:* no proven way back from a backup; I would keep real clothes photos out until it is done.
+Your recorded order is C → D → E (D21). Stage D holds three things: a common style for Pantry photos, a web lookup for details per module, and the proof that a backup can be restored. Every option below first finishes stage C.
+- **Restore proof only, then Wardrobe; park Pantry photo style and web lookup.** *Gives:* Wardrobe starts once the restore drill passes (about 7–9 slices from now); real clothes go in only after a second drill with Wardrobe data passes. *Costs:* Pantry photos stay as taken and Pantry web lookup waits; the order becomes C → restore proof → Wardrobe → rest of D, which resumes when you choose.
+- **Keep all of D before Wardrobe.** *Gives:* consistent Pantry photos, Pantry web lookup and the restore proof, in the recorded order. *Costs:* Wardrobe waits for D's build and for your choice of a cloud photo provider — any fee, and which photos leave the app and how long they are kept; D also expects the Pantry used on real items, which a mock trial does not replace unless you say so.
+- **Skip the restore proof; park the rest of D too.** *Gives:* Wardrobe starts right after stage C. *Costs:* the order becomes C → Wardrobe → D; no tested way back from a backup, so real clothes entries stay blocked until a restore drill passes.
 
-Recommended: **run only the restore proof, then Wardrobe.** *It protects your data before your clothes photos go in, and the rest of D is Pantry work you asked to put behind clothing.*
+Recommended: **restore proof only, then Wardrobe.** *It proves your data can come back before your clothes photos go in, and the rest of D is Pantry work you asked to put behind clothing.*
 
 **D49 · 🟡 Medium · Approve: build the Wardrobe catalog and outfits (P2 and P3)**
 
-*Today:* finishing stage C is already approved; the restore drill follows D48 and its plan comes to you before it runs because it touches the database design and stored photos.
+*Today:* finishing stage C is already approved. The restore drill follows D48, uses only made-up data and never touches the live app's data; its plan comes to you before it runs.
 Actions:
-1. **P2 Wardrobe catalog** — about 5 builds and 4 deploy riders: add clothes by plain photo, part and colours, whose clothes they are (a filter in one shared catalog, not privacy), gallery, viewer, editor.
-2. **P3 Outfits** — about 6 builds and 5 riders: save outfits as a flat-lay of your photos, "worn today", suggestions from your saved outfits for the weather and occasion you pick, each with its reason.
-3. **What you see when:** each piece is deployed as it is rated but stays hidden from the menu; the Wardrobe appears once my end-to-end walk on mock clothes passes, and outfits the same way.
-4. **Cost:** no paid AI and no new service; only the existing server.
-*Afterwards:* you can add your real clothes (once restore is proven) and plan outfits. Not covered by this approval: AI photo import (P4 — your provider and spending limit first), web lookup for garments, and photos of you wearing them.
+1. **P2 Wardrobe catalog** — about 5 builds and 4 deploy slices, starting when D48's choice allows: add clothes by plain photo, part and colours, whose clothes they are (a filter in one shared catalog, not privacy), gallery, viewer, editor.
+2. **P3 Outfits** — about 6 builds and 5 deploy slices: save outfits as a flat-lay of your photos, "worn today", suggestions from your saved outfits for the weather and occasion you pick, each with its reason.
+3. **What you see when:** each piece is deployed as it is rated but stays hidden — not in the menu, not at its own address, and not in the existing catalog — checked on mock data after every deploy. It appears once my end-to-end walk on mock clothes passes; outfits the same way.
+4. **Real clothes:** you can add them once the Wardrobe is visible and the restore drill has passed again with Wardrobe data.
+5. **Cost:** no paid AI and no new service; only the existing server. Slice counts are estimates; each phase's packet list comes with its first packet.
+*Afterwards:* you can catalogue your clothes and plan outfits. Not covered by this approval: AI photo import (P4 — your provider and spending limit first), web lookup for garments (later in stage E, not dropped), and photos of you wearing them (stage G).
 
 Recommended: **approve P2 and P3.** *They deliver your stated priorities — saved and suggested outfits — with no AI cost and no photos of you, and nothing appears until it has been walked end to end.*

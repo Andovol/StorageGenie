@@ -242,3 +242,7 @@ Read as: **D45** — the shelf trial is no longer the owner's: the Architect run
 **2026-11-27, verbatim:** *"I want to change directions and focus more on the clothing side, based on https://github.com/tandpfun/wardrobe . Tell me how we can incorporate wardrobe."*
 
 Read as: **D46** — direction moves toward the Wardrobe module (roadmap stage E), using tandpfun/wardrobe (MIT) as the reference. How, and what happens to stages C and D, is open: the Architect's proposal went to the owner the same day.
+
+**2026-11-27, verbatim:** *"D47 - W1 build it in. First lets created a phased plan, and you present me each phase and decisions we need to make. Use 2nd opinion to review your plan before you show me. Think about also enriching tandpfun/wardrobe and adjusting if you have any better solutions."*
+
+Read as: **D47** — W1: build Wardrobe into StorageGenie (not beside it, not instead of it). Stage C is finished first (the owner did not choose "stop C now"). Every phase is shown to the owner with its decisions, after the second opinion. Plan: `docs/plans/2026-11-27-wardrobe-phased-plan.md`; D48 and D49 open.
