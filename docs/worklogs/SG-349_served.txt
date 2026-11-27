@@ -1,0 +1,29 @@
+Health (six consecutive, each quoted):
+{"status":"ok","db":"ok","storage":"ok"}
+{"status":"ok","db":"ok","storage":"ok"}
+{"status":"ok","db":"ok","storage":"ok"}
+{"status":"ok","db":"ok","storage":"ok"}
+{"status":"ok","db":"ok","storage":"ok"}
+{"status":"ok","db":"ok","storage":"ok"}
+
+Shell routes (each 200):
+/ -> 200
+/pantry -> 200
+/expiry -> 200
+/inbox -> 200
+/planning -> 200
+/capture -> 200
+
+API (household id taken from the database and never printed):
+GET /v1/assets?household_id=<redacted>&category=food_beverages&limit=5 -> 200, items on the first page: 1 (response has no total)
+GET /v1/plugins/expiry-tracker/status?household_id=<redacted>&category=food_beverages -> 200, items on the first page: 0
+
+Containers and images:
+before: container c0f5faebd4e3b190ed2a65f0fe61f6820b0d0965913f9beb5bde67e178796114 (short c0f5faebd4e3), image sha256:85728f2ea2036e54892a51c9ed5f049449a0a1d0d45fae056d92be174c90d4f7 (short 85728f2ea203, release-sg341 and latest before)
+after: container 6316bc72011e25ab5636f3e3a734064f35b2341d95d9c91ea42111159ccef010 (short 6316bc72011e), image sha256:064ab5166e28196586a5922a47592f07f51e989ef339520b1ce5cf00171316a1 (short 064ab5166e28, latest after and release-sg349)
+Cmd [uvicorn app.server:app --host 0.0.0.0 --port 8000] both; RestartCount 0 both; recreate-to-healthy ~10 s (recreate stamp 1795800295, StartedAt 2026-11-27T17:24:56Z, healthy by 1795800299+10s, within 120 s).
+
+Startup log, read by named lines only (grep -E 'Traceback|Application startup complete|Daily reminder pass' on docker logs --since 10m):
+INFO:     Application startup complete.
+INFO:     app.services.reminders.daily - Daily reminder pass completed as_of=2026-11-27 households_visited=1 reminders_created=0 errors=0
+No Traceback. No household id, query string, or owner value in this output.

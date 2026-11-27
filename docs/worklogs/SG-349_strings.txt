@@ -1,0 +1,30 @@
+String counts in the served JS (grep -o -F, from the image's own files):
+BEFORE (release-sg341, static/assets/index-lfQJ5nAV.js f70939f781c67a4382a18d2213f54cbbea12845259d397e956bf06bff09a7082, 387775 B):
+Add several from photos: 0
+Choose a kind: 0
+Keep editing: 0
+did not save: 0
+Add item: 4
+More about this item: 1
+not chosen yet: 1 (quote from old JS: children:"not chosen yet" inside option value:"unknown": `children:[o.jsx("option",{value:"unknown",children:"not chosen yet"}),o.jsx("option",{value:"equipment",children:"equipment"})`)
+AFTER (served, static/assets/index-BRJo5zSx.js 55392cd00195a15400cee28955d47dc641fe5eb722d3cce595df83b8a3f46e32, 390071 B):
+Add several from photos: 1
+Choose a kind: 2
+Keep editing: 1
+did not save: 2
+Add item: 4
+More about this item: 1
+not chosen yet: 0
+
+Local vite build of HEAD (VITE_API_BASE=https://storagegenie.dynv6.net from backend/Dockerfile ARG/ENV, outDir into scratch, since removed):
+assets/index-BRJo5zSx.js 55392cd00195a15400cee28955d47dc641fe5eb722d3cce595df83b8a3f46e32 (390071 B) — name and hash equal the served JS
+assets/index-KWbbg1PE.css 07a52e554347aaecaa1ffed5b5f57f19c2a17a1b9a016d8a86c9f627fe9ac4b3 (7290 B) — byte-identical
+assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2 (11144 B) — byte-identical
+assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971 (30092 B) — byte-identical
+index.html 2cfc5f1febf3a0812aed71fdbcd19f81df178dfcde705d5c0bba9a3e99fbcbfa (944 B) — name and hash equal the served index.html
+CSS names both .woff2 files (grep -o *.woff2 on the served CSS): instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2, instrument-sans-latin-wght-normal-BbzFLZTg.woff2.
+
+Served font over HTTP: GET /assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 on 127.0.0.1:8003
+returns 200, content type application/octet-stream (W11, not a STOP), 30092 bytes,
+sha256 2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971 — equals the image's file.
+Served JS over HTTP (GET /assets/index-BRJo5zSx.js): 200, sha256 55392cd00195a15400cee28955d47dc641fe5eb722d3cce595df83b8a3f46e32 — equals the image's file.

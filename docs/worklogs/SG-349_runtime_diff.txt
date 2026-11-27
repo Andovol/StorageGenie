@@ -1,0 +1,39 @@
+Runtime diff: image 85728f2ea203 (release-sg341, running before) vs 064ab5166e28 (latest after build, served after recreate).
+
+Derived backend set (git diff --name-only 4c9b458a..HEAD -- backend/ ':!backend/alembic'):
+(empty — my derived list; the packet's expectation, labelled as such: empty)
+Alembic diff (git diff --name-only 4c9b458a..HEAD -- backend/alembic):
+(empty)
+
+Frontend diff for context (git diff --name-only 4c9b458a..HEAD -- frontend/):
+frontend/src/App.tsx
+frontend/src/components/AssetForm.sg304.test.tsx
+frontend/src/components/AssetForm.test.tsx
+frontend/src/components/AssetForm.tsx
+frontend/src/components/shell/AppHeader.tsx
+frontend/src/components/shell/import-modal.test.tsx
+frontend/src/components/shell/shell.test.tsx
+frontend/src/routes/AssetDetailPage.tsx
+frontend/src/routes/CapturePage.tsx
+frontend/src/routes/theme-adoption.test.tsx
+frontend/src/sg325-p10.sg325.test.tsx
+frontend/src/sg325-p11.sg325.test.tsx
+frontend/src/sg334-add-item-nav.sg334.test.tsx
+frontend/src/sg347-add-flow.sg347.test.tsx
+frontend/src/sg348-notice.sg348.test.tsx
+frontend/src/theme/tokens.css
+
+Changed paths (full hashes, whole /app tree hashed via the authorised docker run --rm --network none --entrypoint sh ... find . -type f -exec sha256sum {} +):
+REMOVED ./static/assets/index-lfQJ5nAV.js f70939f781c67a4382a18d2213f54cbbea12845259d397e956bf06bff09a7082 (387775 B)
+ADDED   ./static/assets/index-BRJo5zSx.js 55392cd00195a15400cee28955d47dc641fe5eb722d3cce595df83b8a3f46e32 (390071 B)
+REMOVED ./static/assets/index-e_BzCe-6.css d0a1bbde2323a3ee73fa57f6639db3e6886e05a8467fe6318815110268141acb (7307 B)
+ADDED   ./static/assets/index-KWbbg1PE.css 07a52e554347aaecaa1ffed5b5f57f19c2a17a1b9a016d8a86c9f627fe9ac4b3 (7290 B)
+CHANGED ./static/index.html 32c599412539cafcb94e34c251c157486521ef1f35cd07859cf3c31960492ac4 -> 2cfc5f1febf3a0812aed71fdbcd19f81df178dfcde705d5c0bba9a3e99fbcbfa (944 B both)
+
+Unchanged (same name, same hash, size):
+./static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971 (30092 B)
+./static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2 (11144 B)
+
+Tree size: 4071 files before, 4071 after. No backend/ path in the diff.
+Served backend .py (./app + ./alembic, 114 files, __pycache__ excluded) equals worktree backend/app + backend/alembic .py (114 files): zero path mismatches, zero hash mismatches after ./ normalisation.
+Local vite build of HEAD (VITE_API_BASE=https://storagegenie.dynv6.net, from the Dockerfile) equals served static/: JS, CSS, both .woff2 and index.html names and hashes identical (see SG-349_strings.txt).
