@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { AssetImportModal } from "./AssetImportModal";
 import { AppHeader } from "./AppHeader";
+import { CapturePage } from "../../routes/CapturePage";
 import { ProductGrid } from "../catalog/ProductGrid";
 import { InboxPage } from "../../routes/InboxPage";
 import { ThemeProvider } from "../../theme/ThemeProvider";
@@ -319,55 +320,87 @@ describe("AssetImportModal dialog behaviour", () => {
 });
 
 describe("CTA wiring (G2)", () => {
-  test("the header Add item link opens the dialog instead of routing to /capture (SG-330 R2: Import Asset -> Add item)", () => {
+  test("the header Add item link goes to /capture and the bulk action opens the dialog (SG-347 G1)", async () => {
     render(
-      <ThemeProvider>
-        <MemoryRouter initialEntries={["/"]}>
-          <Routes>
-            <Route
-              path="/"
-              element={
-                <>
-                  {/* SG-198: AppHeader reads the shared household context now;
-                      preserved behavior: the CTA still opens the dialog and does
-                      not route to /capture (assertions below unchanged). */}
+      <QueryClientProvider client={newClient()}>
+        <ThemeProvider>
+          <MemoryRouter initialEntries={["/"]}>
+            <Routes>
+              <Route
+                path="/"
+                element={
+                  <>
+                    {/* SG-348: AppHeader reads the shared household context;
+                        the CTA now goes to /capture — the dialog opens from
+                        the bulk action there (assertions below prove it). */}
+                    <HouseholdProvider>
+                      <AppHeader loadedCount={0} searchValue="" onSearchChange={vi.fn()} />
+                    </HouseholdProvider>
+                    <div>catalog probe</div>
+                  </>
+                }
+              />
+              <Route
+                path="/capture"
+                element={
+                  <HouseholdProvider>
+                    <CapturePage />
+                  </HouseholdProvider>
+                }
+              />
+            </Routes>
+          </MemoryRouter>
+        </ThemeProvider>
+      </QueryClientProvider>
+    );
+
+    fireEvent.click(screen.getByRole("link", { name: "Add item" }));
+
+    expect(await screen.findByText("Add an item")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Import assets" })).not.toBeInTheDocument();
+    expect(screen.queryByText("catalog probe")).not.toBeInTheDocument();
+
+    fireEvent.click(await screen.findByRole("button", { name: "Add several from photos" }));
+    expect(await screen.findByRole("dialog", { name: "Import assets" })).toBeInTheDocument();
+  });
+
+  test("SG-198: the bulk dialog id is the shared context's household (localStorage-empty fallback)", async () => {
+    // preserved property: with no stored household_id the modal receives the
+    // first household's id — the context derives localStorage-first, then falls
+    // back to households[0] and persists it. SG-348: reached via the header to
+    // /capture, then the bulk action.
+    window.localStorage.clear();
+    render(
+      <QueryClientProvider client={newClient()}>
+        <ThemeProvider>
+          <MemoryRouter initialEntries={["/"]}>
+            <Routes>
+              <Route
+                path="/"
+                element={
                   <HouseholdProvider>
                     <AppHeader loadedCount={0} searchValue="" onSearchChange={vi.fn()} />
                   </HouseholdProvider>
-                  <div>catalog probe</div>
-                </>
-              }
-            />
-            <Route path="/capture" element={<div>capture probe</div>} />
-          </Routes>
-        </MemoryRouter>
-      </ThemeProvider>
+                }
+              />
+              <Route
+                path="/capture"
+                element={
+                  <HouseholdProvider>
+                    <CapturePage />
+                  </HouseholdProvider>
+                }
+              />
+            </Routes>
+          </MemoryRouter>
+        </ThemeProvider>
+      </QueryClientProvider>
     );
 
     fireEvent.click(screen.getByRole("link", { name: "Add item" }));
-
-    expect(screen.getByRole("dialog", { name: "Import assets" })).toBeInTheDocument();
-    expect(screen.getByText("catalog probe")).toBeInTheDocument();
-    expect(screen.queryByText("capture probe")).not.toBeInTheDocument();
-  });
-
-  test("SG-198: the modal id is the shared context's household (localStorage-empty fallback)", async () => {
-    // preserved behavior: with no stored household_id the modal receives the
-    // first household's id — the context derives localStorage-first, then falls
-    // back to households[0] and persists it, exactly the value AppHeader derived
-    // locally before the swap.
-    window.localStorage.clear();
-    render(
-      <ThemeProvider>
-        <MemoryRouter initialEntries={["/"]}>
-          <HouseholdProvider>
-            <AppHeader loadedCount={0} searchValue="" onSearchChange={vi.fn()} />
-          </HouseholdProvider>
-        </MemoryRouter>
-      </ThemeProvider>
-    );
-
-    fireEvent.click(screen.getByRole("link", { name: "Add item" }));
+    expect(await screen.findByText("Add an item")).toBeInTheDocument();
+    fireEvent.click(await screen.findByRole("button", { name: "Add several from photos" }));
+    expect(await screen.findByRole("dialog", { name: "Import assets" })).toBeInTheDocument();
     dropFiles(imageFile("ctx.png"));
     fireEvent.click(screen.getByRole("button", { name: "Process 1 Item" }));
 

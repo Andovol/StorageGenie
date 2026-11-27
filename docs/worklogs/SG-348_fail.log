@@ -1,0 +1,1816 @@
+
+ RUN  v1.6.1 /home/andrei/StorageGenie/frontend
+
+stderr | src/sg348-notice.sg348.test.tsx > SG-348 G1 carried notice > with state notice shows that text once in a role=status element
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ❯ src/sg348-notice.sg348.test.tsx  (3 tests | 2 failed) 2135ms
+   ❯ src/sg348-notice.sg348.test.tsx > SG-348 G1 carried notice > with state notice shows that text once in a role=status element
+     → Unable to find an element with the text: Item added; its date did not save — set it below. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container text-foreground"[39m
+      [33mdata-testid[39m=[32m"page-container"[39m
+      [33mdata-variant[39m=[32m"page"[39m
+      [33mstyle[39m=[32m"width: 100%; max-width: 1100px; margin-left: auto; margin-right: auto; padding: 24px;"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"text-link focus-ring"[39m
+        [33mhref[39m=[32m"/?household_id=hh"[39m
+        [33mstyle[39m=[32m"font-size: 13px;"[39m
+      [36m>[39m
+        [0m‹ Your things[0m
+      [36m</a>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; align-items: flex-start;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 0 1 520px; width: 100%; max-width: 520px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"item-photo"[39m
+            [33mstyle[39m=[32m"aspect-ratio: 1 / 1; width: 100%; background-color: hsl(var(--tile)); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 0;"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-package text-muted-foreground"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"48"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"48"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 22V12"[39m
+              [36m/>[39m
+              [36m<polyline[39m
+                [33mpoints[39m=[32m"3.29 7 12 12 20.71 7"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m7.5 4.27 9 5.15"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"font-size: 13px; cursor: pointer;"[39m
+            [36m>[39m
+              [0mAttach a photo[0m
+              [36m<input[39m
+                [33maccept[39m=[32m"image/*,.pdf"[39m
+                [33mmultiple[39m=[32m""[39m
+                [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; overflow: hidden;"[39m
+                [33mtype[39m=[32m"file"[39m
+              [36m/>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 1 1 320px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"text-foreground"[39m
+            [33mstyle[39m=[32m"font-size: 44px; font-weight: 600; margin: 0px; min-width: 0; overflow-wrap: anywhere;"[39m
+          [36m>[39m
+            [0mMilk[0m
+          [36m</h1>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"packs-muted"[39m
+            [33mstyle[39m=[32m"margin-top: 4px; margin-bottom: 13px; font-size: 13px; color: hsl(var(--ink-muted));"[39m
+          [36m>[39m
+            [0mProduct · 0 packs[0m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Packs"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"padding: 12px 0px; border-top: 1px solid hsl(var(--line)); font-size: 13px;"[39m
+            [36m>[39m
+              [0mNo live packs left for [0m
+              [0mMilk[0m
+              [0m.[0m
+              [0m [0m
+              [36m<a[39m
+                [33mclass[39m=[32m"text-link focus-ring"[39m
+                [33mhref[39m=[32m"/?household_id=hh"[39m
+              [36m>[39m
+                [0mBack to Your things[0m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 12px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"bg-primary text-primary-foreground focus-ring"[39m
+              [33mstyle[39m=[32m"display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 0; cursor: pointer; min-height: 44px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd another pack[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<dl[39m
+            [33mstyle[39m=[32m"margin-top: 16px; font-size: 13px; display: grid; gap: 4px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"display: flex; gap: 8px;"[39m
+            [36m>[39m
+              [36m<dt[39m
+                [33mclass[39m=[32m"text-muted-foreground"[39m
+              [36m>[39m
+                [0mKind of item[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mstyle[39m=[32m"margin: 0px;"[39m
+              [36m>[39m
+                [0mProduct[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+          [36m</dl>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mHistory ([0m
+              [0m0[0m
+              [0m change[0m
+              [0ms[0m
+              [0m)[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMore about this item[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container text-foreground"[39m
+      [33mdata-testid[39m=[32m"page-container"[39m
+      [33mdata-variant[39m=[32m"page"[39m
+      [33mstyle[39m=[32m"width: 100%; max-width: 1100px; margin-left: auto; margin-right: auto; padding: 24px;"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"text-link focus-ring"[39m
+        [33mhref[39m=[32m"/?household_id=hh"[39m
+        [33mstyle[39m=[32m"font-size: 13px;"[39m
+      [36m>[39m
+        [0m‹ Your things[0m
+      [36m</a>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; align-items: flex-start;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 0 1 520px; width: 100%; max-width: 520px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"item-photo"[39m
+            [33mstyle[39m=[32m"aspect-ratio: 1 / 1; width: 100%; background-color: hsl(var(--tile)); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 0;"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-package text-muted-foreground"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"48"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"48"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 22V12"[39m
+              [36m/>[39m
+              [36m<polyline[39m
+                [33mpoints[39m=[32m"3.29 7 12 12 20.71 7"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m7.5 4.27 9 5.15"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"font-size: 13px; cursor: pointer;"[39m
+            [36m>[39m
+              [0mAttach a photo[0m
+              [36m<input[39m
+                [33maccept[39m=[32m"image/*,.pdf"[39m
+                [33mmultiple[39m=[32m""[39m
+                [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; overflow: hidden;"[39m
+                [33mtype[39m=[32m"file"[39m
+              [36m/>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 1 1 320px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"text-foreground"[39m
+            [33mstyle[39m=[32m"font-size: 44px; font-weight: 600; margin: 0px; min-width: 0; overflow-wrap: anywhere;"[39m
+          [36m>[39m
+            [0mMilk[0m
+          [36m</h1>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"packs-muted"[39m
+            [33mstyle[39m=[32m"margin-top: 4px; margin-bottom: 13px; font-size: 13px; color: hsl(var(--ink-muted));"[39m
+          [36m>[39m
+            [0mProduct · 0 packs[0m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Packs"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"padding: 12px 0px; border-top: 1px solid hsl(var(--line)); font-size: 13px;"[39m
+            [36m>[39m
+              [0mNo live packs left for [0m
+              [0mMilk[0m
+              [0m.[0m
+              [0m [0m
+              [36m<a[39m
+                [33mclass[39m=[32m"text-link focus-ring"[39m
+                [33mhref[39m=[32m"/?household_id=hh"[39m
+              [36m>[39m
+                [0mBack to Your things[0m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 12px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"bg-primary text-primary-foreground focus-ring"[39m
+              [33mstyle[39m=[32m"display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 0; cursor: pointer; min-height: 44px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd another pack[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<dl[39m
+            [33mstyle[39m=[32m"margin-top: 16px; font-size: 13px; display: grid; gap: 4px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"display: flex; gap: 8px;"[39m
+            [36m>[39m
+              [36m<dt[39m
+                [33mclass[39m=[32m"text-muted-foreground"[39m
+              [36m>[39m
+                [0mKind of item[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mstyle[39m=[32m"margin: 0px;"[39m
+              [36m>[39m
+                [0mProduct[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+          [36m</dl>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mHistory ([0m
+              [0m0[0m
+              [0m change[0m
+              [0ms[0m
+              [0m)[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMore about this item[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+   ❯ src/sg348-notice.sg348.test.tsx > SG-348 G1 carried notice > after the first render the router state is cleared (replace with null)
+     → Unable to find an element with the text: Item added; its date did not save — set it below. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container text-foreground"[39m
+      [33mdata-testid[39m=[32m"page-container"[39m
+      [33mdata-variant[39m=[32m"page"[39m
+      [33mstyle[39m=[32m"width: 100%; max-width: 1100px; margin-left: auto; margin-right: auto; padding: 24px;"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"text-link focus-ring"[39m
+        [33mhref[39m=[32m"/?household_id=hh"[39m
+        [33mstyle[39m=[32m"font-size: 13px;"[39m
+      [36m>[39m
+        [0m‹ Your things[0m
+      [36m</a>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; align-items: flex-start;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 0 1 520px; width: 100%; max-width: 520px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"item-photo"[39m
+            [33mstyle[39m=[32m"aspect-ratio: 1 / 1; width: 100%; background-color: hsl(var(--tile)); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 0;"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-package text-muted-foreground"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"48"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"48"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 22V12"[39m
+              [36m/>[39m
+              [36m<polyline[39m
+                [33mpoints[39m=[32m"3.29 7 12 12 20.71 7"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m7.5 4.27 9 5.15"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"font-size: 13px; cursor: pointer;"[39m
+            [36m>[39m
+              [0mAttach a photo[0m
+              [36m<input[39m
+                [33maccept[39m=[32m"image/*,.pdf"[39m
+                [33mmultiple[39m=[32m""[39m
+                [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; overflow: hidden;"[39m
+                [33mtype[39m=[32m"file"[39m
+              [36m/>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 1 1 320px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"text-foreground"[39m
+            [33mstyle[39m=[32m"font-size: 44px; font-weight: 600; margin: 0px; min-width: 0; overflow-wrap: anywhere;"[39m
+          [36m>[39m
+            [0mMilk[0m
+          [36m</h1>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"packs-muted"[39m
+            [33mstyle[39m=[32m"margin-top: 4px; margin-bottom: 13px; font-size: 13px; color: hsl(var(--ink-muted));"[39m
+          [36m>[39m
+            [0mProduct · 0 packs[0m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Packs"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"padding: 12px 0px; border-top: 1px solid hsl(var(--line)); font-size: 13px;"[39m
+            [36m>[39m
+              [0mNo live packs left for [0m
+              [0mMilk[0m
+              [0m.[0m
+              [0m [0m
+              [36m<a[39m
+                [33mclass[39m=[32m"text-link focus-ring"[39m
+                [33mhref[39m=[32m"/?household_id=hh"[39m
+              [36m>[39m
+                [0mBack to Your things[0m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 12px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"bg-primary text-primary-foreground focus-ring"[39m
+              [33mstyle[39m=[32m"display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 0; cursor: pointer; min-height: 44px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd another pack[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<dl[39m
+            [33mstyle[39m=[32m"margin-top: 16px; font-size: 13px; display: grid; gap: 4px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"display: flex; gap: 8px;"[39m
+            [36m>[39m
+              [36m<dt[39m
+                [33mclass[39m=[32m"text-muted-foreground"[39m
+              [36m>[39m
+                [0mKind of item[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mstyle[39m=[32m"margin: 0px;"[39m
+              [36m>[39m
+                [0mProduct[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+          [36m</dl>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mHistory ([0m
+              [0m0[0m
+              [0m change[0m
+              [0ms[0m
+              [0m)[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMore about this item[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container text-foreground"[39m
+      [33mdata-testid[39m=[32m"page-container"[39m
+      [33mdata-variant[39m=[32m"page"[39m
+      [33mstyle[39m=[32m"width: 100%; max-width: 1100px; margin-left: auto; margin-right: auto; padding: 24px;"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"text-link focus-ring"[39m
+        [33mhref[39m=[32m"/?household_id=hh"[39m
+        [33mstyle[39m=[32m"font-size: 13px;"[39m
+      [36m>[39m
+        [0m‹ Your things[0m
+      [36m</a>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; align-items: flex-start;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 0 1 520px; width: 100%; max-width: 520px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"item-photo"[39m
+            [33mstyle[39m=[32m"aspect-ratio: 1 / 1; width: 100%; background-color: hsl(var(--tile)); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 0;"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-package text-muted-foreground"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"48"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"48"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 22V12"[39m
+              [36m/>[39m
+              [36m<polyline[39m
+                [33mpoints[39m=[32m"3.29 7 12 12 20.71 7"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m7.5 4.27 9 5.15"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"font-size: 13px; cursor: pointer;"[39m
+            [36m>[39m
+              [0mAttach a photo[0m
+              [36m<input[39m
+                [33maccept[39m=[32m"image/*,.pdf"[39m
+                [33mmultiple[39m=[32m""[39m
+                [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; overflow: hidden;"[39m
+                [33mtype[39m=[32m"file"[39m
+              [36m/>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 1 1 320px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"text-foreground"[39m
+            [33mstyle[39m=[32m"font-size: 44px; font-weight: 600; margin: 0px; min-width: 0; overflow-wrap: anywhere;"[39m
+          [36m>[39m
+            [0mMilk[0m
+          [36m</h1>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"packs-muted"[39m
+            [33mstyle[39m=[32m"margin-top: 4px; margin-bottom: 13px; font-size: 13px; color: hsl(var(--ink-muted));"[39m
+          [36m>[39m
+            [0mProduct · 0 packs[0m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Packs"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"padding: 12px 0px; border-top: 1px solid hsl(var(--line)); font-size: 13px;"[39m
+            [36m>[39m
+              [0mNo live packs left for [0m
+              [0mMilk[0m
+              [0m.[0m
+              [0m [0m
+              [36m<a[39m
+                [33mclass[39m=[32m"text-link focus-ring"[39m
+                [33mhref[39m=[32m"/?household_id=hh"[39m
+              [36m>[39m
+                [0mBack to Your things[0m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 12px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"bg-primary text-primary-foreground focus-ring"[39m
+              [33mstyle[39m=[32m"display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 0; cursor: pointer; min-height: 44px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd another pack[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<dl[39m
+            [33mstyle[39m=[32m"margin-top: 16px; font-size: 13px; display: grid; gap: 4px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"display: flex; gap: 8px;"[39m
+            [36m>[39m
+              [36m<dt[39m
+                [33mclass[39m=[32m"text-muted-foreground"[39m
+              [36m>[39m
+                [0mKind of item[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mstyle[39m=[32m"margin: 0px;"[39m
+              [36m>[39m
+                [0mProduct[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+          [36m</dl>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mHistory ([0m
+              [0m0[0m
+              [0m change[0m
+              [0ms[0m
+              [0m)[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMore about this item[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/sg348-notice.sg348.test.tsx > SG-348 G1 carried notice > with state notice shows that text once in a role=status element
+TestingLibraryElementError: Unable to find an element with the text: Item added; its date did not save — set it below. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container text-foreground"[39m
+      [33mdata-testid[39m=[32m"page-container"[39m
+      [33mdata-variant[39m=[32m"page"[39m
+      [33mstyle[39m=[32m"width: 100%; max-width: 1100px; margin-left: auto; margin-right: auto; padding: 24px;"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"text-link focus-ring"[39m
+        [33mhref[39m=[32m"/?household_id=hh"[39m
+        [33mstyle[39m=[32m"font-size: 13px;"[39m
+      [36m>[39m
+        [0m‹ Your things[0m
+      [36m</a>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; align-items: flex-start;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 0 1 520px; width: 100%; max-width: 520px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"item-photo"[39m
+            [33mstyle[39m=[32m"aspect-ratio: 1 / 1; width: 100%; background-color: hsl(var(--tile)); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 0;"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-package text-muted-foreground"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"48"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"48"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 22V12"[39m
+              [36m/>[39m
+              [36m<polyline[39m
+                [33mpoints[39m=[32m"3.29 7 12 12 20.71 7"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m7.5 4.27 9 5.15"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"font-size: 13px; cursor: pointer;"[39m
+            [36m>[39m
+              [0mAttach a photo[0m
+              [36m<input[39m
+                [33maccept[39m=[32m"image/*,.pdf"[39m
+                [33mmultiple[39m=[32m""[39m
+                [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; overflow: hidden;"[39m
+                [33mtype[39m=[32m"file"[39m
+              [36m/>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 1 1 320px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"text-foreground"[39m
+            [33mstyle[39m=[32m"font-size: 44px; font-weight: 600; margin: 0px; min-width: 0; overflow-wrap: anywhere;"[39m
+          [36m>[39m
+            [0mMilk[0m
+          [36m</h1>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"packs-muted"[39m
+            [33mstyle[39m=[32m"margin-top: 4px; margin-bottom: 13px; font-size: 13px; color: hsl(var(--ink-muted));"[39m
+          [36m>[39m
+            [0mProduct · 0 packs[0m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Packs"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"padding: 12px 0px; border-top: 1px solid hsl(var(--line)); font-size: 13px;"[39m
+            [36m>[39m
+              [0mNo live packs left for [0m
+              [0mMilk[0m
+              [0m.[0m
+              [0m [0m
+              [36m<a[39m
+                [33mclass[39m=[32m"text-link focus-ring"[39m
+                [33mhref[39m=[32m"/?household_id=hh"[39m
+              [36m>[39m
+                [0mBack to Your things[0m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 12px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"bg-primary text-primary-foreground focus-ring"[39m
+              [33mstyle[39m=[32m"display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 0; cursor: pointer; min-height: 44px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd another pack[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<dl[39m
+            [33mstyle[39m=[32m"margin-top: 16px; font-size: 13px; display: grid; gap: 4px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"display: flex; gap: 8px;"[39m
+            [36m>[39m
+              [36m<dt[39m
+                [33mclass[39m=[32m"text-muted-foreground"[39m
+              [36m>[39m
+                [0mKind of item[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mstyle[39m=[32m"margin: 0px;"[39m
+              [36m>[39m
+                [0mProduct[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+          [36m</dl>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mHistory ([0m
+              [0m0[0m
+              [0m change[0m
+              [0ms[0m
+              [0m)[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMore about this item[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container text-foreground"[39m
+      [33mdata-testid[39m=[32m"page-container"[39m
+      [33mdata-variant[39m=[32m"page"[39m
+      [33mstyle[39m=[32m"width: 100%; max-width: 1100px; margin-left: auto; margin-right: auto; padding: 24px;"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"text-link focus-ring"[39m
+        [33mhref[39m=[32m"/?household_id=hh"[39m
+        [33mstyle[39m=[32m"font-size: 13px;"[39m
+      [36m>[39m
+        [0m‹ Your things[0m
+      [36m</a>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; align-items: flex-start;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 0 1 520px; width: 100%; max-width: 520px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"item-photo"[39m
+            [33mstyle[39m=[32m"aspect-ratio: 1 / 1; width: 100%; background-color: hsl(var(--tile)); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 0;"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-package text-muted-foreground"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"48"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"48"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 22V12"[39m
+              [36m/>[39m
+              [36m<polyline[39m
+                [33mpoints[39m=[32m"3.29 7 12 12 20.71 7"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m7.5 4.27 9 5.15"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"font-size: 13px; cursor: pointer;"[39m
+            [36m>[39m
+              [0mAttach a photo[0m
+              [36m<input[39m
+                [33maccept[39m=[32m"image/*,.pdf"[39m
+                [33mmultiple[39m=[32m""[39m
+                [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; overflow: hidden;"[39m
+                [33mtype[39m=[32m"file"[39m
+              [36m/>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 1 1 320px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"text-foreground"[39m
+            [33mstyle[39m=[32m"font-size: 44px; font-weight: 600; margin: 0px; min-width: 0; overflow-wrap: anywhere;"[39m
+          [36m>[39m
+            [0mMilk[0m
+          [36m</h1>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"packs-muted"[39m
+            [33mstyle[39m=[32m"margin-top: 4px; margin-bottom: 13px; font-size: 13px; color: hsl(var(--ink-muted));"[39m
+          [36m>[39m
+            [0mProduct · 0 packs[0m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Packs"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"padding: 12px 0px; border-top: 1px solid hsl(var(--line)); font-size: 13px;"[39m
+            [36m>[39m
+              [0mNo live packs left for [0m
+              [0mMilk[0m
+              [0m.[0m
+              [0m [0m
+              [36m<a[39m
+                [33mclass[39m=[32m"text-link focus-ring"[39m
+                [33mhref[39m=[32m"/?household_id=hh"[39m
+              [36m>[39m
+                [0mBack to Your things[0m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 12px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"bg-primary text-primary-foreground focus-ring"[39m
+              [33mstyle[39m=[32m"display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 0; cursor: pointer; min-height: 44px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd another pack[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<dl[39m
+            [33mstyle[39m=[32m"margin-top: 16px; font-size: 13px; display: grid; gap: 4px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"display: flex; gap: 8px;"[39m
+            [36m>[39m
+              [36m<dt[39m
+                [33mclass[39m=[32m"text-muted-foreground"[39m
+              [36m>[39m
+                [0mKind of item[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mstyle[39m=[32m"margin: 0px;"[39m
+              [36m>[39m
+                [0mProduct[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+          [36m</dl>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mHistory ([0m
+              [0m0[0m
+              [0m change[0m
+              [0ms[0m
+              [0m)[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMore about this item[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/sg348-notice.sg348.test.tsx:96:29
+     94|   test("with state notice shows that text once in a role=status elemen…
+     95|     renderWithState({ notice: "Item added; its date did not save — set…
+     96|     const el = await screen.findByText("Item added; its date did not s…
+       |                             ^
+     97|     expect(el).toBeInTheDocument();
+     98|     expect(el).toHaveAttribute("role", "status");
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  src/sg348-notice.sg348.test.tsx > SG-348 G1 carried notice > after the first render the router state is cleared (replace with null)
+TestingLibraryElementError: Unable to find an element with the text: Item added; its date did not save — set it below. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container text-foreground"[39m
+      [33mdata-testid[39m=[32m"page-container"[39m
+      [33mdata-variant[39m=[32m"page"[39m
+      [33mstyle[39m=[32m"width: 100%; max-width: 1100px; margin-left: auto; margin-right: auto; padding: 24px;"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"text-link focus-ring"[39m
+        [33mhref[39m=[32m"/?household_id=hh"[39m
+        [33mstyle[39m=[32m"font-size: 13px;"[39m
+      [36m>[39m
+        [0m‹ Your things[0m
+      [36m</a>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; align-items: flex-start;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 0 1 520px; width: 100%; max-width: 520px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"item-photo"[39m
+            [33mstyle[39m=[32m"aspect-ratio: 1 / 1; width: 100%; background-color: hsl(var(--tile)); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 0;"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-package text-muted-foreground"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"48"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"48"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 22V12"[39m
+              [36m/>[39m
+              [36m<polyline[39m
+                [33mpoints[39m=[32m"3.29 7 12 12 20.71 7"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m7.5 4.27 9 5.15"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"font-size: 13px; cursor: pointer;"[39m
+            [36m>[39m
+              [0mAttach a photo[0m
+              [36m<input[39m
+                [33maccept[39m=[32m"image/*,.pdf"[39m
+                [33mmultiple[39m=[32m""[39m
+                [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; overflow: hidden;"[39m
+                [33mtype[39m=[32m"file"[39m
+              [36m/>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 1 1 320px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"text-foreground"[39m
+            [33mstyle[39m=[32m"font-size: 44px; font-weight: 600; margin: 0px; min-width: 0; overflow-wrap: anywhere;"[39m
+          [36m>[39m
+            [0mMilk[0m
+          [36m</h1>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"packs-muted"[39m
+            [33mstyle[39m=[32m"margin-top: 4px; margin-bottom: 13px; font-size: 13px; color: hsl(var(--ink-muted));"[39m
+          [36m>[39m
+            [0mProduct · 0 packs[0m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Packs"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"padding: 12px 0px; border-top: 1px solid hsl(var(--line)); font-size: 13px;"[39m
+            [36m>[39m
+              [0mNo live packs left for [0m
+              [0mMilk[0m
+              [0m.[0m
+              [0m [0m
+              [36m<a[39m
+                [33mclass[39m=[32m"text-link focus-ring"[39m
+                [33mhref[39m=[32m"/?household_id=hh"[39m
+              [36m>[39m
+                [0mBack to Your things[0m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 12px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"bg-primary text-primary-foreground focus-ring"[39m
+              [33mstyle[39m=[32m"display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 0; cursor: pointer; min-height: 44px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd another pack[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<dl[39m
+            [33mstyle[39m=[32m"margin-top: 16px; font-size: 13px; display: grid; gap: 4px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"display: flex; gap: 8px;"[39m
+            [36m>[39m
+              [36m<dt[39m
+                [33mclass[39m=[32m"text-muted-foreground"[39m
+              [36m>[39m
+                [0mKind of item[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mstyle[39m=[32m"margin: 0px;"[39m
+              [36m>[39m
+                [0mProduct[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+          [36m</dl>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mHistory ([0m
+              [0m0[0m
+              [0m change[0m
+              [0ms[0m
+              [0m)[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMore about this item[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+
+Ignored nodes: comments, script, style
+[36m<body>[39m
+  [36m<div>[39m
+    [36m<div[39m
+      [33mclass[39m=[32m"page-container text-foreground"[39m
+      [33mdata-testid[39m=[32m"page-container"[39m
+      [33mdata-variant[39m=[32m"page"[39m
+      [33mstyle[39m=[32m"width: 100%; max-width: 1100px; margin-left: auto; margin-right: auto; padding: 24px;"[39m
+    [36m>[39m
+      [36m<a[39m
+        [33mclass[39m=[32m"text-link focus-ring"[39m
+        [33mhref[39m=[32m"/?household_id=hh"[39m
+        [33mstyle[39m=[32m"font-size: 13px;"[39m
+      [36m>[39m
+        [0m‹ Your things[0m
+      [36m</a>[39m
+      [36m<div[39m
+        [33mstyle[39m=[32m"display: flex; gap: 24px; flex-wrap: wrap; margin-top: 8px; align-items: flex-start;"[39m
+      [36m>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 0 1 520px; width: 100%; max-width: 520px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"item-photo"[39m
+            [33mstyle[39m=[32m"aspect-ratio: 1 / 1; width: 100%; background-color: hsl(var(--tile)); display: flex; align-items: center; justify-content: center; overflow: hidden; border-radius: 0;"[39m
+          [36m>[39m
+            [36m<svg[39m
+              [33maria-hidden[39m=[32m"true"[39m
+              [33mclass[39m=[32m"lucide lucide-package text-muted-foreground"[39m
+              [33mfill[39m=[32m"none"[39m
+              [33mheight[39m=[32m"48"[39m
+              [33mstroke[39m=[32m"currentColor"[39m
+              [33mstroke-linecap[39m=[32m"round"[39m
+              [33mstroke-linejoin[39m=[32m"round"[39m
+              [33mstroke-width[39m=[32m"2"[39m
+              [33mviewBox[39m=[32m"0 0 24 24"[39m
+              [33mwidth[39m=[32m"48"[39m
+              [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+            [36m>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"M12 22V12"[39m
+              [36m/>[39m
+              [36m<polyline[39m
+                [33mpoints[39m=[32m"3.29 7 12 12 20.71 7"[39m
+              [36m/>[39m
+              [36m<path[39m
+                [33md[39m=[32m"m7.5 4.27 9 5.15"[39m
+              [36m/>[39m
+            [36m</svg>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"display: flex; gap: 16px; flex-wrap: wrap; margin-top: 8px;"[39m
+          [36m>[39m
+            [36m<label[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"font-size: 13px; cursor: pointer;"[39m
+            [36m>[39m
+              [0mAttach a photo[0m
+              [36m<input[39m
+                [33maccept[39m=[32m"image/*,.pdf"[39m
+                [33mmultiple[39m=[32m""[39m
+                [33mstyle[39m=[32m"position: absolute; width: 1px; height: 1px; overflow: hidden;"[39m
+                [33mtype[39m=[32m"file"[39m
+              [36m/>[39m
+            [36m</label>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+        [36m<div[39m
+          [33mstyle[39m=[32m"flex: 1 1 320px; min-width: 0;"[39m
+        [36m>[39m
+          [36m<h1[39m
+            [33mclass[39m=[32m"text-foreground"[39m
+            [33mstyle[39m=[32m"font-size: 44px; font-weight: 600; margin: 0px; min-width: 0; overflow-wrap: anywhere;"[39m
+          [36m>[39m
+            [0mMilk[0m
+          [36m</h1>[39m
+          [36m<div[39m
+            [33mdata-testid[39m=[32m"packs-muted"[39m
+            [33mstyle[39m=[32m"margin-top: 4px; margin-bottom: 13px; font-size: 13px; color: hsl(var(--ink-muted));"[39m
+          [36m>[39m
+            [0mProduct · 0 packs[0m
+          [36m</div>[39m
+          [36m<section[39m
+            [33maria-label[39m=[32m"Packs"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"padding: 12px 0px; border-top: 1px solid hsl(var(--line)); font-size: 13px;"[39m
+            [36m>[39m
+              [0mNo live packs left for [0m
+              [0mMilk[0m
+              [0m.[0m
+              [0m [0m
+              [36m<a[39m
+                [33mclass[39m=[32m"text-link focus-ring"[39m
+                [33mhref[39m=[32m"/?household_id=hh"[39m
+              [36m>[39m
+                [0mBack to Your things[0m
+              [36m</a>[39m
+            [36m</div>[39m
+          [36m</section>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 12px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33mclass[39m=[32m"bg-primary text-primary-foreground focus-ring"[39m
+              [33mstyle[39m=[32m"display: inline-flex; align-items: center; gap: 8px; padding: 6px 12px; border-radius: 0; cursor: pointer; min-height: 44px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-plus"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M5 12h14"[39m
+                [36m/>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"M12 5v14"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+              [0m [0m
+              [0mAdd another pack[0m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<dl[39m
+            [33mstyle[39m=[32m"margin-top: 16px; font-size: 13px; display: grid; gap: 4px;"[39m
+          [36m>[39m
+            [36m<div[39m
+              [33mstyle[39m=[32m"display: flex; gap: 8px;"[39m
+            [36m>[39m
+              [36m<dt[39m
+                [33mclass[39m=[32m"text-muted-foreground"[39m
+              [36m>[39m
+                [0mKind of item[0m
+              [36m</dt>[39m
+              [36m<dd[39m
+                [33mstyle[39m=[32m"margin: 0px;"[39m
+              [36m>[39m
+                [0mProduct[0m
+              [36m</dd>[39m
+            [36m</div>[39m
+          [36m</dl>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mHistory ([0m
+              [0m0[0m
+              [0m change[0m
+              [0ms[0m
+              [0m)[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+          [36m<div[39m
+            [33mstyle[39m=[32m"margin-top: 16px;"[39m
+          [36m>[39m
+            [36m<button[39m
+              [33maria-expanded[39m=[32m"false"[39m
+              [33mclass[39m=[32m"text-link focus-ring"[39m
+              [33mstyle[39m=[32m"background: none; padding: 0px; cursor: pointer; font-size: 13px; display: inline-flex; align-items: center; gap: 4px;"[39m
+              [33mtype[39m=[32m"button"[39m
+            [36m>[39m
+              [0mMore about this item[0m
+              [36m<svg[39m
+                [33maria-hidden[39m=[32m"true"[39m
+                [33mclass[39m=[32m"lucide lucide-chevron-down"[39m
+                [33mfill[39m=[32m"none"[39m
+                [33mheight[39m=[32m"16"[39m
+                [33mstroke[39m=[32m"currentColor"[39m
+                [33mstroke-linecap[39m=[32m"round"[39m
+                [33mstroke-linejoin[39m=[32m"round"[39m
+                [33mstroke-width[39m=[32m"2"[39m
+                [33mviewBox[39m=[32m"0 0 24 24"[39m
+                [33mwidth[39m=[32m"16"[39m
+                [33mxmlns[39m=[32m"http://www.w3.org/2000/svg"[39m
+              [36m>[39m
+                [36m<path[39m
+                  [33md[39m=[32m"m6 9 6 6 6-6"[39m
+                [36m/>[39m
+              [36m</svg>[39m
+            [36m</button>[39m
+          [36m</div>[39m
+        [36m</div>[39m
+      [36m</div>[39m
+    [36m</div>[39m
+  [36m</div>[39m
+[36m</body>[39m
+ ❯ waitForWrapper node_modules/@testing-library/dom/dist/wait-for.js:163:27
+ ❯ node_modules/@testing-library/dom/dist/query-helpers.js:86:33
+ ❯ src/sg348-notice.sg348.test.tsx:110:18
+    108|   test("after the first render the router state is cleared (replace wi…
+    109|     const readState = renderWithState({ notice: "Item added; its date …
+    110|     await screen.findByText("Item added; its date did not save — set i…
+       |                  ^
+    111|     await waitFor(() => expect(readState()).toBeNull());
+    112|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  17:16:19
+   Duration  3.64s (transform 357ms, setup 83ms, collect 600ms, tests 2.13s, environment 488ms, prepare 94ms)
+

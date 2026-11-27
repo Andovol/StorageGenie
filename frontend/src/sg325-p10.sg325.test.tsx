@@ -56,8 +56,8 @@ describe("SG-325 P10 warning and preview controls", () => {
     fireEvent.click(screen.getByRole("button", { name: "Add to catalog" }));
     expect(await screen.findByTestId("same-name-warning")).toBeInTheDocument();
 
-    themed(screen.getByRole("button", { name: "Add another pack" }));
-    themed(screen.getByRole("button", { name: "Cancel" }));
+    themed(screen.getByRole("button", { name: "Add another pack to it" }));
+    themed(screen.getByRole("button", { name: "Keep editing" }));
 
     fireEvent.paste(screen.getByPlaceholderText("e.g. Hammer"), {
       clipboardData: { files: [imageFile("preview.png")] },

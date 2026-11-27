@@ -75,7 +75,6 @@ export function AssetForm({ householdId, onCreated }: Props) {
     let cancelled = false;
     async function loadKinds() {
       try {
-        if (typeof apiGet !== "function") return;
         const body = await apiGet<{
           plugins: {
             plugin_id: string;

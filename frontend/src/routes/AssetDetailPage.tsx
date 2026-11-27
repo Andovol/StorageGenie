@@ -1,5 +1,5 @@
-import { useState } from "react";
-import { useParams, useSearchParams, Link } from "react-router-dom";
+import { useEffect, useState } from "react";
+import { useParams, useSearchParams, Link, useLocation, useNavigate } from "react-router-dom";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { Plus, ChevronDown, Package } from "lucide-react";
 import { useAsset, useTaxonomy } from "../hooks/useAssets";
@@ -718,6 +718,30 @@ export function AssetDetailPage() {
   const [historyOpen, setHistoryOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
   const [addError, setAddError] = useState<string | null>(null);
+  // SG-348 G1: the partial-save notice carried in navigation state shows once
+  // near the top, in the page's existing success-notice style (text-success
+  // 13px — the same style as "Shelf life saved."). The router state and the
+  // sg347_unsaved query value are cleared with a replace navigation so a
+  // reload or a later visit shows nothing.
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [carriedNotice] = useState<string | null>(() => {
+    const s = location.state as { notice?: unknown } | null;
+    return typeof s?.notice === "string" && s.notice ? s.notice : null;
+  });
+  useEffect(() => {
+    const s = location.state as { notice?: unknown } | null;
+    const hasNotice = typeof s?.notice === "string" && !!s.notice;
+    const params = new URLSearchParams(search.toString());
+    const hasUnsaved = params.has("sg347_unsaved");
+    if (hasNotice || hasUnsaved) {
+      if (hasUnsaved) params.delete("sg347_unsaved");
+      navigate(
+        { pathname: location.pathname, search: params.toString() ? `?${params.toString()}` : "" },
+        { replace: true, state: null }
+      );
+    }
+  }, []);
 
   const assertions = asset?.assertions || [];
   const classificationAssertion = latestActiveAssertion(
@@ -1160,6 +1184,9 @@ export function AssetDetailPage() {
           <div data-testid="packs-muted" style={{ marginTop: 4, marginBottom: 13, fontSize: 13, color: "hsl(var(--ink-muted))" }}>
             {mutedParts.join(" · ")}
           </div>
+          {carriedNotice ? (
+            <div role="status" className="text-success" style={{ fontSize: 13, marginTop: 6 }}>{carriedNotice}</div>
+          ) : null}
 
           <section aria-label="Packs">
             {packsQuery.isLoading && (

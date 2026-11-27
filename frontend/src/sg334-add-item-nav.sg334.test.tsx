@@ -51,7 +51,7 @@ afterEach(() => {
 });
 
 describe("SG-334 non-catalog nav Add item", () => {
-  test("the shared nav carries Add item in catalog-header colours and opens the import dialog", async () => {
+  test("the shared nav carries Add item in catalog-header colours and goes to /capture", async () => {
     renderApp(["/capture"]);
 
     // Non-catalog route probe: CapturePage header proves we are off the catalog.
@@ -70,9 +70,14 @@ describe("SG-334 non-catalog nav Add item", () => {
     expect(style).toContain("--primary");
     expect(style).toContain("--primary-foreground");
 
-    // Clicking opens the import dialog instead of routing to /capture.
+    // SG-347 G1: one way in — the shared nav goes to /capture, no dialog.
+    expect(link).toHaveAttribute("href", "/capture");
     fireEvent.click(link);
+    expect(await screen.findByText("Add an item")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Import assets" })).not.toBeInTheDocument();
+
+    // The bulk photo import still opens from /capture.
+    fireEvent.click(await screen.findByRole("button", { name: "Add several from photos" }));
     expect(await screen.findByRole("dialog", { name: "Import assets" })).toBeInTheDocument();
-    expect(screen.getByText("Add an item")).toBeInTheDocument();
   });
 });

@@ -229,12 +229,12 @@ describe("SG-075 screen adoption", () => {
     expectPageHeader(/settings/i);
   });
 
-  test("capture screen rides the shared centered container with no household select (SG-105 G1; SG-208/D-13)", () => {
+  test("capture screen rides the shared form-width container with no household select (SG-105 G1; SG-208/D-13; SG-347 G4)", () => {
     const { container } = renderWithProviders(<HouseholdProvider><CapturePage /></HouseholdProvider>);
 
-    const page = container.querySelector(".page-container") as HTMLElement;
+    const page = container.querySelector(".page-container--form") as HTMLElement;
     expect(page).not.toBeNull();
-    expect(page).toHaveStyle({ maxWidth: "1100px", marginLeft: "auto", marginRight: "auto" });
+    expect(page).toHaveStyle({ maxWidth: "520px", marginLeft: "auto", marginRight: "auto" });
 
     // Non-vacuity: the form's own themed select renders on this screen (one
     // combobox), so the role query is proven live; no household combobox exists.

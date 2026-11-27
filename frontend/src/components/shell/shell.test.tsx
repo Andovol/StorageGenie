@@ -402,7 +402,7 @@ describe("Catalog shell", () => {
     expect(document.documentElement.classList.contains("dark")).toBe(true);
   });
 
-  test("the header Add item CTA opens the import dialog and does not render /capture (SG-330 R2: Import Asset -> Add item)", async () => {
+  test("the header Add item link goes to /capture and opens no import dialog (SG-347 G1: dialog moved to /capture bulk action)", async () => {
     render(
       <QueryClientProvider client={new QueryClient({ defaultOptions: { queries: { retry: false } } })}>
         <ThemeProvider>
@@ -419,8 +419,8 @@ describe("Catalog shell", () => {
 
     fireEvent.click(screen.getByRole("link", { name: "Add item" }));
 
-    expect(screen.getByRole("dialog", { name: "Import assets" })).toBeInTheDocument();
-    expect(screen.queryByText("capture probe")).not.toBeInTheDocument();
+    expect(await screen.findByText("capture probe")).toBeInTheDocument();
+    expect(screen.queryByRole("dialog", { name: "Import assets" })).not.toBeInTheDocument();
   });
 
   test("List renders the real table view (the SG-045 note is gone)", async () => {

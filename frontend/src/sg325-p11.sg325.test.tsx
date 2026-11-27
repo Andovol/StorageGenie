@@ -54,10 +54,10 @@ describe("SG-325 P11 capture plain words", () => {
     expect(screen.queryByText(/we use the photo's filename$/i)).not.toBeInTheDocument();
   });
 
-  test("the kind select reads not chosen yet", () => {
+  test("the kind select reads Choose a kind", () => {
     renderForm();
 
-    expect(screen.getByRole("option", { name: "not chosen yet" })).toBeInTheDocument();
+    expect(screen.getByRole("option", { name: "Choose a kind" })).toBeInTheDocument();
     expect(screen.queryByRole("option", { name: "unknown" })).not.toBeInTheDocument();
   });
 });

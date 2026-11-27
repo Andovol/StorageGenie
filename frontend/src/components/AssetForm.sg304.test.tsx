@@ -127,14 +127,14 @@ describe("AssetForm SG-304 G1 (same-name warning)", () => {
     expect(api.apiPost).not.toHaveBeenCalled();
   });
 
-  test("Add another pack creates the item as today, with the typed name and quantity, once", async () => {
+  test("Add another pack to it creates the item as today, with the typed name and quantity, once", async () => {
     serve([{ id: "asset-a", name: "Olive Oil", expiry: "2030-05-06" }]);
     api.apiPost.mockResolvedValue({ id: "asset-new" });
     renderForm();
 
     submit("Olive Oil", "3");
     await screen.findByTestId("same-name-warning");
-    fireEvent.click(screen.getByRole("button", { name: "Add another pack" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add another pack to it" }));
 
     await waitFor(() => expect(api.apiPost).toHaveBeenCalledTimes(1));
     expect(api.apiPost).toHaveBeenCalledWith(
@@ -159,13 +159,13 @@ describe("AssetForm SG-304 G1 (same-name warning)", () => {
     expect(screen.getByLabelText("Quantity")).toHaveValue(3);
   });
 
-  test("Cancel creates nothing, removes the warning, and keeps the form as typed", async () => {
+  test("Keep editing creates nothing, removes the warning, and keeps the form as typed", async () => {
     serve([{ id: "asset-a", name: "Olive Oil", expiry: "2030-05-06" }]);
     renderForm();
 
     submit("Olive Oil", "3");
     await screen.findByTestId("same-name-warning");
-    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    fireEvent.click(screen.getByRole("button", { name: "Keep editing" }));
 
     expect(screen.queryByTestId("same-name-warning")).not.toBeInTheDocument();
     expect(api.apiPost).not.toHaveBeenCalled();

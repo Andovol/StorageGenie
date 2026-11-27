@@ -1,12 +1,40 @@
-import { afterEach, describe, expect, test, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { AssetForm } from "./AssetForm";
 
 const api = vi.hoisted(() => ({
+  apiGet: vi.fn(),
   apiPost: vi.fn(),
   uploadEvidence: vi.fn(),
 }));
 vi.mock("../api/client", () => api);
+
+const taxonomy = {
+  plugins: [
+    {
+      plugin_id: "expiry-tracker",
+      version: "1.0.0",
+      categories: [
+        { id: "food_beverages", name: "Food & beverages", active: true, notification: "tiered-30-7-1", opened_date_tracking: false, chat: "category" },
+        { id: "non_perishable", name: "Non-perishable", active: true, notification: "none", opened_date_tracking: false, chat: "none" },
+      ],
+      date_types: ["expiry_date", "valid_until"],
+      units: ["piece"],
+    },
+  ],
+};
+
+function baseReads() {
+  api.apiGet.mockImplementation((path: string) => {
+    if (path === "/v1/taxonomy") return Promise.resolve(taxonomy);
+    if (path === "/v1/assets") return Promise.resolve({ items: [], next_cursor: null, total: 0 });
+    return Promise.resolve(null);
+  });
+}
+
+beforeEach(() => {
+  baseReads();
+});
 
 afterEach(() => {
   vi.clearAllMocks();
@@ -87,7 +115,7 @@ describe("AssetForm", () => {
         { "Idempotency-Key": expect.any(String) }
       )
     );
-    expect(onCreated).toHaveBeenCalledWith("asset-1");
+    expect(onCreated).toHaveBeenCalledWith("asset-1", undefined);
   });
 
   test("the name field reads optional and explains the file name fallback", () => {
@@ -121,7 +149,7 @@ describe("AssetForm", () => {
     const payload = api.apiPost.mock.calls[0][1] as Record<string, unknown>;
     expect(payload).not.toHaveProperty("display_name");
     expect(payload).toMatchObject({ asset_type: "unknown", evidence_ids: ["ev-2"] });
-    expect(onCreated).toHaveBeenCalledWith("asset-2");
+    expect(onCreated).toHaveBeenCalledWith("asset-2", undefined);
   });
 
   test("a nameless photoless submit is refused with a named error and sends nothing", async () => {
