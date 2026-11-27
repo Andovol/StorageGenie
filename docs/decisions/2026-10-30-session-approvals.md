@@ -234,3 +234,11 @@ Read as: **D43** — no Tailwind or shadcn now; the component-library question r
 **2026-11-18, verbatim:** *"D44 after the trial. Lets close this session now and give me a summary of the roadmap ahead."*
 
 Read as: **D44** — the pack *Edit* panel (SG-340 I39) is tidied in the post-trial polish slice (D39), with I40–I42 and whatever the trial finds; the owner's shelf trial runs on redesign C as served by SG-341. Close requested.
+
+**2026-11-27, verbatim:** *"You don't need me to review this, you can review these  yourself. You should create mock products for testing."*
+
+Read as: **D45** — the shelf trial is no longer the owner's: the Architect runs it on mock products (never the live database) and audits it; trial notes T6+ come from that run.
+
+**2026-11-27, verbatim:** *"I want to change directions and focus more on the clothing side, based on https://github.com/tandpfun/wardrobe . Tell me how we can incorporate wardrobe."*
+
+Read as: **D46** — direction moves toward the Wardrobe module (roadmap stage E), using tandpfun/wardrobe (MIT) as the reference. How, and what happens to stages C and D, is open: the Architect's proposal went to the owner the same day.
