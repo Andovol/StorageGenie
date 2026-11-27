@@ -1,3 +1,5 @@
 Dispatch-ID: SG-349 | Report: docs/worklogs/SG-349_report.md | Work-HEAD: 4f186c5c08dac3fcf95f8bb49d25085d1fa64b25
 
 Settings: coder=opencode coder_source=command model=opencode-go/muse-spark-1.3-contributor model_source=command effort=xhigh effort_source=command
+
+published_head=yes
