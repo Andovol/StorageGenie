@@ -1,0 +1,15 @@
+vite v5.4.21 building for production...
+
+(!) outDir /home/andrei/StorageGenie/output/SG-347-scratch/build is not inside project root and will not be emptied.
+Use --emptyOutDir to override.
+
+transforming...
+✓ 1975 modules transformed.
+rendering chunks...
+computing gzip size...
+../output/SG-347-scratch/build/index.html                                                     0.94 kB │ gzip:   0.48 kB
+../output/SG-347-scratch/build/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2   11.14 kB
+../output/SG-347-scratch/build/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2       30.09 kB
+../output/SG-347-scratch/build/assets/index-KWbbg1PE.css                                      7.29 kB │ gzip:   2.06 kB
+../output/SG-347-scratch/build/assets/index-KStXZgJ6.js                                     389.26 kB │ gzip: 110.10 kB
+✓ built in 3.03s
