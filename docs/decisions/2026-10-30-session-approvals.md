@@ -246,3 +246,8 @@ Read as: **D46** — direction moves toward the Wardrobe module (roadmap stage E
 **2026-11-27, verbatim:** *"D47 - W1 build it in. First lets created a phased plan, and you present me each phase and decisions we need to make. Use 2nd opinion to review your plan before you show me. Think about also enriching tandpfun/wardrobe and adjusting if you have any better solutions."*
 
 Read as: **D47** — W1: build Wardrobe into StorageGenie (not beside it, not instead of it). Stage C is finished first (the owner did not choose "stop C now"). Every phase is shown to the owner with its decisions, after the second opinion. Plan: `docs/plans/2026-11-27-wardrobe-phased-plan.md`; D48 and D49 open.
+
+
+**2026-11-27, verbatim:** *"Both approved."* (answer to D48 and D49 as presented)
+
+Read as: **D48** — restore proof only (plan P1), then Wardrobe; Pantry photo style and web lookup parked; order C → restore proof → Wardrobe → rest of D, which resumes when the owner chooses. Replaces D21's order. **D49** — approve P2 (Wardrobe catalog) and P3 (outfits) as in `docs/plans/2026-11-27-wardrobe-phased-plan.md`: hidden until the Architect's end-to-end walk on mock clothes passes; real clothes only after the restore drill passes again with Wardrobe data; no paid AI; P4, garment web lookup and stage G not covered.

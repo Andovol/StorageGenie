@@ -16,7 +16,7 @@ Each stage needs the owner's approval. Pantry first and Wardrobe second are the 
 | **B. The look** | One agreed visual direction and photo style | S | Design mood-board page (Q29), owner's reaction |
 | **C. First real Pantry** | One styled Pantry you can use end to end: see it, use it up, quantities quick to change | M | B; second opinion (app database) |
 | **D. Pantry presentation** | Every photo shares one style; enrichment per module; restore from backup proven | M | C used on real items; the owner's image-provider choice |
-| **E. Wardrobe** | Garments catalogued, outfits composed and suggested | L | C, B |
+| **E. Wardrobe** | Garments catalogued, outfits composed and suggested | L | C, D's restore proof (D48); P2–P3 approved (D49) |
 | **F. Later ideas** | Buying suggestions, recipes, the next module | M each | Owner picks, one at a time |
 | **G. Avatar try-on** | A person's AI avatar wears an outfit | L | Owner's final go-ahead (Q24) |
 
@@ -92,7 +92,7 @@ Approved by the owner as roadmap additions (*"D17-D19 - approved."*). **A place 
 
 **Pantry intelligence, candidates after the real-shelf trial (D22):** P1 use log · P2 check before you buy · P3 what can I make · P4 saved meals and a calendar · P5 running low and a shopping list · P6 shelf check · P7 add by typing · P8 household food settings · P9 label fields · P10 daily "use this today" push. **Before any meal suggestion, in code:** dates and item references checked; use-by, best-before and unknown dates treated differently. No claim that something suits a diet or allergy until allergies can be entered, and an allergy is never learned from accept or skip. AI never says food is safe past its date, never guesses an allergen or a date, and gives no dosing or interaction advice for medicine. Other modules take the same shape when the owner picks them.
 
-**Order (D21, the owner's choice, after hearing the review's objection):** stage C, then D, then E. The restore proof stays in D.
+**Order (D48, 2026-11-27, replaces D21's C → D → E):** stage C, then D's restore proof alone (plan P1), then E (Wardrobe, P2–P3 approved as D49), then the rest of D when the owner chooses. Plan: `docs/plans/2026-11-27-wardrobe-phased-plan.md`.
 
 **Not worth copying so far:** partner links, XP and streaks, credits and billing, local AI, eight languages. Family feed: the Architect's first read as covered by "no social feed" was too strong, because it is private to the household; it stays out unless the owner asks.
 
