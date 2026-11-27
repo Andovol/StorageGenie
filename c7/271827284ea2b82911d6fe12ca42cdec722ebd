@@ -64,3 +64,5 @@ Extra files read beyond G1 steps 1–3: `backend/app/api/v1/exports.py` (to veri
 Read `AGENTS.md` top section, the blind context pack, the relevant table-named sources and the extra file listed above; deliberately did not use `STATE.md`, `docs/decisions/`, other reviews, Architect picks, external sources, browser, host, credentials, Docker or a database. I wrote nothing, committed nothing and pushed nothing.
 Debug-Report-End
 moved=no
+
+Settings: coder=opencode coder_source=command model=openai/gpt-6.2-sol model_source=command effort=medium effort_source=command agent=plan agent_source=command
