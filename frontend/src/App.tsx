@@ -13,7 +13,6 @@ import { ChatPage } from "./routes/ChatPage";
 import { AnalyticsPage } from "./routes/AnalyticsPage";
 import { ExpiryPage } from "./routes/ExpiryPage";
 import { ThemeToggle } from "./theme/ThemeToggle";
-import { AssetImportModal } from "./components/shell/AssetImportModal";
 import { useReviewTasks } from "./hooks/useAssets";
 import { HouseholdProvider, useHouseholdContext } from "./hooks/HouseholdContext";
 
@@ -32,7 +31,6 @@ const NAV_DESTINATIONS: readonly { to: string; label: string; end?: boolean }[] 
 function Nav() {
   const { pathname } = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
-  const [importOpen, setImportOpen] = useState(false);
   // SG-196 G1 / SG-208 D-13: the nav reads the shared household context's
   // resolved household; it carries no switching control.
   const {
@@ -150,17 +148,16 @@ function Nav() {
           Could not load households.
         </div>
       ) : null}
+      {/* SG-347 G1: one way in — the legacy nav Add item goes to /capture,
+          like the catalog header. Min height 44 px with the visible label. */}
       {showImport ? (
         <Link
           to="/capture"
           aria-label="Add item"
-          onClick={(event) => {
-            event.preventDefault();
-            setImportOpen(true);
-          }}
           className="focus-ring"
           style={{
             padding: "6px 12px",
+            minHeight: 44,
             borderRadius: 0,
             textDecoration: "none",
             fontWeight: 600,
@@ -175,9 +172,6 @@ function Nav() {
           <Upload size={16} aria-hidden="true" />
           <span className="sg-import-label">Add item</span>
         </Link>
-      ) : null}
-      {importOpen ? (
-        <AssetImportModal householdId={effectiveHousehold} onClose={() => setImportOpen(false)} />
       ) : null}
     </nav>
   );

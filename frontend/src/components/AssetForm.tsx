@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { apiPost, uploadEvidence } from "../api/client";
+import { apiGet, apiPost, classifyAsset, enterManualExpiry, uploadEvidence } from "../api/client";
 import { formatUseByDate } from "../lib/labels";
 import { findSameNamePacks } from "../lib/sameNamePacks";
 import type { SamePack } from "../lib/sameNamePacks";
@@ -9,8 +9,14 @@ import { SERVER_CAP_LABEL } from "./shell/AssetImportModal";
 
 type Props = {
   householdId: string;
-  onCreated: (id: string) => void;
+  onCreated: (id: string, notice?: string) => void;
 };
+
+// SG-347 G3: the plain follow-up outcomes. Never a raw server message.
+export const SG347_KIND_NOTICE = "Item added; its kind did not save — set it below";
+export const SG347_DATE_NOTICE = "Item added; its date did not save — set it below";
+
+type KindOption = { id: string; name: string; notification: string };
 
 type PreviewFile = { file: File; shaPreview: string | null };
 
@@ -41,7 +47,11 @@ async function sha256Hex(file: File): Promise<string> {
 
 export function AssetForm({ householdId, onCreated }: Props) {
   const [displayName, setDisplayName] = useState("");
-  const [assetType, setAssetType] = useState("unknown");
+  // SG-347 G2: the chosen expiry-tracker category id ("" = Choose a kind).
+  // The create payload keeps sending `asset_type: "unknown"` (no mapping).
+  const [category, setCategory] = useState("");
+  const [useBy, setUseBy] = useState("");
+  const [kindOptions, setKindOptions] = useState<KindOption[]>([]);
   const [quantity, setQuantity] = useState("");
   const [unit, setUnit] = useState("");
   const [condition, setCondition] = useState("");
@@ -50,6 +60,61 @@ export function AssetForm({ householdId, onCreated }: Props) {
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [samePacks, setSamePacks] = useState<SamePack[] | null>(null);
+  const offerRef = useRef<HTMLDivElement | null>(null);
+  // SG-347 G3: one Idempotency-Key per form draft, made once and reused on
+  // every retry of the create, so a retry never makes a second item.
+  const idempotencyKeyRef = useRef<string | null>(null);
+  if (idempotencyKeyRef.current === null) {
+    idempotencyKeyRef.current = crypto.randomUUID();
+  }
+
+  // SG-347 G2: kind options come from the served taxonomy
+  // (GET /v1/taxonomy, expiry-tracker plugin, active categories only), never
+  // the hardcoded core asset_type list. A failed read leaves one option.
+  useEffect(() => {
+    let cancelled = false;
+    async function loadKinds() {
+      try {
+        if (typeof apiGet !== "function") return;
+        const body = await apiGet<{
+          plugins: {
+            plugin_id: string;
+            categories: { id: string; name: string; active: boolean; notification: string }[];
+          }[];
+        }>("/v1/taxonomy");
+        if (cancelled) return;
+        const plugin = body?.plugins?.find((entry) => entry.plugin_id === "expiry-tracker");
+        setKindOptions(
+          (plugin?.categories ?? [])
+            .filter((entry) => entry.active)
+            .map((entry) => ({
+              id: entry.id,
+              name: entry.name,
+              notification: entry.notification ?? "none",
+            }))
+        );
+      } catch {
+        if (!cancelled) setKindOptions([]);
+      }
+    }
+    void loadKinds();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+
+  // SG-347 G3: the taxonomy exposes no `has_expiry` field — the date-capable
+  // signal is `notification !== "none"` (Non-perishable carries "none").
+  const selectedKind = kindOptions.find((entry) => entry.id === category) ?? null;
+  const kindHasDates = selectedKind !== null && selectedKind.notification !== "none";
+
+  // SG-347 G5: the same-name offer is a decision at the button — focus moves
+  // to it when it appears, the draft stays as typed.
+  useEffect(() => {
+    if (samePacks && samePacks.length > 0) {
+      offerRef.current?.focus();
+    }
+  }, [samePacks]);
 
   const addFiles = useCallback(async (files: FileList | File[]) => {
     const arr = Array.from(files);
@@ -97,6 +162,18 @@ export function AssetForm({ householdId, onCreated }: Props) {
       setError("Household not selected");
       return;
     }
+    // SG-347 G3: validate before creating — a date without a kind that keeps
+    // dates is refused on the form, and nothing is created.
+    if (useBy && (!category || !kindHasDates)) {
+      setError("Choose a kind that keeps dates before adding a date");
+      return;
+    }
+    // SG-347 G5: while the same-name offer is open, a second press of
+    // Add to catalog only refocuses the offer — no repeat lookup, no create.
+    if (samePacks && samePacks.length > 0) {
+      offerRef.current?.focus();
+      return;
+    }
     // SG-304 G1: a live item with the same name is offered before anything is
     // uploaded or created. A failed lookup never blocks the create (today's path).
     const typedName = displayName.trim();
@@ -130,7 +207,7 @@ export function AssetForm({ householdId, onCreated }: Props) {
         evidenceIds.push(ev.id);
       }
       const payload: Record<string, unknown> = {
-        asset_type: assetType,
+        asset_type: "unknown",
       };
       const trimmedName = displayName.trim();
       if (trimmedName) payload.display_name = trimmedName;
@@ -146,9 +223,36 @@ export function AssetForm({ householdId, onCreated }: Props) {
         "/v1/assets",
         payload,
         { household_id: householdId },
-        { "Idempotency-Key": crypto.randomUUID() }
+        { "Idempotency-Key": idempotencyKeyRef.current ?? "" }
       );
-      onCreated(asset.id);
+      // SG-347 G3: create, then classify, then the date — in that order, the
+      // date only if given. A blank date is never sent as a clear. Both
+      // follow-ups carry no If-Match: each handler takes it as optional
+      // (`backend/app/api/v1/plugins.py:~135` and `:189`, `_require_if_match`
+      // only checks a header that is present), and a fresh item has no active
+      // assertion to match. If a later call fails the item still exists: go
+      // to its page with one plain message, never the raw server text.
+      if (category) {
+        try {
+          await classifyAsset(asset.id, householdId, category);
+        } catch {
+          onCreated(asset.id, SG347_KIND_NOTICE);
+          return;
+        }
+        if (useBy && kindHasDates) {
+          try {
+            await enterManualExpiry(asset.id, householdId, {
+              expiry_date: useBy,
+              date_type: category === "documents_other" ? "valid_until" : "expiry_date",
+              source_evidence_ids: evidenceIds,
+            });
+          } catch {
+            onCreated(asset.id, SG347_DATE_NOTICE);
+            return;
+          }
+        }
+      }
+      onCreated(asset.id, undefined);
     } catch (err: unknown) {
       setError(err instanceof Error ? err.message : String(err));
     } finally {
@@ -171,17 +275,29 @@ export function AssetForm({ householdId, onCreated }: Props) {
       </label>
       <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
         <span>Kind of item</span>
-        <select className={THEMED_CONTROL_CLASS} value={assetType} onChange={(e) => setAssetType(e.target.value)} style={{ ...CONTROL_STYLE, width: "100%", padding: 8 }}>
-          <option value="unknown">not chosen yet</option>
-          <option value="equipment">equipment</option>
-          <option value="product">product</option>
-          <option value="component">component</option>
-          <option value="consumable">consumable</option>
-          <option value="container">container</option>
-          <option value="document">document</option>
-          <option value="collection">collection</option>
+        <select className={THEMED_CONTROL_CLASS} value={category} onChange={(e) => setCategory(e.target.value)} style={{ ...CONTROL_STYLE, width: "100%", padding: 8 }}>
+          <option value="">Choose a kind</option>
+          {kindOptions.map((entry) => (
+            <option key={entry.id} value={entry.id}>
+              {entry.name}
+            </option>
+          ))}
         </select>
       </label>
+      {kindHasDates ? (
+        <label style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+          <span>Use by</span>
+          <input
+            type="date"
+            aria-label="Use by"
+            value={useBy}
+            onChange={(e) => setUseBy(e.target.value)}
+            className="bg-background text-foreground border-border focus-ring"
+            style={{ width: "100%", padding: 8, borderStyle: "solid", borderWidth: 1, borderRadius: 6 }}
+          />
+          <span className="text-muted-foreground" style={{ fontSize: 13 }}>Optional — saved with the item in the same step</span>
+        </label>
+      ) : null}
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         <label style={{ flex: "1 1 140px", display: "flex", flexDirection: "column", gap: 4 }}>
           <span>Quantity</span>
@@ -266,7 +382,15 @@ export function AssetForm({ householdId, onCreated }: Props) {
       </div>
 
       {samePacks && samePacks.length > 0 && (
-        <div role="status" data-testid="same-name-warning" className="bg-accent border-accent" style={{ padding: 10, borderStyle: "solid", borderWidth: 1, borderRadius: 6, fontSize: 13 }}>
+        <div
+          ref={offerRef}
+          tabIndex={-1}
+          role="status"
+          aria-label="An item with this name already exists"
+          data-testid="same-name-warning"
+          className="bg-accent border-accent"
+          style={{ padding: 10, borderStyle: "solid", borderWidth: 1, borderRadius: 6, fontSize: 13 }}
+        >
           {samePacks.length === 1 ? (
             <div>
               You already have <strong>{samePacks[0].name}</strong>
@@ -288,7 +412,7 @@ export function AssetForm({ householdId, onCreated }: Props) {
           )}
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 8 }}>
             <button type="button" onClick={() => void createItem()} disabled={submitting} className={THEMED_CONTROL_CLASS} style={CONTROL_STYLE}>
-              Add another pack
+              Add another pack to it
             </button>
             {samePacks.length === 1 && (
               <Link to={`/assets/${samePacks[0].id}?household_id=${householdId}`} className="text-link focus-ring" style={{ fontSize: 13 }}>
@@ -296,7 +420,7 @@ export function AssetForm({ householdId, onCreated }: Props) {
               </Link>
             )}
             <button type="button" onClick={() => setSamePacks(null)} disabled={submitting} className={THEMED_CONTROL_CLASS} style={CONTROL_STYLE}>
-              Cancel
+              Keep editing
             </button>
           </div>
         </div>

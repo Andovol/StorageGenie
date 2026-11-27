@@ -1,0 +1,14 @@
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G1 one way in > the catalog header Add item link goes to /capture and opens no import dialog
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G1 one way in > the legacy nav Add item link goes to /capture and opens no import dialog
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G1 one way in > on /capture Add several from photos opens the existing import dialog
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G2 the kind people see > the Kind of item select lists Choose a kind plus the active category labels, never core asset_type values 1029ms
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G3 the date in the same step > name Honey with Food & beverages and a date creates, classifies, saves the date, then navigates 1017ms
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G3 the date in the same step > a kind without dates shows no date field and creates only the item, still asset_type unknown 1019ms
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G3 the date in the same step > a failed classification still lands on the item page with one plain message and no raw server text 1017ms
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G3 the date in the same step > a date with no kind creates nothing and shows a plain message 1016ms
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G3 the date in the same step > a failed create retried reuses one Idempotency-Key per draft 1053ms
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G5 the same-name offer is a decision at the button > a same-name match moves focus to the offer, keeps the draft, and a second Add press makes no second lookup
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G1 capture page secondary action > Add several from photos sits between the heading and the form 1009ms
+ × src/sg347-add-flow.sg347.test.tsx > SG-347 G1 capture page secondary action > the item page stub receives the unsaved-kind notice through navigation (T-G3c end to end) 1020ms
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+      Tests  12 failed (12)

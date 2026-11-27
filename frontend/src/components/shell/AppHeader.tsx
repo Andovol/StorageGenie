@@ -1,9 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import { Link } from "react-router-dom";
 import { Upload } from "lucide-react";
 import { ThemeToggle } from "../../theme/ThemeToggle";
-import { AssetImportModal } from "./AssetImportModal";
-import { useHouseholdContext } from "../../hooks/HouseholdContext";
 
 type AppHeaderProps = {
   loadedCount: number;
@@ -20,8 +18,7 @@ export function AppHeader({ searchValue, onSearchChange }: AppHeaderProps) {
   // preserved behavior: localStorage-first with the first-household fallback,
   // now derived (and persisted) once in HouseholdProvider — same accepted id,
   // no branch or wording change.
-  const { householdId } = useHouseholdContext();
-  const [importOpen, setImportOpen] = useState(false);
+
 
   useEffect(() => {
     const handler = (event: KeyboardEvent) => {
@@ -78,16 +75,16 @@ export function AppHeader({ searchValue, onSearchChange }: AppHeaderProps) {
         }}
       />
       <ThemeToggle />
+      {/* SG-347 G1: one way in — the header Add item goes to /capture. The
+          bulk photo import lives on that page; the manual add never calls
+          the import run path. Min height 44 px with the visible label. */}
       <Link
         to="/capture"
         aria-label="Add item"
-        onClick={(event) => {
-          event.preventDefault();
-          setImportOpen(true);
-        }}
         className="focus-ring"
         style={{
           padding: "6px 12px",
+          minHeight: 44,
           borderRadius: 0,
           textDecoration: "none",
           fontWeight: 600,
@@ -102,9 +99,6 @@ export function AppHeader({ searchValue, onSearchChange }: AppHeaderProps) {
         <Upload size={16} aria-hidden="true" />
         <span className="sg-import-label">Add item</span>
       </Link>
-      {importOpen ? (
-        <AssetImportModal householdId={householdId} onClose={() => setImportOpen(false)} />
-      ) : null}
     </div>
   );
 }
