@@ -1,0 +1,4 @@
+SG-351 tsc
+Command: ./frontend/node_modules/.bin/tsc --noEmit -p frontend/tsconfig.json
+Exit: 0
+Output: (empty — no type errors)

@@ -1,0 +1,21 @@
+SG-351 FAIL before implementation — 6 failed (0 passed)
+Run: npm --prefix frontend test -- --run src/routes/AssetDetailPage.sg351.test.tsx
+Date stamp: 1795966285-1795966289
+
+T-G1a: classified date+amount one Save calls expiry then PATCH with pack id
+  first assertion: within(editorRow).getByTestId("pack-editor-pack-a") — FAIL (old editor has no pack-editor testid; shows Manual expiry entry + Save amount)
+
+T-G1b: only amount changed sends only PATCH
+  first assertion: within(editorRow).getByTestId("pack-editor-pack-a") — FAIL (same; old editor present)
+
+T-G1c: date saves PATCH fails keeps draft second Save only PATCH no raw text
+  first assertion: within(editorRow).getByTestId("pack-editor-pack-a") — FAIL (same)
+
+T-G2: unclassified Kind first disabled date then classify before expiry; dateless hides date
+  first assertion: within(editor).getByLabelText("Kind") — FAIL (old editor has no Kind select; offers date with no kind)
+
+T-G3: Thrown away in pack B editor marks pack B only; More has no live gone buttons; gone keeps Put back
+  first assertion: within(editorRowB).getByTestId("pack-editor-pack-b") — FAIL (old editor has no pack-editor testid; no Thrown/Given in editor)
+
+T-G4: null count never None left; zero count None left
+  first assertion: expect(screen.queryByText(/None left/i)).toBeNull() with quantity null — FAIL (old noneLeft treats null as 0, shows None left)

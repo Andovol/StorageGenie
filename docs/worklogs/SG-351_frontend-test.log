@@ -1,0 +1,31 @@
+SG-351 frontend-test (whole suite)
+Command: make frontend-test
+Exit: 2
+Counts: Test Files 5 failed | 80 passed (85); Tests 11 failed | 583 passed (594)
+Duration: ~30s
+
+Failed old tests (all expected — assert the old editor/More behaviour removed by G1-G3; SG-353 aligns them):
+1. src/sg336-item-page.sg336.test.tsx > T4 Edit opens date editor; saving writes pack only
+   first assertion: expect(dateInput.value).toBe("2030-05-06") then click Save date — expected: asserts the old behaviour (Save date button in ExpiryEntryForm)
+2. src/sg336-item-page.sg336.test.tsx > T9 saving new date re-reads packs list
+   first assertion: enterManualExpiry called then list re-read — expected: asserts the old behaviour (Save date immediate write)
+3. src/sg336-item-page.sg336.test.tsx > T10 clearing date re-reads packs list
+   first assertion: clearExpiryDate immediate then No date — expected: asserts the old behaviour (immediate Clear, not draft+Save)
+4. src/routes/AssetDetailPage.sg271.test.tsx > a proposed date offers Accept date with AI value prefilled
+   first assertion: findByRole Accept date — expected: asserts the old behaviour (Accept date button)
+5. src/routes/AssetDetailPage.sg272.test.tsx > a live item offers three reasons; Used up marks it gone
+   first assertion: within Use-it-up region find Used up + Thrown/Given — expected: asserts the old behaviour (More's three live buttons)
+6. src/routes/AssetDetailPage.test.tsx > a needs_evidence asset offers hand entry beside detail and refuses empty date
+   first assertion: findByText Manual expiry entry — expected: asserts the old behaviour (Manual card)
+7. src/routes/AssetDetailPage.test.tsx > ExpiryEntryForm integration > pre-fills active expiry row
+   first assertion: getByLabelText Date has value + Save date disabled — expected: asserts the old behaviour (old form Save date)
+8. src/routes/AssetDetailPage.test.tsx > ExpiryEntryForm integration > Clear writes null active
+   first assertion: clearExpiryDate immediate — expected: asserts the old behaviour (immediate Clear)
+9. src/routes/AssetDetailPage.test.tsx > ExpiryEntryForm integration > proposed row offers Accept date
+   first assertion: Accept date sends active token — expected: asserts the old behaviour (Accept date)
+10. src/routes/AssetDetailPage.test.tsx > ExpiryEntryForm integration > documents row shows Valid until
+    first assertion: documents form with Valid until + Save — expected: asserts the old behaviour (old form)
+11. src/routes/sg312-screens.sg312.test.tsx > Manual expiry card reads Needs a date
+    first assertion: within(row).findByLabelText Manual expiry entry — expected: asserts the old behaviour (Manual card)
+
+Zero unexpected failures.

@@ -1,0 +1,8 @@
+SG-351 build into scratch
+Command: npm --prefix frontend run build -- --outDir "$PWD/output/SG-351-scratch/build" (from repository root)
+Exit: 0
+Output tail:
+  ../output/SG-351-scratch/build/assets/index-KWbbg1PE.css  7.29 kB | gzip: 2.06 kB
+  ../output/SG-351-scratch/build/assets/index-BHOU2una.js  390.17 kB | gzip: 110.60 kB
+  built in 2.95s
+Note: built from root; no frontend/output/ written; frontend/dist untouched.

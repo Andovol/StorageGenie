@@ -1,0 +1,22 @@
+SG-351 PASS after implementation — 6 passed (0 failed), twice
+Run1: npm --prefix frontend test -- --run src/routes/AssetDetailPage.sg351.test.tsx --reporter=verbose > output/SG-351-scratch/logs/sg351-pass1-raw.txt (EXIT 0)
+Run2: same > sg351-pass2-raw.txt (EXIT 0)
+Date stamps: 1795966808-1795966812, 1795966814-1795966818
+
+T-G1a: classified date+amount one Save calls expiry then PATCH with pack id
+  first assertion: expect(within(editor).queryByText(/Manual expiry entry/i)).toBeNull() — PASS; draft 2026-12-02 shows 2 Dec 2026; enterManualExpiry then apiPatch with pack-a, order expiry < patch
+
+T-G1b: only amount changed sends only PATCH
+  first assertion: await waitFor(apiPatch called once) — PASS; enter/clear/classify not called
+
+T-G1c: date saves PATCH fails keeps draft second Save only PATCH no raw text
+  first assertion: warning /amount did not save/i present, not text-success, no Version mismatch text — PASS; qty stays 3; second Save only PATCH
+
+T-G2: unclassified Kind first disabled date then classify before expiry; dateless hides date
+  first assertion: Kind select present with Choose a kind; date disabled with Choose a kind first — PASS; food_beverages enables date; classify then expiry order; non_perishable hides date
+
+T-G3: Thrown away in pack B editor marks pack B only; More has no live gone buttons; gone keeps Put back
+  first assertion: markGone(pack-b, hh, thrown_away), pack-a untouched — PASS; notice has thrown away + Undo; More region has no Used/Thrown/Given; gone keeps Put back
+
+T-G4: null count never None left; zero count None left
+  first assertion: quantity null → No count yet, no None left — PASS; quantity 0 → None left

@@ -6,7 +6,6 @@ import { useAsset, useTaxonomy } from "../hooks/useAssets";
 import { quantityLeftText } from "../lib/quantityText";
 import { EvidenceGallery } from "../components/EvidenceGallery";
 import { ProvenanceBadge } from "../components/ProvenanceBadge";
-import { ExpiryEntryForm } from "../components/ExpiryEntryForm";
 import { PageContainer } from "../components/shell/PageContainer";
 import {
   apiGet,
@@ -14,9 +13,11 @@ import {
   apiPost,
   assignAssetLocation,
   classifyAsset,
+  clearExpiryDate,
   createRelation,
   decrementQuantity,
   deleteRelation,
+  enterManualExpiry,
   fetchHouseholdAssets,
   fetchLocations,
   fetchRelations,
@@ -551,25 +552,67 @@ function packExpiryContext(
   };
 }
 
-// SG-336: one pack's inline editor — the existing ExpiryEntryForm (date) and
-// the existing amount controls (−1/+1 for counted packs, quantity/unit fields
-// with Save for every pack), all writing that pack's id only.
+// SG-351 G1/G2: one pack's quiet editor — kind first when missing, a date row
+// (native input + app-words preview + small date-kind + quiet Clear) and an
+// amount row, with one Save writing classify → date → amount. Counted −1/+1
+// act at once, as today. Thrown away / Given away mark that pack gone.
+const SG351_DATE_TYPE_LABELS: Record<string, string> = {
+  expiry_date: "Expiry date",
+  best_before: "Best before",
+  use_by: "Use by",
+  manufacture_date: "Manufacture date",
+  period_after_opening: "Period after opening",
+  batch_lot_code: "Batch/lot code",
+  valid_until: "Valid until",
+};
+
 function PackEditor({
   detail,
   householdId,
   taxonomy,
+  onGone,
 }: {
   detail: Asset;
   householdId: string;
   taxonomy: TaxonomyResponse | undefined;
+  onGone: (reason: GoneReason) => void;
 }) {
   const qc = useQueryClient();
   const ctx = packExpiryContext(detail, taxonomy);
   const counted = isCountedUnit(detail.unit);
   const qtyValue = detail.quantity ?? null;
+  const classificationAssertion = latestActiveAssertion(
+    detail.assertions || [],
+    "plugin:expiry-tracker/classification"
+  );
+  const isUnclassified = classificationAssertion === null;
+  const activeCategories =
+    taxonomy?.plugins.find((plugin) => plugin.plugin_id === "expiry-tracker")?.categories.filter((c) => c.active) ?? [];
+  const kindHasDates = (kindId: string): boolean => {
+    const found = activeCategories.find((c) => c.id === kindId);
+    return (found?.notification ?? "none") !== "none";
+  };
+  const record = valueRecord(ctx.activeAssertion?.value);
+  const activeDate = typeof record?.expiry_date === "string" ? (record.expiry_date as string) : "";
+  const activeDateType = typeof record?.date_type === "string" ? (record.date_type as string) : null;
+  const [kindChoice, setKindChoice] = useState("");
+  const [savedKind, setSavedKind] = useState("");
+  const [dateDraft, setDateDraft] = useState(activeDate);
+  const [savedDate, setSavedDate] = useState(activeDate);
+  const initialDefault = ctx.categorySlug === "documents_other" ? "valid_until" : "expiry_date";
+  const [dateTypeOverride, setDateTypeOverride] = useState<string | null>(null);
+  const [savedDateType, setSavedDateType] = useState(activeDateType ?? initialDefault);
+  const effectiveKindForDefault = classificationAssertion ? ctx.categorySlug : kindChoice || ctx.categorySlug;
+  const currentDefault = effectiveKindForDefault === "documents_other" ? "valid_until" : "expiry_date";
+  const dateType = dateTypeOverride ?? activeDateType ?? currentDefault;
   const [quantity, setQuantity] = useState(detail.quantity != null ? String(detail.quantity) : "");
   const [unit, setUnit] = useState(detail.unit ?? "");
-  const [amountError, setAmountError] = useState<string | null>(null);
+  const [savedQty, setSavedQty] = useState<number | null>(detail.quantity ?? null);
+  const [savedUnit, setSavedUnit] = useState(detail.unit ?? "");
+  const [saving, setSaving] = useState(false);
+  const [warn, setWarn] = useState<string | null>(null);
+  const [ok, setOk] = useState<string | null>(null);
+  const classificationId = classificationAssertion ? classificationAssertion.id : undefined;
 
   const invalidatePacks = () => {
     qc.invalidateQueries({ queryKey: ["item-packs"] });
@@ -579,37 +622,169 @@ function PackEditor({
   const decMut = useMutation({
     mutationFn: () => decrementQuantity(detail.id, householdId),
     onSuccess: invalidatePacks,
-    onError: (e: unknown) => setAmountError(e instanceof Error ? e.message : String(e)),
+    onError: () => setWarn("The count did not change — try again."),
   });
   const incMut = useMutation({
     mutationFn: () => incrementQuantity(detail.id, householdId),
     onSuccess: () => {
-      setAmountError(null);
+      setWarn(null);
       invalidatePacks();
     },
-    onError: (e: unknown) => setAmountError(e instanceof Error ? e.message : String(e)),
-  });
-  const patchMut = useMutation({
-    mutationFn: (payload: Record<string, unknown>) =>
-      apiPatch(`/v1/assets/${detail.id}`, payload, { household_id: householdId }, { "If-Match": String(detail.version ?? 1) }),
-    onSuccess: () => {
-      setAmountError(null);
-      invalidatePacks();
-    },
-    onError: (e: unknown) => setAmountError(e instanceof Error ? e.message : String(e)),
+    onError: () => setWarn("The count did not change — try again."),
   });
 
+  const chosenHasDates = kindChoice ? kindHasDates(kindChoice) : false;
+  const showDateRowResolved = isUnclassified ? (kindChoice === "" ? true : chosenHasDates) : ctx.hasWindows;
+  const dateDisabled = isUnclassified && !chosenHasDates;
+  const kindDirty = isUnclassified && kindChoice !== "" && savedKind !== kindChoice;
+  const dateDirty = showDateRowResolved
+    ? dateDraft !== savedDate || (dateDraft !== "" && dateType !== savedDateType)
+    : false;
+  const qtyTrimmed = quantity.trim();
+  const unitTrimmed = unit.trim();
+  const amountDirty =
+    (qtyTrimmed !== "" && Number(qtyTrimmed) !== savedQty) ||
+    (qtyTrimmed !== "" && savedQty === null) ||
+    (unitTrimmed !== "" && unitTrimmed !== savedUnit);
+  const amountPayload = (): Record<string, unknown> => {
+    const payload: Record<string, unknown> = {};
+    if (qtyTrimmed !== "") payload.quantity = Number(qtyTrimmed);
+    if (unitTrimmed !== "") payload.unit = unitTrimmed;
+    return payload;
+  };
+  const anythingDirty = kindDirty || dateDirty || amountDirty;
+
+  async function saveAll() {
+    if (saving || !anythingDirty) return;
+    setSaving(true);
+    setWarn(null);
+    setOk(null);
+    const savedNames: string[] = [];
+    const failedNames: string[] = [];
+    let expiryToken: string | undefined = ctx.activeAssertion?.id ?? undefined;
+    if (kindDirty) {
+      try {
+        const result = await classifyAsset(detail.id, householdId, kindChoice, classificationId);
+        const fresh = (result as { expiry_assertion?: { id?: string } | null })?.expiry_assertion?.id;
+        if (typeof fresh === "string" && fresh) expiryToken = fresh;
+        setSavedKind(kindChoice);
+        savedNames.push("Kind");
+      } catch {
+        setSaving(false);
+        setWarn("Kind did not save — try again.");
+        return;
+      }
+    }
+    if (dateDirty) {
+      try {
+        if (dateDraft === "") {
+          await clearExpiryDate(detail.id, householdId, expiryToken);
+        } else {
+          await enterManualExpiry(
+            detail.id,
+            householdId,
+            { expiry_date: dateDraft, date_type: dateType, source_evidence_ids: evidenceOf(detail).map((item) => item.id) },
+            expiryToken
+          );
+        }
+        setSavedDate(dateDraft);
+        setSavedDateType(dateType);
+        savedNames.push("Date");
+      } catch {
+        failedNames.push("Date");
+      }
+    }
+    if (amountDirty) {
+      try {
+        await apiPatch(`/v1/assets/${detail.id}`, amountPayload(), { household_id: householdId }, { "If-Match": String(detail.version ?? 1) });
+        if (qtyTrimmed !== "") setSavedQty(Number(qtyTrimmed));
+        if (unitTrimmed !== "") setSavedUnit(unitTrimmed);
+        savedNames.push("Amount");
+      } catch {
+        failedNames.push("Amount");
+      }
+    }
+    setSaving(false);
+    if (failedNames.length === 0) {
+      setOk("Saved.");
+      invalidatePacks();
+      return;
+    }
+    const savedPart = savedNames.length > 0 ? `${savedNames.join(" and ")} saved; ` : "";
+    const label = (n: string) => (savedNames.length > 0 && failedNames[0] === n ? n.toLowerCase() : n);
+    setWarn(`${savedPart}${failedNames.map(label).join(" and ")} did not save — try again.`);
+    if (savedNames.length > 0) invalidatePacks();
+  }
+
+  const previewWords = dateDraft ? formatUseByDate(dateDraft) || "No date" : "No date";
+
   return (
-    <div style={{ marginTop: 8 }}>
-      <ExpiryEntryForm
-        key={ctx.activeAssertion?.id ?? `no-expiry-${detail.id}`}
-        assetId={detail.id}
-        householdId={householdId}
-        evidenceIds={evidenceOf(detail).map((item) => item.id)}
-        activeAssertion={ctx.activeAssertion}
-        categorySlug={ctx.categorySlug}
-        hasWindows={ctx.hasWindows}
-      />
+    <div data-testid={`pack-editor-${detail.id}`} aria-label="Pack editor" style={{ marginTop: 8 }}>
+      {isUnclassified && (
+        <div style={{ display: "flex", gap: 8, alignItems: "end", flexWrap: "wrap", marginTop: 4 }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 13 }}>
+            Kind
+            <select
+              aria-label="Kind"
+              value={kindChoice}
+              onChange={(e) => setKindChoice(e.target.value)}
+              className="bg-background text-foreground border-border focus-ring"
+              style={{ padding: 8, borderRadius: 0, borderStyle: "solid", borderWidth: 1, minHeight: 44 }}
+            >
+              <option value="">Choose a kind</option>
+              {activeCategories.map((c) => (
+                <option key={c.id} value={c.id}>{c.name}</option>
+              ))}
+            </select>
+          </label>
+        </div>
+      )}
+      {showDateRowResolved && (
+        <div style={{ display: "flex", gap: 8, alignItems: "end", flexWrap: "wrap", marginTop: 8 }}>
+          <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 13 }}>
+            Date
+            <input
+              type="date"
+              aria-label="Date"
+              value={dateDraft}
+              disabled={dateDisabled}
+              onChange={(e) => setDateDraft(e.target.value)}
+              className="bg-background text-foreground border-border focus-ring"
+              style={{ padding: 8, borderRadius: 0, borderStyle: "solid", borderWidth: 1, minHeight: 44 }}
+            />
+          </label>
+          <span data-testid="pack-date-words" className="text-muted-foreground" style={{ fontSize: 13 }}>{previewWords}</span>
+          <label style={{ display: "flex", flexDirection: "column", gap: 2, fontSize: 12 }} className="text-muted-foreground">
+            Date type
+            <select
+              aria-label="Date type"
+              value={dateType}
+              onChange={(e) => setDateTypeOverride(e.target.value)}
+              disabled={dateDisabled}
+              className="bg-background text-foreground border-border focus-ring"
+              style={{ padding: 4, borderRadius: 0, borderStyle: "solid", borderWidth: 1, fontSize: 12 }}
+            >
+              {Object.entries(SG351_DATE_TYPE_LABELS).map(([v, l]) => (
+                <option key={v} value={v}>{l}</option>
+              ))}
+            </select>
+          </label>
+          {(dateDraft !== "" || savedDate !== "") && (
+            <button
+              type="button"
+              onClick={() => setDateDraft("")}
+              disabled={dateDisabled}
+              className={`${THEMED_CONTROL_CLASS} focus-ring`}
+              style={{ ...CONTROL_STYLE, minHeight: 44 }}
+            >
+              Clear date
+            </button>
+          )}
+        </div>
+      )}
+      {dateDisabled && showDateRowResolved && (
+        <div className="text-muted-foreground" style={{ fontSize: 13, marginTop: 4 }}>Choose a kind first</div>
+      )}
       <section aria-label="Pack amount" style={{ marginTop: 12 }}>
         {counted ? (
           <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
@@ -617,7 +792,7 @@ function PackEditor({
               type="button"
               aria-label="Take off 1"
               onClick={() => decMut.mutate()}
-              disabled={decMut.isPending || (qtyValue ?? 0) <= 0}
+              disabled={decMut.isPending || (qtyValue !== null && qtyValue <= 0)}
               className={THEMED_CONTROL_CLASS}
               style={{ ...CONTROL_STYLE, minHeight: 44 }}
             >
@@ -647,6 +822,7 @@ function PackEditor({
             Quantity
             <input
               type="number"
+              aria-label="Quantity"
               value={quantity}
               onChange={(e) => setQuantity(e.target.value)}
               className="bg-background text-foreground border-border focus-ring"
@@ -656,6 +832,7 @@ function PackEditor({
           <label style={{ display: "flex", flexDirection: "column", gap: 4, fontSize: 13 }}>
             Unit
             <input
+              aria-label="Unit"
               value={unit}
               onChange={(e) => setUnit(e.target.value)}
               className="bg-background text-foreground border-border focus-ring"
@@ -664,23 +841,39 @@ function PackEditor({
           </label>
           <button
             type="button"
-            onClick={() => {
-              const payload: Record<string, unknown> = {};
-              if (quantity.trim() !== "") payload.quantity = Number(quantity);
-              if (unit.trim() !== "") payload.unit = unit.trim();
-              patchMut.mutate(payload);
-            }}
-            disabled={patchMut.isPending}
+            onClick={() => void saveAll()}
+            disabled={saving || !anythingDirty}
             className="bg-primary text-primary-foreground focus-ring"
             style={{ padding: "6px 12px", borderRadius: 0, border: "none", cursor: "pointer", minHeight: 44 }}
           >
-            {patchMut.isPending ? "Saving…" : "Save amount"}
+            {saving ? "Saving…" : "Save"}
           </button>
         </div>
-        {amountError && (
-          <div role="alert" className="text-danger" style={{ fontSize: 13, marginTop: 6 }}>{amountError}</div>
+        {warn && (
+          <div role="alert" className="text-danger" style={{ fontSize: 13, marginTop: 6 }}>{warn}</div>
+        )}
+        {ok && !warn && (
+          <div role="status" className="text-success" style={{ fontSize: 13, marginTop: 6 }}>{ok}</div>
         )}
       </section>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
+        <button
+          type="button"
+          onClick={() => onGone("thrown_away")}
+          className={THEMED_CONTROL_CLASS}
+          style={{ ...CONTROL_STYLE, minHeight: 44 }}
+        >
+          Thrown away
+        </button>
+        <button
+          type="button"
+          onClick={() => onGone("given_away")}
+          className={THEMED_CONTROL_CLASS}
+          style={{ ...CONTROL_STYLE, minHeight: 44 }}
+        >
+          Given away
+        </button>
+      </div>
     </div>
   );
 }
@@ -713,7 +906,7 @@ export function AssetDetailPage() {
   // SG-336: the packs UI — which pack rows stay, the one notice, the open
   // editor, the two folds.
   const [goneIds, setGoneIds] = useState<string[]>([]);
-  const [notice, setNotice] = useState<{ name: string; assetId: string } | null>(null);
+  const [notice, setNotice] = useState<{ name: string; assetId: string; reason: GoneReason } | null>(null);
   const [editingPackId, setEditingPackId] = useState<string | null>(null);
   const [historyOpen, setHistoryOpen] = useState(false);
   const [moreOpen, setMoreOpen] = useState(false);
@@ -867,21 +1060,6 @@ export function AssetDetailPage() {
     onError: (e: unknown) => setError(e instanceof Error ? e.message : String(e)),
   });
 
-  const goneMut = useMutation({
-    mutationFn: (reason: GoneReason) => markGone(asset?.id ?? "", householdId, reason),
-    onSuccess: (updated) => {
-      qc.invalidateQueries({ queryKey: ["asset", id] });
-      qc.invalidateQueries({ queryKey: ["assets"] });
-      const label = goneReasonLabel(updated.gone_reason) ?? "gone";
-      setGoneMessage(`Marked as ${label.toLowerCase()}. Undo with Put back.`);
-      setGoneError(null);
-    },
-    onError: (e: unknown) => {
-      setGoneError(e instanceof Error ? e.message : String(e));
-      setGoneMessage(null);
-    },
-  });
-
   const putBackMut = useMutation({
     mutationFn: () => putBack(asset?.id ?? "", householdId),
     onSuccess: (updated) => {
@@ -954,13 +1132,14 @@ export function AssetDetailPage() {
     onError: (e: unknown) => setError(e instanceof Error ? e.message : String(e)),
   });
 
-  // SG-336: one pack's Used up — the existing mark-gone call with used_up for
-  // that pack id only. The row leaves at once; the notice offers Undo.
+  // SG-351 G3: one pack's gone reason — Used up on the row, Thrown away /
+  // Given away inside the editor, all marking that pack id only. The notice
+  // names the reason; Undo restores that pack only.
   const packGoneMut = useMutation({
-    mutationFn: (vars: { packId: string; name: string }) => markGone(vars.packId, householdId, "used_up"),
+    mutationFn: (vars: { packId: string; name: string; reason: GoneReason }) => markGone(vars.packId, householdId, vars.reason),
     onSuccess: (_updated, vars) => {
       setGoneIds((prev) => (prev.includes(vars.packId) ? prev : [...prev, vars.packId]));
-      setNotice({ name: vars.name, assetId: vars.packId });
+      setNotice({ name: vars.name, assetId: vars.packId, reason: vars.reason });
       qc.invalidateQueries({ queryKey: ["item-packs"] });
       qc.invalidateQueries({ queryKey: ["assets"] });
     },
@@ -1068,7 +1247,8 @@ export function AssetDetailPage() {
   const isGone = asset.status === "ARCHIVED" || goneLabel !== null;
   const counted = isCountedUnit(asset.unit);
   const qtyValue = asset.quantity ?? null;
-  const noneLeft = !isGone && counted && (qtyValue ?? 0) <= 0;
+  // SG-351 G4: unknown is not zero — None left only when the count is known and ≤ 0.
+  const noneLeft = !isGone && counted && qtyValue !== null && qtyValue <= 0;
   const detailVisible = visibleDetailAssertions(assertions);
   const detailQtyRow = detailVisible.find((item) => plainFieldLabel(item.field_path) === "Amount") ?? null;
   const detailUnitRow = detailVisible.find((item) => plainFieldLabel(item.field_path) === "Unit") ?? null;
@@ -1241,7 +1421,7 @@ export function AssetDetailPage() {
                       <button
                         type="button"
                         onClick={() =>
-                          packGoneMut.mutate({ packId: row.pack.id, name: (detail?.display_name ?? row.pack.name) as string })
+                          packGoneMut.mutate({ packId: row.pack.id, name: (detail?.display_name ?? row.pack.name) as string, reason: "used_up" })
                         }
                         disabled={packGoneMut.isPending}
                         className={`${THEMED_CONTROL_CLASS} focus-ring`}
@@ -1257,7 +1437,18 @@ export function AssetDetailPage() {
                     </div>
                   )}
                   {isEditing && detail && (
-                    <PackEditor detail={detail} householdId={householdId} taxonomy={taxonomy} />
+                    <PackEditor
+                      detail={detail}
+                      householdId={householdId}
+                      taxonomy={taxonomy}
+                      onGone={(reason) =>
+                        packGoneMut.mutate({
+                          packId: detail.id,
+                          name: (detail.display_name ?? row.pack.name) as string,
+                          reason,
+                        })
+                      }
+                    />
                   )}
                 </div>
               );
@@ -1286,7 +1477,7 @@ export function AssetDetailPage() {
                 color: "hsl(var(--ink))",
               }}
             >
-              <span>{notice.name} used up · </span>
+              <span>{notice.name} {(goneReasonLabel(notice.reason)?.toLowerCase() ?? "used up")} · </span>
               <button
                 type="button"
                 onClick={() => packUndoMut.mutate(notice.assetId)}
@@ -1457,9 +1648,9 @@ export function AssetDetailPage() {
                         type="button"
                         aria-label="Take off 1"
                         onClick={() => decMut.mutate()}
-                        disabled={decMut.isPending || isGone || (qtyValue ?? 0) <= 0}
+                        disabled={decMut.isPending || isGone || (qtyValue !== null && qtyValue <= 0)}
                         className={THEMED_CONTROL_CLASS}
-                        style={{ ...CONTROL_STYLE, opacity: decMut.isPending || isGone || (qtyValue ?? 0) <= 0 ? 0.5 : 1 }}
+                        style={{ ...CONTROL_STYLE, opacity: decMut.isPending || isGone || (qtyValue !== null && qtyValue <= 0) ? 0.5 : 1 }}
                       >
                         {decMut.isPending ? "…" : "−1"}
                       </button>
@@ -1497,6 +1688,9 @@ export function AssetDetailPage() {
 
                 <section aria-label="Use it up" style={{ marginBottom: 16 }}>
                   <h3>Use it up</h3>
+                  {/* SG-351 G3: the live gone buttons are gone — every way a pack
+                      leaves lives at the pack (row Used up, editor Thrown/Given).
+                      Only Put back for an already-gone opened item stays here. */}
                   {isGone ? (
                     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                       <span role="status" className="text-muted-foreground" style={{ fontSize: 13 }}>
@@ -1512,22 +1706,7 @@ export function AssetDetailPage() {
                         {putBackMut.isPending ? "Putting back…" : "Put back"}
                       </button>
                     </div>
-                  ) : (
-                    <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
-                      {(["used_up", "thrown_away", "given_away"] as GoneReason[]).map((reason) => (
-                        <button
-                          key={reason}
-                          type="button"
-                          onClick={() => goneMut.mutate(reason)}
-                          disabled={goneMut.isPending}
-                          className={THEMED_CONTROL_CLASS}
-                          style={CONTROL_STYLE}
-                        >
-                          {goneReasonLabel(reason)}
-                        </button>
-                      ))}
-                    </div>
-                  )}
+                  ) : null}
                   {goneMessage && (
                     <div role="status" className="text-success" style={{ fontSize: 13, marginTop: 6 }}>{goneMessage}</div>
                   )}
