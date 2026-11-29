@@ -1,0 +1,11 @@
+SG-356 new tests PASS after product change — run src/sg356-catalog-review.sg356.test.tsx twice, both 8 passed.
+1. T-G1 grid card shows name/date but no kind; List still shows kind — PASS — first assertion: queryByTestId(product-kind) is null.
+2. T-G2 13 packs three names twice (10 cards) grid 10 things; List 13 packs — PASS — first assertion: findByText 10 things.
+3. T-G3 card name two-line clamp — PASS — first assertion: -webkit-line-clamp is 2 (property asserted: -webkit-line-clamp / inline WebkitLineClamp).
+4. T-G4a pending one h1 Check, committed one h1 In your catalog — PASS — first assertion: findByRole heading Check this item.
+5. T-G4b system fields hidden but kept (Accept) — PASS — first assertion: queryByText Kind of item is null; payload holds asset_type unknown + status ACTIVE.
+6. T-G4b It's another pack keeps both — PASS — first assertion: accept called with asNewPack true and both system fields.
+7. T-G4c no Confidence, blocked reads Finish... — PASS — first assertion: queryByText /Confidence:/ is null.
+8. T-G5 formats note 13px, Load more/Accept/choices minHeight>=44, card radius 0 — PASS — first assertion: manual-formats-note fontSize 13px.
+Counts run1: Test Files 1 passed (1); Tests 8 passed (8).
+Counts run2: Test Files 1 passed (1); Tests 8 passed (8).

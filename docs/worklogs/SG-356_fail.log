@@ -1,0 +1,10 @@
+SG-356 new tests FAIL before product change (7 failed, 1 passed) — run src/sg356-catalog-review.sg356.test.tsx on BASE code.
+1. T-G1 grid card shows name/date but no kind — FAIL — first assertion: queryByTestId(product-kind) is null (found kind line Food & beverages).
+2. T-G2 13 packs three names twice (10 cards) grid 10 things List 13 packs — FAIL — first assertion: findByText 10 things (found 13 things).
+3. T-G3 card name two-line clamp — FAIL — first assertion: -webkit-line-clamp is 2 (found empty).
+4. T-G4a pending one heading Check, committed In your catalog — FAIL — first assertion: exactly one h1 Check (found h1 Review workspace + h2 Check).
+5. T-G4b system fields hidden but kept (Accept) — FAIL — first assertion: queryByText Kind of item is null (found Kind of item).
+6. T-G4b It's another pack keeps both — PASS before (payload already held asset_type/status; visibility not asserted here).
+7. T-G4c no Confidence, blocked reads Finish... — FAIL — first assertion: queryByText /Confidence:/ is null (found Confidence: 0.94).
+8. T-G5 formats note 13px, Load more/Accept/choices minHeight>=44, card radius 0 — FAIL — first assertion: manual-formats-note fontSize 13px (found 11px).
+Counts: Test Files 1 failed (1); Tests 7 failed, 1 passed (8).
