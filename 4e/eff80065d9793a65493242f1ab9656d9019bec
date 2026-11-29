@@ -48,3 +48,5 @@ Database: none. Restart: none. Wrote nothing.
 Read the `AGENTS.md` top section, the context pack, its named UI sources and relevant archived shots, and the extras listed above; deliberately did not use `STATE.md`, `docs/decisions/`, `docs/packets/SG-356*`, other review files, or live/browser evidence.
 Debug-Report-End
 moved=no
+
+Settings: coder=opencode coder_source=command model=openai/gpt-6.2-sol model_source=command effort=medium effort_source=command agent=plan agent_source=command
