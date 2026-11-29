@@ -1,0 +1,30 @@
+# SG-354 strings — served container's own files (old vs new JS)
+
+Old served JS (release-sg349): `index-BRJo5zSx.js` `55392cd00195a15400cee28955d47dc641fe5eb722d3cce595df83b8a3f46e32` (390071 B)
+New served JS (release-sg354): `index-hsPVvtBq.js` `437c8e3fcac049ec202a3b6640e01ceeaab936a1ef190b2899627030fdb79459` (389358 B)
+Differ: yes (name and hash both changed).
+
+Local `vite build` of HEAD into scratch (with image's own `VITE_API_BASE=https://storagegenie.dynv6.net` from `backend/Dockerfile` ARG/ENV):
+- `index-hsPVvtBq.js` `437c8e3fcac049ec202a3b6640e01ceeaab936a1ef190b2899627030fdb79459`
+- `index-KWbbg1PE.css` `07a52e554347aaecaa1ffed5b5f57f19c2a17a1b9a016d8a86c9f627fe9ac4b3`
+- `instrument-sans-latin-wght-normal-BbzFLZTg.woff2` `2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971`
+- `instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2` `c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2`
+- `index.html` `40da4064a4783a8603bc95b058fac6a3da514648300863faa88f600f345de7df`
+Equal to served files: yes (all five names and hashes identical).
+
+Counts in served JS (grep -o -F, before|after):
+- `Choose a kind first` 0|1 (0 before, >=1 after)
+- `Proposed date` 0|1 (0 before, >=1 after)
+- `Choose files` 1|3 (quote both; >=1 after)
+- `Thrown away` 1|2 (>=1 both)
+- `Accept date` 1|1 (>=1 after)
+- `More about this item` 1|1 (>=1 both)
+- `Add several from photos` 1|1 (>=1 both)
+- `Enrich costs up to` 1|0 (packet expectation, labelled: >=1 before, 0 after)
+- `Manual expiry entry` 1|0 (packet expectation, labelled: >=1 before, 0 after)
+
+What imports them (not a STOP either way):
+- `Enrich costs up to` lives in `AssetDetailPage.tsx:128` inside exported `EnrichButton`; SG-352 G3 removed the button from this page (`AssetDetailPage.tsx:1128`, `:1765` — no button, no alternates). No route imports `EnrichButton` for rendering (only `*.test.tsx` import it). The one remaining `Enrich` in the new bundle is `JobCard.tsx:28` job-type label, not the cost line.
+- `Manual expiry entry` lives in `ExpiryEntryForm.tsx:66` (`Manual date entry` vs `Manual expiry entry` title). No route renders `<ExpiryEntryForm>`; only `ExpiryPage.tsx:16` imports the `DATE_TYPE_LABELS` constant from that file, and tests import the component. `AssetForm.tsx` calls `enterManualExpiry` API directly, not the component. Hence 0 in the prod bundle.
+
+Woff2 probe: CSS names `instrument-sans-latin-wght-normal-BbzFLZTg.woff2` and `instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2`. `GET /assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2` on `127.0.0.1:8003` returns 200, content-type `application/octet-stream` (W11, not a STOP), 30092 bytes, hash equals image file `2ee17598…`.

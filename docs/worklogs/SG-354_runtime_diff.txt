@@ -1,0 +1,26 @@
+# SG-354 runtime diff — served /app old vs new (release-sg349 vs latest-before-recreate)
+
+Old image: `064ab5166e28` (`storagegenie-backend:release-sg349`, running before recreate)
+New image: `2be551bc43ab` (`storagegenie-backend:latest` after one build, served after recreate)
+Method: `docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +'` for both images (old for comparison; authorised shape for new), diffed locally. Full trees 4071 files each (includes `/app/venv`); venv identical.
+
+Summary: added=1 removed=1 changed=1, all in `static/`; backend-touched=0 (no `./app/*`, `./alembic/*`, `./alembic.ini` in the diff).
+
+Changed paths with both hashes:
+- `R ./static/assets/index-BRJo5zSx.js` old `55392cd00195a15400cee28955d47dc641fe5eb722d3cce595df83b8a3f46e32` (390071 B) — removed
+- `A ./static/assets/index-hsPVvtBq.js` new `437c8e3fcac049ec202a3b6640e01ceeaab936a1ef190b2899627030fdb79459` (389358 B) — added
+- `C ./static/index.html` old `2cfc5f1feb3a0812aed71fdbcd19f81df178dfcde705d5c0bba9a3e99fbcbfa` (944 B) -> new `40da4064a4783a8603bc95b058fac6a3da514648300863faa88f600f345de7df` (944 B)
+
+Byte-identical (same names, same hashes, measured, not in diff):
+- `./static/assets/index-KWbbg1PE.css` `07a52e554347aaecaa1ffed5b5f57f19c2a17a1b9a016d8a86c9f627fe9ac4b3` (7290 B)
+- `./static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2` `2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971` (30092 B)
+- `./static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2` `c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2` (11144 B)
+
+Served backend equals worktree: new image `./app/*.py` + `./alembic/*.py` = 114 files; worktree `backend/app` + `backend/alembic` = 114 files; zero path mismatches, zero hash mismatches.
+
+Derived sets (my derivation, packet expectation labelled):
+- Derived backend set `git diff --name-only f4dca266..HEAD -- backend/ ':!backend/alembic'`: empty (no output, rc 0). Packet expectation, labelled as such: empty.
+- Alembic diff `git diff --name-only f4dca266..HEAD -- backend/alembic`: empty (no output, rc 0).
+- Frontend diff `git diff --name-only f4dca266..HEAD -- frontend/` (first 9): `AssetDetailPage.sg272.test.tsx`, `AssetDetailPage.sg351.test.tsx`, `AssetDetailPage.sg352.test.tsx`, `AssetDetailPage.test.tsx`, `AssetDetailPage.tsx`, `sg312-screens.sg312.test.tsx`, `sg318-plain-words.sg318.test.tsx`, `sg324-p3.sg324.test.tsx`, `sg336-item-page.sg336.test.tsx` — only frontend, as expected.
+
+Any measured backend file would have been a STOP in S0; none measured.
