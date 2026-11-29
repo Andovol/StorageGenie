@@ -32,7 +32,6 @@ import type {
   AssetListResponse,
   AssetRelation,
   Assertion,
-  EnrichResponse,
   GoneReason,
   LocationListResponse,
   RelationListResponse,
@@ -40,7 +39,6 @@ import type {
 } from "../api/types";
 import { goneReasonLabel } from "../api/types";
 import { CONTROL_STYLE, THEMED_CONTROL_CLASS } from "../components/shell/CatalogToolbar";
-import { WebAlternates } from "../components/WebAlternates";
 import { UNTITLED_ASSET_NAME } from "../types/product";
 import {
   expiryDateFrom,
@@ -181,7 +179,7 @@ export function LocationsSection({
                 type="button"
                 onClick={() => unassignMut.mutate(l.id)}
                 className="bg-card text-foreground border-border focus-ring"
-                style={{ padding: "2px 8px", borderRadius: 0, borderStyle: "solid", borderWidth: 1, cursor: "pointer", fontSize: 13 }}
+                style={{ padding: "2px 8px", borderRadius: 0, borderStyle: "solid", borderWidth: 1, cursor: "pointer", fontSize: 13, minHeight: 44 }}
               >
                 Remove
               </button>
@@ -196,7 +194,7 @@ export function LocationsSection({
           if (e.target.value) assignMut.mutate(e.target.value);
         }}
         className="bg-background text-foreground border-border focus-ring"
-        style={{ padding: 6, borderRadius: 0, borderStyle: "solid", borderWidth: 1, fontSize: 13, maxWidth: "100%" }}
+        style={{ padding: 6, borderRadius: 0, borderStyle: "solid", borderWidth: 1, fontSize: 13, maxWidth: "100%", minHeight: 44 }}
       >
         <option value="">Assign to location…</option>
         {available.map((l) => (
@@ -261,6 +259,7 @@ export function RelationsSection({
     borderWidth: 1,
     fontSize: 13,
     maxWidth: "100%",
+    minHeight: 44,
   };
   return (
     <section style={{ marginBottom: 16 }}>
@@ -279,7 +278,7 @@ export function RelationsSection({
                 type="button"
                 onClick={() => deleteMut.mutate(rel.id)}
                 className="bg-card text-foreground border-border focus-ring"
-                style={{ padding: "2px 8px", borderRadius: 0, borderStyle: "solid", borderWidth: 1, cursor: "pointer", fontSize: 13 }}
+                style={{ padding: "2px 8px", borderRadius: 0, borderStyle: "solid", borderWidth: 1, cursor: "pointer", fontSize: 13, minHeight: 44 }}
               >
                 Remove
               </button>
@@ -315,7 +314,7 @@ export function RelationsSection({
           disabled={!toAssetId || createMut.isPending}
           onClick={() => createMut.mutate({ toAssetId, relationType })}
           className={`${toAssetId ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"} border-border focus-ring`}
-          style={{ padding: "6px 12px", borderRadius: 0, borderStyle: "solid", borderWidth: 1, cursor: "pointer" }}
+          style={{ padding: "6px 12px", borderRadius: 0, borderStyle: "solid", borderWidth: 1, cursor: "pointer", minHeight: 44 }}
         >
           {createMut.isPending ? "Linking..." : "Link"}
         </button>
@@ -349,7 +348,7 @@ function plainFieldLabel(fieldPath: string): string {
 }
 
 function plainSourceLabel(sourceType: string): string {
-  if (sourceType === "user") return "You";
+  if (sourceType === "user") return "You entered";
   if (sourceType === "deterministic") return "Rule";
   if (sourceType === "extraction") return "Photo read";
   if (sourceType.startsWith("web:")) return "Web";
@@ -635,10 +634,11 @@ function PackEditor({
 
   const chosenHasDates = kindChoice ? kindHasDates(kindChoice) : false;
   const showDateRowResolved = isUnclassified ? (kindChoice === "" ? true : chosenHasDates) : ctx.hasWindows;
+  const isProposedActive = (ctx.activeAssertion?.review_state ?? "").toLowerCase() === "proposed";
   const dateDisabled = isUnclassified && !chosenHasDates;
   const kindDirty = isUnclassified && kindChoice !== "" && savedKind !== kindChoice;
   const dateDirty = showDateRowResolved
-    ? dateDraft !== savedDate || (dateDraft !== "" && dateType !== savedDateType)
+    ? dateDraft !== savedDate || (dateDraft !== "" && dateType !== savedDateType) || (isProposedActive && dateDraft !== "" && dateDraft === savedDate)
     : false;
   const qtyTrimmed = quantity.trim();
   const unitTrimmed = unit.trim();
@@ -754,6 +754,9 @@ function PackEditor({
             />
           </label>
           <span data-testid="pack-date-words" className="text-muted-foreground" style={{ fontSize: 13 }}>{previewWords}</span>
+          {isProposedActive && showDateRowResolved && (
+            <span className="text-muted-foreground" style={{ fontSize: 13 }}>Proposed date</span>
+          )}
           <label style={{ display: "flex", flexDirection: "column", gap: 2, fontSize: 12 }} className="text-muted-foreground">
             Date type
             <select
@@ -762,7 +765,7 @@ function PackEditor({
               onChange={(e) => setDateTypeOverride(e.target.value)}
               disabled={dateDisabled}
               className="bg-background text-foreground border-border focus-ring"
-              style={{ padding: 4, borderRadius: 0, borderStyle: "solid", borderWidth: 1, fontSize: 12 }}
+              style={{ padding: 4, borderRadius: 0, borderStyle: "solid", borderWidth: 1, fontSize: 12, minHeight: 44 }}
             >
               {Object.entries(SG351_DATE_TYPE_LABELS).map(([v, l]) => (
                 <option key={v} value={v}>{l}</option>
@@ -846,7 +849,7 @@ function PackEditor({
             className="bg-primary text-primary-foreground focus-ring"
             style={{ padding: "6px 12px", borderRadius: 0, border: "none", cursor: "pointer", minHeight: 44 }}
           >
-            {saving ? "Saving…" : "Save"}
+            {saving ? "Saving…" : isProposedActive ? "Accept date" : "Save"}
           </button>
         </div>
         {warn && (
@@ -893,7 +896,7 @@ export function AssetDetailPage() {
   const [editQuantity, setEditQuantity] = useState("");
   const [editUnit, setEditUnit] = useState("");
   const [editCondition, setEditCondition] = useState("");
-  const [attachFiles, setAttachFiles] = useState<FileList | null>(null);
+  const [attachFiles, setAttachFiles] = useState<File[] | null>(null);
   const [leftAttaching, setLeftAttaching] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [classificationChoice, setClassificationChoice] = useState<string | null>(null);
@@ -1122,15 +1125,7 @@ export function AssetDetailPage() {
     onError: (e: unknown) => setError(e instanceof Error ? e.message : String(e)),
   });
 
-  // SG-098: the manual Enrich trigger. The button itself already gates the
-  // press through `enrichCapRefusal`; this handler only runs under the cap.
-  // SG-119: the press response carries the web alternates. They are rendered
-  // beside the button (the asset-detail brand surface); a press is still the
-  // only way this page can see them until a GET job->candidate path exists.
-  const enrichMut = useMutation({
-    mutationFn: () => apiPost<EnrichResponse>(`/v1/enrich/${id}`, {}, { household_id: householdId }),
-    onError: (e: unknown) => setError(e instanceof Error ? e.message : String(e)),
-  });
+  // SG-352 G3: the paid Enrich action is off this page — no enrichMut, no request.
 
   // SG-351 G3: one pack's gone reason — Used up on the row, Thrown away /
   // Given away inside the editor, all marking that pack id only. The notice
@@ -1346,7 +1341,7 @@ export function AssetDetailPage() {
                 Open full size
               </a>
             )}
-            <label className="text-link focus-ring" style={{ fontSize: 13, cursor: "pointer" }}>
+            <label className="text-link focus-ring" style={{ fontSize: 13, cursor: "pointer", display: "inline-flex", alignItems: "center", minHeight: 44 }}>
               {leftAttaching ? "Attaching…" : "Attach a photo"}
               <input
                 type="file"
@@ -1365,7 +1360,7 @@ export function AssetDetailPage() {
             {mutedParts.join(" · ")}
           </div>
           {carriedNotice ? (
-            <div role="status" className="text-success" style={{ fontSize: 13, marginTop: 6 }}>{carriedNotice}</div>
+            <div role="status" className="text-danger" style={{ fontSize: 13, marginTop: 6 }}>{carriedNotice}</div>
           ) : null}
 
           <section aria-label="Packs">
@@ -1482,8 +1477,8 @@ export function AssetDetailPage() {
                 type="button"
                 onClick={() => packUndoMut.mutate(notice.assetId)}
                 disabled={packUndoMut.isPending}
-                className="text-link focus-ring"
-                style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontSize: 13 }}
+                className={`${THEMED_CONTROL_CLASS} focus-ring`}
+                style={{ ...CONTROL_STYLE, minHeight: 44, cursor: "pointer" }}
               >
                 {packUndoMut.isPending ? "…" : "Undo"}
               </button>
@@ -1541,7 +1536,7 @@ export function AssetDetailPage() {
               onClick={() => setHistoryOpen((v) => !v)}
               aria-expanded={historyOpen}
               className="text-link focus-ring"
-              style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontSize: 13, display: "inline-flex", alignItems: "center", gap: 4 }}
+              style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontSize: 13, display: "inline-flex", alignItems: "center", gap: 4, minHeight: 44 }}
             >
               History ({audits.length} change{audits.length === 1 ? "" : "s"})
               <ChevronDown size={16} aria-hidden="true" style={{ transform: historyOpen ? "rotate(180deg)" : undefined }} />
@@ -1569,7 +1564,7 @@ export function AssetDetailPage() {
               onClick={() => setMoreOpen((v) => !v)}
               aria-expanded={moreOpen}
               className="text-link focus-ring"
-              style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontSize: 13, display: "inline-flex", alignItems: "center", gap: 4 }}
+              style={{ background: "none", border: "none", padding: 0, cursor: "pointer", fontSize: 13, display: "inline-flex", alignItems: "center", gap: 4, minHeight: 44 }}
             >
               More about this item
               <ChevronDown size={16} aria-hidden="true" style={{ transform: moreOpen ? "rotate(180deg)" : undefined }} />
@@ -1589,7 +1584,7 @@ export function AssetDetailPage() {
                         value={effectiveCategory}
                         onChange={(event) => setClassificationChoice(event.target.value)}
                         className="bg-background text-foreground border-border focus-ring"
-                        style={{ padding: 6, borderRadius: 0, borderStyle: "solid", borderWidth: 1, fontSize: 13, maxWidth: "100%" }}
+                        style={{ padding: 6, borderRadius: 0, borderStyle: "solid", borderWidth: 1, fontSize: 13, maxWidth: "100%", minHeight: 44 }}
                       >
                         {effectiveCategory === "" && <option value="">Select a shelf life…</option>}
                         {activeCategories.map((category) => (
@@ -1601,7 +1596,7 @@ export function AssetDetailPage() {
                         onClick={saveClassification}
                         disabled={!effectiveCategory || classifyMut.isPending}
                         className="bg-primary text-primary-foreground focus-ring"
-                        style={{ padding: "6px 12px", borderRadius: 0, border: "none", cursor: "pointer" }}
+                        style={{ padding: "6px 12px", borderRadius: 0, border: "none", cursor: "pointer", minHeight: 44 }}
                       >
                         {classifyMut.isPending ? "Saving…" : "Save shelf life"}
                       </button>
@@ -1650,7 +1645,7 @@ export function AssetDetailPage() {
                         onClick={() => decMut.mutate()}
                         disabled={decMut.isPending || isGone || (qtyValue !== null && qtyValue <= 0)}
                         className={THEMED_CONTROL_CLASS}
-                        style={{ ...CONTROL_STYLE, opacity: decMut.isPending || isGone || (qtyValue !== null && qtyValue <= 0) ? 0.5 : 1 }}
+                        style={{ ...CONTROL_STYLE, minHeight: 44, opacity: decMut.isPending || isGone || (qtyValue !== null && qtyValue <= 0) ? 0.5 : 1 }}
                       >
                         {decMut.isPending ? "…" : "−1"}
                       </button>
@@ -1663,7 +1658,7 @@ export function AssetDetailPage() {
                         onClick={() => incMut.mutate()}
                         disabled={incMut.isPending || isGone}
                         className={THEMED_CONTROL_CLASS}
-                        style={{ ...CONTROL_STYLE, opacity: incMut.isPending || isGone ? 0.5 : 1 }}
+                        style={{ ...CONTROL_STYLE, minHeight: 44, opacity: incMut.isPending || isGone ? 0.5 : 1 }}
                       >
                         {incMut.isPending ? "…" : "+1"}
                       </button>
@@ -1701,7 +1696,7 @@ export function AssetDetailPage() {
                         onClick={() => putBackMut.mutate()}
                         disabled={putBackMut.isPending}
                         className="bg-primary text-primary-foreground focus-ring"
-                        style={{ padding: "6px 12px", borderRadius: 0, border: "none", cursor: "pointer" }}
+                        style={{ padding: "6px 12px", borderRadius: 0, border: "none", cursor: "pointer", minHeight: 44 }}
                       >
                         {putBackMut.isPending ? "Putting back…" : "Put back"}
                       </button>
@@ -1730,7 +1725,7 @@ export function AssetDetailPage() {
                       setEditing((v) => !v);
                     }}
                     className={`${THEMED_CONTROL_CLASS} focus-ring`}
-                    style={{ ...CONTROL_STYLE, cursor: "pointer" }}
+                    style={{ ...CONTROL_STYLE, cursor: "pointer", minHeight: 44 }}
                     aria-expanded={editing}
                   >
                     {editing ? "Cancel" : "Edit name and amount"}
@@ -1739,13 +1734,13 @@ export function AssetDetailPage() {
                     <div style={{ borderRadius: 0, padding: 12, marginTop: 8, marginBottom: 16, borderStyle: "solid", borderWidth: 1, borderColor: "hsl(var(--line))", backgroundColor: "hsl(var(--paper))" }}>
                       <div style={{ display: "grid", gridTemplateColumns: "110px 1fr", gap: 8, alignItems: "center" }}>
                         <label htmlFor="edit-display-name" style={{ fontSize: 13 }}>Display name</label>
-                        <input id="edit-display-name" value={editName} onChange={(e) => setEditName(e.target.value)} className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderRadius: 0, borderStyle: "solid", borderWidth: 1 }} />
+                        <input id="edit-display-name" value={editName} onChange={(e) => setEditName(e.target.value)} className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderRadius: 0, borderStyle: "solid", borderWidth: 1, minHeight: 44 }} />
                         <label htmlFor="edit-quantity" style={{ fontSize: 13 }}>Quantity</label>
-                        <input id="edit-quantity" type="number" value={editQuantity} onChange={(e) => setEditQuantity(e.target.value)} className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderRadius: 0, borderStyle: "solid", borderWidth: 1 }} />
+                        <input id="edit-quantity" type="number" value={editQuantity} onChange={(e) => setEditQuantity(e.target.value)} className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderRadius: 0, borderStyle: "solid", borderWidth: 1, minHeight: 44 }} />
                         <label htmlFor="edit-unit" style={{ fontSize: 13 }}>Unit</label>
-                        <input id="edit-unit" value={editUnit} onChange={(e) => setEditUnit(e.target.value)} className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderRadius: 0, borderStyle: "solid", borderWidth: 1 }} />
+                        <input id="edit-unit" value={editUnit} onChange={(e) => setEditUnit(e.target.value)} className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderRadius: 0, borderStyle: "solid", borderWidth: 1, minHeight: 44 }} />
                         <label htmlFor="edit-condition" style={{ fontSize: 13 }}>Condition</label>
-                        <input id="edit-condition" value={editCondition} onChange={(e) => setEditCondition(e.target.value)} className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderRadius: 0, borderStyle: "solid", borderWidth: 1 }} />
+                        <input id="edit-condition" value={editCondition} onChange={(e) => setEditCondition(e.target.value)} className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderRadius: 0, borderStyle: "solid", borderWidth: 1, minHeight: 44 }} />
                       </div>
                       <div style={{ display: "flex", gap: 8, alignItems: "center", marginTop: 10 }}>
                         <button
@@ -1758,7 +1753,7 @@ export function AssetDetailPage() {
                           }}
                           disabled={patchMut.isPending || !editName.trim()}
                           className="bg-primary text-primary-foreground focus-ring"
-                          style={{ padding: "6px 12px", borderRadius: 0, border: "none", cursor: "pointer" }}
+                          style={{ padding: "6px 12px", borderRadius: 0, border: "none", cursor: "pointer", minHeight: 44 }}
                         >
                           {patchMut.isPending ? "Saving..." : "Save"}
                         </button>
@@ -1767,12 +1762,7 @@ export function AssetDetailPage() {
                   )}
                 </section>
 
-                <section style={{ marginBottom: 16 }}>
-                  <div style={{ marginBottom: 16 }}>
-                    <EnrichButton lastSpendUsd={null} onRun={() => enrichMut.mutate()} />
-                  </div>
-                  <WebAlternates alternates={enrichMut.data?.web_alternates ?? []} />
-                </section>
+                {/* SG-352 G3: the paid Enrich action is off this page — no button, no alternates. */}
 
                 {error && <div className="text-danger" style={{ fontSize: 13, marginBottom: 12 }}>{error}</div>}
 
@@ -1785,62 +1775,64 @@ export function AssetDetailPage() {
                 <h3 className="detail-heading">Evidence</h3>
                 <EvidenceGallery evidence={evidence} householdId={householdId} />
                 <div style={{ marginTop: 12, display: "flex", flexWrap: "wrap", gap: 8, alignItems: "center" }}>
-                  <input id="attach-input" type="file" multiple accept="image/*,.pdf" onChange={(e) => setAttachFiles(e.target.files)} />
-                  <button
-                    onClick={() => attachMut.mutate()}
-                    disabled={attachMut.isPending || !attachFiles?.length}
-                    className={`${attachFiles?.length ? "bg-primary text-primary-foreground" : "bg-muted text-muted-foreground"} border-border focus-ring`}
-                    style={{ padding: "6px 12px", borderRadius: 0, borderStyle: "solid", borderWidth: 1, cursor: "pointer" }}
-                  >
-                    {attachMut.isPending ? "Attaching..." : "Attach evidence"}
-                  </button>
+                  <label htmlFor="attach-input" className={`${THEMED_CONTROL_CLASS} focus-ring`} style={{ ...CONTROL_STYLE, minHeight: 44, display: "inline-flex", alignItems: "center", cursor: "pointer" }}>
+                    Choose files
+                    <input id="attach-input" aria-label="Choose files" type="file" multiple accept="image/*,.pdf" onChange={(e) => setAttachFiles(e.target.files ? Array.from(e.target.files) : [])} style={{ position: "absolute", width: 1, height: 1, overflow: "hidden", clip: "rect(0 0 0 0)" }} />
+                  </label>
+                  {attachFiles && attachFiles.length > 0 && (
+                    <ul style={{ listStyle: "none", margin: 0, padding: 0, display: "flex", flexDirection: "column", gap: 4, width: "100%" }}>
+                      {attachFiles.map((f, idx) => (
+                        <li key={`${(f as File).name}-${idx}`} style={{ display: "flex", gap: 8, alignItems: "center", fontSize: 13 }}>
+                          <span>{(f as File).name}</span>
+                          <button type="button" aria-label={`Remove ${(f as File).name}`} onClick={() => { setAttachFiles((prev) => (prev ?? []).filter((_, i) => i !== idx)); const el = document.getElementById("attach-input") as HTMLInputElement | null; if (el) el.value = ""; }} className={`${THEMED_CONTROL_CLASS} focus-ring`} style={{ ...CONTROL_STYLE, minHeight: 44, cursor: "pointer" }}>
+                            Remove
+                          </button>
+                        </li>
+                      ))}
+                    </ul>
+                  )}
+                  {attachFiles && attachFiles.length > 0 && (
+                    <button type="button" onClick={() => attachMut.mutate()} disabled={attachMut.isPending} className="bg-primary text-primary-foreground focus-ring" style={{ padding: "6px 12px", borderRadius: 0, border: "none", cursor: "pointer", minHeight: 44 }}>
+                      {attachMut.isPending ? "Attaching..." : "Attach"}
+                    </button>
+                  )}
                 </div>
 
                 <h3 className="detail-heading">Details</h3>
-                {assertions.length === 0 ? (
-                  <div style={{ fontSize: 13, color: "hsl(var(--ink-muted))" }}>No details</div>
-                ) : (
-                  <table className="detail-table" style={{ width: "100%", borderCollapse: "collapse", fontSize: 13 }}>
-                    <thead>
-                      <tr>
-                        <th className="border-border" style={{ textAlign: "left", borderBottomStyle: "solid", borderBottomWidth: 1, padding: 6 }}>Detail</th>
-                        <th className="border-border" style={{ textAlign: "left", borderBottomStyle: "solid", borderBottomWidth: 1, padding: 6 }}>Value</th>
-                        <th className="border-border" style={{ textAlign: "left", borderBottomStyle: "solid", borderBottomWidth: 1, padding: 6 }}>Source</th>
-                        <th className="border-border" style={{ textAlign: "left", borderBottomStyle: "solid", borderBottomWidth: 1, padding: 6 }}>State</th>
-                        <th className="border-border" style={{ textAlign: "left", borderBottomStyle: "solid", borderBottomWidth: 1, padding: 6 }}>Confidence</th>
-                        <th className="border-border" style={{ textAlign: "left", borderBottomStyle: "solid", borderBottomWidth: 1, padding: 6 }}>Evidence</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {detailVisible
-                        .filter((a) => {
-                          if (plainFieldLabel(a.field_path) !== "Unit") return true;
-                          return detailCombined === null;
-                        })
-                        .map((a) => {
-                          const label = plainFieldLabel(a.field_path);
-                          const value =
-                            label === "Amount" && detailCombined !== null && detailQtyRow && a.id === detailQtyRow.id
-                              ? detailCombined
-                              : plainDetailValue(a.field_path, a.value);
-                          return (
-                            <tr key={a.id}>
-                              <td className="border-border" style={{ padding: 6, borderBottomStyle: "solid", borderBottomWidth: 1, fontSize: 13 }}>{label}</td>
-                              <td className="border-border" style={{ padding: 6, borderBottomStyle: "solid", borderBottomWidth: 1 }}>{value}</td>
-                              <td className="border-border" style={{ padding: 6, borderBottomStyle: "solid", borderBottomWidth: 1 }}>{plainSourceLabel(a.source_type)}</td>
-                              <td className="border-border" style={{ padding: 6, borderBottomStyle: "solid", borderBottomWidth: 1 }}>
-                                <ProvenanceBadge state={a.review_state} />
-                              </td>
-                              <td className="border-border" style={{ padding: 6, borderBottomStyle: "solid", borderBottomWidth: 1 }}>{a.confidence != null ? String(a.confidence) : "—"}</td>
-                              <td className="border-border" style={{ padding: 6, borderBottomStyle: "solid", borderBottomWidth: 1, fontSize: 13, color: "hsl(var(--ink-muted))" }}>
-                                {a.source_evidence_ids?.length ? `${a.source_evidence_ids.length} attached` : "—"}
-                              </td>
-                            </tr>
-                          );
-                        })}
-                    </tbody>
-                  </table>
-                )}
+                {(() => {
+                  const rows = detailVisible
+                    .filter((a) => {
+                      if (plainFieldLabel(a.field_path) !== "Unit") return true;
+                      return detailCombined === null;
+                    })
+                    .map((a) => {
+                      const label = plainFieldLabel(a.field_path);
+                      const value =
+                        label === "Amount" && detailCombined !== null && detailQtyRow && a.id === detailQtyRow.id
+                          ? detailCombined
+                          : plainDetailValue(a.field_path, a.value);
+                      return { a, label, value };
+                    })
+                    .filter(({ value }) => value !== "—" && String(value ?? "").trim() !== "");
+                  if (assertions.length === 0 || rows.length === 0) {
+                    return <div style={{ fontSize: 13, color: "hsl(var(--ink-muted))" }}>No details</div>;
+                  }
+                  return (
+                    <div style={{ display: "flex", flexDirection: "column", gap: 12 }}>
+                      {rows.map(({ a, label, value }) => (
+                        <div key={a.id}>
+                          <div style={{ fontSize: 13 }}>{label}: {value}</div>
+                          <div className="text-muted-foreground" style={{ fontSize: 12, marginTop: 2, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                            <span>{plainSourceLabel(a.source_type)}</span>
+                            <ProvenanceBadge state={a.review_state} />
+                            {a.confidence != null ? <span>Confidence {String(a.confidence)}</span> : null}
+                            {a.source_evidence_ids?.length ? <span>{a.source_evidence_ids.length} attached</span> : null}
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })()}
               </div>
             )}
           </div>

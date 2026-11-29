@@ -1,0 +1,9 @@
+SG-352 PASS after change (7 passed) twice — pass1 1795967331-1795967335 exit 0, pass2 1795967335-1795967337 exit 0
+- T-G0b: proposed date Save reads Accept date and sends unchanged date with token — PASS — first assertion: getByText Proposed date in editor
+- T-G0b-stop: accepted unchanged date Save sends nothing — PASS — first assertion: query Proposed date null
+- T-G1: Choose files lists names, Remove drops one, Attach uploads the rest — PASS — first assertion: findByLabelText Choose files
+- T-G2: no table, Amount statement with source beneath, no dash cells — PASS — first assertion: queryByRole table null
+- T-G3: no Enrich text and no enrich request — PASS — first assertion: queryByText Enrich null
+- T-G4: Undo is a real control and every listed control is >=44px — PASS — first assertion: Undo tag BUTTON with padding non-zero and border class
+- T-G5: carried failure is warning style, success stays success — PASS — first assertion: carried did-not-save not.toHaveClass text-success
+Raw: output/SG-352-scratch/logs/sg352_pass1_raw.txt, sg352_pass2_raw.txt

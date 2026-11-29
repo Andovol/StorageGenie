@@ -1,0 +1,9 @@
+SG-352 FAIL before change (6 failed, 1 passed) — 1795967178-1795967183
+- T-G0b: proposed date Save reads Accept date and sends unchanged date with token — FAIL — first assertion: expect getByText /Proposed date/ in editor (not found; Save reads Save)
+- T-G0b-stop: accepted unchanged date Save sends nothing — PASS before (already sends nothing) — first assertion: expect query Proposed date null (holds)
+- T-G1: Choose files lists names, Remove drops one, Attach uploads the rest — FAIL — first assertion: expect findByLabelText /Choose files/ (no such control; raw input + Attach evidence disabled)
+- T-G2: no table, Amount statement with source beneath, no dash cells — FAIL — first assertion: expect queryByRole table null in More (table present with — cells)
+- T-G3: no Enrich text and no enrich request — FAIL — first assertion: expect queryByText /Enrich/ null (Enrich button present)
+- T-G4: Undo is a real control and every listed control is >=44px — FAIL — first assertion: expect Undo padding not 0px (padding is 0px, plain link)
+- T-G5: carried failure is warning style, success stays success — FAIL — first assertion: expect carried did-not-save not.toHaveClass text-success (has text-success)
+Raw: output/SG-352-scratch/logs/sg352_fail_raw.txt
