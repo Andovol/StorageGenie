@@ -1,0 +1,5 @@
+SG-353 build (npm --prefix frontend run build -- --outDir "$PWD/output/SG-353-scratch/build" from root), start stamp 1795967836 end 1795967845
+exit=0
+✓ 1975 modules transformed.
+✓ built in 2.84s
+No frontend/output/, frontend/dist untouched. Full output in output/SG-353-scratch/logs/build-full.log (removed with scratch before report).

@@ -1,0 +1,6 @@
+SG-353 full frontend suite after alignment (make frontend-test), start stamp 1795967849 end 1795967878
+exit=0
+Failed Tests: none (0 failed)
+ Test Files  86 passed (86)
+      Tests  601 passed (601)
+Full verbose run kept only in output/SG-353-scratch/logs/after-full.log (removed with scratch before report, not committed).

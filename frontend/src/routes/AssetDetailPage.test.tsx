@@ -210,13 +210,17 @@ describe("AssetDetailPage", () => {
     api.enterManualExpiry.mockResolvedValue({ assertion: null, resolved_review_task_ids: [] });
     renderPage();
 
-    // SG-338: the manual date form now lives in the pack row's Edit.
+    // SG-351: one quiet editor per pack — the date row (native input +
+    // app-words preview) plus a single Save; empty stays refused.
     const row = await openPackEdit("asset-1");
-    expect(await within(row).findByText("Manual expiry entry")).toBeInTheDocument();
-    const save = within(row).getByRole("button", { name: "Save date" });
+    const dateInput = within(row).getByLabelText("Date") as HTMLInputElement;
+    expect(dateInput.value).toBe("");
+    expect(within(row).getByTestId("pack-date-words")).toHaveTextContent("No date");
+    const save = within(row).getByRole("button", { name: "Save" });
     expect(save).toBeDisabled();
 
-    fireEvent.change(within(row).getByLabelText("Date"), { target: { value: "2030-05-06" } });
+    fireEvent.change(dateInput, { target: { value: "2030-05-06" } });
+    expect(within(row).getByTestId("pack-date-words")).toHaveTextContent("6 May 2030");
     await waitFor(() => expect(save).not.toBeDisabled());
     fireEvent.click(save);
 
@@ -232,14 +236,19 @@ describe("AssetDetailPage", () => {
 });
 
 describe("EnrichButton per-press cap (SG-082)", () => {
-  test("the page renders the Enrich button with the plain cost line", async () => {
+  test("the item page carries no Enrich button (retired from page — SG-352 packet G3: No paid button on the item page)", async () => {
     assetBody = before;
     renderPage();
 
-    // SG-338: Enrich now lives behind More about this item — same button.
+    // SG-352 G3 retired the paid button from this page (packet: "Remove the
+    // EnrichButton and WebAlternates use from this page and the enrichMut
+    // that serves it. Keep the EnrichButton export and its own tests"). The
+    // property now lives with EnrichButton alone (see the tests below).
+    await screen.findAllByTestId("pack-date");
     await openMore();
-    expect(await screen.findByRole("button", { name: "Enrich" })).toBeInTheDocument();
-    expect(screen.getByText(`Enrich costs up to $${ENRICH_PER_PRESS_CAP_USD.toFixed(2)} a press`)).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText(/Enrich/i)).toBeNull());
+    expect(screen.queryByText(`Enrich costs up to $${ENRICH_PER_PRESS_CAP_USD.toFixed(2)} a press`)).toBeNull();
+    expect(screen.queryByRole("button", { name: "Enrich" })).toBeNull();
   });
 
   test("cap helper refuses above the cap with a named reason (seen-to-fail) and allows below", () => {
@@ -265,21 +274,24 @@ describe("EnrichButton per-press cap (SG-082)", () => {
     expect(run).toHaveBeenCalledTimes(1);
   });
 
-  test("the page's wired Enrich handler POSTs the enrich endpoint under the cap (SG-098)", async () => {
+  test("the item page sends no enrich request (retired from page — SG-352 packet G3: No paid button on the item page)", async () => {
     assetBody = before;
     api.apiPost.mockResolvedValue({ candidate_id: "cand-1", state: "proposed" });
     renderPage();
 
-    // SG-338: Enrich now lives behind More about this item — same call.
+    // SG-352 G3 retired the wired Enrich handler from this page (packet: "no
+    // enrichMut, no request"). No Enrich button exists to press, so no
+    // /v1/enrich/ call can leave the page.
+    await screen.findAllByTestId("pack-date");
     await openMore();
-    fireEvent.click(await screen.findByRole("button", { name: "Enrich" }));
+    await waitFor(() => expect(screen.queryByText(/Enrich/i)).toBeNull());
 
     await waitFor(() =>
-      expect(api.apiPost).toHaveBeenCalledWith("/v1/enrich/asset-1", {}, { household_id: "hh" })
+      expect(api.apiPost.mock.calls.filter(([path]) => String(path).includes("/v1/enrich/"))).toEqual([])
     );
   });
 
-  test("an enrich press renders the returned brand alternate with its source (SG-119 G2)", async () => {
+  test("the item page shows no brand alternates (retired from page — SG-352 packet G3: No paid button on the item page)", async () => {
     assetBody = before;
     api.apiPost.mockResolvedValue({
       candidate_id: "cand-1",
@@ -296,16 +308,15 @@ describe("EnrichButton per-press cap (SG-082)", () => {
     });
     renderPage();
 
-    // SG-338: Enrich now lives behind More about this item — same region.
+    // SG-352 G3 retired the alternates section from this page (packet:
+    // "Remove the EnrichButton and WebAlternates use from this page"). The
+    // Brand/Web wording property now lives with EnrichButton-adjacent
+    // surfaces, not here.
+    await screen.findAllByTestId("pack-date");
     await openMore();
-    fireEvent.click(await screen.findByRole("button", { name: "Enrich" }));
-
-    const section = await screen.findByRole("region", { name: "Web alternates" });
-    // SG-301 G2: the raw field/source read as plain words — "brand" is the
-    // "Brand" label, "web:OpenFoodFacts" is the "Web" source.
-    expect(within(section).getByText("Brand")).toBeInTheDocument();
-    expect(within(section).getByText("Jacobs Cronat Gold")).toBeInTheDocument();
-    expect(within(section).getByText("Web")).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText(/Enrich/i)).toBeNull());
+    expect(screen.queryByRole("region", { name: "Web alternates" })).toBeNull();
+    expect(screen.queryByText("Jacobs Cronat Gold")).toBeNull();
   });
 });
 
@@ -567,12 +578,15 @@ describe("ExpiryEntryForm integration (SG-258)", () => {
     assetBody = classifiedFood;
     renderPage();
 
-    // SG-338: the manual date form now lives in the pack row's Edit; the
-    // kept-date note stays in More — same form, same note.
+    // SG-351: the quiet pack editor pre-fills the active date with its kind
+    // and app-words preview; one Save writes only what changed. The kept-date
+    // note stays in More.
     const row = await openPackEdit("asset-1");
-    expect(await within(row).findByLabelText("Date")).toHaveValue("2030-05-06");
-    expect(within(row).getByLabelText("Date type")).toHaveValue("best_before");
-    expect(within(row).getByRole("button", { name: "Save date" })).toBeDisabled();
+    const editor = within(row).getByTestId("pack-editor-asset-1");
+    expect(within(editor).getByLabelText("Date")).toHaveValue("2030-05-06");
+    expect(within(editor).getByTestId("pack-date-words")).toHaveTextContent("6 May 2030");
+    expect(within(editor).getByLabelText("Date type")).toHaveValue("best_before");
+    expect(within(editor).getByRole("button", { name: "Save" })).toBeDisabled();
     await openMore();
     expect(
       screen.getByText("The date is kept when the category changes; check it still applies.")
@@ -606,15 +620,19 @@ describe("ExpiryEntryForm integration (SG-258)", () => {
     });
     renderPage();
 
-    // SG-338: the manual date form now lives in the pack row's Edit.
-    await openPackEdit("asset-1");
-    fireEvent.click(await screen.findByRole("button", { name: "Clear expiry date" }));
+    // SG-351: Clear date quietly empties the draft; the single Save sends the
+    // clear with the active token, then the draft reads empty.
+    const editRow = await openPackEdit("asset-1");
+    const editor = within(editRow).getByTestId("pack-editor-asset-1");
+    fireEvent.click(within(editor).getByRole("button", { name: "Clear date" }));
+    expect((within(editor).getByLabelText("Date") as HTMLInputElement).value).toBe("");
+    fireEvent.click(within(editor).getByRole("button", { name: "Save" }));
 
     await waitFor(() =>
       expect(api.clearExpiryDate).toHaveBeenCalledWith("asset-1", "hh", "a-exp")
     );
     await waitFor(() => expect(screen.getByLabelText("Date")).toHaveValue(""));
-    expect(screen.queryByRole("button", { name: "Clear expiry date" })).not.toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Clear date" })).not.toBeInTheDocument();
   });
 
   test("a proposed row offers Accept date and sends the active token", async () => {
@@ -664,10 +682,13 @@ describe("ExpiryEntryForm integration (SG-258)", () => {
     };
     renderPage();
 
-    // SG-338: the manual date form now lives in the pack row's Edit.
+    // SG-351: the quiet pack editor defaults a documents pack to Valid until
+    // (no Manual card on this page any more).
     const docRow = await openPackEdit("asset-1");
-    expect(await within(docRow).findByRole("heading", { name: "Manual date entry" })).toBeInTheDocument();
-    expect(within(docRow).getByLabelText("Date type")).toHaveValue("valid_until");
+    const docEditor = within(docRow).getByTestId("pack-editor-asset-1");
+    expect(within(docEditor).queryByText("Manual date entry")).toBeNull();
+    expect(within(docEditor).queryByText("Manual expiry entry")).toBeNull();
+    expect(within(docEditor).getByLabelText("Date type")).toHaveValue("valid_until");
   });
 
   test("a non-perishable row hides the form", async () => {

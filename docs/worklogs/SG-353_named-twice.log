@@ -1,0 +1,4 @@
+SG-353 named files twice (sg351, sg352 + every old file changed here)
+Files: src/routes/AssetDetailPage.sg351.test.tsx src/routes/AssetDetailPage.sg352.test.tsx src/sg336-item-page.sg336.test.tsx src/sg324-p3.sg324.test.tsx src/routes/AssetDetailPage.sg272.test.tsx src/routes/AssetDetailPage.test.tsx src/routes/sg312-screens.sg312.test.tsx src/routes/sg318-plain-words.sg318.test.tsx
+Pass 1: start stamp 1795967884 end 1795967891, exit=0 — Test Files 8 passed (8), Tests 76 passed (76), 0 failed
+Pass 2: start stamp 1795967893 end 1795967899, exit=0 — Test Files 8 passed (8), Tests 76 passed (76), 0 failed

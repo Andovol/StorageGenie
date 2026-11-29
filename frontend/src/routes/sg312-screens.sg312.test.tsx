@@ -1,6 +1,6 @@
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { fireEvent, render, screen, within } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { InboxPage } from "./InboxPage";
@@ -232,13 +232,16 @@ describe("SG-312 asset page and Enrich wording (I1, I5)", () => {
     expect(screen.queryByText(/qty/)).toBeNull();
   });
 
-  test("the Enrich line reads Enrich costs up to $0.05 a press, with no per-press or last-spend wording", async () => {
+  test("the item page carries no Enrich line (retired from page — SG-352 packet G3: No paid button on the item page)", async () => {
     render(withClient(<AssetDetailPage />));
-    // SG-338: Enrich now lives behind More about this item — same line.
+    // SG-352 G3 retired the paid button from this page (packet: "Remove the
+    // EnrichButton and WebAlternates use from this page and the enrichMut
+    // that serves it"). The plain cost line now lives with EnrichButton
+    // alone (see the test below).
+    await screen.findAllByTestId("pack-date");
     fireEvent.click(await screen.findByRole("button", { name: "More about this item" }));
-    expect(await screen.findByText("Enrich costs up to $0.05 a press")).toBeInTheDocument();
-    expect(screen.queryByText(/per-press/)).toBeNull();
-    expect(screen.queryByText(/Last measured spend/)).toBeNull();
+    await waitFor(() => expect(screen.queryByText(/Enrich/i)).toBeNull());
+    expect(screen.queryByText(/costs up to/i)).toBeNull();
   });
 
   test("EnrichButton alone renders the plain line", () => {
@@ -246,16 +249,18 @@ describe("SG-312 asset page and Enrich wording (I1, I5)", () => {
     expect(screen.getByText("Enrich costs up to $0.05 a press")).toBeInTheDocument();
   });
 
-  test("the Manual expiry card reads Needs a date, not the evidence-state sentence, and sits on paper", async () => {
+  test("the pack editor shows the needs-date state in words on paper, no Manual card", async () => {
     render(withClient(<AssetDetailPage />));
-    // SG-338: the manual date form now lives in the pack row's Edit.
+    // SG-351: one quiet editor per pack, no Manual expiry card — the draft
+    // words read No date until typed, and the editor sits on paper.
     await screen.findAllByTestId("pack-date");
     const row = screen.getByTestId("pack-row-asset-312");
     fireEvent.click(within(row).getByRole("button", { name: "Edit" }));
-    const card = await within(row).findByLabelText("Manual expiry entry");
-    expect(within(card).getByText("Needs a date")).toBeInTheDocument();
+    const editorRow = await screen.findByTestId("pack-row-asset-312");
+    const editor = within(editorRow).getByTestId("pack-editor-asset-312");
+    expect(within(editor).getByTestId("pack-date-words")).toHaveTextContent("No date");
+    expect(within(editor).queryByText("Manual expiry entry")).toBeNull();
     expect(screen.queryByText(/evidence state/)).toBeNull();
-    expect(card.className).not.toContain("bg-card");
-    expect(card.getAttribute("style") ?? "").toContain("var(--paper)");
+    expect((editor as HTMLElement).className).not.toContain("bg-card");
   });
 });

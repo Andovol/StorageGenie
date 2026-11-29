@@ -1,0 +1,30 @@
+SG-353 before-run (make frontend-test, no edits), start stamp 1795967589 end 1795967621
+exit=2
+ Test Files  6 failed | 80 passed (86)
+      Tests  17 failed | 584 passed (601)
+Failing files (6):
+ ❯ src/sg336-item-page.sg336.test.tsx (10 tests | 3 failed)
+ ❯ src/routes/sg318-plain-words.sg318.test.tsx (10 tests | 1 failed)
+ ❯ src/routes/AssetDetailPage.test.tsx (23 tests | 7 failed)
+ ❯ src/routes/sg312-screens.sg312.test.tsx (10 tests | 2 failed)
+ ❯ src/routes/AssetDetailPage.sg272.test.tsx (7 tests | 1 failed)
+ ❯ src/sg324-p3.sg324.test.tsx (3 tests | 3 failed)
+Failing tests (17):
+ FAIL src/sg324-p3.sg324.test.tsx > SG-324 P3 details rows > Shelf life hides when it repeats Kind of item (src/sg324-p3.sg324.test.tsx:109:32)
+ FAIL src/sg324-p3.sg324.test.tsx > SG-324 P3 details rows > a superseded Replaced row is hidden from Details (src/sg324-p3.sg324.test.tsx:124:18)
+ FAIL src/sg324-p3.sg324.test.tsx > SG-324 P3 details rows > Amount and Unit read as one 300 ml row (src/sg324-p3.sg324.test.tsx:137:25)
+ FAIL src/sg336-item-page.sg336.test.tsx > SG-336 item page, one row per pack > T4 Edit on a row opens that pack's date editor; saving writes that pack only (src/sg336-item-page.sg336.test.tsx:233:34)
+ FAIL src/sg336-item-page.sg336.test.tsx > SG-336 item page, one row per pack > T9 saving a new date re-reads the packs list and the row shows the new date (src/sg336-item-page.sg336.test.tsx:316:34)
+ FAIL src/sg336-item-page.sg336.test.tsx > SG-336 item page, one row per pack > T10 clearing the date re-reads the packs list and the row reads No date (src/sg336-item-page.sg336.test.tsx:347:34)
+ FAIL src/routes/AssetDetailPage.sg272.test.tsx > AssetDetailPage SG-272 gone and put back > a live item offers the three reasons; Used up marks it gone (src/routes/AssetDetailPage.sg272.test.tsx:172:41)
+ FAIL src/routes/AssetDetailPage.test.tsx > AssetDetailPage > a needs_evidence asset offers hand entry beside its detail and refuses an empty date (src/routes/AssetDetailPage.test.tsx:215:30)
+ FAIL src/routes/AssetDetailPage.test.tsx > EnrichButton per-press cap (SG-082) > the page renders the Enrich button with the plain cost line (src/routes/AssetDetailPage.test.tsx:241:25)
+ FAIL src/routes/AssetDetailPage.test.tsx > EnrichButton per-press cap (SG-082) > the page's wired Enrich handler POSTs the enrich endpoint under the cap (SG-098) (src/routes/AssetDetailPage.test.tsx:275:34)
+ FAIL src/routes/AssetDetailPage.test.tsx > EnrichButton per-press cap (SG-082) > an enrich press renders the returned brand alternate with its source (SG-119 G2) (src/routes/AssetDetailPage.test.tsx:301:34)
+ FAIL src/routes/AssetDetailPage.test.tsx > ExpiryEntryForm integration (SG-258) > pre-fills the active expiry row, never the superseded one (src/routes/AssetDetailPage.test.tsx:575:24)
+ FAIL src/routes/AssetDetailPage.test.tsx > ExpiryEntryForm integration (SG-258) > Clear writes the null active and empties the form (src/routes/AssetDetailPage.test.tsx:596 approx)
+ FAIL src/routes/AssetDetailPage.test.tsx > ExpiryEntryForm integration (SG-258) > a documents row shows the form with Valid until (src/routes/AssetDetailPage.test.tsx:620 approx)
+ FAIL src/routes/sg312-screens.sg312.test.tsx > SG-312 asset page and Enrich wording (I1, I5) > the Enrich line reads Enrich costs up to $0.05 a press, with no per-press or last-spend wording (src/routes/sg312-screens.sg312.test.tsx)
+ FAIL src/routes/sg312-screens.sg312.test.tsx > SG-312 asset page and Enrich wording (I1, I5) > the Manual expiry card reads Needs a date, not the evidence-state sentence, and sits on paper (src/routes/sg312-screens.sg312.test.tsx)
+ FAIL src/routes/sg318-plain-words.sg318.test.tsx > SG-318 W2 asset Details in plain words > objects never read [object Object]; dates, categories and statuses are plain (src/routes/sg318-plain-words.sg318.test.tsx:172:19)
+Full verbose run kept only in output/SG-353-scratch/logs/before-full.log (10640 lines), not committed.

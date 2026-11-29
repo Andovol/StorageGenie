@@ -1,0 +1,2 @@
+SG-353 tsc (tsc --noEmit -p frontend/tsconfig.json from root), start stamp 1795967827 end 1795967834
+exit=0, no errors. Full output in output/SG-353-scratch/logs/tsc-full.log (removed with scratch before report).

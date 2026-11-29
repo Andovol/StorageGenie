@@ -104,11 +104,13 @@ describe("SG-324 P3 details rows", () => {
     ]);
     renderWithAsset(assetBody);
     await screen.findByRole("heading", { name: "Juice" });
-    // SG-338: Details now lives behind More about this item — same table.
+    // SG-352: Details is plain statements, no table — same dedup rule.
     openMore();
-    const table = await screen.findByRole("table");
-    expect(within(table).queryByText("Shelf life")).toBeNull();
-    expect(within(table).getByText("Kind of item")).toBeInTheDocument();
+    const detailsHeading = await screen.findByText("Details");
+    const details = (detailsHeading as HTMLElement).nextElementSibling as HTMLElement;
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(within(details).getByText("Kind of item: Food & beverages")).toBeInTheDocument();
+    expect(within(details).queryByText(/Shelf life/)).toBeNull();
   });
 
   test("a superseded Replaced row is hidden from Details", async () => {
@@ -119,9 +121,12 @@ describe("SG-324 P3 details rows", () => {
     ]);
     renderWithAsset(assetBody);
     await screen.findByRole("heading", { name: "Juice" });
-    // SG-338: Details now lives behind More about this item — same rows.
+    // SG-352: Details is plain statements — superseded rows stay hidden.
     openMore();
-    await screen.findAllByText("Amount");
+    const detailsHeading = await screen.findByText("Details");
+    const details = (detailsHeading as HTMLElement).nextElementSibling as HTMLElement;
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(within(details).getByText("Amount: 3")).toBeInTheDocument();
     expect(screen.queryByText("Replaced")).toBeNull();
   });
 
@@ -132,10 +137,12 @@ describe("SG-324 P3 details rows", () => {
     ]);
     renderWithAsset(assetBody);
     await screen.findByRole("heading", { name: "Juice" });
-    // SG-338: Details now lives behind More about this item — same combined row.
+    // SG-352: Details is plain statements — Amount and Unit merge, no table.
     openMore();
-    expect(await screen.findByText("300 ml")).toBeInTheDocument();
-    const table = screen.getByText("300 ml").closest("table") as HTMLElement;
-    expect(within(table).queryByText("Unit")).toBeNull();
+    const detailsHeading = await screen.findByText("Details");
+    const details = (detailsHeading as HTMLElement).nextElementSibling as HTMLElement;
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(within(details).getByText("Amount: 300 ml")).toBeInTheDocument();
+    expect(within(details).queryByText("Unit:")).toBeNull();
   });
 });

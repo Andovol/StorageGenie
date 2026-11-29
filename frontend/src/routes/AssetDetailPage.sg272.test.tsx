@@ -161,19 +161,50 @@ describe("AssetDetailPage SG-272 quantities", () => {
 
 describe("AssetDetailPage SG-272 gone and put back", () => {
   test("a live item offers the three reasons; Used up marks it gone", async () => {
+    // SG-351: every way a pack leaves lives at the pack — row Used up, editor
+    // Thrown away / Given away; More keeps no live gone button (Put back only
+    // for a gone item). Each reason still sends its reason for that pack.
     assetBody = shell({});
     api.markGone.mockResolvedValue(shell({ status: "ARCHIVED", gone_reason: "used_up" }));
-    renderPage();
-    // SG-338: the three reasons now live in More > Use it up (pack rows
-    // carry their own per-pack Used up, so scope to the region).
+    const { unmount } = renderPage();
     await screen.findAllByTestId("pack-date");
+    const row = screen.getByTestId("pack-row-asset-272");
+    expect(within(row).getByRole("button", { name: "Used up" })).toBeInTheDocument();
+    fireEvent.click(within(row).getByRole("button", { name: "Edit" }));
+    const editorRow = await screen.findByTestId("pack-row-asset-272");
+    expect(within(editorRow).getByRole("button", { name: "Thrown away" })).toBeInTheDocument();
+    expect(within(editorRow).getByRole("button", { name: "Given away" })).toBeInTheDocument();
+    fireEvent.click(within(editorRow).getByRole("button", { name: "Used up" }));
+    await waitFor(() => expect(api.markGone).toHaveBeenCalledWith("asset-272", "hh", "used_up"));
     openMore();
     const region = useItUpRegion();
-    const usedUp = await within(region).findByRole("button", { name: "Used up" });
-    expect(within(region).getByRole("button", { name: "Thrown away" })).toBeInTheDocument();
-    expect(within(region).getByRole("button", { name: "Given away" })).toBeInTheDocument();
-    fireEvent.click(usedUp);
-    await waitFor(() => expect(api.markGone).toHaveBeenCalledWith("asset-272", "hh", "used_up"));
+    expect(within(region).queryByRole("button", { name: "Used up" })).toBeNull();
+    expect(within(region).queryByRole("button", { name: "Thrown away" })).toBeNull();
+    expect(within(region).queryByRole("button", { name: "Given away" })).toBeNull();
+    unmount();
+    vi.clearAllMocks();
+
+    assetBody = shell({});
+    api.markGone.mockResolvedValue(shell({ status: "ARCHIVED", gone_reason: "thrown_away" }));
+    const second = renderPage();
+    await screen.findAllByTestId("pack-date");
+    const row2 = screen.getByTestId("pack-row-asset-272");
+    fireEvent.click(within(row2).getByRole("button", { name: "Edit" }));
+    const editor2 = await screen.findByTestId("pack-row-asset-272");
+    fireEvent.click(within(editor2).getByRole("button", { name: "Thrown away" }));
+    await waitFor(() => expect(api.markGone).toHaveBeenCalledWith("asset-272", "hh", "thrown_away"));
+    second.unmount();
+    vi.clearAllMocks();
+
+    assetBody = shell({});
+    api.markGone.mockResolvedValue(shell({ status: "ARCHIVED", gone_reason: "given_away" }));
+    renderPage();
+    await screen.findAllByTestId("pack-date");
+    const row3 = screen.getByTestId("pack-row-asset-272");
+    fireEvent.click(within(row3).getByRole("button", { name: "Edit" }));
+    const editor3 = await screen.findByTestId("pack-row-asset-272");
+    fireEvent.click(within(editor3).getByRole("button", { name: "Given away" }));
+    await waitFor(() => expect(api.markGone).toHaveBeenCalledWith("asset-272", "hh", "given_away"));
   });
 
   test("a gone item reads Gone with Put back and never a raw state name", async () => {

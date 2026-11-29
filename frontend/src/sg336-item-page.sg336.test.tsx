@@ -229,8 +229,11 @@ describe("SG-336 item page, one row per pack", () => {
     fireEvent.click(within(row1).getByRole("button", { name: "Edit" }));
     const dateInput = within(row1).getByLabelText("Date") as HTMLInputElement;
     expect(dateInput.value).toBe("2030-05-06");
+    // SG-351: one quiet editor per pack — the date row shows app words beside
+    // the native input, and a single Save writes classify → date → amount.
+    expect(within(row1).getByTestId("pack-date-words")).toHaveTextContent("6 May 2030");
     fireEvent.change(dateInput, { target: { value: "2030-06-01" } });
-    fireEvent.click(within(row1).getByRole("button", { name: "Save date" }));
+    fireEvent.click(within(row1).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(api.enterManualExpiry).toHaveBeenCalledWith(
       "pack-1", "hh", expect.objectContaining({ expiry_date: "2030-06-01" }), "a-exp-1"
     ));
@@ -313,7 +316,8 @@ describe("SG-336 item page, one row per pack", () => {
     const dateInput = within(row1).getByLabelText("Date") as HTMLInputElement;
     expect(dateInput.value).toBe("2030-05-06");
     fireEvent.change(dateInput, { target: { value: "2031-02-03" } });
-    fireEvent.click(within(row1).getByRole("button", { name: "Save date" }));
+    // SG-351: the single Save sends the edited date (classify → date → amount).
+    fireEvent.click(within(row1).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(api.enterManualExpiry).toHaveBeenCalledWith(
       "pack-1", "hh", expect.objectContaining({ expiry_date: "2031-02-03" }), "a-exp-1"
     ));
@@ -344,7 +348,11 @@ describe("SG-336 item page, one row per pack", () => {
     const listReadsBefore = api.apiGet.mock.calls.filter(([path]) => path === "/v1/assets").length;
     const row1 = screen.getByTestId("pack-row-pack-1");
     fireEvent.click(within(row1).getByRole("button", { name: "Edit" }));
-    fireEvent.click(within(row1).getByRole("button", { name: "Clear expiry date" }));
+    // SG-351: Clear date only empties the draft; the single Save sends the
+    // clear with the active token.
+    fireEvent.click(within(row1).getByRole("button", { name: "Clear date" }));
+    expect((within(row1).getByLabelText("Date") as HTMLInputElement).value).toBe("");
+    fireEvent.click(within(row1).getByRole("button", { name: "Save" }));
     await waitFor(() => expect(api.clearExpiryDate).toHaveBeenCalledWith("pack-1", "hh", "a-exp-1"));
     await waitFor(() => {
       const after = api.apiGet.mock.calls.filter(([path]) => path === "/v1/assets").length;

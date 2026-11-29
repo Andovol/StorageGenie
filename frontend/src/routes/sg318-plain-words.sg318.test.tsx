@@ -162,23 +162,26 @@ describe("SG-318 W2 asset Details in plain words", () => {
       return Promise.resolve(asset);
     });
     render(withClient(<AssetDetailPage />, `/assets/asset-318-w2?household_id=${household.id}`));
-    // SG-338: Details now lives behind More about this item — same rows.
+    // SG-352: Details is plain statements (Label: value divs), no table — same
+    // plain words for category, date and status.
     fireEvent.click(await screen.findByRole("button", { name: "More about this item" }));
-    // Category through the label map (select option plus Details rows)
+    // Category through the label map (select option plus Details statements)
     const foodLabels = await screen.findAllByText("Food & beverages");
     expect(foodLabels.length).toBeGreaterThanOrEqual(1);
     expect(screen.queryByText("food_beverages")).toBeNull();
     // Date as the owner reads it
-    expect(screen.getByText("7 Nov 2026")).toBeInTheDocument();
+    expect(screen.getByText("Expiry date: 7 Nov 2026")).toBeInTheDocument();
     // Status through the label map
-    expect(screen.getByText("Live")).toBeInTheDocument();
+    expect(screen.getByText("Status: Live")).toBeInTheDocument();
     expect(screen.queryByText("ACTIVE")).toBeNull();
-    // Rows named for what they are (scoped to the Details table: the
+    // Rows named for what they are (scoped to the Details statements: the
     // Kind of item heading fact above the packs reads the same words).
-    const details = await screen.findByRole("table");
-    expect(within(details).getByText("Kind of item")).toBeInTheDocument();
-    expect(within(details).getByText("Status")).toBeInTheDocument();
-    expect(within(details).getByText("Unit")).toBeInTheDocument();
+    const detailsHeading = await screen.findByText("Details");
+    const details = (detailsHeading as HTMLElement).nextElementSibling as HTMLElement;
+    expect(screen.queryByRole("table")).toBeNull();
+    expect(within(details).getByText("Kind of item: Food & beverages")).toBeInTheDocument();
+    expect(within(details).getByText("Status: Live")).toBeInTheDocument();
+    expect(within(details).getByText("Unit: ml")).toBeInTheDocument();
     // No object dump anywhere
     expect(screen.queryByText("[object Object]")).toBeNull();
     expect(document.body.textContent ?? "").not.toContain("[object Object]");
