@@ -86,3 +86,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-357 | muse-1.3, xhigh | old-test alignment, 14 tests, full gate | ≈334 s (stamps) | 96 | yes | second clean gate in a row; before-set compared test by test | — |
 | SG-358 | muse-1.3, xhigh | shots, 11 at two widths, DOM proofs | ≈728 s (stamps) | 95 | yes | design notes finally name visible gaps; still explains a product gap away as test data | coder (minor) |
 | SG-359 | muse-1.3, xhigh | shots, 10 states incl. a forced partial save | ≈833 s (stamps) | 93 | yes | inventive real-path state making (version bump for 409); honest unreached state | — |
+| SG-360 | muse-1.3, xhigh | deploy rider | ≈298 s (stamps) | 94 | yes | clean deploy; census enumeration drifted from the previous rider's without comment | coder (minor) |
