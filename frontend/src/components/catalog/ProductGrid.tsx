@@ -176,12 +176,17 @@ function TableView({
                 </td>
                 <td style={{ padding: "8px 10px", maxWidth: 200 }}>
                   <span
+                    data-testid="product-row-name"
                     style={{
-                      display: "inline-block",
+                      display: "-webkit-box",
                       maxWidth: 200,
                       overflow: "hidden",
                       textOverflow: "ellipsis",
-                      whiteSpace: "nowrap",
+                      whiteSpace: "normal",
+                      overflowWrap: "break-word",
+                      lineHeight: 1.3,
+                      WebkitLineClamp: 2,
+                      WebkitBoxOrient: "vertical",
                       verticalAlign: "middle",
                     }}
                   >
@@ -229,6 +234,8 @@ function TableView({
                       lineHeight: 1,
                       padding: "4px 6px",
                       borderRadius: 0,
+                      minHeight: 44,
+                      minWidth: 44,
                     }}
                   >
                     ...

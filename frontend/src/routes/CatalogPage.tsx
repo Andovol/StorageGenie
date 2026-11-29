@@ -341,7 +341,7 @@ export function CatalogPage() {
       onSortChange={setSort}
       density={density}
       onDensityChange={setDensity}
-      titleCount={displayed.length}
+      titleCount={statusFilter === "gone" ? displayed.length : density === "table" ? visibleItems.length : groupedItems.length}
       goneCount={goneCount}
       perRowWide={perRowWide}
       onPerRowWideChange={changePerRowWide}
@@ -457,7 +457,7 @@ export function CatalogPage() {
                   onClick={() => setCursor(nextCursor)}
                   disabled={isFetching}
                   className="sg-paper-control focus-ring"
-                  style={{ padding: "8px 16px", borderRadius: 0, cursor: "pointer", fontSize: 13 }}
+                  style={{ padding: "8px 16px", borderRadius: 0, cursor: "pointer", fontSize: 13, minHeight: 44 }}
                 >
                   {isFetching ? "Loading..." : "Load more"}
                 </button>

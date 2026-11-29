@@ -2,7 +2,7 @@ import { memo, useState } from "react";
 import { Link } from "react-router-dom";
 import { Package } from "lucide-react";
 import type { ProductItem } from "../../types/product";
-import { formatUseByDate, formatUseByDayMonth, labelAssetType } from "../../lib/labels";
+import { formatUseByDate, formatUseByDayMonth } from "../../lib/labels";
 
 /**
  * A catalog card item: the DQ1 `ProductItem` plus the media the grid renders.
@@ -183,7 +183,22 @@ export const ProductCard = memo(function ProductCard({
         )}
       </div>
       <div style={{ display: "flex", flexDirection: "column", gap: 4, minWidth: 0 }}>
-        <span title={item.name} className="sg-card-name">
+        <span
+          title={item.name}
+          className="sg-card-name"
+          data-testid="product-name"
+          style={{
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "normal",
+            overflowWrap: "break-word",
+            lineHeight: 1.3,
+            minHeight: "2.6em",
+          }}
+        >
           {item.name}
         </span>
         <span
@@ -235,9 +250,6 @@ export const ProductCard = memo(function ProductCard({
             {item.packCount} packs
           </span>
         ) : null}
-        <span data-testid="product-kind" className="sg-card-kind">
-          {labelAssetType(item.category)}
-        </span>
       </div>
     </Link>
   );

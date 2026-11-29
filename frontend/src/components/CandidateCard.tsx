@@ -1,13 +1,7 @@
 import { useMemo, useState } from "react";
 import { Link } from "react-router-dom";
 import type { Candidate, CandidateField, DedupMatch } from "../api/types";
-import {
-  ASSET_TYPE_LABELS,
-  CANDIDATE_STATE_LABELS,
-  PRODUCT_STATUS_LABELS,
-  STEP_STATE_LABELS,
-  formatUseByDate,
-} from "../lib/labels";
+import { formatUseByDate } from "../lib/labels";
 import { WebAlternates } from "./WebAlternates";
 import { CONTROL_STYLE, THEMED_CONTROL_CLASS } from "./shell/CatalogToolbar";
 
@@ -61,22 +55,6 @@ function plainFieldLabel(key: string): string {
   return key.replace(/[_.:]+/g, " ").replace(/\b\w/g, (c) => c.toUpperCase());
 }
 
-/**
- * SG-325 P12: a source word shows its labels.ts plain word when one exists;
- * otherwise the raw word stays. Checked maps: STEP_STATE_LABELS,
- * CANDIDATE_STATE_LABELS, ASSET_TYPE_LABELS, PRODUCT_STATUS_LABELS
- * (EXPIRY_STATE_LABELS is not exported). Observed raw words with no entry
- * (left as-is): ocr, user, extraction, deterministic.
- */
-function labelSourceWord(source: unknown): string {
-  const raw = String(source ?? "");
-  if (STEP_STATE_LABELS[raw.toUpperCase()]) return STEP_STATE_LABELS[raw.toUpperCase()];
-  if (CANDIDATE_STATE_LABELS[raw]) return CANDIDATE_STATE_LABELS[raw];
-  if (ASSET_TYPE_LABELS[raw]) return ASSET_TYPE_LABELS[raw];
-  if (PRODUCT_STATUS_LABELS[raw]) return PRODUCT_STATUS_LABELS[raw];
-  return raw;
-}
-
 export function CandidateCard({
   candidate,
   householdId,
@@ -118,25 +96,22 @@ export function CandidateCard({
   const [failedEvidenceIds, setFailedEvidenceIds] = useState<Set<string>>(new Set());
 
   return (
-    <article className="bg-card border-border" style={{ borderStyle: "solid", borderWidth: 1, borderRadius: 10, padding: 16 }}>
-      <div style={{ display: "flex", flexWrap: "wrap", justifyContent: "space-between", alignItems: "baseline", gap: 12 }}>
-        <div><h2 style={{ margin: 0 }}>Check this item</h2></div>
-      </div>
+    <article className="bg-card border-border" style={{ borderStyle: "solid", borderWidth: 1, borderRadius: 0, padding: 16 }}>
       {candidate.dedup_matches.length > 0 && (
-        <div role="alert" className="bg-accent border-accent" style={{ marginTop: 14, padding: 10, borderStyle: "solid", borderWidth: 1, borderRadius: 6 }}>
+        <div role="alert" className="bg-accent border-accent" style={{ marginTop: 14, padding: 10, borderStyle: "solid", borderWidth: 1, borderRadius: 0 }}>
           <strong>This may already be in your catalog</strong>
           {candidate.dedup_matches.map((match, index) => match.type === "duplicate_of_asset"
             ? (index === firstDuplicateIndex ? <div key={`${match.type}-${index}`}>{duplicateLine(duplicateOf)}</div> : null)
             : <div key={`${match.type}-${index}`}>{matchLabel(match)}</div>)}
           {isDuplicate && (
             <div role="group" aria-label="Duplicate choices" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
-              <button type="button" onClick={() => onDecision("accept", values, { asNewPack: true })} disabled={busy || blocked} className="bg-primary text-primary-foreground focus-ring" style={{ ...CONTROL_STYLE, border: "none", opacity: busy || blocked ? 0.5 : 1, cursor: busy || blocked ? "not-allowed" : "pointer" }}>
+              <button type="button" onClick={() => onDecision("accept", values, { asNewPack: true })} disabled={busy || blocked} className="bg-primary text-primary-foreground focus-ring" style={{ ...CONTROL_STYLE, border: "none", minHeight: 44, opacity: busy || blocked ? 0.5 : 1, cursor: busy || blocked ? "not-allowed" : "pointer" }}>
                 {"It's another pack"}
               </button>
-              <button type="button" onClick={() => onDecision("accept", values)} disabled={busy || blocked} className={THEMED_CONTROL_CLASS} style={{ ...CONTROL_STYLE, opacity: busy || blocked ? 0.5 : 1, cursor: busy || blocked ? "not-allowed" : "pointer" }}>
+              <button type="button" onClick={() => onDecision("accept", values)} disabled={busy || blocked} className={THEMED_CONTROL_CLASS} style={{ ...CONTROL_STYLE, minHeight: 44, opacity: busy || blocked ? 0.5 : 1, cursor: busy || blocked ? "not-allowed" : "pointer" }}>
                 {"It's the same pack"}
               </button>
-              <button type="button" onClick={() => onDecision("hold")} disabled={busy} className={THEMED_CONTROL_CLASS} style={{ ...CONTROL_STYLE, opacity: busy ? 0.5 : 1, cursor: busy ? "not-allowed" : "pointer" }}>
+              <button type="button" onClick={() => onDecision("hold")} disabled={busy} className={THEMED_CONTROL_CLASS} style={{ ...CONTROL_STYLE, minHeight: 44, opacity: busy ? 0.5 : 1, cursor: busy ? "not-allowed" : "pointer" }}>
                 Decide later
               </button>
             </div>
@@ -146,22 +121,22 @@ export function CandidateCard({
       <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(min(240px, 100%), 1fr))", gap: 20, marginTop: 18 }}>
         <section aria-label="What we read">
           <h3 style={{ marginTop: 0 }}>What we read</h3>
-          {Object.entries(candidate.fields).map(([key, raw]) => {
-            const info = fieldInfo(raw);
+          {Object.entries(candidate.fields)
+            .filter(([key]) => key !== "asset_type" && key !== "status")
+            .map(([key]) => {
             const label = plainFieldLabel(key);
             const isUseBy = key === "expiry_date" || key.endsWith("expiry_date");
             return <div key={key} className="border-border" style={{ padding: "8px 0", borderBottomStyle: "solid", borderBottomWidth: 1 }}>
               <label htmlFor={`candidate-field-${key}`} style={{ display: "block", fontWeight: 600 }}>{label}</label>
-              <input id={`candidate-field-${key}`} aria-label={label} type={isUseBy ? "date" : undefined} value={String(values[key] ?? "")} placeholder="Unknown" onChange={(event) => setValues((previous) => ({ ...previous, [key]: event.target.value }))} className="bg-background text-foreground border-border focus-ring" style={{ width: "100%", boxSizing: "border-box", padding: 7, marginTop: 4, borderStyle: "solid", borderWidth: 1, borderRadius: 5 }} />
-              <div className="text-muted-foreground" style={{ fontSize: 13, marginTop: 3 }}>Confidence: {info.confidence == null ? "Unknown" : String(info.confidence)} · Source: {labelSourceWord(info.source)}</div>
+              <input id={`candidate-field-${key}`} aria-label={label} type={isUseBy ? "date" : undefined} value={String(values[key] ?? "")} placeholder="Unknown" onChange={(event) => setValues((previous) => ({ ...previous, [key]: event.target.value }))} className="bg-background text-foreground border-border focus-ring" style={{ width: "100%", boxSizing: "border-box", padding: 7, marginTop: 4, borderStyle: "solid", borderWidth: 1, borderRadius: 0, minHeight: 44 }} />
             </div>;
           })}
-          {Object.keys(candidate.fields).length === 0 && <div>Unknown</div>}
+          {Object.entries(candidate.fields).filter(([key]) => key !== "asset_type" && key !== "status").length === 0 && <div>Unknown</div>}
         </section>
         <section aria-label="Photo">
           <h3 style={{ marginTop: 0 }}>Photo</h3>
           <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
-            {evidenceUrls.map((evidence) => <figure key={evidence.id} style={{ margin: 0 }}>{failedEvidenceIds.has(evidence.id) ? <div tabIndex={0} className="bg-card-muted text-muted-foreground focus-ring" style={{ width: 160, height: 120, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 11, padding: 4, textAlign: "center" }}>No photo yet</div> : <img src={evidence.url} alt={`Evidence ${evidence.id}`} className="bg-card-muted" style={{ width: 160, height: 120, objectFit: "contain" }} onError={() => setFailedEvidenceIds((previous) => new Set(previous).add(evidence.id))} />}</figure>)}
+            {evidenceUrls.map((evidence) => <figure key={evidence.id} style={{ margin: 0 }}>{failedEvidenceIds.has(evidence.id) ? <div tabIndex={0} className="bg-card-muted text-muted-foreground focus-ring" style={{ width: 160, height: 120, display: "flex", alignItems: "center", justifyContent: "center", fontSize: 13, padding: 4, textAlign: "center" }}>No photo yet</div> : <img src={evidence.url} alt={`Evidence ${evidence.id}`} className="bg-card-muted" style={{ width: 160, height: 120, objectFit: "contain" }} onError={() => setFailedEvidenceIds((previous) => new Set(previous).add(evidence.id))} />}</figure>)}
           </div>
           {evidenceUrls.length === 0 && <div>No source evidence</div>}
         </section>
@@ -169,13 +144,13 @@ export function CandidateCard({
       <WebAlternates alternates={candidate.web_alternates ?? []} />
       <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 18 }}>
         {!isDuplicate && (
-        <span title={blocked ? "Acceptance is blocked until open review tasks are resolved" : undefined}>
+        <span title={blocked ? "Finish checking this item in the Inbox first." : undefined}>
           <button
             type="button"
             onClick={() => onDecision("accept", values)}
             disabled={busy || blocked}
             className="bg-primary text-primary-foreground focus-ring"
-            style={{ ...CONTROL_STYLE, border: "none", opacity: busy || blocked ? 0.5 : 1, cursor: busy || blocked ? "not-allowed" : "pointer" }}
+            style={{ ...CONTROL_STYLE, border: "none", minHeight: 44, opacity: busy || blocked ? 0.5 : 1, cursor: busy || blocked ? "not-allowed" : "pointer" }}
           >
             Accept
           </button>
@@ -187,7 +162,7 @@ export function CandidateCard({
           onClick={() => onDecision("edit", values)}
           disabled={busy}
           className={`${THEMED_CONTROL_CLASS}`}
-          style={{ ...CONTROL_STYLE, opacity: busy ? 0.5 : 1, cursor: busy ? "not-allowed" : "pointer" }}
+          style={{ ...CONTROL_STYLE, minHeight: 44, opacity: busy ? 0.5 : 1, cursor: busy ? "not-allowed" : "pointer" }}
         >
           Save edits
         </button>
@@ -198,7 +173,7 @@ export function CandidateCard({
           onClick={() => onDecision("hold")}
           disabled={busy}
           className={`${THEMED_CONTROL_CLASS}`}
-          style={{ ...CONTROL_STYLE, opacity: busy ? 0.5 : 1, cursor: busy ? "not-allowed" : "pointer" }}
+          style={{ ...CONTROL_STYLE, minHeight: 44, opacity: busy ? 0.5 : 1, cursor: busy ? "not-allowed" : "pointer" }}
         >
           Hold / Unknown
         </button>
@@ -208,7 +183,7 @@ export function CandidateCard({
           onClick={() => onDecision("reject")}
           disabled={busy}
           className={`${THEMED_CONTROL_CLASS}`}
-          style={{ ...CONTROL_STYLE, opacity: busy ? 0.5 : 1, cursor: busy ? "not-allowed" : "pointer" }}
+          style={{ ...CONTROL_STYLE, minHeight: 44, opacity: busy ? 0.5 : 1, cursor: busy ? "not-allowed" : "pointer" }}
         >
           Reject
         </button>
@@ -218,7 +193,7 @@ export function CandidateCard({
             onClick={onSplit}
             disabled={busy || splitBusy}
             className={`${THEMED_CONTROL_CLASS}`}
-            style={{ ...CONTROL_STYLE, opacity: busy || splitBusy ? 0.5 : 1, cursor: busy || splitBusy ? "not-allowed" : "pointer" }}
+            style={{ ...CONTROL_STYLE, minHeight: 44, opacity: busy || splitBusy ? 0.5 : 1, cursor: busy || splitBusy ? "not-allowed" : "pointer" }}
           >
             Split into {splitItemCount} items
           </button>
@@ -226,8 +201,7 @@ export function CandidateCard({
       </div>
       {blocked && (
         <p style={{ marginTop: 10, marginBottom: 0 }}>
-          Acceptance is blocked until the open review task(s) are resolved.{" "}
-          <Link to={`/inbox?household_id=${householdId}`} className="text-link focus-ring">View them in the Inbox.</Link>
+          Finish checking this item in the <Link to={`/inbox?household_id=${householdId}`} className="text-link focus-ring">Inbox</Link> first.
         </p>
       )}
       {dateOnly && (

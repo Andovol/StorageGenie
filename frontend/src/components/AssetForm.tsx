@@ -363,7 +363,7 @@ export function AssetForm({ householdId, onCreated }: Props) {
             />
           </label>
         </div>
-        <p className="text-muted-foreground" data-testid="manual-formats-note" style={{ fontSize: 11, margin: "10px 0 0" }}>
+        <p className="text-muted-foreground" data-testid="manual-formats-note" style={{ fontSize: 13, margin: "10px 0 0" }}>
           PNG, JPG, WebP, TIFF, HEIC or PDF, up to {SERVER_CAP_LABEL} per file.
         </p>
         {previewFiles.length > 0 && (

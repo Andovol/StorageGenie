@@ -75,7 +75,14 @@ export function AppShell({
               {/* SG-331 T3: the gone view retitles to Gone; the live view keeps Your things. */}
               <h1 className="sg-catalog-title">{statusFilter === "gone" ? "Gone" : "Your things"}</h1>
               <p style={{ margin: "4px 0 0", fontSize: 13, color: "hsl(var(--ink-muted))" }}>
-                {titleCount} {titleCount === 1 ? "thing" : "things"}
+                {titleCount}{" "}
+                {titleCount === 1
+                  ? density === "table" && statusFilter !== "gone"
+                    ? "pack"
+                    : "thing"
+                  : density === "table" && statusFilter !== "gone"
+                    ? "packs"
+                    : "things"}
               </p>
             </div>
             {statusFilter === "gone" ? (
