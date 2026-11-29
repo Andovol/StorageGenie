@@ -4,6 +4,7 @@ import { MemoryRouter, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { HouseholdProvider } from "../hooks/HouseholdContext";
 import { ProductCard } from "../components/catalog/ProductCard";
+import { ProductGrid } from "../components/catalog/ProductGrid";
 import { EvidenceGallery } from "../components/EvidenceGallery";
 import { ItemInspectorDrawer } from "../components/shell/ItemInspectorDrawer";
 import { AssetDetailPage } from "./AssetDetailPage";
@@ -104,12 +105,22 @@ describe("SG-318 W1 catalog chips in plain words", () => {
       status: "raw" as const,
       metadata: {},
     };
-    render(
+    const { unmount } = render(
       <MemoryRouter>
         <ProductCard item={item} householdId="hh-sg318" />
       </MemoryRouter>
     );
-    expect(screen.getByTestId("product-kind")).toHaveTextContent("Food & beverages");
+    // SG-356 G1: the card carries no kind; the kind lives in the List column.
+    expect(screen.queryByTestId("product-kind")).toBeNull();
+    expect(screen.queryByText("food_beverages")).toBeNull();
+    expect(screen.queryByText("Food & beverages")).toBeNull();
+    unmount();
+    render(
+      <MemoryRouter>
+        <ProductGrid items={[item]} density="table" householdId="hh-sg318" />
+      </MemoryRouter>
+    );
+    expect(screen.getByText("Food & beverages")).toBeInTheDocument();
     expect(screen.queryByText("food_beverages")).toBeNull();
   });
 });

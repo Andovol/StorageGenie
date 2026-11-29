@@ -21,9 +21,14 @@ describe("CandidateCard", () => {
     const article = screen.getByRole("article");
     expect(screen.getByDisplayValue("Camera")).toBeInTheDocument();
     expect(article.querySelector("img")).toHaveAttribute("src", expect.stringContaining("evidence-loaded-7"));
-    expect(article).toHaveTextContent("Confidence: 0.94");
-    expect(article).toHaveTextContent("Source: ocr");
-    expect(article).toHaveTextContent("Acceptance is blocked");
+    // SG-356 G4c removed the Confidence/Source lines: absence is the assertion.
+    expect(screen.queryByText(/Confidence:/)).toBeNull();
+    expect(screen.queryByText("Source: ocr")).toBeNull();
+    // SG-356 G4d: the blocked line reads Finish checking this item in the Inbox first.
+    expect(article).toHaveTextContent("Finish checking this item in the Inbox first.");
+    const link = screen.getByRole("link", { name: "Inbox" });
+    expect(link).toHaveAttribute("href", "/inbox?household_id=household-loaded-7");
+    expect(link).toHaveClass("text-link");
     expect(screen.getByRole("button", { name: "Accept" })).toBeDisabled();
   });
 
@@ -33,7 +38,8 @@ describe("CandidateCard", () => {
     fireEvent.click(screen.getByRole("button", { name: "Hold / Unknown" }));
     expect(onDecision).toHaveBeenCalledWith("hold");
     expect(screen.getByLabelText("Identifier")).toHaveValue("");
-    expect(screen.getAllByText(/Confidence:/).some((element) => element.textContent?.includes("Unknown"))).toBe(true);
+    // SG-356 G4c: no Confidence line anywhere, so nothing can read Unknown there.
+    expect(screen.queryByText(/Confidence:/)).toBeNull();
   });
 
   test("wrong loaded candidate is discriminated by the evidence identity assertion", () => {
@@ -89,9 +95,9 @@ describe("CandidateCard", () => {
     renderCard(<CandidateCard candidate={{ ...candidate, review_task_ids: ["task-g1"], blocking_review_task_ids: ["task-g1"], dedup_matches: [] }} householdId="household-g1" onDecision={vi.fn()} />);
     const article = screen.getByRole("article");
     // The reason is visible text with no alert (no dedup matches) and no hover fired.
-    expect(article).toHaveTextContent("Acceptance is blocked until the open review task(s) are resolved.");
+    expect(article).toHaveTextContent("Finish checking this item in the Inbox first.");
     expect(screen.queryByRole("alert")).toBeNull();
-    const link = screen.getByRole("link", { name: "View them in the Inbox." });
+    const link = screen.getByRole("link", { name: "Inbox" });
     expect(link).toHaveAttribute("href", "/inbox?household_id=household-g1");
     expect(link).toHaveClass("text-link");
     expect(screen.getByRole("button", { name: "Accept" })).toBeDisabled();
@@ -133,9 +139,9 @@ describe("CandidateCard", () => {
   test("blocked candidate with dedup matches renders the blocked reason exactly once (SG-175 G2)", () => {
     renderCard(<CandidateCard candidate={{ ...candidate, review_task_ids: ["task-g2"], blocking_review_task_ids: ["task-g2"] }} householdId="household-g2" onDecision={vi.fn()} />);
     const article = screen.getByRole("article");
-    expect(article.textContent?.split("Acceptance is blocked until the open review task(s) are resolved.").length).toBe(2);
+    expect(article.textContent?.split("Finish checking this item in the Inbox first.").length).toBe(2);
     expect(article).toHaveTextContent("Identifier collision: SN-7");
-    expect(screen.getAllByRole("link", { name: "View them in the Inbox." })).toHaveLength(1);
+    expect(screen.getAllByRole("link", { name: "Inbox" })).toHaveLength(1);
     expect(screen.getByRole("button", { name: "Accept" })).toBeDisabled();
   });
 

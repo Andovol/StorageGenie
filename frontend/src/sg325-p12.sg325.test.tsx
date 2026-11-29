@@ -39,7 +39,10 @@ describe("SG-325 P12 review card plain words", () => {
   test("heading reads Check this item with no id, state, job, or review tag", () => {
     renderCard(<CandidateCard candidate={candidate} householdId="h" onDecision={vi.fn()} />);
 
-    expect(screen.getByRole("heading", { name: "Check this item" })).toBeInTheDocument();
+    // SG-356 G4a: the page owns the single h1; the card carries no heading.
+    expect(screen.queryByRole("heading", { name: "Check this item" })).not.toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "What we read" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Photo" })).toBeInTheDocument();
     expect(screen.queryByText(/Candidate candidate-325-p12/)).not.toBeInTheDocument();
     expect(screen.queryByText(/State:/)).not.toBeInTheDocument();
     expect(screen.queryByText(/Job:/)).not.toBeInTheDocument();
@@ -66,16 +69,22 @@ describe("SG-325 P12 review card plain words", () => {
   });
 
   test("every field key has a plain label and no raw key shows", () => {
-    renderCard(<CandidateCard candidate={candidate} householdId="h" onDecision={vi.fn()} />);
+    const onDecision = vi.fn();
+    renderCard(<CandidateCard candidate={candidate} householdId="h" onDecision={onDecision} />);
 
     expect(screen.getByText("Name")).toBeInTheDocument();
     expect(screen.getByText("Use by")).toBeInTheDocument();
-    expect(screen.getByText("Status")).toBeInTheDocument();
     expect(screen.getByText("Identifier")).toBeInTheDocument();
+    // SG-356 G4b: asset_type and status stay out of the card.
+    expect(screen.queryByText("Status")).not.toBeInTheDocument();
+    expect(screen.queryByText("Kind of item")).not.toBeInTheDocument();
     expect(screen.queryByText("display_name")).not.toBeInTheDocument();
     expect(screen.queryByText("expiry_date")).not.toBeInTheDocument();
     expect(screen.getByLabelText("Name")).toBeInTheDocument();
     expect(screen.getByLabelText("Use by")).toBeInTheDocument();
+    // The hidden status still rides every decision payload.
+    fireEvent.click(screen.getByRole("button", { name: "Accept" }));
+    expect(onDecision).toHaveBeenCalledWith("accept", expect.objectContaining({ status: "ACTIVE" }));
   });
 
   test("the use-by field is a date field and its edited value posts as YYYY-MM-DD", () => {
@@ -93,9 +102,8 @@ describe("SG-325 P12 review card plain words", () => {
   test("the confidence line reads at 13px and no evidence id shows under the photo", () => {
     renderCard(<CandidateCard candidate={candidate} householdId="h" onDecision={vi.fn()} />);
 
-    const lines = screen.getAllByText(/Confidence:/);
-    expect(lines.length).toBeGreaterThan(0);
-    for (const line of lines) expect(line.style.fontSize).toBe("13px");
+    // SG-356 G4c removed the Confidence line: its absence is the assertion.
+    expect(screen.queryByText(/Confidence:/)).toBeNull();
     expect(screen.queryByText("evidence-325-p12")).not.toBeInTheDocument();
   });
 

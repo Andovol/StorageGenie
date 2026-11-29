@@ -1,0 +1,7 @@
+SG-357 named files run 2 (repeat of run 1): vitest run of *sg356* plus every old file changed here (10 files)
+stamp 1795969643–1795969649; rc=0
+
+--- summary ---
+ Test Files  10 passed (10)
+      Tests  122 passed (122)
+Files: sg325-p12.sg325, sg330-r5.sg330, CandidateCard.sg271, CandidateCard, sg318-plain-words.sg318, theme-adoption, catalog.sg307, catalog, shell, sg356-catalog-review.sg356.

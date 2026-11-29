@@ -31,12 +31,17 @@ function withUseBy(useBy: string | null): CatalogProduct {
 describe("ProductCard", () => {
   test("renders the name and the kind line with no status dots (SG-330 R5: micro-pill + color-dots -> kind line, no dots)", () => {
     const item = MOCK_PRODUCTS.find((product) => product.metadata.primaryColors?.length)!;
-    renderWithRouter(<ProductCard item={item} householdId="h1" />);
+    const { unmount } = renderWithRouter(<ProductCard item={item} householdId="h1" />);
 
     expect(screen.getByText(item.name)).toBeInTheDocument();
-    expect(screen.getByTestId("product-kind")).toHaveTextContent(item.category);
+    // SG-356 G1: the card carries no kind; the kind lives in the List column.
+    expect(screen.queryByTestId("product-kind")).toBeNull();
     expect(screen.queryByTestId("color-dots")).not.toBeInTheDocument();
     expect(screen.queryByTestId("product-category")).not.toBeInTheDocument();
+    unmount();
+
+    renderWithRouter(<ProductGrid items={[item]} density="table" householdId="h1" />);
+    expect(screen.getByText(item.category)).toBeInTheDocument();
   });
 
   test("omits the color dots when the metadata carries no colors (never placeholder dots)", () => {

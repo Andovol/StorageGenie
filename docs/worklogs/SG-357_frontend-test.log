@@ -1,0 +1,10 @@
+SG-357 frontend-test (after all G1 edits): make frontend-test, whole suite
+start stamp 1795969599; end stamp 1795969633; rc=0
+
+--- failure list ---
+(none — 0 failed)
+
+--- summary ---
+ Test Files  87 passed (87)
+      Tests  609 passed (609)
+Raw: output/SG-357-scratch/logs/after_raw.txt (removed with the scratch before the report).

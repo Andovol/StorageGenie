@@ -2,6 +2,7 @@ import { describe, expect, test, vi } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { ProductCard, type CatalogProduct } from "./components/catalog/ProductCard";
+import { ProductGrid } from "./components/catalog/ProductGrid";
 import { assetToProductItem } from "./types/product";
 import { labelAssetType } from "./lib/labels";
 import type { Asset } from "./api/types";
@@ -66,10 +67,19 @@ describe("SG-330 R5 photo-first card", () => {
   });
 
   test("no date reads No date yet, and the kind of item shows below", () => {
-    renderCard(cardItem(asset("a-none", "Beans"), null, null));
+    const { unmount } = renderCard(cardItem(asset("a-none", "Beans"), null, null));
     expect(screen.getByTestId("product-date-wide")).toHaveTextContent("No date yet");
     expect(screen.getByTestId("product-date-narrow")).toHaveTextContent("No date");
-    expect(screen.getByTestId("product-kind")).toHaveTextContent(labelAssetType("product"));
+    // SG-356 G1: the card carries no kind; the kind lives in the List column.
+    expect(screen.queryByTestId("product-kind")).toBeNull();
+    expect(screen.queryByText(labelAssetType("product"))).toBeNull();
+    unmount();
+    render(
+      <MemoryRouter>
+        <ProductGrid items={[cardItem(asset("a-none", "Beans"), null, null)]} density="table" householdId="h1" />
+      </MemoryRouter>
+    );
+    expect(screen.getByText(labelAssetType("product"))).toBeInTheDocument();
   });
 
   test("the photo tile fills the column on the tile ground with no border", () => {

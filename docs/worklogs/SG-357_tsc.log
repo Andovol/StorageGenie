@@ -1,0 +1,2 @@
+SG-357 tsc: tsc --noEmit -p frontend/tsconfig.json, after all G1 edits
+stamp 1795969672; rc=0; 0 errors; empty output.

@@ -231,12 +231,11 @@ describe("Catalog shell", () => {
     await screen.findByText("Drill");
 
     // The raw facet key is `unknown`; the pill must speak the same word the
-    // card's `toProductCategory` mapping shows.
+    // List column shows (SG-356 G1: cards carry no kind line).
     const pill = await screen.findByRole("button", { name: "Uncategorized" });
-    // SG-331 T1: the tab and the card now read the same word, so scope the
-    // card assertion to its kind line (was: getByText, unique when tabs
-    // carried counts).
-    expect(screen.getAllByTestId("product-kind").map((node) => node.textContent)).toContain("Uncategorized");
+    // SG-356 G1: no card carries a kind line; the vocabulary lives in the
+    // filter pills and the List column.
+    expect(screen.queryByTestId("product-kind")).toBeNull();
 
     fireEvent.click(pill);
 

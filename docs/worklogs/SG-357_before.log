@@ -1,0 +1,22 @@
+SG-357 before-run: make frontend-test (before any edit)
+start stamp above; raw: output/SG-357-scratch/logs/before_raw.txt
+
+--- failure list ---
+ FAIL  src/components/CandidateCard.sg271.test.tsx > CandidateCard SG-271 G4 > kind and shelf life never both read as category
+ FAIL  src/components/CandidateCard.test.tsx > CandidateCard > blocked candidate with dedup matches renders the blocked reason exactly once (SG-175 G2)
+ FAIL  src/components/CandidateCard.test.tsx > CandidateCard > blocked candidate with zero dedup matches shows a visible reason and Inbox link without hover or alert (SG-171 G1)
+ FAIL  src/components/CandidateCard.test.tsx > CandidateCard > hold is a first-class action and does not invent an Unknown value
+ FAIL  src/components/CandidateCard.test.tsx > CandidateCard > keeps evidence beside fields and exposes confidence, source, and blocking collision
+ FAIL  src/components/catalog/catalog.sg307.test.tsx > SG-307 catalog plain words, no mono, square paper > the card and well are square on the paper, kind is plain 13px (SG-330 R5: product-category pill -> product-kind line)
+ FAIL  src/components/catalog/catalog.test.tsx > ProductCard > renders the name and the kind line with no status dots (SG-330 R5: micro-pill + color-dots -> kind line, no dots)
+ FAIL  src/components/shell/shell.test.tsx > Catalog shell > category pills and cards share one vocabulary through the real server filter (SG-105 G4)
+ FAIL  src/routes/sg318-plain-words.sg318.test.tsx > SG-318 W1 catalog chips in plain words > a food_beverages card reads Food & beverages, never the raw key
+ FAIL  src/routes/theme-adoption.test.tsx > SG-075 screen adoption > review screen header is token-styled
+ FAIL  src/sg325-p12.sg325.test.tsx > SG-325 P12 review card plain words > every field key has a plain label and no raw key shows
+ FAIL  src/sg325-p12.sg325.test.tsx > SG-325 P12 review card plain words > heading reads Check this item with no id, state, job, or review tag
+ FAIL  src/sg325-p12.sg325.test.tsx > SG-325 P12 review card plain words > the confidence line reads at 13px and no evidence id shows under the photo
+ FAIL  src/sg330-r5.sg330.test.tsx > SG-330 R5 photo-first card > no date reads No date yet, and the kind of item shows below
+
+--- summary ---
+ Test Files  9 failed | 78 passed (87)
+      Tests  14 failed | 595 passed (609)

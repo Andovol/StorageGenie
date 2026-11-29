@@ -1,0 +1,7 @@
+SG-357 eslint: npm run lint (frontend), after all G1 edits
+stamp 1795969672; rc=1 (the single known error below fails the lint script)
+
+/home/andrei/StorageGenie/frontend/src/App.household-nav.test.tsx
+  2:10  error  'fireEvent' is defined but never used  @typescript-eslint/no-unused-vars
+
+1 problem (1 error, 0 warnings) — only the known App.household-nav.test.tsx error; no new error from any SG-357-edited file (changed files linted alone earlier: 0 errors).

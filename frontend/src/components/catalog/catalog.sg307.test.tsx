@@ -88,15 +88,24 @@ describe("SG-307 catalog plain words, no mono, square paper", () => {
   });
 
   test("the card and well are square on the paper, kind is plain 13px (SG-330 R5: product-category pill -> product-kind line)", () => {
-    renderCard("raw");
+    const { unmount } = renderCard("raw");
     const card = screen.getByTestId("product-card");
     expect(card.style.borderRadius).toMatch(/^0/);
     expect(card.style.backgroundColor).toContain("paper");
     const well = screen.getByTestId("product-card-well");
     expect(well.style.borderRadius).toMatch(/^0/);
     expect(well.style.backgroundColor).toContain("tile");
-    const kind = screen.getByTestId("product-kind");
-    expect(kind.textContent).toBe(MOCK_PRODUCTS[0].category);
+    // SG-356 G1: the card carries no kind; the List kind chip is plain 13px.
+    expect(screen.queryByTestId("product-kind")).toBeNull();
+    unmount();
+    render(
+      <MemoryRouter>
+        <ProductGrid items={[MOCK_PRODUCTS[0]]} density="table" householdId="h1" />
+      </MemoryRouter>
+    );
+    const kind = screen.getByText(MOCK_PRODUCTS[0].category);
+    expect(kind).toBeInTheDocument();
+    expect(kind.style.fontSize).toBe("13px");
     expect(kind.className).not.toContain("font-mono");
   });
 });

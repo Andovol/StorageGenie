@@ -221,7 +221,11 @@ describe("SG-075 screen adoption", () => {
       </Routes>,
       ["/review/cand-theme?household_id=hh-theme"]
     );
-    expectPageHeader(/review workspace/i);
+    // SG-356 G4a: pending reads Check this item; Review workspace is gone.
+    const heading = await screen.findByRole("heading", { level: 1, name: /check this item/i });
+    expect(heading).toHaveClass("page-header");
+    expect(heading).toHaveClass("text-foreground");
+    expect(screen.queryByText("Review workspace")).toBeNull();
   });
 
   test("settings screen header is token-styled", () => {

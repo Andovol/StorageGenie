@@ -1,0 +1,5 @@
+SG-357 build: npm --prefix frontend run build -- --outDir "$PWD/output/SG-357-scratch/build" (from the repository root)
+start stamp 1795969586; end stamp 1795969596; rc=0
+✓ 1975 modules transformed.
+✓ built in 3.04s
+Raw: output/SG-357-scratch/logs/build_raw.txt (removed with the scratch before the report).
