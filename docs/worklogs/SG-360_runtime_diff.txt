@@ -1,0 +1,25 @@
+# SG-360 runtime diff — served `/app` tree, old image vs new image
+
+BASE ref requested: `origin/automation`. BASE resolved: `cca625815d77dae245a4ae548f94b4327911b2b8` (`git rev-parse origin/automation`; HEAD equalled it).
+Release tag: `release-2026-11-29-sg354` = `f4ccf94acc8f550a014e24aab17398513aa6c5be`.
+Derived backend set (`git diff --name-only f4ccf94a..HEAD -- backend/ ':!backend/alembic'`): EMPTY (my derivation; the packet's expectation, labelled as such: empty).
+Alembic diff (`git diff --name-only f4ccf94a..HEAD -- backend/alembic`): EMPTY.
+Dependency diff (`backend/requirements.lock frontend/package-lock.json backend/pyproject.toml frontend/package.json`): EMPTY.
+Frontend diff (context): `AssetForm.tsx`, `CandidateCard.tsx`, `catalog/ProductCard.tsx`, `catalog/ProductGrid.tsx`, `shell/AppShell.tsx`, `routes/CatalogPage.tsx`, `routes/ReviewPage.tsx`, `theme/tokens.css` (+ their tests).
+
+Old image `2be551bc43ab` (`release-sg354`) vs new image `6ddd6de8c2d7` (hashed via the authorised
+`docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +'`; 4071 files each):
+
+CHANGED paths (the whole measured diff — 6 lines, no backend file):
+- removed `./static/assets/index-hsPVvtBq.js` `437c8e3fcac049ec202a3b6640e01ceeaab936a1ef190b2899627030fdb79459` (389358 B)
+- removed `./static/assets/index-KWbbg1PE.css` `07a52e554347aaecaa1ffed5b5f57f19c2a17a1b9a016d8a86c9f627fe9ac4b3` (7290 B)
+- added `./static/assets/index-5_dCiygD.js` `3339258313ca8a4d876dd35443245d100e0ac299016a0d8ed2d3db295c177dfa` (389299 B)
+- added `./static/assets/index-DaaZ0BbO.css` `879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a` (7288 B)
+- `./static/index.html` `40da4064a4783a8603bc95b058fac6a3da514648300863faa88f600f345de7df` (944 B) -> `0b9c93d9befdb8a0028543f4abbda4953e761fd6e96f5d32d85b6cbe2e5339e5` (944 B)
+
+BYTE-IDENTICAL (same names, same hashes, same sizes):
+- `instrument-sans-latin-wght-normal-BbzFLZTg.woff2` `2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971` (30092 B)
+- `instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2` `c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2` (11144 B)
+
+Python files: 2190 in-image `.py` files, zero hash mismatches old-vs-new; all 132 tracked `backend/app` + `backend/alembic` files equal the new image's tree (zero mismatches).
+Local `vite build` of HEAD (VITE_API_BASE=https://storagegenie.dynv6.net, from the Dockerfile) into scratch: names and hashes equal the served files (see SG-360_strings.txt).

@@ -1,0 +1,22 @@
+# SG-360 strings — from the served container's own files (`docker exec`), before vs after
+
+Old served JS `index-hsPVvtBq.js` (437c8e3f…) -> new served JS `index-5_dCiygD.js` (33392583…); names differ, hashes differ.
+Old served CSS `index-KWbbg1PE.css` (07a52e55…) -> new served CSS `index-DaaZ0BbO.css` (879e0774…); `-webkit-line-clamp` 0 -> 1.
+
+Counts in the served JS (grep -o -F | wc -l), before -> after:
+- `Finish checking this item in the Inbox first`: 0 -> 1 (expected 0 before, >=1 after)
+- `Acceptance is blocked`: 2 -> 0 (expected >=1 before, 0 after; the SG-356 card no longer carries the blocked line — `CandidateCard.test.tsx` asserts its absence)
+- `Review workspace`: 1 -> 0 (expected >=1 before, 0 after; SG-356 G4a: pending reads `Check this item`, `Review workspace` is gone)
+- `Confidence:`: 1 -> 0 (quoted both; SG-356 removes the confidence text from the card — `sg356-catalog-review.sg356.test.tsx:290` asserts no `Confidence:` text)
+- `Choose a kind first`: 1 -> 1 (expected >=1 both)
+- `Add several from photos`: 1 -> 1 (expected >=1 both)
+
+No other page still uses the removed strings: `Review workspace` survives only in SG-356/SG-318 test files (asserting absence), not in any route source; `Acceptance is blocked` survives only in `CandidateCard.test.tsx` (asserting absence).
+
+Local `vite build` of HEAD into scratch (VITE_API_BASE=https://storagegenie.dynv6.net):
+- `index.html` `0b9c93d9befdb8a0028543f4abbda4953e761fd6e96f5d32d85b6cbe2e5339e5`
+- `assets/index-5_dCiygD.js` `3339258313ca8a4d876dd35443245d100e0ac299016a0d8ed2d3db295c177dfa`
+- `assets/index-DaaZ0BbO.css` `879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a`
+- woff2 `2ee17598…` / `c4fcfea4…` — all five equal the served files byte for byte.
+
+Woff2 probe: `GET /assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2` on 127.0.0.1:8003 -> 200, content type `application/octet-stream`, 30092 bytes (W11, not a STOP). Hash equals the image's file.

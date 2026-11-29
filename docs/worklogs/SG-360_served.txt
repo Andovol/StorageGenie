@@ -1,0 +1,18 @@
+# SG-360 served — the app answers, and nothing moved
+
+`/v1/health` six times (G3), each: `{"status":"ok","db":"ok","storage":"ok"}`
+Shell routes: `/`=200 `/pantry`=200 `/expiry`=200 `/inbox`=200 `/planning`=200 `/capture`=200
+`GET /v1/assets?household_id=<redacted>&category=food_beverages&limit=5` -> 200, items on first page: 1 (response has no `total`)
+`GET /v1/plugins/expiry-tracker/status?household_id=<redacted>&category=food_beverages` -> 200, rows=1, unresolved_rows=0 (response has no `total`)
+Household id taken from the database and never printed.
+
+Startup log, read by named lines only (`grep -E 'Traceback|Application startup complete|Daily reminder pass'` on `docker logs --since 10m`):
+- `INFO: Application startup complete.` present; no `Traceback`
+- `Daily reminder pass completed as_of=2026-11-29 households_visited=1 reminders_created=0 errors=0` (accounts for the `reminder` count)
+No household id, query string, or owner value in the output; the access log was never read.
+
+Containers/images:
+- before: container `799f3dcc3fc2ca7b68a85272c94ecbcd76d73c72ab1dbbb3e7211f5ed59afa2a`, image `sha256:2be551bc43abbd3625bf5c83ae5f89b3b52f65f0a03afb8870177b6ef0e182b0`, Cmd `[uvicorn app.server:app --host 0.0.0.0 --port 8000]`, RestartCount 0, healthy
+- after: container `d9b62817a3f6d501cbbcf4826018842fdb876bef229125526103e2e83d6ac4f2`, image `sha256:6ddd6de8c2d78faaaa60d3bcc52ff261198e1780f93384abd051e0892c85177e`, same Cmd, RestartCount 0, healthy
+- recreate rc 0 at stamp 1795971876; healthy by 1795971890 (~14 s, within 120 s); endpoint 200 throughout
+- `latest` before `2be551bc43ab` -> after `6ddd6de8c2d7`; `release-sg354` still `2be551bc43ab`; `release-sg360` created on `6ddd6de8c2d7` (absent before -> resolves to `latest`); all other tags untouched (`release-sg349/sg341/sg335/sg332/sg329/sg327/sg323/sg320/sg317/sg314/sg310/sg309/sg303/sg299/sg296/sg295`, `recovery-sg270`)
