@@ -83,3 +83,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-353 | muse-1.3, xhigh | old-test alignment, 17 tests, full gate | ≈377 s (stamps) | 96 | yes | before-set compared name by name; property-per-test table; took the short-log lesson at once | — |
 | SG-354 | muse-1.3, xhigh | deploy rider, one build, one recreate | ≈241 s (stamps) | 97 | yes | explained each tree-shaken string by its importers; model and effort read from process args this time | — |
 | SG-356 | muse-1.3, xhigh | frontend build across 8 files, 5 goals | ≈569 s (stamps) | 95 | yes | caught a wrong worked example in the packet and said so; each old failure tied to its goal | — |
+| SG-357 | muse-1.3, xhigh | old-test alignment, 14 tests, full gate | ≈334 s (stamps) | 96 | yes | second clean gate in a row; before-set compared test by test | — |
