@@ -7,6 +7,8 @@
 **Restart: none.** No deploy, no container touched; P1 has no rider (plan P1: *"scripts, not the live app"*).
 **Provider: none.** `SG_PROVIDER_ID=fake`, every key blank; no `.env` opened; no spend.
 
+**Never import or start the app on its defaults** (P1 Phase B): `backend/app/config.py` defaults to `./data/db/storagegenie.db` and `./data/storage` and reads `.env` from the working directory, and `backend/app/db.py` builds its engine **at import time**. So every command or test that imports `app` runs with `cwd=backend` **and** `DATABASE_URL` and `STORAGE_ROOT` already pointing into this slice's scratch, plus `SG_PROVIDER_ID=fake`, `OPENCODE_API_KEY= JINA_API_KEY= OPENROUTER_API_KEY=` and `SG_MODEL_ID=` set explicitly; a test sets them before the first `import app` (say how — a `conftest` fixture in your new test file, or a subprocess). If you find an import path that would still reach the defaults, that is a STOP for that step.
+
 **Contract:** recorded `0.70.0` (`AGENTS.md`). **This lane denies reading the contract folder; do not try.** Your **own** contract's version line, as you received it, is the host evidence: echo it — **never the project file's line (`AGENTS.md`); if you received none, say exactly that.** A denial on that folder is expected and is not a STOP.
 
 **Second opinion:** P1 Phase A (blind, Gemini 4 Hydrogen high, local) `docs/worklogs/P1-A_gemini_report.md`; Phase B on these packets: `docs/worklogs/P1-B_gemini_report.md`.
@@ -23,13 +25,14 @@ The end-to-end proof P1 promises (plan P1, items 1–3): a scratch app seeded th
 
 | ID | Step |
 |---|---|
-| **G1** | **Scratch place A:** `output/SG-376-scratch/A/db/storagegenie.db` by `alembic upgrade head` (`cwd=backend`, `DATABASE_URL` pointing there), storage `output/SG-376-scratch/A/storage`. Start the backend from `cwd=backend` with `DATABASE_URL`, `STORAGE_ROOT` set to A, `SG_PROVIDER_ID=fake`, `OPENCODE_API_KEY= JINA_API_KEY= OPENROUTER_API_KEY=`, on **port 8013** (never 8003), in the background with its PID in `output/SG-376-scratch/A.pid` and log in `output/SG-376-scratch/logs/`. Health 200 within 60 s. |
+| **G1** | **Scratch place A:** `output/SG-376-scratch/A/db/storagegenie.db` by `alembic upgrade head` (`cwd=backend`, `DATABASE_URL` pointing there), storage `output/SG-376-scratch/A/storage`. Start the backend from `cwd=backend` with `DATABASE_URL`, `STORAGE_ROOT` set to A, `SG_PROVIDER_ID=fake`, `SG_CONSENT=true` (fake provider only, as SG-375 established), `SG_MODEL_ID=`, `OPENCODE_API_KEY= JINA_API_KEY= OPENROUTER_API_KEY=`, on **port 8013** (never 8003), in the background with its PID in `output/SG-376-scratch/A.pid` and log in `output/SG-376-scratch/logs/`. Health 200 within 60 s. |
 | **G2** | **Seed** with `drill_seed.py` against `http://127.0.0.1:8013`. Record the API read-back **R0**: `GET /v1/assets?household_id=…&limit=100` (ids, names, `kind`, quantities, units — the household id never printed), one detail per item, one FTS search (`q=` a seeded name token), and the sha256 of every `GET /v1/evidence/{id}/file` body. |
 | **G3** | **Pause writes:** `SIGTERM` the PID; wait for exit (≤ 30 s, else `SIGKILL` and report it); prove no process holds A's database (`fuser` or a `/proc/*/fd` scan — say which) and report whether `-wal`/`-shm` remain and their sizes. |
-| **G4** | **Backup and restore** with the drill's synthetic mode: `--scratch-root output/SG-376-scratch`, source A, work dir `output/SG-376-scratch/work`; restore into **place B** `output/SG-376-scratch/B/`, which must not exist before (prove it). The drill's manifest comparison A vs B must be empty; quote section counts. Then the live-path refusal **seen-to-fail on this host**: run the drill once with `--source-db /data/db/storagegenie.db` **as a string** — it must `STOP` before opening anything (whether the path exists does not matter; never `ls` or open it yourself). |
+| **G4** | **Backup and restore** with the drill's synthetic mode: `--scratch-root output/SG-376-scratch`, source A, work dir `output/SG-376-scratch/work`, `--restore-dir output/SG-376-scratch/B` (SG-374's flag), which must not exist before (prove it). The drill's manifest comparison A vs B must be empty; quote section counts. Then the live-path refusal **seen-to-fail on this host**: run the drill once with `--source-db /data/db/storagegenie.db` **as a string** — it must `STOP` before opening anything (whether the path exists does not matter; never `ls` or open it yourself). |
 | **G5** | **Boot B:** start the backend on B (`DATABASE_URL`, `STORAGE_ROOT` → B) on **port 8014**, health 200; record **R1** exactly as R0. **R1 must equal R0** — items, details, FTS result ids, photo bytes. Stop it the same way. |
 | **G6** | **Seen-to-fail on the restore:** flip one byte of one photo in B, re-run the manifest comparison A vs B → exactly one named difference; restore the byte. |
-| **G7** | **Clean up:** both servers stopped (PIDs gone), `output/SG-376-scratch` removed by exact path; ports 8013/8014 free. |
+| **G7** | **The gate (G8 below) runs here, before clean-up.** |
+| **G9** | **Clean up last:** both servers stopped (PIDs gone), ports 8013/8014 free, then `output/SG-376-scratch` removed by exact path — after the gate, so nothing recreates it. |
 
 Evidence in `docs/worklogs/SG-376_*`: section counts, R0/R1 digests (one sha256 over each canonical JSON, plus counts), the stop/WAL lines, the refusal line — **nothing beyond the synthetic seed; the household id never printed.**
 
@@ -52,12 +55,12 @@ Health 200 at start and end (the only touch of port 8003). **`date +%s` at the s
 
 ## G8 — The gate
 
-`cd backend && python -m pytest -q -m "not requires_native_libs"` (the whole suite; **not** `make backend-test`, whose image step builds a Docker image — not authorised). Known failures before this slice, if still present: `test_asset_facets.py::test_facets_empty_household_is_empty_maps_not_error`, `test_sg136_assertion_batch.py::test_output_is_byte_identical_to_prechange_baseline` (SG-369's new `kind` key; aligned by SG-372 — if SG-372 has landed they pass). Any other failure is a defect of this slice. `ruff check` on changed files. Logs `docs/worklogs/SG-376_<step>.log`, exact counts; **a suite log keeps the failure list and the summary lines only.** No code changes are expected; if a defect in SG-374/SG-375 blocks the run, fix it **only** in those two scripts and their tests, test-first, and name it.
+Run `backend/tests/test_backup_drill.py` and `backend/tests/test_drill_seed.py` twice (cwd and env as above). **The full backend suite runs only if you changed code** (below) — then as: `cd backend && python -m pytest -q -m "not requires_native_libs"` (the whole suite; **not** `make backend-test`, whose image step builds a Docker image — not authorised). Known failures before this slice, if still present: `test_asset_facets.py::test_facets_empty_household_is_empty_maps_not_error`, `test_sg136_assertion_batch.py::test_output_is_byte_identical_to_prechange_baseline` (SG-369's new `kind` key; aligned by SG-372 — if SG-372 has landed they pass). Any other failure is a defect of this slice. `ruff check` on changed files. Logs `docs/worklogs/SG-376_<step>.log`, exact counts; **a suite log keeps the failure list and the summary lines only.** No code changes are expected; if a defect in SG-374/SG-375 blocks the run, fix it **only** in those two scripts and their tests, test-first, and name it.
 
 ## Acceptance criteria
 
 - **A1** — Preflight; health 200 start and end; phase seconds from stamps.
-- **A2** — G1–G7 done in order with stamps; ports 8013/8014 only; the stop proof and WAL state quoted.
+- **A2** — G1–G9 done in order with stamps; ports 8013/8014 only; the stop proof and WAL state quoted.
 - **A3** — A vs B manifest comparison empty with section counts; R0 = R1 (digests and counts quoted); the photo seen-to-fail yields one named difference; the `/data/db` refusal `STOP`s before any open.
 - **A4** — Gate counts exact; no new failure.
 - **A5** — No live database or photo path opened, listed, hashed or copied; port 8003 touched only by the two health probes; no provider; no `/tmp`; no container or image touched; scratch removed by exact path, the removal shown; tree clean except `output/`.
