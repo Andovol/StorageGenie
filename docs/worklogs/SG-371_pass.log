@@ -1,0 +1,15 @@
+SG-371 PASS (after code, twice)
+backend/tests/test_sg371_saved_search_kind.py 2 passed twice (1796226641-1796226644, 1796226706-1796226708)
+ PASS test_kind_save_round_trips — first assertion: assert r.status_code == 201, body query kind food_beverages
+ PASS test_unknown_key_still_422 — first assertion: assert r.status_code == 422, foo named
+frontend/src/sg371-effective-kind.sg371.test.tsx 9 passed twice (1796226691-1796226694, 1796226699-1796226702)
+ PASS T-G1 — first assertion: expect(item.category).toBe(food_beverages)
+ PASS T-G2 — first assertion: Found button Food & beverages (facets kind)
+ PASS T-G3 save kind — first assertion: payload query equals kind food_beverages
+ PASS T-G3 reopen old — first assertion: useAssets called with legacy unknown, Older chip All
+ PASS T-G4 — first assertion: Found text Food & beverages, no Uncategorized
+ PASS T-G5 Medicine classify — first assertion: classify called medicine_pharma, PATCH no asset_type
+ PASS T-G5 Non-perishable Cancel — first assertion: confirm called with exact question, no requests
+ PASS T-G5 Hardware & Tools current text — first assertion: drawer-kind-current has Hardware & Tools
+ PASS T-G6 — first assertion: invalidate called with ["assets"] and ["asset-facets"]
+Tests 9 passed (frontend) twice; 2 passed (backend) twice

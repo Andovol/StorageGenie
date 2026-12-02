@@ -1,0 +1,16 @@
+SG-371 frontend suite — cd frontend && npm test -- --run
+ FAIL src/sg331-redesign-b.sg331.test.tsx > SG-331 T1 kind-of-item text tabs > pills become borderless text tabs
+ FAIL src/sg331-redesign-b.sg331.test.tsx > SG-331 T6 one attention line > the line hides outside the live All view
+ FAIL src/components/shell/drawer.test.tsx > ItemInspectorDrawer > Title + Category save PATCHes display_name/asset_type with If-Match
+ FAIL src/components/shell/drawer.test.tsx > ItemInspectorDrawer > a custom (passthrough) category is sent unchanged
+ FAIL src/components/shell/drawer.test.tsx > ItemInspectorDrawer > category suggestions are served by /v1/taxonomy
+ FAIL src/components/shell/drawer.test.tsx > ItemInspectorDrawer > an empty served taxonomy leaves the category input as free text
+ FAIL src/components/shell/panel.sg307.test.tsx > SG-307 item panel plain words > Kind of item reads the asset_type field
+ FAIL src/components/shell/shell.test.tsx > Catalog shell > the toolbar renders All plus one text tab per real asset_type vocabulary
+ FAIL src/components/shell/shell.test.tsx > Catalog shell > category pills and cards share one vocabulary
+ FAIL src/components/shell/shell.test.tsx > Catalog shell > colliding asset_type keys stay separate pills
+ FAIL src/components/shell/shell.test.tsx > Catalog shell > a category tab filters server-side and carries the underline style
+ FAIL src/components/shell/shell.test.tsx > Catalog shell > Clear all empties all three filters
+ FAIL src/components/shell/shell.test.tsx > Saved searches (SG-068) > the dropdown lists saved searches and applying one sets the same state
+ Test Files 4 failed | 85 passed (89)
+ Tests 13 failed | 617 passed (630)

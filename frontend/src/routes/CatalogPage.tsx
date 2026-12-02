@@ -89,6 +89,10 @@ export function CatalogPage() {
   const [qRaw, setQRaw] = useState("");
   const q = useDebounced(qRaw, 200);
   const [category, setCategory] = useState<string>(CATEGORY_ALL);
+  // SG-371 G3: an older saved search with `asset_type` reopens as a raw
+  // `asset_type=` filter with the tabs on All (never as a kind tab); choosing
+  // a tab or removing the chip drops it.
+  const [legacyKind, setLegacyKind] = useState<string | null>(null);
   // SG-272 G2 (F13): the Gone view asks the list for `status=ARCHIVED` and
   // shows each gone row's reason with its Put back. Live is the default.
   const [statusFilter, setStatusFilter] = useState<CatalogStatusFilter>("live");
@@ -153,30 +157,35 @@ export function CatalogPage() {
     setSelectedSavedSearchId("");
   }, [effectiveHousehold]);
 
-  // Facet counts share the list base (household + debounced `q`). The active
-  // category is deliberately NOT sent, so every pill keeps showing the count
-  // reachable by selecting it (SG-064 G1: counts omit their own dimension).
+  // Facet counts share the list base (household + debounced `q` + the same
+  // status scope the list uses, so Gone tab counts match the Gone rows).
+  // The active kind is deliberately NOT sent, so every tab keeps showing the
+  // count reachable by selecting it (SG-064 G1: counts omit their own dimension).
+  // SG-371 G2: tabs come from `facets.kind` and the facets request carries the
+  // same status scope as the list (Gone view → status=ARCHIVED, live → none).
   const { data: facets, isError: facetsIsError, error: facetsError } = useFacets(
     effectiveHousehold,
-    q
+    q,
+    statusFilter === "gone" ? "ARCHIVED" : undefined
   );
-  const categoryCounts = useMemo(() => facets?.asset_type ?? {}, [facets]);
+  const categoryCounts = useMemo(() => facets?.kind ?? {}, [facets]);
   // SG-331 T3: the gone count rides the already-loaded facets read — the
   // status facet ignores its own filter, so ARCHIVED is the household+q
   // gone count with no new request (undefined until the read lands).
   const goneCount = facets?.status?.ARCHIVED;
 
-  // Pills come from the real `asset_type` population and speak the same
+  // Pills come from the real `kind` population and speak the same
   // vocabulary the cards show (`labelAssetType`, SG-307 plain words): the raw
-  // `unknown` facet key renders as `Uncategorized`, while selecting that pill
-  // still sends the REAL server filter `asset_type=unknown`.
+  // `unknown` facet key renders as `Uncategorized`, while selecting that tab
+  // sends the REAL server filter `kind=unknown` (never `asset_type`).
   //
-  // SG-118 G3: one pill per RAW facet key, never merged across keys. The server
-  // filter is single-valued (`asset_type=<key>`), so a pill that merged two raw
+  // SG-118 G3: one tab per RAW facet key, never merged across keys. The server
+  // filter is single-valued (`kind=<key>`), so a tab that merged two raw
   // keys would show a count it could not filter — a lie. Keys are sorted for a
-  // deterministic pill order; if two raw keys render the same display label
+  // deterministic tab order; if two raw keys render the same display label
   // (e.g. the `unknown` alias and a literal `Uncategorized`), the later one is
   // disambiguated with its raw key so every label maps to exactly one filter.
+  // SG-371 G2: the SG-118 one-tab-per-key rule is kept, keyed on `kind`.
   const categoryOptions = useMemo(() => {
     // SG-331 T1: text tabs carry no counts — the label is the display word.
     // The SG-118 G3 one-pill-per-raw-key rule stays: a display collision is
@@ -202,20 +211,23 @@ export function CatalogPage() {
   const handleCategoryChange = (label: string) => {
     const option = categoryOptions.find((entry) => entry.label === label);
     setCategory(option ? option.key : label);
+    // SG-371 G3: choosing a tab drops the older-kind filter.
+    setLegacyKind(null);
   };
 
   // reset accumulation when any server-side query dimension changes
   useEffect(() => {
     setAllItems([]);
     setCursor(undefined);
-  }, [effectiveHousehold, q, category, statusFilter]);
+  }, [effectiveHousehold, q, category, statusFilter, legacyKind]);
 
   const { data, isLoading, isFetching, isError, error } = useAssets(
     effectiveHousehold,
     q,
     cursor,
     category === CATEGORY_ALL ? undefined : category,
-    statusFilter === "gone" ? "ARCHIVED" : undefined
+    statusFilter === "gone" ? "ARCHIVED" : undefined,
+    legacyKind ?? undefined
   );
 
   // SG-325 P8: the use-by date for every module's items. The status read with
@@ -261,8 +273,9 @@ export function CatalogPage() {
     [displayed, selectedAssetId]
   );
 
-  // Server owns `q` (FTS MATCH on `display_name`) and the category filter
-  // (`asset_type`); this only orders the loaded page. The evidence id the card
+  // Server owns `q` (FTS MATCH on `display_name`) and the kind filter
+  // (`kind`); an older saved search owns the raw `asset_type` filter. This
+  // only orders the loaded page. The evidence id the card
   // thumbnail reads comes from the list serializer's `evidence_ids` (SG-064 G3).
   //
   // SG-337: `visibleItems` stays one entry per pack — the table view and the
@@ -289,14 +302,16 @@ export function CatalogPage() {
     const filters: string[] = [];
     if (qRaw.trim()) filters.push(`Search: ${qRaw.trim()}`);
     if (category !== CATEGORY_ALL) filters.push(labelAssetType(category));
+    if (legacyKind) filters.push(`Older kind: ${labelAssetType(legacyKind)}`);
     if (statusFilter === "gone") filters.push("Gone");
     if (sort !== "useby") filters.push(SORT_LABELS[sort]);
     return filters;
-  }, [qRaw, category, statusFilter, sort]);
+  }, [qRaw, category, legacyKind, statusFilter, sort]);
 
   const clearAll = () => {
     setQRaw("");
     setCategory(CATEGORY_ALL);
+    setLegacyKind(null);
     setStatusFilter("live");
     setSort("useby");
     setSelectedSavedSearchId("");
@@ -307,19 +322,34 @@ export function CatalogPage() {
     if (!name || !name.trim()) return;
     const query: SavedSearchQuery = {};
     if (qRaw.trim()) query.q = qRaw.trim();
-    if (category !== CATEGORY_ALL) query.asset_type = category;
+    // SG-371 G3: a search saved from now on stores `kind`; saving while an
+    // old chip is active stores `asset_type` unchanged.
+    if (legacyKind) query.asset_type = legacyKind;
+    else if (category !== CATEGORY_ALL) query.kind = category;
     saveSearch.mutate({ name: name.trim(), query });
   };
 
   // Applying a saved search sets the SAME state the pills/search box use, so
   // the existing reset effect (and the single `GET /v1/assets` path) re-queries
   // -- no second query language.
+  // SG-371 G3: a search with `kind` selects that tab; an old search with
+  // `asset_type` applies the raw `asset_type=` filter (same items as today),
+  // shown as one removable Older-kind chip with the tabs on All.
   const handleSavedSearchSelect = (id: string) => {
     setSelectedSavedSearchId(id);
     const selected = savedSearches.find((saved) => saved.id === id);
     if (!selected) return;
     setQRaw(selected.query.q ?? "");
-    setCategory(selected.query.asset_type ?? CATEGORY_ALL);
+    if (selected.query.kind) {
+      setCategory(selected.query.kind);
+      setLegacyKind(null);
+    } else if (selected.query.asset_type) {
+      setCategory(CATEGORY_ALL);
+      setLegacyKind(selected.query.asset_type);
+    } else {
+      setCategory(CATEGORY_ALL);
+      setLegacyKind(null);
+    }
   };
 
   const handleSavedSearchDelete = (id: string) => {
@@ -357,6 +387,22 @@ export function CatalogPage() {
       onSaveSearch={handleSaveSearch}
     >
       <div data-testid="catalog-content-column">
+        {legacyKind && (
+          <div data-testid="older-kind-chip" style={{ display: "flex", gap: 8, alignItems: "center", marginBottom: 12 }}>
+            <span style={{ fontSize: 13, padding: "2px 8px", borderRadius: 0, borderStyle: "solid", borderWidth: 1, borderColor: "hsl(var(--line))", backgroundColor: "hsl(var(--paper))", color: "hsl(var(--ink-muted))" }}>
+              Older kind: {labelAssetType(legacyKind)}
+            </span>
+            <button
+              type="button"
+              aria-label="Remove older kind filter"
+              onClick={() => setLegacyKind(null)}
+              className="focus-ring"
+              style={{ background: "none", border: "none", fontSize: 13, cursor: "pointer", textDecoration: "underline", color: "hsl(var(--link))" }}
+            >
+              Remove
+            </button>
+          </div>
+        )}
         {facetsIsError && (
           <div role="alert">Could not load catalog facets: {String(facetsError)}</div>
         )}

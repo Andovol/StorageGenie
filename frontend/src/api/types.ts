@@ -50,6 +50,9 @@ export type Asset = {
   household_id: string;
   display_name: string | null;
   asset_type: string;
+  // SG-371 G1: the server's effective kind per item (`kind` on every item in
+  // GET /v1/assets and GET /v1/assets/{id}); absent only on older cached shapes.
+  kind?: string;
   status: string;
   // SG-272 G1/G2 (`PG-SC-02` read-back): the gone reason rides the list and
   // detail payloads; null on live or never-gone items.
@@ -105,9 +108,12 @@ export type RelationListResponse = { items: AssetRelation[] };
 
 // SG-068: a saved search stores EXACTLY the catalog filter surface the list
 // endpoint already takes — no separate query language.
+// SG-371 G3: the surface now includes `kind`; `asset_type` stays only for
+// older rows (reopened via the raw filter, never written from a tab).
 export type SavedSearchQuery = {
   q?: string;
   asset_type?: string;
+  kind?: string;
   status?: string;
   has_evidence?: boolean;
 };

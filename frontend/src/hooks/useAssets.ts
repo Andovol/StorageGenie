@@ -15,19 +15,21 @@ export function useAssets(
   householdId: string,
   q: string,
   cursor?: string,
-  assetType?: string,
-  status?: string
+  kind?: string,
+  status?: string,
+  legacyAssetType?: string
 ) {
   return useQuery<AssetListResponse>({
-    queryKey: ["assets", householdId, q, cursor, assetType, status],
+    queryKey: ["assets", householdId, q, cursor, kind, status, legacyAssetType],
     queryFn: () =>
       apiGet<AssetListResponse>("/v1/assets", {
         household_id: householdId,
         q,
         cursor: cursor || "",
         limit: "20",
-        ...(assetType ? { asset_type: assetType } : {}),
+        ...(kind ? { kind } : {}),
         ...(status ? { status } : {}),
+        ...(legacyAssetType ? { asset_type: legacyAssetType } : {}),
       }),
     enabled: !!householdId,
   });
@@ -35,17 +37,19 @@ export function useAssets(
 
 export type AssetFacets = {
   asset_type: Record<string, number>;
+  kind: Record<string, number>;
   status: Record<string, number>;
   has_evidence: Record<string, number>;
 };
 
-export function useFacets(householdId: string, q: string) {
+export function useFacets(householdId: string, q: string, status?: string) {
   return useQuery<AssetFacets>({
-    queryKey: ["asset-facets", householdId, q],
+    queryKey: ["asset-facets", householdId, q, status ?? ""],
     queryFn: () =>
       apiGet<AssetFacets>("/v1/assets/facets", {
         household_id: householdId,
         q,
+        ...(status ? { status } : {}),
       }),
     enabled: !!householdId,
   });

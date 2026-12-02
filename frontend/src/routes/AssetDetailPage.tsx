@@ -441,7 +441,9 @@ function latestActiveAssertion(assertions: Assertion[], fieldPath: string): Asse
 // superseded expiry state) are history and stay in History, not Details. A
 // Shelf life that repeats the Kind of item value adds no information, so it is
 // dropped. Amount and Unit render as one Amount row ("300 ml").
-export function visibleDetailAssertions(assertions: Assertion[]): Assertion[] {
+// SG-371 G4: the repeat check compares against the same effective-kind value
+// the Kind of item line shows (labelAssetType(detail.kind)).
+export function visibleDetailAssertions(assertions: Assertion[], effectiveKindLabel?: string): Assertion[] {
   const current = assertions.filter(
     (item) => (item.review_state ?? "").toLowerCase() !== "superseded"
   );
@@ -450,6 +452,7 @@ export function visibleDetailAssertions(assertions: Assertion[]): Assertion[] {
       .filter((item) => plainFieldLabel(item.field_path) === "Kind of item")
       .map((item) => plainDetailValue(item.field_path, item.value).trim().toLowerCase())
   );
+  if (effectiveKindLabel) kindValues.add(effectiveKindLabel.trim().toLowerCase());
   return current.filter((item) => {
     if (plainFieldLabel(item.field_path) !== "Shelf life") return true;
     return !kindValues.has(plainDetailValue(item.field_path, item.value).trim().toLowerCase());
@@ -1037,6 +1040,9 @@ export function AssetDetailPage() {
     mutationFn: (category: string) =>
       classifyAsset(asset?.id ?? "", householdId, category, classificationAssertion?.id),
     onSuccess: () => {
+      // SG-371 G6: tabs, counts and List update without a reload.
+      qc.invalidateQueries({ queryKey: ["assets"] });
+      qc.invalidateQueries({ queryKey: ["asset-facets"] });
       qc.invalidateQueries({ queryKey: ["asset", id] });
       setClassificationChoice(null);
       setClassificationMessage("Shelf life saved.");
@@ -1244,7 +1250,9 @@ export function AssetDetailPage() {
   const qtyValue = asset.quantity ?? null;
   // SG-351 G4: unknown is not zero — None left only when the count is known and ≤ 0.
   const noneLeft = !isGone && counted && qtyValue !== null && qtyValue <= 0;
-  const detailVisible = visibleDetailAssertions(assertions);
+  // SG-371 G4: the Details repeat check reads the same effective kind as Kind of item.
+  const effectiveKindEarly = (asset as Asset & { kind?: string }).kind ?? asset.asset_type;
+  const detailVisible = visibleDetailAssertions(assertions, labelAssetType(effectiveKindEarly));
   const detailQtyRow = detailVisible.find((item) => plainFieldLabel(item.field_path) === "Amount") ?? null;
   const detailUnitRow = detailVisible.find((item) => plainFieldLabel(item.field_path) === "Unit") ?? null;
   const detailCombined =
@@ -1266,10 +1274,14 @@ export function AssetDetailPage() {
     classifyMut.mutate(effectiveCategory);
   };
 
-  // SG-336: the heading facts. Kind from the record, Where from the assigned
-  // places, Brand from the current brand assertion — each only when known.
-  const kindLabel =
-    asset.asset_type && asset.asset_type !== "unknown" ? labelAssetType(asset.asset_type) : null;
+  // SG-336: the heading facts. Kind from the effective kind (SG-371 G4: the
+  // Pantry kind where one was saved, else the older field, else Uncategorized),
+  // Where from the assigned places, Brand from the current brand assertion.
+  // SG-371 G4: Kind of item shows labelAssetType(detail.kind) (Uncategorized
+  // for unknown); the Shelf-life-repeat check below compares against the same value.
+  const effectiveKindForLabel =
+    (asset as Asset & { kind?: string }).kind ?? asset.asset_type;
+  const kindLabel = labelAssetType(effectiveKindForLabel);
   const whereLabel = (asset.locations ?? []).map((l) => l.name).filter(Boolean).join(", ") || null;
   const brandAssertion =
     assertions

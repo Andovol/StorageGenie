@@ -77,6 +77,9 @@ export function ReviewPage() {
     onSuccess: () => {
       setConfirmMessage("Shelf life saved — see it on the item page.");
       setConfirmError(null);
+      // SG-371 G6: tabs, counts and List update without a reload.
+      qc.invalidateQueries({ queryKey: ["assets"] });
+      qc.invalidateQueries({ queryKey: ["asset-facets"] });
       qc.invalidateQueries({ queryKey: ["asset", decisionAsset!.assetId, householdId] });
     },
     onError: (caught: unknown) => {

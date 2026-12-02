@@ -1,0 +1,2 @@
+SG-371 build — npm --prefix frontend run build -- --outDir $PWD/output/SG-371-scratch/build
+✓ 1975 modules transformed, built in 3.13s

@@ -1,0 +1,15 @@
+SG-371 FAIL (tests first, before code)
+backend/tests/test_sg371_saved_search_kind.py 2 tests, 1 failed, 1 passed
+ FAIL test_kind_save_round_trips — first assertion: assert r.status_code == 201, got 422 extra_forbidden kind
+ PASS test_unknown_key_still_422
+frontend/src/sg371-effective-kind.sg371.test.tsx 9 tests, 8 failed, 1 passed
+ FAIL T-G1 an asset with asset_type unknown and kind food_beverages lists Food & beverages — first assertion: expect(item.category).toBe(food_beverages), got Uncategorized
+ FAIL T-G2 facets kind drives a Food tab — first assertion: Unable to find button Food & beverages (tabs from asset_type, empty)
+ FAIL T-G3 saving with the food tab stores kind — first assertion: Unable to find button Food & beverages
+ FAIL T-G3 reopening a saved asset_type search — first assertion: no call with legacy asset_type (tabs from asset_type, no Older chip)
+ FAIL T-G4 item page Kind of item — first assertion: Unable to find text Food & beverages (kindLabel null for unknown)
+ FAIL T-G5 panel offers Pantry kinds — first assertion: Unable to find label Kind of item select (free-text input, no classify)
+ FAIL T-G5 changing to Non-perishable asks — first assertion: confirm not called (no date-clear question, PATCH sent)
+ PASS T-G5 Hardware & Tools shows current text (badge text present)
+ FAIL T-G6 classification invalidates — first assertion: expected ["assets"], got [["asset","asset-1"]] only
+Tests 8 failed, 1 passed (frontend); 1 failed, 1 passed (backend)

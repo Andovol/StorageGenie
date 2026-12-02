@@ -93,10 +93,14 @@ export function toProductCategory(assetType: string): string {
 export function assetToProductItem(asset: Asset): ProductItem {
   const rawName = (asset.display_name ?? "").trim();
   const name = !rawName || rawName.toLowerCase() === "noname" ? UNTITLED_ASSET_NAME : asset.display_name as string;
+  // SG-371 G1: the catalog product's category comes from `asset.kind`, falling
+  // back to `asset.asset_type` only if `kind` is absent (older cached shape).
+  const rawKind = (asset as Asset & { kind?: string }).kind;
+  const kindSource = typeof rawKind === "string" && rawKind ? rawKind : asset.asset_type;
   return {
     id: asset.id,
     name,
-    category: toProductCategory(asset.asset_type),
+    category: toProductCategory(kindSource),
     // description: not carried by Asset; the SG-047 import modal supplies it.
     // tags: populated by the SG-045 grid mocks / SG-047 import modal.
     tags: [],

@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
+import { useQueryClient } from "@tanstack/react-query";
 import { apiGet, apiPost, classifyAsset, enterManualExpiry, uploadEvidence } from "../api/client";
 import { formatUseByDate } from "../lib/labels";
 import { findSameNamePacks } from "../lib/sameNamePacks";
@@ -46,6 +47,14 @@ async function sha256Hex(file: File): Promise<string> {
 }
 
 export function AssetForm({ householdId, onCreated }: Props) {
+  // SG-371 G6: best-effort invalidation (old isolated tests render without a
+  // provider; the live form always has one).
+  let qc: ReturnType<typeof useQueryClient> | null = null;
+  try {
+    qc = useQueryClient();
+  } catch {
+    qc = null;
+  }
   const [displayName, setDisplayName] = useState("");
   // SG-347 G2: the chosen expiry-tracker category id ("" = Choose a kind).
   // The create payload keeps sending `asset_type: "unknown"` (no mapping).
@@ -234,6 +243,10 @@ export function AssetForm({ householdId, onCreated }: Props) {
       if (category) {
         try {
           await classifyAsset(asset.id, householdId, category);
+          // SG-371 G6: tabs, counts and List update without a reload.
+          qc?.invalidateQueries({ queryKey: ["assets"] });
+          qc?.invalidateQueries({ queryKey: ["asset-facets"] });
+          qc?.invalidateQueries({ queryKey: ["asset", asset.id] });
         } catch {
           onCreated(asset.id, SG347_KIND_NOTICE);
           return;

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { ScanLine, Sparkles, X } from "lucide-react";
-import { apiGet, apiPatch, decrementQuantity, incrementQuantity, markGone, putBack } from "../../api/client";
+import { apiGet, apiPatch, classifyAsset, decrementQuantity, incrementQuantity, markGone, putBack } from "../../api/client";
 import type { Asset, Assertion, Evidence, GoneReason } from "../../api/types";
 import { goneReasonLabel } from "../../api/types";
 import { CONTROL_STYLE, THEMED_CONTROL_CLASS } from "./CatalogToolbar";
@@ -71,7 +71,9 @@ export function ItemInspectorDrawer({ asset, householdId, onClose }: ItemInspect
 
   const [tab, setTab] = useState<ViewerTab>("source");
   const [title, setTitle] = useState(asset.display_name ?? "");
-  const [category, setCategory] = useState(labelAssetType(asset.asset_type));
+  // SG-371 G5: Kind of item is a choice from the served Pantry kinds (slugs);
+  // "" means Choose a kind (used when only an older free-typed kind exists).
+  const [category, setCategory] = useState("");
   const [quantity, setQuantity] = useState(asset.quantity != null ? String(asset.quantity) : "");
   const [unit, setUnit] = useState(asset.unit ?? "");
   const [condition, setCondition] = useState(asset.condition ?? "");
@@ -101,28 +103,59 @@ export function ItemInspectorDrawer({ asset, householdId, onClose }: ItemInspect
   const assertions = useMemo(() => current.assertions ?? [], [current.assertions]);
   const evidence = useMemo(() => current.evidence ?? [], [current.evidence]);
 
-  // SG-065: the category suggestions are served (GET /v1/taxonomy), not a
-  // hardcoded DQ1 list. A missing/empty response degrades to no suggestions —
-  // the input stays a free-text passthrough, never a crash.
+  // SG-371 G5: the Pantry kinds are served (GET /v1/taxonomy, expiry-tracker
+  // plugin, active categories), as AssetForm loads them. The current value is
+  // detail.kind when it is a Pantry slug; an older free-typed kind shows as
+  // current text with Choose a kind to replace it.
   const { data: taxonomy } = useTaxonomy();
-  const categoryOptions = useMemo(
-    () => taxonomy?.plugins?.flatMap((plugin) => plugin.categories.map((c) => c.name)) ?? [],
+  const expiryPlugin = useMemo(
+    () => taxonomy?.plugins?.find((plugin) => plugin.plugin_id === "expiry-tracker"),
     [taxonomy]
   );
+  const allPantryCategories = useMemo(() => expiryPlugin?.categories ?? [], [expiryPlugin]);
+  const activePantryCategories = useMemo(
+    () => allPantryCategories.filter((c) => c.active),
+    [allPantryCategories]
+  );
+  const currentEffectiveKind = useMemo(
+    () => (current as Asset & { kind?: string }).kind ?? current.asset_type,
+    [current.id, current.version, (current as Asset & { kind?: string }).kind, current.asset_type]
+  );
+  const isPantrySlug = useMemo(
+    () => allPantryCategories.some((c) => c.id === currentEffectiveKind),
+    [allPantryCategories, currentEffectiveKind]
+  );
+  const hasActiveDate = useMemo(() => {
+    const entry = assertions.find(
+      (item) =>
+        (item.field_path === "plugin:expiry-tracker/expiry_date" ||
+          item.field_path.endsWith("/expiry_date")) &&
+        (item.review_state ?? "").toLowerCase() !== "superseded" &&
+        (item.review_state ?? "").toLowerCase() !== "rejected"
+    );
+    if (!entry) return false;
+    const v = entry.value as unknown;
+    if (typeof v === "string") return v.trim() !== "";
+    if (v && typeof v === "object" && !Array.isArray(v)) {
+      const rec = v as Record<string, unknown>;
+      return typeof rec.expiry_date === "string" && (rec.expiry_date as string).trim() !== "";
+    }
+    return false;
+  }, [assertions]);
 
   // Reset the editable fields when the record changes underneath us (e.g. after
   // a successful PATCH or when a different asset is selected without unmount).
-  // SG-307 G2: the field reads `asset.asset_type` (see :390 label); a food
-  // item whose food kind lives only in the expiry classification assertion
-  // still reads Uncategorized here — that sync needs a backend change, so the
-  // field is left reading asset_type, in plain words via labelAssetType.
+  // SG-371 G5 replaces the SG-307 G2 asset_type read: the field reads the
+  // effective kind (Pantry slug where saved, else the older field).
   useEffect(() => {
     setTitle(current.display_name ?? "");
-    setCategory(labelAssetType(current.asset_type));
+    const eff = (current as Asset & { kind?: string }).kind ?? current.asset_type;
+    const isPantry = (expiryPlugin?.categories ?? []).some((c) => c.id === eff);
+    setCategory(isPantry ? eff : "");
     setQuantity(current.quantity != null ? String(current.quantity) : "");
     setUnit(current.unit ?? "");
     setCondition(current.condition ?? "");
-  }, [current.id, current.version, current.display_name, current.asset_type, current.quantity, current.unit, current.condition]);
+  }, [current.id, current.version, current.display_name, (current as Asset & { kind?: string }).kind, current.asset_type, current.quantity, current.unit, current.condition, expiryPlugin]);
 
   useEffect(() => {
     closeRef.current?.focus();
@@ -152,6 +185,20 @@ export function ItemInspectorDrawer({ asset, householdId, onClose }: ItemInspect
       apiPatch(`/v1/assets/${asset.id}`, payload, { household_id: householdId }, { "If-Match": String(current.version ?? 1) }),
     onSuccess: () => {
       invalidateAssetViews(qc, asset.id);
+      setError(null);
+    },
+    onError: (e: unknown) => setError(e instanceof Error ? e.message : String(e)),
+  });
+
+  // SG-371 G5/G6: a changed kind calls the classification endpoint (never
+  // PATCH asset_type); every classification success invalidates list, facets
+  // and item so tabs, counts and List update without a reload.
+  const classifyMut = useMutation({
+    mutationFn: (kind: string) => classifyAsset(asset.id, householdId, kind, undefined),
+    onSuccess: () => {
+      qc.invalidateQueries({ queryKey: ["assets"] });
+      qc.invalidateQueries({ queryKey: ["asset-facets"] });
+      qc.invalidateQueries({ queryKey: ["asset", asset.id] });
       setError(null);
     },
     onError: (e: unknown) => setError(e instanceof Error ? e.message : String(e)),
@@ -245,16 +292,26 @@ export function ItemInspectorDrawer({ asset, householdId, onClose }: ItemInspect
   const descriptionValue = description ? formatValue(description.value) : null;
 
   const save = () => {
-    const canonical = categoryOptions.find(
-      (value) => value.toLowerCase() === category.trim().toLowerCase()
-    );
+    // SG-371 G5: Kind of item is a choice from the served Pantry kinds; saving
+    // a changed kind calls the classification endpoint, never PATCH asset_type.
+    // The PATCH no longer sends asset_type. Name, amount, unit and condition
+    // save exactly as today. Before a change that would clear an active date
+    // (to Non-perishable with an active date — the item page's rule), ask with
+    // the item page's exact question; Cancel sends nothing.
+    const chosen = category.trim();
+    const kindChanged = chosen !== "" && chosen !== currentEffectiveKind;
+    if (kindChanged && chosen === "non_perishable" && hasActiveDate) {
+      if (!window.confirm("This will clear the active date; the old value stays in the audit.")) {
+        return;
+      }
+    }
     const payload: Record<string, unknown> = {
       display_name: title.trim(),
-      asset_type: canonical ?? category.trim(),
     };
     if (quantity.trim() !== "") payload.quantity = Number(quantity);
     if (unit.trim() !== "") payload.unit = unit.trim();
     if (condition.trim() !== "") payload.condition = condition.trim();
+    if (kindChanged) classifyMut.mutate(chosen);
     patchMut.mutate(payload);
   };
 
@@ -298,7 +355,7 @@ export function ItemInspectorDrawer({ asset, householdId, onClose }: ItemInspect
               data-testid="drawer-category"
               style={{ display: "inline-block", marginTop: 6, fontSize: 13, padding: "2px 8px", borderRadius: 0, borderStyle: "solid", borderWidth: 1, borderColor: "hsl(var(--line))", backgroundColor: "hsl(var(--paper))", color: "hsl(var(--ink-muted))" }}
             >
-              {labelAssetType(current.asset_type)}
+              {labelAssetType(currentEffectiveKind)}
             </span>
           </div>
           <button
@@ -409,19 +466,31 @@ export function ItemInspectorDrawer({ asset, householdId, onClose }: ItemInspect
               style={{ padding: 8, borderRadius: 0, fontSize: 13 }}
             />
             <label htmlFor="drawer-category-input" style={{ fontSize: 13, color: "hsl(var(--ink))" }}>Kind of item</label>
-            <input
-              id="drawer-category-input"
-              list="drawer-category-options"
-              value={category}
-              onChange={(event) => setCategory(event.target.value)}
-              className="sg-paper-control focus-ring"
-              style={{ padding: 8, borderRadius: 0, fontSize: 13 }}
-            />
-            <datalist id="drawer-category-options">
-              {categoryOptions.map((value) => (
-                <option key={value} value={value} />
-              ))}
-            </datalist>
+            <div style={{ display: "flex", flexDirection: "column", gap: 4 }}>
+              {!isPantrySlug && (
+                <span data-testid="drawer-kind-current" style={{ fontSize: 13, color: "hsl(var(--ink))" }}>
+                  {labelAssetType(currentEffectiveKind)}
+                </span>
+              )}
+              <select
+                id="drawer-category-input"
+                aria-label="Kind of item"
+                value={category}
+                onChange={(event) => setCategory(event.target.value)}
+                className="sg-paper-control focus-ring"
+                style={{ padding: 8, borderRadius: 0, fontSize: 13 }}
+              >
+                <option value="">Choose a kind</option>
+                {activePantryCategories.map((c) => (
+                  <option key={c.id} value={c.id}>
+                    {c.name}
+                  </option>
+                ))}
+                {isPantrySlug && !activePantryCategories.some((c) => c.id === currentEffectiveKind) && (
+                  <option value={currentEffectiveKind}>{labelAssetType(currentEffectiveKind)}</option>
+                )}
+              </select>
+            </div>
             <label htmlFor="drawer-quantity-input" style={{ fontSize: 13, color: "hsl(var(--ink))" }}>Quantity</label>
             <input
               id="drawer-quantity-input"
@@ -452,11 +521,11 @@ export function ItemInspectorDrawer({ asset, householdId, onClose }: ItemInspect
             <button
               type="button"
               onClick={save}
-              disabled={patchMut.isPending || !title.trim()}
+              disabled={patchMut.isPending || classifyMut.isPending || !title.trim()}
               className="focus-ring"
               style={{ padding: "6px 12px", borderRadius: 0, cursor: "pointer", fontSize: 13, backgroundColor: "hsl(var(--ink))", color: "hsl(var(--paper))", border: "none" }}
             >
-              {patchMut.isPending ? "Saving..." : "Save changes"}
+              {patchMut.isPending || classifyMut.isPending ? "Saving..." : "Save changes"}
             </button>
             {/* SG-307r1 fix 3: the system version detail is off the screen; the
                 value stays in the DOM as data-version. The Save PATCH still

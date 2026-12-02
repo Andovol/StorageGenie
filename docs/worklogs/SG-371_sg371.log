@@ -1,0 +1,3 @@
+SG-371 new tests twice
+frontend src/sg371-effective-kind.sg371.test.tsx 9 passed twice
+backend tests/test_sg371_saved_search_kind.py 2 passed twice
