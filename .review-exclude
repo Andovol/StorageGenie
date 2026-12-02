@@ -1,0 +1,10 @@
+# Paths holding the Architect's views or bulky history: never shown to a blind review (SECOND_OPINION.md Phase A).
+STATE.md
+docs/decisions/*
+docs/reviews/review-ledger.md
+docs/worklogs/*
+docs/ratings.md
+docs/coder-profiles.md
+docs/backlog.md
+docs/packets/SG-37*
+docs/launcher-relay/*
