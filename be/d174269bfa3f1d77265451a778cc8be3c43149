@@ -45,3 +45,5 @@ Debug-Report-End
 moved=no
 
 Timing: started_at=2026-12-02T14:39:06Z ended_at=2026-12-02T14:40:41Z
+
+Settings: coder=opencode coder_source=command model=openai/gpt-6.2-sol model_source=command effort=medium effort_source=command agent=plan agent_source=command
