@@ -25,3 +25,5 @@ Extra files read: `docs/worklogs/SG-367_report.md`, `frontend/src/routes/Catalog
 Read the `AGENTS.md` top section, catalog-kind context pack, SG-361 and SG-362 reports, and the extras above; did not read `STATE.md` or `docs/decisions/`; wrote nothing.
 Debug-Report-End
 moved=no
+
+Timing: started_at=2026-12-02T14:45:03Z ended_at=2026-12-02T14:45:42Z
