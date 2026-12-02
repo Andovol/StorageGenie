@@ -3,3 +3,5 @@ Dispatch-ID: SG-372 | Report: docs/worklogs/SG-372_report.md | Work-HEAD: cc108f
 Timing: started_at=2026-12-02T16:02:54Z ended_at=2026-12-02T16:17:19Z
 
 Settings: coder=opencode coder_source=command model=opencode-go/muse-spark-1.3-contributor model_source=command effort=xhigh effort_source=command
+
+published_head=yes
