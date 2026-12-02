@@ -259,3 +259,11 @@ Read as: **D50** — O3, read the Pantry kind: the catalog's kind tabs, counts a
 **2026-12-02, verbatim:** *"Use Gemini as 2nd Opinion."*
 
 Read as: **D51** — the second-opinion reviewer becomes `gemini/gemini-4-hydrogen-high` through the contract's local `ask_model.sh` (`agy` on this workstation, `D688`); fallback Sol 6.2 medium on the lane (`agent=plan`) on an `agy` failure, `input_truncated`, or a pack over ~150 KB. Takes effect once the desk records it (`D636`): filed as Launcher #115; until then the roster default (Sol 6.2) stands. `AGENTS.md` Second opinion row updated at the next between-slice point (SG-369 in flight).
+
+**2026-12-02, verbatim:** *"Lets close the session when this slice returns, D52 will run in the next session on Muse."*
+
+Read as: **D52** — approve the P1 restore-drill packets SG-374, SG-375, SG-376 as reviewed (P1-A..B5, Gemini), builder Muse 1.3 Contributor xhigh, to run in the next session. Close this session when SG-372 returns.
+
+**2026-12-02, verbatim:** *"Yes, deploy first"* (answer to: deploy the D50 screens before closing).
+
+Read as: the rider SG-373 serves SG-371/SG-372 before this close; the shots slice moves to the next session, before P1.
