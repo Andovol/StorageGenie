@@ -255,3 +255,7 @@ Read as: **D48** — restore proof only (plan P1), then Wardrobe; Pantry photo s
 **2026-12-02, verbatim:** *"D50 - as recommended."*
 
 Read as: **D50** — O3, read the Pantry kind: the catalog's kind tabs, counts and List and the item page use the accepted Pantry classification, else `asset_type`, else *Uncategorized*; Pantry wins a conflict; *Kind of item* becomes a choice of Pantry kinds (asks before clearing a date); searches already saved keep their old filter, new ones keep the filter they were saved with; **no bulk rewrite of live rows**. Estimate 2 builds + 2 deploys + 1 alignment before stage C closes; a bridge until P2 settles kind. Reviewed text and reviews SG-361/362/363/367/368: `docs/reviews/review-ledger.md`. Closes I43 once shipped.
+
+**2026-12-02, verbatim:** *"Use Gemini as 2nd Opinion."*
+
+Read as: **D51** — the second-opinion reviewer becomes `gemini/gemini-4-hydrogen-high` through the contract's local `ask_model.sh` (`agy` on this workstation, `D688`); fallback Sol 6.2 medium on the lane (`agent=plan`) on an `agy` failure, `input_truncated`, or a pack over ~150 KB. Takes effect once the desk records it (`D636`): filed as Launcher #115; until then the roster default (Sol 6.2) stands. `AGENTS.md` Second opinion row updated at the next between-slice point (SG-369 in flight).
