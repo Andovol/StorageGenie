@@ -1,0 +1,47 @@
+# SG-373 runtime diff — old (release-sg370 53b3ffed) vs new (latest 967eb542), whole /app tree
+# Command (authorised): docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +'
+# 4073 old files, 4074 new files; total diff paths 7, all non-venv (venv identical).
+
+CHANGED ./app/schemas/saved_search.py
+  old=e88cb6debba97b026b5cfcb6dae3bbc3fdb572e4f9604ab5b98468a1ee1624ac
+  new=1b69cc81456b8d08bf1137833d427e2ffc34c4fbb9c1650f9ab1851f6e170619
+  worktree backend/app/schemas/saved_search.py=1b69cc81456b8d08bf1137833d427e2ffc34c4fbb9c1650f9ab1851f6e170619 -> served tree equals worktree.
+
+REMOVED ./static/assets/index-CK3YRrb-.js
+  old=efe6c5987c028ea8907ae63c738b6e2cbfc56deec6fffd4bc7c5245fb5705e33 (390508 B)
+  new=MISSING
+
+ADDED ./static/assets/index-BO9K4qNY.js
+  old=MISSING
+  new=4c23839b1a9cf01a8989402139e3d31dd740e34dd0955804b3937c30ee64755b (393331 B)
+  local vite-head build (VITE_API_BASE=https://storagegenie.dynv6.net from Dockerfile) =4c23839b1a9cf01a8989402139e3d31dd740e34dd0955804b3937c30ee64755b name index-BO9K4qNY.js -> equal.
+
+CHANGED ./static/index.html
+  old=a3ffe4e72c5dd3bee32f36e1f8ca6798976afb0d52008de346abcaef5ec54ab6
+  new=82be1df4f772c4c1461fabc52e0e17d01d11e22441c4cfb1f5441588e85af80f (0.94 kB)
+  local vite-head index.html=82be1df4f772c4c1461fabc52e0e17d01d11e22441c4cfb1f5441588e85af80f -> equal.
+
+UNCHANGED ./static/assets/index-DaaZ0BbO.css
+  old=new=879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a (7288 B)
+  local vite-head same -> equal. Expected identical.
+
+UNCHANGED ./static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2
+  hash=2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971 size 30092 B old=new=local.
+
+UNCHANGED ./static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2
+  hash=c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2 size 11144 B old=new=local.
+
+CHANGED ./tests/test_asset_facets.py
+  old=3c207ffc315e8f28efe407ee2df163048f9b6ebe9d16d89207514ff8a8d2e974
+  new=f911f2233ad303ddd65a5bca708191bb1d4fb08f543589d38887ed4dadbb89a7
+
+CHANGED ./tests/test_sg136_assertion_batch.py
+  old=29924f1e8a284938c8468d971bafe17633d0130ffd44c561482ef01f39528cab
+  new=ebbe56891f6fa9741a0e580a8e9d1c0e977859a3dc5a4d053138fed62a49a103
+
+ADDED ./tests/test_sg371_saved_search_kind.py
+  old=MISSING
+  new=602f5a7a868a7142451754328f21b543deb0e171ea4c90aae2a58687e99c6dcc
+  Note: image ships tests/ (Dockerfile COPY backend/ ./ includes tests/), so the 3 test files appear in the runtime diff — listed here.
+
+Derived list quoted: backend/app/schemas/saved_search.py only (runtime). Measured backend file outside derived set: none — no STOP in S0.

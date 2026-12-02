@@ -1,0 +1,29 @@
+# SG-373 pre-state (G0) — socket-first, hypotheses, rollback path
+
+Socket block (stamp 1796228306):
+DOCKER_HOST=unix:///run/dispatch-storagegenie-SG-373/docker.sock
+ls -l /run/dispatch-storagegenie-SG-373/ -> total 0, srw-rw---T ... docker.sock
+docker version prints Server section: Community 29.10.1, server API 1.57.
+
+curl -s http://127.0.0.1:8003/v1/health -> {"status":"ok","db":"ok","storage":"ok"}
+
+Hypotheses from docs/releases/2026-12-02-sg370.md:
+container `1841b011...` -> actual ID=1841b011d2983d7d525d0e5b760cb6c36c710156897d7d726cebbe5ea6b46c5e short 1841b011d298 name /storagegenie-backend-1 OK
+image `53b3ffed...` -> actual Image=sha256:53b3ffed1c6d82585c85506b79c1237866d85650ae21dbae709c49646d74f566 short 53b3ffed1c6d OK
+head `20261102_sg279_candidate_state` -> DB alembic_version=20261102_sg279_candidate_state OK, worktree revision same OK
+restart count 0 -> RestartCount=0 Running=true Health=healthy OK
+Cmd=[uvicorn app.server:app --host 0.0.0.0 --port 8000]
+docker inspect used only with --format and named fields.
+
+release-sg370 resolves to running image id:
+storagegenie-backend:release-sg370 Id=sha256:53b3ffed1c6d82585c85506b79c1237866d85650ae21dbae709c49646d74f566
+RunningImage=sha256:53b3ffed1c6d82585c85506b79c1237866d85650ae21dbae709c49646d74f566 -> equal.
+docker compose -f docker-compose.yml -f output/SG-373-scratch/rollback.override.yml config --images names storagegenie-backend:release-sg370 for backend.
+Override file sets only services.backend.image: storagegenie-backend:release-sg370.
+
+No rights probe on any real object (no tag/untag/stop/restart to test rights).
+
+Derived expected backend set:
+git diff --name-only release-2026-12-02-sg370..HEAD -- backend/ ':!backend/alembic' ':!backend/tests' = backend/app/schemas/saved_search.py
+My expectation, labelled as such: backend/app/schemas/saved_search.py only.
+Full backend diff inc tests/alembic: backend/app/schemas/saved_search.py + backend/tests/test_asset_facets.py + backend/tests/test_sg136_assertion_batch.py + backend/tests/test_sg371_saved_search_kind.py; backend/alembic empty; requirements.lock/pyproject/frontend package files empty -> no dependency, no migration.

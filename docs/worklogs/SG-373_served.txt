@@ -1,0 +1,20 @@
+# SG-373 served artifact (G2) — from the served container's own files, 127.0.0.1:8003
+
+Served JS differs from old, equals local HEAD build:
+old JS index-CK3YRrb-.js efe6c5987c028ea8907ae63c738b6e2cbfc56deec6fffd4bc7c5245fb5705e33 (390508 B)
+new served JS index-BO9K4qNY.js 4c23839b1a9cf01a8989402139e3d31dd740e34dd0955804b3937c30ee64755b (393331 B)
+local vite-head build (VITE_API_BASE=https://storagegenie.dynv6.net, read from backend/Dockerfile ARG; compose arg same) into output/SG-373-scratch/vite-head: index-BO9K4qNY.js 4c23839b1a9cf01a8989402139e3d31dd740e34dd0955804b3937c30ee64755b, index.html 82be1df4f772c4c1461fabc52e0e17d01d11e22441c4cfb1f5441588e85af80f, CSS 879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a -> name and hash equal served.
+
+Counts before->after in served JS (my expectation labelled: 0 before, >=1 after for Older kind; asset-facets carrying status; Add several >=1 both):
+Older kind: 0 -> 3 (served AFTER grep -o count 3; worktree sources CatalogToolbar.tsx:143, CatalogPage.tsx:305,393 + test 604)
+asset-facets request carrying status, quoted string counted: asset-facets",e,t,n??""],queryFn:()=>he("/v1/assets/facets",{household_id:e,q:t,...n?{status:n (served AFTER; count asset-facets 2 -> 6)
+Add several from photos: 1 -> 1 (served BEFORE 1, AFTER 1; worktree CapturePage.tsx:57)
+Served CSS hash before=after=879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a (expected equal).
+
+Served API, read-only, household id never printed:
+GET /v1/saved-searches?household_id=<id> -> 200, items 0 (saved_search table 0; response {"items":[]}, no total)
+served /app/app/schemas/saved_search.py lists kind among keys: SAVED_SEARCH_QUERY_KEYS = ("q", "asset_type", "kind", "status", "has_evidence"); kind: str | None = None
+Never created a saved search on the live app.
+GET /assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 (the woff2 the CSS names; CSS references both woff2) on 127.0.0.1:8003 -> 200, content-type application/octet-stream (W11, not a STOP), content-length 30092, etag present.
+
+Honest limit: no screen is viewed in a browser here; the screens are not yet photographed (a shots slice follows next session); the change's tests are SG-371-SG-372's; no item on the live app is changed here.
