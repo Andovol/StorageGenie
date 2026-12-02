@@ -28,9 +28,9 @@ The end-to-end proof P1 promises (plan P1, items 1–3): a scratch app seeded th
 | **G1** | **Scratch place A:** `output/SG-376-scratch/A/db/storagegenie.db` by `alembic upgrade head` (`cwd=backend`, `DATABASE_URL` pointing there), storage `output/SG-376-scratch/A/storage`. Start the backend from `cwd=backend` with `DATABASE_URL`, `STORAGE_ROOT` set to A, `SG_PROVIDER_ID=fake`, `SG_CONSENT=true` (fake provider only, as SG-375 established), `SG_MODEL_ID=`, `OPENCODE_API_KEY= JINA_API_KEY= OPENROUTER_API_KEY=`, on **port 8013** (never 8003), in the background with its PID in `output/SG-376-scratch/A.pid` and log in `output/SG-376-scratch/logs/`. Health 200 within 60 s. |
 | **G2** | **Seed** with `drill_seed.py` against `http://127.0.0.1:8013`. Record the API read-back **R0**: `GET /v1/assets?household_id=…&limit=100` (ids, names, `kind`, quantities, units — the household id never printed), one detail per item, one FTS search (`q=` a seeded name token), and the sha256 of every `GET /v1/evidence/{id}/file` body. |
 | **G3** | **Pause writes:** `SIGTERM` the PID; wait for exit (≤ 30 s, else `SIGKILL` and report it); prove no process holds A's database (`fuser` or a `/proc/*/fd` scan — say which) and report whether `-wal`/`-shm` remain and their sizes. |
-| **G4** | **Backup and restore** with the drill's synthetic mode: `--scratch-root output/SG-376-scratch`, source A, work dir `output/SG-376-scratch/work`, `--restore-dir output/SG-376-scratch/B` (SG-374's flag), which must not exist before (prove it). The drill's manifest comparison A vs B must be empty; quote section counts. Then the live-path refusal **seen-to-fail on this host**: run the drill once with `--source-db /data/db/storagegenie.db` **as a string** — it must `STOP` before opening anything (whether the path exists does not matter; never `ls` or open it yourself). |
+| **G4** | **Backup and restore** with the drill's synthetic mode: `--scratch-root output/SG-376-scratch`, source A, work dir `output/SG-376-scratch/work`, `--restore-dir output/SG-376-scratch/B` (SG-374's flag), which must not exist before (prove it). The drill's manifest comparison A vs B must be empty; quote section counts. Then the live-path refusal **seen-to-fail on this host**: run the drill once with `--source-db /data/db/storagegenie.db` **as a string** and a fresh `--restore-dir output/SG-376-scratch/refusal-probe` — it must `STOP` on the deny-list (the guard checks the deny-list first) before opening anything (whether the path exists does not matter; never `ls` or open it yourself). |
 | **G5** | **Boot B:** start the backend on B (`DATABASE_URL`, `STORAGE_ROOT` → B) on **port 8014**, health 200; record **R1** exactly as R0. **R1 must equal R0** — items, details, FTS result ids, photo bytes. Stop it the same way. |
-| **G6** | **Seen-to-fail on the restore:** flip one byte of one photo in B, re-run the manifest comparison A vs B → exactly one named difference; restore the byte. |
+| **G6** | **Seen-to-fail on the restore:** flip one byte of one photo in B, re-run the manifest comparison A vs B → differences that all name that one file (in (e) and/or (e2)) and nothing else; restore the byte. |
 | **G7** | **The gate (G8 below) runs here, before clean-up.** |
 | **G9** | **Clean up last:** both servers stopped (PIDs gone), ports 8013/8014 free, then `output/SG-376-scratch` removed by exact path — after the gate, so nothing recreates it. |
 
@@ -51,7 +51,7 @@ echo "$DOCKER_HOST"; ls -l /run/dispatch-storagegenie-SG-376/
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8003/v1/health
 ```
 
-Health 200 at start and end (the only touch of port 8003). **`date +%s` at the start of every step.** **Every file you write outside tracked paths goes under `output/SG-376-scratch/`.** **Never `/tmp`, for anything.** **Run every command from the repository root.** `output/` itself and `output/dispatch` never touched.
+Health 200 at start and end (the only touch of port 8003). **`date +%s` at the start of every step.** **Every file you write outside tracked paths goes under `output/SG-376-scratch/`.** **Never `/tmp`, for anything.** **Run every command from the repository root**, except anything that imports `app` (pytest, `alembic`, the seeder, the backend): run those in a subshell `(cd backend && …)` with the scratch environment set. `output/` itself and `output/dispatch` never touched.
 
 ## G8 — The gate
 
@@ -61,7 +61,7 @@ Run `backend/tests/test_backup_drill.py` and `backend/tests/test_drill_seed.py` 
 
 - **A1** — Preflight; health 200 start and end; phase seconds from stamps.
 - **A2** — G1–G9 done in order with stamps; ports 8013/8014 only; the stop proof and WAL state quoted.
-- **A3** — A vs B manifest comparison empty with section counts; R0 = R1 (digests and counts quoted); the photo seen-to-fail yields one named difference; the `/data/db` refusal `STOP`s before any open.
+- **A3** — A vs B manifest comparison empty with section counts; R0 = R1 (digests and counts quoted); the photo seen-to-fail names only that file; the `/data/db` refusal `STOP`s before any open.
 - **A4** — Gate counts exact; no new failure.
 - **A5** — No live database or photo path opened, listed, hashed or copied; port 8003 touched only by the two health probes; no provider; no `/tmp`; no container or image touched; scratch removed by exact path, the removal shown; tree clean except `output/`.
 - **A6** — `PB-3` vacuity: a failure would look like a backup taken while the server ran, place B pre-existing, a comparison that skipped a section, R1 read from A, an empty FTS result counted as equal, a refusal that opened the path. Say which you checked.

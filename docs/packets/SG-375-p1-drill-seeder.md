@@ -32,7 +32,7 @@ Hypotheses (`PB-1`): evidence upload `POST /v1/evidence` (`backend/app/api/v1/ev
 
 ## Tests — first, FAIL then PASS
 
-New `backend/tests/test_drill_seed.py`, on a scratch database made by `alembic upgrade head` and a scratch storage root, app built with `TestClient` and `SG_PROVIDER_ID=fake`, every key blank, `DATABASE_URL`/`STORAGE_ROOT` pointing into the pytest `tmp_path`:
+New `backend/tests/test_drill_seed.py`, on a scratch database made by `alembic upgrade head` and a scratch storage root, app built with `TestClient` and `SG_PROVIDER_ID=fake`, `SG_CONSENT=true` (fake only, as above), every key blank, `DATABASE_URL`/`STORAGE_ROOT` pointing into the pytest `tmp_path`:
 
 - **T1** seeding yields the G2 counts (assert each).
 - **T2** two runs with the same seed on two fresh scratch pairs → manifests equal except generated ids/timestamps (say which keys you normalise and why).
@@ -55,7 +55,7 @@ echo "$DOCKER_HOST"; ls -l /run/dispatch-storagegenie-SG-375/
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8003/v1/health
 ```
 
-Health 200 at start and end (the only touch of port 8003). **`date +%s` at the start of every step.** **Every file you write outside tracked paths goes under `output/SG-375-scratch/`.** **Never `/tmp`, for anything.** **Run every command from the repository root.** `output/` itself and `output/dispatch` never touched.
+Health 200 at start and end (the only touch of port 8003). **`date +%s` at the start of every step.** **Every file you write outside tracked paths goes under `output/SG-375-scratch/`.** **Never `/tmp`, for anything.** **Run every command from the repository root**, except anything that imports `app` (pytest, `alembic`, the seeder, the backend): run those in a subshell `(cd backend && …)` with the scratch environment set. `output/` itself and `output/dispatch` never touched.
 
 ## G3 — The gate
 
