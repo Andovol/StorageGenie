@@ -92,3 +92,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-366 | muse-1.3, xhigh | deploy rider | ≈241 s (stamps) | 93 | yes | clean deploy; explained a census difference with a confident wrong cause instead of checking the object type | coder (minor) |
 | SG-369 | muse-1.3, xhigh | backend query rule + filter + facet | ≈638 s (stamps) | 96 | yes | measured its own N+1 claim; named the SQLite-only choice | — |
 | SG-370 | muse-1.3, xhigh | deploy rider | ≈140 s (stamps) | 97 | yes | clean; every derived check measured | — |
+| SG-371 | muse-1.3, xhigh | frontend across 10 files + one schema | ≈1143 s (stamps) | 93 | yes | complete and careful, but ran past the 1100 s stop rule (third breach) | coder (minor) — owner and desk |
