@@ -90,3 +90,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-364 | muse-1.3, xhigh | frontend polish, 8 small goals over 8 files | ≈856 s (stamps) | 95 | yes | corrected a wrong premise (which header renders where); followed the test spec to the letter, so a half-specified goal stayed half done | — |
 | SG-365 | muse-1.3, xhigh | gate + two one-line fixes | ≈468 s (stamps) | 96 | yes | aligned tests by strengthening, not loosening | — |
 | SG-366 | muse-1.3, xhigh | deploy rider | ≈241 s (stamps) | 93 | yes | clean deploy; explained a census difference with a confident wrong cause instead of checking the object type | coder (minor) |
+| SG-369 | muse-1.3, xhigh | backend query rule + filter + facet | ≈638 s (stamps) | 96 | yes | measured its own N+1 claim; named the SQLite-only choice | — |
