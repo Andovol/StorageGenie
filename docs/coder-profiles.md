@@ -88,3 +88,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-359 | muse-1.3, xhigh | shots, 10 states incl. a forced partial save | ≈833 s (stamps) | 93 | yes | inventive real-path state making (version bump for 409); honest unreached state | — |
 | SG-360 | muse-1.3, xhigh | deploy rider | ≈298 s (stamps) | 94 | yes | clean deploy; census enumeration drifted from the previous rider's without comment | coder (minor) |
 | SG-364 | muse-1.3, xhigh | frontend polish, 8 small goals over 8 files | ≈856 s (stamps) | 95 | yes | corrected a wrong premise (which header renders where); followed the test spec to the letter, so a half-specified goal stayed half done | — |
+| SG-365 | muse-1.3, xhigh | gate + two one-line fixes | ≈468 s (stamps) | 96 | yes | aligned tests by strengthening, not loosening | — |
