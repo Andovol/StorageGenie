@@ -237,6 +237,9 @@ describe("SG-352 G2 details in plain words", () => {
           assertion("a-qty", "quantity", 500, "accepted"),
           assertion("a-unit", "unit", "ml", "accepted"),
           assertion("a-empty", "display_name", "", "accepted"),
+          // SG-365: one non-user line so the test proves a user line shows no
+          // source word while a non-user line keeps one.
+          assertion("e-photo", "custom_note_photo", "delta", "accepted", { source_type: "extraction" }),
         ],
       }),
     };
@@ -247,7 +250,9 @@ describe("SG-352 G2 details in plain words", () => {
     expect(moreRegion).toBeInTheDocument();
     expect(screen.queryByRole("table")).toBeNull();
     expect(await screen.findByText("Amount: 500 ml")).toBeInTheDocument();
-    expect((await screen.findAllByText(/You entered/i)).length).toBeGreaterThanOrEqual(1);
+    // SG-365: user-entered lines show no source word (SG-364 G6 + SG-365 G3 hide You entered and Kept).
+    expect(screen.queryByText(/You entered/i)).toBeNull();
+    expect(await screen.findByText("Photo read")).toBeInTheDocument();
     expect(screen.queryByText("—")).toBeNull();
     const detailsHeading = await screen.findByText("Details");
     const detailsRows = (detailsHeading as HTMLElement).nextElementSibling as HTMLElement;

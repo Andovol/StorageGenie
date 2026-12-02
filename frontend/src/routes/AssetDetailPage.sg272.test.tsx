@@ -104,8 +104,9 @@ function openMore() {
   fireEvent.click(screen.getByRole("button", { name: "More about this item" }));
 }
 
-function useItUpRegion() {
-  return screen.getByRole("region", { name: "Use it up" });
+function moreScope() {
+  // SG-365: the Use it up region name is gone (SG-364 G5); scope More by its toggle.
+  return screen.getByRole("button", { name: "More about this item" }).parentElement as HTMLElement;
 }
 
 describe("AssetDetailPage SG-272 counted rule", () => {
@@ -177,10 +178,13 @@ describe("AssetDetailPage SG-272 gone and put back", () => {
     fireEvent.click(within(editorRow).getByRole("button", { name: "Used up" }));
     await waitFor(() => expect(api.markGone).toHaveBeenCalledWith("asset-272", "hh", "used_up"));
     openMore();
-    const region = useItUpRegion();
-    expect(within(region).queryByRole("button", { name: "Used up" })).toBeNull();
-    expect(within(region).queryByRole("button", { name: "Thrown away" })).toBeNull();
-    expect(within(region).queryByRole("button", { name: "Given away" })).toBeNull();
+    // SG-365: gone controls without the removed region name; same property — More keeps no live gone buttons.
+    expect(screen.queryByRole("region", { name: "Use it up" })).toBeNull();
+    expect(screen.queryByText("Use it up")).toBeNull();
+    const more = moreScope();
+    expect(within(more).queryByRole("button", { name: "Used up" })).toBeNull();
+    expect(within(more).queryByRole("button", { name: "Thrown away" })).toBeNull();
+    expect(within(more).queryByRole("button", { name: "Given away" })).toBeNull();
     unmount();
     vi.clearAllMocks();
 
@@ -211,12 +215,14 @@ describe("AssetDetailPage SG-272 gone and put back", () => {
     assetBody = shell({ status: "ARCHIVED", gone_reason: "used_up" });
     api.putBack.mockResolvedValue(shell({ status: "ACTIVE", gone_reason: null }));
     renderPage();
-    // SG-338: the gone state now reads in More > Use it up.
+    // SG-365: the gone state now reads in More without the Use it up region name.
     await screen.findAllByTestId("pack-date").catch(() => []);
     openMore();
-    expect(await within(useItUpRegion()).findByText("Gone — used up")).toBeInTheDocument();
+    const moreGone = moreScope();
+    expect(await within(moreGone).findByText("Gone — used up")).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Use it up" })).toBeNull();
     expect(screen.queryByText("ARCHIVED", { exact: true })).toBeNull();
-    fireEvent.click(screen.getByRole("button", { name: "Put back" }));
+    fireEvent.click(within(moreGone).getByRole("button", { name: "Put back" }));
     await waitFor(() => expect(api.putBack).toHaveBeenCalledWith("asset-272", "hh"));
   });
 });

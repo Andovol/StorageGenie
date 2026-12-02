@@ -272,10 +272,13 @@ describe("SG-351 G3 every way a pack leaves", () => {
     expect(noticeEl).toHaveTextContent(/thrown away/i);
     expect(noticeEl).toHaveTextContent(/Undo/i);
     fireEvent.click(screen.getByRole("button", { name: "More about this item" }));
-    const more = screen.getByRole("region", { name: "Use it up" });
-    expect(within(more as HTMLElement).queryByRole("button", { name: "Used up" })).toBeNull();
-    expect(within(more as HTMLElement).queryByRole("button", { name: "Thrown away" })).toBeNull();
-    expect(within(more as HTMLElement).queryByRole("button", { name: "Given away" })).toBeNull();
+    // SG-365: More keeps no live gone buttons, found without the removed Use it up region name.
+    expect(screen.queryByRole("region", { name: "Use it up" })).toBeNull();
+    expect(screen.queryByText("Use it up")).toBeNull();
+    const moreScope351 = screen.getByRole("button", { name: "More about this item" }).parentElement as HTMLElement;
+    expect(within(moreScope351).queryByRole("button", { name: "Used up" })).toBeNull();
+    expect(within(moreScope351).queryByRole("button", { name: "Thrown away" })).toBeNull();
+    expect(within(moreScope351).queryByRole("button", { name: "Given away" })).toBeNull();
     unmount();
     vi.clearAllMocks();
     detailById = {
@@ -284,7 +287,10 @@ describe("SG-351 G3 every way a pack leaves", () => {
     renderPage();
     await screen.findByRole("button", { name: "More about this item" });
     fireEvent.click(screen.getByRole("button", { name: "More about this item" }));
-    expect(await screen.findByRole("button", { name: "Put back" })).toBeInTheDocument();
+    // SG-365: gone keeps Put back, found by its button name without the region.
+    const moreGone351 = screen.getByRole("button", { name: "More about this item" }).parentElement as HTMLElement;
+    expect(await within(moreGone351).findByRole("button", { name: "Put back" })).toBeInTheDocument();
+    expect(await within(moreGone351).findByText("Gone — used up")).toBeInTheDocument();
   });
 });
 

@@ -1,0 +1,5 @@
+SG-365 eslint from repo root (npm --prefix frontend run lint), start 1796224156 end 1796224161, exit 1
+/home/andrei/StorageGenie/frontend/src/App.household-nav.test.tsx
+  2:10  error  'fireEvent' is defined but never used  @typescript-eslint/no-unused-vars
+
+✖ 1 problem (1 error, 0 warnings)

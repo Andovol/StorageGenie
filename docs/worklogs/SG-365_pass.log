@@ -1,0 +1,14 @@
+SG-365 PASS (after G3+G4 fixes) — src/sg364-stage-c-tail.sg364.test.tsx 12 tests, 12 passed, start 1796224065 end 1796224068
+ PASS  SG-364 T-G1 header Add item stays on one line (1 test)
+ PASS  SG-364 T-G2 add page square and tappable (1 test)
+ PASS  SG-364 T-G3 dates in app words (2 tests)
+ PASS  SG-364 T-G4 list scroll cue (1 test)
+ PASS  SG-364 T-G5 no lone heading (1 test)
+ PASS  SG-364 T-G6 details source once (1 test)
+ PASS  SG-364 T-G7 13px floor (1 test)
+ PASS  SG-364 T-G8 no empty evidence link (1 test)
+ PASS  SG-365 T-G3 three user accepted lines show no Kept
+ PASS  SG-365 T-G3 stop: proposed keeps Suggested; extraction accepted keeps Kept
+ PASS  SG-365 T-G4 wider rows show cue without scroll or resize (effect deps [items] — the rows)
+ Test Files  1 passed (1)
+      Tests  12 passed (12)

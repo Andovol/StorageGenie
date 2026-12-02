@@ -1,0 +1,4 @@
+SG-365 build from repo root (npm --prefix frontend run build -- --outDir "$PWD/output/SG-365-scratch/build"), start 1796224173 end 1796224184, exit 0
+vite v5.4.21 building for production...
+✓ 1975 modules transformed.
+✓ built in 2.98s

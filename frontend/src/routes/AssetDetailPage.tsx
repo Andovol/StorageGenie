@@ -1824,7 +1824,10 @@ export function AssetDetailPage() {
                           <div style={{ fontSize: 13 }}>{label}: {value}</div>
                           <div className="text-muted-foreground" style={{ fontSize: 13, marginTop: 2, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
                             {a.source_type !== "user" ? <span>{plainSourceLabel(a.source_type)}</span> : null}
-                            <ProvenanceBadge state={a.review_state} />
+                            {/* SG-365 G3 (I49 remainder): a user-entered, kept line says nothing about its source or state. */}
+                            {!(a.source_type === "user" && String(a.review_state ?? "").toLowerCase() === "accepted") ? (
+                              <ProvenanceBadge state={a.review_state} />
+                            ) : null}
                             {a.confidence != null ? <span>Confidence {String(a.confidence)}</span> : null}
                             {a.source_evidence_ids?.length ? <span>{a.source_evidence_ids.length} attached</span> : null}
                           </div>

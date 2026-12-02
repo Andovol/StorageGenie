@@ -347,3 +347,73 @@ describe("SG-364 T-G8 no empty evidence link", () => {
     expect(link.className).toMatch(/text-link/);
   });
 });
+
+describe("SG-365 T-G3 user accepted hides Kept", () => {
+  test("three user accepted lines show no Kept", async () => {
+    detailById = {
+      "pack-a": packShell("pack-a", {
+        assertions: [
+          { ...assertion("u1", "custom_note_a", "alpha", "accepted", "user") },
+          { ...assertion("u2", "custom_note_b", "beta", "accepted", "user") },
+          { ...assertion("u3", "custom_note_c", "gamma", "accepted", "user") },
+        ],
+      }),
+    };
+    renderDetailPage();
+    await screen.findByRole("button", { name: "More about this item" });
+    fireEvent.click(screen.getByRole("button", { name: "More about this item" }));
+    await waitFor(() => expect(screen.getByText(/alpha/)).toBeInTheDocument());
+    expect(screen.getByText(/beta/)).toBeInTheDocument();
+    expect(screen.getByText(/gamma/)).toBeInTheDocument();
+    expect(screen.queryByText("Kept")).toBeNull();
+  });
+
+  test("stop: proposed user line keeps Suggested; extraction accepted keeps Kept", async () => {
+    detailById = {
+      "pack-a": packShell("pack-a", {
+        assertions: [
+          { ...assertion("p1", "custom_note_a", "delta", "proposed", "user") },
+          { ...assertion("e1", "custom_note_b", "epsilon", "accepted", "extraction") },
+        ],
+      }),
+    };
+    renderDetailPage();
+    await screen.findByRole("button", { name: "More about this item" });
+    fireEvent.click(screen.getByRole("button", { name: "More about this item" }));
+    await waitFor(() => expect(screen.getByText(/delta/)).toBeInTheDocument());
+    expect(screen.getByText("Suggested")).toBeInTheDocument();
+    expect(screen.getByText("Kept")).toBeInTheDocument();
+    expect(screen.getByText("Photo read")).toBeInTheDocument();
+  });
+});
+
+describe("SG-365 T-G4 cue re-measures on rows", () => {
+  test("wider rows show cue without scroll or resize", async () => {
+    const narrow = [
+      { id: "p1", name: "H", category: "food_beverages", tags: [], dateAdded: "2026-09-14T00:00:00+00:00", status: "raw" as const, metadata: {}, useBy: "2027-06-20" },
+    ];
+    const wide = [
+      { id: "p1", name: "Honey with a very long name that overflows the narrow region", category: "food_beverages", tags: [], dateAdded: "2026-09-14T00:00:00+00:00", status: "raw" as const, metadata: {}, useBy: "2027-06-20" },
+      { id: "p2", name: "Second long name that widens the table further", category: "food_beverages", tags: [], dateAdded: "2026-09-14T00:00:00+00:00", status: "raw" as const, metadata: {}, useBy: "2027-06-20" },
+    ];
+    const { rerender } = render(
+      <MemoryRouter>
+        <ProductGrid items={narrow} density="table" householdId="hh" />
+      </MemoryRouter>
+    );
+    const region = screen.getByTestId("table-scroll");
+    Object.defineProperty(region, "scrollWidth", { value: 375, configurable: true });
+    Object.defineProperty(region, "clientWidth", { value: 375, configurable: true });
+    Object.defineProperty(region, "scrollLeft", { value: 0, configurable: true, writable: true });
+    fireEvent.scroll(region);
+    window.dispatchEvent(new Event("resize"));
+    await waitFor(() => expect(screen.queryByTestId("table-scroll-cue")).toBeNull());
+    Object.defineProperty(region, "scrollWidth", { value: 800, configurable: true });
+    rerender(
+      <MemoryRouter>
+        <ProductGrid items={wide} density="table" householdId="hh" />
+      </MemoryRouter>
+    );
+    await waitFor(() => expect(screen.queryByTestId("table-scroll-cue")).not.toBeNull());
+  });
+});

@@ -1,0 +1,51 @@
+SG-365 | model: opencode-go/muse-spark-1.3-contributor (from DISPATCH_MODEL) | effort: xhigh (from DISPATCH_EFFORT) | working directory `/home/andrei/StorageGenie` | remote `origin` = `git@github.com:Andovol/StorageGenie.git` | BASE ref requested: `origin/automation` | BASE ref resolved: `d96475c68884556ab9a6e9b017d645a8e7a38917` (quoted from `git rev-parse origin/automation`; ref requested and commit resolved, two fields) | WORK_HEAD: `d96475c68884556ab9a6e9b017d645a8e7a38917` (HEAD == BASE before the report commit; the report commit hash is quoted with the push output below).
+
+Contract: the packet records `0.70.0` (`AGENTS.md`). This lane denies reading the contract folder; I never tried — the denial is expected and is not a STOP. I received no contract version line for this run, so I echo no version line — saying exactly that, never the project file's line.
+
+Values: `lang/frontend.md` binds (rendered UI); this repo has no `DESIGN.md` — the values are `frontend/src/theme/tokens.css`.
+
+Elapsed: 468 s from `date +%s` start `1796223859` to scratch-removed `1796224327`. Phases: G0 preflight `1796223861`–`1796223861` (0 s, health 200); before-run `1796223899`–`1796223940` (41 s, 4 failed); G5 rename `1796223962`; FAIL new tests `1796224015`–`1796224020` (5 s, 2 failed); PASS after fixes `1796224065`–`1796224068` (3 s, 12 passed); aligned 4-file check `1796224140`–`1796224145` (5 s, 32 passed); eslint `1796224156`–`1796224161`; build `1796224173`–`1796224184` (11 s, 1975 modules); tsc `1796224190`–`1796224197`; full suite `1796224210`–`1796224245` (35 s, 621 passed); aligned-twice `1796224253`–`1796224265`; sg364-twice `1796224270`–`1796224276`; health end `1796224279` (200); scratch removed `1796224327`. Health 200 at start (`1796223861`) and end (`1796224279`) — proved by the two `curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8003/v1/health` outputs both `200`.
+
+Before-set (A2, `docs/worklogs/SG-365_before.log`): 88 files, 618 tests — 3 failed files, 4 failed tests, 614 passed. Compared with SG-364's list (`docs/worklogs/SG-364_report.md` § Old failures, 4 tests): the failing set matches exactly — same 3 files, same 4 tests, no difference. No new failure, no missing failure; difference named as none. The 4 are: sg272 live-reasons, sg272 gone-Put-back, sg351 T-G3, sg352 T-G2 — all `expected`, zero `unexpected`.
+
+G5 (I55): `git mv frontend/src/sg363-stage-c-tail.sg363.test.tsx frontend/src/sg364-stage-c-tail.sg364.test.tsx`; contents unchanged except new G3/G4 tests below (12 tests total: 9 carried + 3 new).
+
+G3 (I49 remainder, product `frontend/src/routes/AssetDetailPage.tsx:1827-1830`): Details line whose `source_type` is `user` AND `review_state` is `accepted` (case-insensitive `accepted`) shows no badge; every other state keeps its badge unchanged. Test-first in renamed file (`frontend/src/sg364-stage-c-tail.sg364.test.tsx:351-388`): FAIL `docs/worklogs/SG-365_fail.log` shows `three user accepted lines show no Kept — Found multiple elements with the text: Kept`; PASS `docs/worklogs/SG-365_pass.log` shows 12 passed. Pass example proved by three user/accepted lines → no `Kept` text (`queryByText("Kept")` null, comparison is the test assertion). Stop example proved by `stop: proposed user line keeps Suggested; extraction accepted keeps Kept` — `Suggested`, `Kept`, `Photo read` all present, so a proposed line losing its badge would fail that test.
+
+G4 (I54, product `frontend/src/components/catalog/ProductGrid.tsx:128-145`): the cue re-measures when the rendered rows change — I added the rows (`items`) to the effect's dependencies (`}, [items]);`, stated as the rows, not the count; no `ResizeObserver`. Test (`frontend/src/sg364-stage-c-tail.sg364.test.tsx:390-418`): render narrow (375/375, cue hidden via scroll+resize), stub `scrollWidth` 800 before `rerender` with wider rows, then without any scroll or resize event `waitFor(cue not null)`. FAIL before shows `expected null not to be null`; PASS after shows cue present — proved by the two log runs.
+
+G1 (aligned old tests, never weakened):
+
+| File · test | Proved before | Asserts now | Same property kept |
+|---|---|---|---|
+| `AssetDetailPage.sg272.test.tsx:164` · a live item offers the three reasons; Used up marks it gone | row Used up + editor Thrown away/Given away at the pack, Used up sends `used_up`, More region has no live gone buttons | pack asserts unchanged; More scope via toggle `parentElement` (no region name) has no Used up/Thrown away/Given away; plus `queryByRole(region, Use it up)` null and `queryByText(Use it up)` null | yes — three reasons at the pack, Used up marks it gone, More has no live gone buttons |
+| `AssetDetailPage.sg272.test.tsx:214` · a gone item reads Gone with Put back and never a raw state name | Gone — used up in Use it up region, no ARCHIVED, Put back calls `putBack` | Gone — used up found in More scope, no Use it up region, no ARCHIVED, Put back found by button name in More scope and calls `putBack` | yes — Put back on a gone item, no raw state name |
+| `AssetDetailPage.sg351.test.tsx:258` · T-G3 Thrown away in pack B editor marks pack B only; More has no live gone buttons; gone keeps Put back | pack B only (`markGone` pack-b/thrown_away, never pack-a), More region no live gone buttons, gone keeps Put back | pack B asserts unchanged; More scope (toggle parent) no live gone buttons + no region/heading; second render Gone — used up + Put back by button name in More scope | yes — pack B only, More has no live gone buttons, Put back on a gone item |
+| `AssetDetailPage.sg352.test.tsx:227` · T-G2 no table, Amount statement with source beneath, no dash cells | no table, Amount: 500 ml, per-line You entered present, no dash cells | no table, Amount: 500 ml, no dash (unchanged); user lines show no source word (`queryByText(/You entered/)` null) and non-user keeps one (`Photo read` present via added extraction line `custom_note_photo/delta`) | yes — Amount statement, no table, no dash, plus source distinction (user none, non-user kept) |
+
+Retired: none. No property moved nowhere without a home; the only retired string is the removed `Use it up` region name itself (packet line: G1 says the Use it up tests now find the gone and Put back controls without the removed region name).
+
+Gate (G6, backend untouched so no `make backend-test` — stated because no backend file changed):
+- `eslint`: 1 error, only known `App.household-nav.test.tsx:2:10 'fireEvent' unused` (`docs/worklogs/SG-365_eslint.log`) — matches SG-364's 1 error by file:line:message comparison.
+- `tsc --noEmit`: pass, no output (`docs/worklogs/SG-365_tsc.log` states exit 0, no output).
+- build `npm --prefix frontend run build -- --outDir "$PWD/output/SG-365-scratch/build"` from root: pass, 1975 modules, `built in 2.98s` (`docs/worklogs/SG-365_build.log`) — matches SG-364's 1975 modules by count comparison.
+- `make frontend-test`: 88 files, 621 tests — 0 failed, 621 passed (`docs/worklogs/SG-365_frontend-test.log` failure list empty + summary lines only) — proves 614 old passed + 3 new + 4 aligned now pass (618 + 3 = 621 by arithmetic).
+- `*sg364*` twice: 12/12 + 12/12 (`docs/worklogs/SG-365_sg364-twice.log`).
+- aligned 4 files twice: 32/32 + 32/32 (`docs/worklogs/SG-365_aligned-twice.log` 7+6+7+12 = 32 by file-count arithmetic).
+
+Changed files: `frontend/src/routes/AssetDetailPage.sg272.test.tsx`, `frontend/src/routes/AssetDetailPage.sg351.test.tsx`, `frontend/src/routes/AssetDetailPage.sg352.test.tsx`, renamed `frontend/src/sg364-stage-c-tail.sg364.test.tsx` (was sg363), `frontend/src/routes/AssetDetailPage.tsx` (Details badge only, `1827-1830`), `frontend/src/components/catalog/ProductGrid.tsx` (cue effect only, `128-145`), plus `docs/worklogs/SG-365_*.log` + report. No backend, migration, Dockerfile, compose, lockfile, dependency, `.env`, live DB, stored files, host, provider, container or deploy bytes; `frontend/dist` untouched (pre-existing, `git diff` shows no dist entry — comparison is `git diff --name-only`); no `/tmp` (no write outside `output/SG-365-scratch` and tracked paths — comparison is the file list above); no `frontend/output/`; tree clean except `output/` (only `SG-324-scratch`, `dispatch` remain after `rm -rf output/SG-365-scratch` at `1796224327`); scratch removed before the report — proved by `ls output/` showing no SG-365-scratch.
+
+PB-3 vacuity (a failure would look like): a reason or Put back assertion dropped (checked: all three reasons still asserted at the pack in sg272/sg351), a test deleted or skipped (checked: `git diff` shows no removed `it(`/`test(` without a matching new one, `grep -rn it.skip|it.todo|.only` returns none), a property moved nowhere (checked: every old property appears in the G1 table as kept yes), `Kept` still under user lines (checked: new T-G3 asserts `queryByText(Kept)` null and passes), a proposed line without its badge (checked: stop test asserts `Suggested` present and passes), a cue that needs a scroll to appear (checked: T-G4 passes without scroll/resize after rerender), a red suite (checked: full suite 621 passed, 0 failed). All checked.
+
+UNCLEAR: none. REMAINING: none (G0–G6 done; gate green).
+
+A1 — Preflight done; health 200 start/end; phase seconds from stamps above.
+A2 — Before-set logged and compared with SG-364's list; every difference named (none — exact match by test-name comparison).
+A3 — G1 table above with file · test · before · now · kept yes (no retired property except the removed region name per the packet).
+A4 — G2: none deleted, none skipped — `git diff` shows no removed `it(`/`test(` without a matching new one, and no `.skip`/`.todo`/`.only` added (grep returns none).
+A5 — Gate green with exact counts: frontend suite 0 failed (88/621); sg364 twice 12/12 + 12/12; aligned 4 files twice 32/32 + 32/32.
+A6 — Test files plus exactly `AssetDetailPage.tsx` (G3) and `ProductGrid.tsx` (G4) as product files; no other product/backend/migration/Docker/compose/lockfile/dependency/`.env`/live DB/stored/host/provider/container/deploy bytes; `frontend/dist` untouched; no `/tmp`; tree clean except `output/`; scratch removed before the report.
+A7 — PB-3 vacuity checked per bullet above.
+A8 — This line governs the verdict below.
+
+Verification: PASS

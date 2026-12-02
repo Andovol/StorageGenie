@@ -1,0 +1,6 @@
+SG-365 FAIL (tests first, before fixes) — src/sg364-stage-c-tail.sg364.test.tsx 12 tests, 2 failed | 10 passed, start 1796224015 end 1796224020
+ FAIL  SG-365 T-G3 user accepted hides Kept > three user accepted lines show no Kept — first assertion: Found multiple elements with the text: Kept
+ FAIL  SG-365 T-G4 cue re-measures on rows > wider rows show cue without scroll or resize — first assertion: expected null not to be null (cue stays hidden without scroll/resize)
+ PASS (guard)  SG-365 T-G3 stop: proposed user line keeps Suggested; extraction accepted keeps Kept — passes before and after (no over-hide)
+ Test Files  1 failed (1)
+      Tests  2 failed | 10 passed (12)

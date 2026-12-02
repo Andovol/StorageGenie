@@ -125,6 +125,8 @@ function TableView({
   // tabIndex 0 so keyboard users can scroll it.
   const regionRef = useRef<HTMLDivElement | null>(null);
   const [showCue, setShowCue] = useState(false);
+  // SG-365 G4 (I54): re-measure when the rendered rows change, not only on
+  // mount/scroll/resize — the effect depends on the rows themselves.
   useEffect(() => {
     const el = regionRef.current;
     if (!el) return;
@@ -140,7 +142,7 @@ function TableView({
       el.removeEventListener("scroll", update);
       window.removeEventListener("resize", update);
     };
-  }, []);
+  }, [items]);
 
   return (
     <div
