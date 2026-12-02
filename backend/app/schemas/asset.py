@@ -40,6 +40,7 @@ class AssetOut(BaseModel):
     household_id: str
     display_name: str | None
     asset_type: str
+    kind: str | None = None
     status: str
     quantity: float | None = None
     unit: str | None = None

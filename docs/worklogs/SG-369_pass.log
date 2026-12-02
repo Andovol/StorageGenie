@@ -1,0 +1,14 @@
+SG-369 PASS (after code, twice) — backend/tests/test_sg369_effective_kind.py 12 tests, 12 passed
+ PASS  test_a_accepted_over_unknown — first assertion: kind == food_beverages on item, filter and facet agree
+ PASS  test_b_accepted_beats_different_raw — first assertion: kind == food_beverages over raw tool
+ PASS  test_c_raw_only — first assertion: kind == furniture
+ PASS  test_d_neither_is_unknown — first assertion: kind == unknown
+ PASS  test_e_reclassified_twice_newest_wins — first assertion: kind == medicine_pharma
+ PASS  test_f_proposed_does_not_beat_accepted — first assertion: kind == food_beverages (proposed ignored)
+ PASS  test_g_tie_breaker_higher_id — first assertion: kind == medicine_pharma (higher id wins)
+ PASS  test_h_retired_slug_still_counts — first assertion: kind == pantry_legacy
+ PASS  test_i_other_household_never_listed_or_counted — first assertion: kind counts isolated per household
+ PASS  test_pagination_filters_before_limit — first assertion: 20 then 5 across two pages, all kind == food_beverages
+ PASS  test_kind_facet_live_gone_parity — first assertion: kind.food_beverages == 3 live, == 2 ARCHIVED
+ PASS  test_kind_batched_no_n_plus_one — first assertion: <=3 assertion SELECTs for 20 rows
+ Tests  12 passed (12) twice

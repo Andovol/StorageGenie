@@ -1,0 +1,5 @@
+SG-369 lint — ruff check + format check
+ruff check app/services/effective_kind.py app/schemas/asset.py tests/test_sg369_effective_kind.py: All checks passed
+ruff check app/api/v1/assets.py: All checks passed
+ruff format --check app/services/effective_kind.py app/schemas/asset.py tests/test_sg369_effective_kind.py: 1 file reformatted (test file), then clean
+facets PostgreSQL-dialect compile test: tests/test_asset_facets.py::test_facets_aggregate_statements_compile_for_postgresql — 1 passed

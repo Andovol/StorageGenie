@@ -1,0 +1,14 @@
+SG-369 FAIL (tests first, before code) — backend/tests/test_sg369_effective_kind.py 12 tests, 12 failed
+ FAIL  test_a_accepted_over_unknown — first assertion: assert "kind" in body, missing kind in detail
+ FAIL  test_b_accepted_beats_different_raw — first assertion: assert "kind" in body, missing kind in detail
+ FAIL  test_c_raw_only — first assertion: assert "kind" in body, missing kind in detail
+ FAIL  test_d_neither_is_unknown — first assertion: assert "kind" in body, missing kind in detail
+ FAIL  test_e_reclassified_twice_newest_wins — first assertion: assert "kind" in body, missing kind in detail
+ FAIL  test_f_proposed_does_not_beat_accepted — first assertion: assert "kind" in body, missing kind in detail
+ FAIL  test_g_tie_breaker_higher_id — first assertion: assert "kind" in body, missing kind in detail
+ FAIL  test_h_retired_slug_still_counts — first assertion: assert "kind" in body, missing kind in detail
+ FAIL  test_i_other_household_never_listed_or_counted — first assertion: assert "kind" in body, missing kind in detail
+ FAIL  test_pagination_filters_before_limit — first assertion: KeyError 'kind' (list item has no kind)
+ FAIL  test_kind_facet_live_gone_parity — first assertion: assert "kind" in body, missing kind facet
+ FAIL  test_kind_batched_no_n_plus_one — first assertion: KeyError 'kind' (list item has no kind)
+ Tests  12 failed (12)

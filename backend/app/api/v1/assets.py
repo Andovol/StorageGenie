@@ -33,6 +33,11 @@ from app.services.asset_service import (
     GONE_REASONS,
     update_asset,
 )
+from app.services.effective_kind import (
+    effective_kind_expression,
+    effective_kinds_for_ids,
+    kind_from_assertions,
+)
 from app.services.fts import ensure_asset_fts, sanitize_fts_query
 
 router = APIRouter()
@@ -198,6 +203,7 @@ def _asset_to_dict(asset: Asset, db: Session) -> dict:  # type: ignore[no-untype
         "household_id": asset.household_id,
         "display_name": asset.display_name,
         "asset_type": asset.asset_type,
+        "kind": kind_from_assertions(asset.assertions, asset.asset_type),
         "status": asset.status,
         "quantity": asset.quantity,
         "unit": asset.unit,
@@ -246,12 +252,15 @@ def _apply_asset_filters(
     asset_type: str | None,
     status: str | None,
     has_evidence: bool | None,
+    kind: str | None = None,
 ) -> OrmQuery[Asset]:
     """The ONE filter set shared by `list_assets` and `asset_facets`.
 
     `asset_facets` calls it once per dimension with that dimension's own
     argument set to `None`, so a pill always shows the counts reachable by
-    selecting it rather than only-the-selected-zero.
+    selecting it rather than only-the-selected-zero. `kind` matches the
+    effective kind (SG-369 G1) in the SAME query, before cursor/`LIMIT`.
+    `asset_type=` and `category=` keep their exact pre-slice meaning.
     """
     if q:
         # MATCH is deliberately narrowed before the other filters are applied.
@@ -275,6 +284,8 @@ def _apply_asset_filters(
             query = query.filter(Asset.id.in_(evidence_subquery))
         else:
             query = query.filter(~Asset.id.in_(evidence_subquery))
+    if kind:
+        query = query.filter(effective_kind_expression() == kind)
     return query
 
 
@@ -286,30 +297,47 @@ def _facet_queries(
     asset_type: str | None,
     status: str | None,
     has_evidence: bool | None,
+    kind: str | None = None,
 ) -> dict[str, OrmQuery[Any]]:
     """Build (never execute) the aggregate query for each analyzed dimension.
 
     Each dimension omits its OWN filter: `asset_type` counts ignore the
-    `asset_type` argument, `status` counts ignore `status`, and the
-    `has_evidence` base ignores `has_evidence`. Kept separate from execution so
-    the SQL compiles under a PostgreSQL dialect in the test (dialect-neutral
-    `count(*)` + `group_by` / subquery; no SQLite-only function).
+    `asset_type` argument, `status` counts ignore `status`, the
+    `has_evidence` base ignores `has_evidence`, and `kind` counts ignore
+    `kind`. The three pre-slice maps keep their current values and scope
+    (they still count raw `asset_type`, all statuses including ARCHIVED, and
+    the evidence polarity); they additionally narrow by `kind` when a `kind`
+    argument is present, like any other shared filter. The `kind` map counts
+    exactly what `list_assets` would list: the shared filters plus the
+    default exclusion of ARCHIVED when `status` is absent. Kept separate from
+    execution so the SQL compiles under a PostgreSQL dialect in the test
+    (dialect-neutral `count(*)` + `group_by` / subquery; the `kind` dimension
+    alone uses SQLite-only `json_extract`, named in `effective_kind`).
     """
+    from app.services.lifecycle import ARCHIVED as _ARCHIVED
+
     base: OrmQuery[Any] = db.query(Asset).filter(Asset.household_id == household_id)
+    kind_base = _apply_asset_filters(
+        base, db, q=q, asset_type=asset_type, status=status, has_evidence=has_evidence, kind=None
+    )
+    if status is None:
+        kind_base = kind_base.filter(Asset.status != _ARCHIVED)
+    kind_expr = effective_kind_expression()
     return {
         "asset_type": _apply_asset_filters(
-            base, db, q=q, asset_type=None, status=status, has_evidence=has_evidence
+            base, db, q=q, asset_type=None, status=status, has_evidence=has_evidence, kind=kind
         )
         .with_entities(Asset.asset_type, func.count())
         .group_by(Asset.asset_type),
         "status": _apply_asset_filters(
-            base, db, q=q, asset_type=asset_type, status=None, has_evidence=has_evidence
+            base, db, q=q, asset_type=asset_type, status=None, has_evidence=has_evidence, kind=kind
         )
         .with_entities(Asset.status, func.count())
         .group_by(Asset.status),
         "has_evidence": _apply_asset_filters(
-            base, db, q=q, asset_type=asset_type, status=status, has_evidence=None
+            base, db, q=q, asset_type=asset_type, status=status, has_evidence=None, kind=kind
         ),
+        "kind": kind_base.with_entities(kind_expr.label("kind"), func.count()).group_by(kind_expr),
     }
 
 
@@ -387,6 +415,7 @@ def list_assets(
     status: str | None = Query(default=None),
     has_evidence: bool | None = Query(default=None),
     category: str | None = Query(default=None),
+    kind: str | None = Query(default=None),
     cursor: str | None = Query(default=None),
     limit: int = Query(default=20, ge=1, le=100),
     db: Session = Depends(get_db),  # type: ignore[no-untyped-def]
@@ -395,7 +424,8 @@ def list_assets(
     # accepted `plugin:expiry-tracker/classification` slug). No existing list
     # filter fits — `asset_type` is the raw type, not the accepted
     # classification — so this one param is added. Unknown slug yields an empty
-    # 200-shaped page, never a fallback (mirrors `compute_status`).
+    # 200-shaped page, never a fallback (mirrors `compute_status`). SG-369 G3:
+    # `kind=` matches the effective kind in the SAME query, before cursor/`LIMIT`.
     if category is not None:
         matched = _category_asset_ids(db, household_id, category)
         if not matched:
@@ -414,6 +444,7 @@ def list_assets(
         asset_type=asset_type,
         status=status,
         has_evidence=has_evidence,
+        kind=kind,
     )
     # SG-188 (D8): the default catalog is the live catalog -- ARCHIVED rows
     # surface only when explicitly requested with `status=ARCHIVED`.
@@ -450,6 +481,7 @@ def list_assets(
     # page, never one query per row.
     asset_ids = [a.id for a in items]
     gone_reason_by_asset = _gone_reasons(db, asset_ids)
+    kind_by_asset = effective_kinds_for_ids(db, asset_ids)
     evidence_ids_by_asset: dict[str, list[str]] = {}
     if asset_ids:
         for row in db.execute(
@@ -463,6 +495,7 @@ def list_assets(
                 "household_id": a.household_id,
                 "display_name": a.display_name,
                 "asset_type": a.asset_type,
+                "kind": kind_by_asset.get(a.id, a.asset_type),
                 "status": a.status,
                 "quantity": a.quantity,
                 "unit": a.unit,
@@ -485,19 +518,29 @@ def asset_facets(
     asset_type: str | None = Query(default=None),
     status: str | None = Query(default=None),
     has_evidence: bool | None = Query(default=None),
+    kind: str | None = Query(default=None),
     db: Session = Depends(get_db),
 ) -> dict[str, dict[str, int]]:
     """Catalog facet counts per analyzed dimension (Phase 4 "advanced filters").
 
     Declared before `/assets/{asset_id}` so the literal path is not captured as
     an asset id. Same base filters as `list_assets`; each dimension's counts
-    omit that dimension's own filter. Keys are sorted; counts are integers.
+    omit that dimension's own filter. The `kind` map counts exactly what
+    `list_assets` would list (shared filters + default ARCHIVED exclusion when
+    `status` is absent). Keys are sorted; counts are integers.
     """
     queries = _facet_queries(
-        db, household_id, q=q, asset_type=asset_type, status=status, has_evidence=has_evidence
+        db,
+        household_id,
+        q=q,
+        asset_type=asset_type,
+        status=status,
+        has_evidence=has_evidence,
+        kind=kind,
     )
     asset_type_counts = {str(key): int(count) for key, count in queries["asset_type"].all()}
     status_counts = {str(key): int(count) for key, count in queries["status"].all()}
+    kind_counts = {str(key): int(count) for key, count in queries["kind"].all()}
     # Zero-population (PG-SC-07): an empty base yields empty maps, not an error.
     # `has_evidence` carries its fixed `with`/`without` keys only when at least
     # one row is reachable (otherwise there is no polarity to report).
@@ -520,6 +563,7 @@ def asset_facets(
         "asset_type": dict(sorted(asset_type_counts.items())),
         "status": dict(sorted(status_counts.items())),
         "has_evidence": has_evidence_counts,
+        "kind": dict(sorted(kind_counts.items())),
     }
 
 

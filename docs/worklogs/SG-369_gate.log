@@ -1,0 +1,4 @@
+SG-369 gate — cd backend && python -m pytest -q -m "not requires_native_libs"
+FAILED tests/test_asset_facets.py::test_facets_empty_household_is_empty_maps_not_error
+FAILED tests/test_sg136_assertion_batch.py::test_output_is_byte_identical_to_prechange_baseline
+2 failed, 827 passed, 2 deselected in 86.64s
