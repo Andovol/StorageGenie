@@ -1,0 +1,21 @@
+# SG-370 served API checks (G2) and routes/census/log (G3) — counts only, no ids
+
+Household id taken from the database and never printed. No name, id or field value of the owner in this file.
+
+## G2 — effective kind in the served app
+
+- Served file `app/services/effective_kind.py` present in container `storagegenie-backend-1`; served hash `0191a2592cf4f790ebcfd869d20921ce2077d95f7c2e3e059aa18875ff73d850` equals worktree `backend/app/services/effective_kind.py` — equal.
+- `GET /v1/assets?household_id=<id>&limit=20` -> 200; items=7, items_with_kind/items = 7/7; items with `kind != asset_type` = 1 (a count, no names).
+- `GET /v1/assets/facets?household_id=<id>` -> 200; response keys `asset_type`, `status`, `has_evidence`, `kind` — all four present. `kind` counts sum = 7; live items `SELECT count(*) FROM asset WHERE household_id=? AND status != 'ARCHIVED'` (read-only) = 7 — equal.
+- Most frequent `kind` key in the facet: `dairy` (category slug, not personal), facet count 2. `GET /v1/assets?household_id=<id>&kind=dairy&limit=100` -> 200, pages=1, filtered items=2, facet count=2 — equal.
+
+Honest limit: no screen changes in this release — the screens still read `asset_type` until the D50 screens build ships; no item on the live app is changed (asset count 7 before and after).
+
+## G3 — app answers, nothing moved
+
+- `/v1/health` six times: `{"status":"ok","db":"ok","storage":"ok"}` x6.
+- Shell routes: `/` 200, `/pantry` 200, `/expiry` 200, `/inbox` 200, `/planning` 200, `/capture` 200.
+- `GET /v1/assets?household_id=<id>&category=food_beverages&limit=5` -> 200, items on first page = 1 (response has no `total`).
+- `GET /v1/plugins/expiry-tracker/status?household_id=<id>&category=food_beverages` -> 200, rows on first page = 1.
+- Startup log, read only by named lines (`grep -E 'Traceback|Application startup complete|Daily reminder pass'` on `docker logs --since 10m`): `Application startup complete.` present; `Daily reminder pass completed ... reminders_created=0` present; no `Traceback`. No wider filter used; no access-log line quoted.
+- Census after (G3) compared with G0: every table of the enumerated list identical (29 tables + 1 view, counts listed in `SG-370_census.txt`); `reminder` 4 -> 4, accounted for by `reminders_created=0`; no other table moved.

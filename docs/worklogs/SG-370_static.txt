@@ -1,0 +1,11 @@
+# SG-370 static/ — byte-identical, old vs new image
+
+Old image `release-sg366` (`a0eaac1b4e05`) vs new image `latest`/`release-sg370` (`53b3ffed...`):
+
+- `./static/assets/index-CK3YRrb-.js` old=`efe6c5987c028ea8907ae63c738b6e2cbfc56deec6fffd4bc7c5245fb5705e33` new=`efe6c5987c028ea8907ae63c738b6e2cbfc56deec6fffd4bc7c5245fb5705e33` — identical
+- `./static/index.html` old=`a3ffe4e72c5dd3bee32f36e1f8ca6798976afb0d52008de346abcaef5ec54ab6` new=`a3ffe4e72c5dd3bee32f36e1f8ca6798976afb0d52008de346abcaef5ec54ab6` — identical
+- `./static/assets/index-DaaZ0BbO.css` old=`879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a` new=`879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a` — identical
+- `./static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2` old=`c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2` new=`c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2` — identical
+- `./static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2` old=`2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971` new=`2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971` new — identical
+
+No frontend change: `static/` byte-identical (JS, `index.html`, CSS, both `.woff2`).

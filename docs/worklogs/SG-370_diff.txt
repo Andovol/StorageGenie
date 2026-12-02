@@ -1,0 +1,22 @@
+# SG-370 runtime diff — whole served `/app` tree, old vs new image
+
+Old image: `storagegenie-backend:release-sg366` = `sha256:a0eaac1b4e05b508026eee6b069588df0c16496cb25a59111ebf221e9be53f47` (running at G0, container `8d2c61271e30`).
+New image: `storagegenie-backend:latest` after one build = `sha256:53b3ffed1c6d82585c85506b79c1237866d85650ae21dbae709c49646d74f566` (serves after recreate, container `1841b011d298`, tagged `release-sg370`).
+
+Tree size: 4071 files -> 4073 files. Added=2, removed=0, changed=2. No other file differs.
+
+Derived set (my derivation): `git diff --name-only release-2026-12-02-sg366..HEAD -- backend/ ':!backend/alembic'` =
+- `backend/app/api/v1/assets.py`
+- `backend/app/schemas/asset.py`
+- `backend/app/services/effective_kind.py`
+- `backend/tests/test_sg369_effective_kind.py`
+
+My expectation (labelled as such): the three app files above (plus the test file if `tests/` ships — it does ship, see below).
+
+Runtime changed paths (old hash -> new hash):
+- CHANGED `./app/api/v1/assets.py` old=`3d2b5e179a63fc6e3844f47e6169fd28bf56e986ef0f0a4c15f515ad40b299b5` new=`c7eb87491392b45ef37880bf470c07af243bcc6f94f233fd5ea6d2247b537748` (worktree `backend/app/api/v1/assets.py` = `c7eb87491392b45ef37880bf470c07af243bcc6f94f233fd5ea6d2247b537748` — served equals worktree)
+- CHANGED `./app/schemas/asset.py` old=`e7562552dea07fb09ef4ab2cc1f51cfbb01efa5a5dd869ce97c2a9886136bb12` new=`22afcacef02878bfa10db3572d3e7710a0f8785462ad37c0c3a7dfa47b49ecc0` (worktree = same — served equals worktree)
+- ADDED `./app/services/effective_kind.py` new=`0191a2592cf4f790ebcfd869d20921ce2077d95f7c2e3e059aa18875ff73d850` (worktree = same — served equals worktree)
+- ADDED `./tests/test_sg369_effective_kind.py` new=`e2e061d317242d0e27cbffff8d7639ec8184497c9da46dcdde2a81a912447102` (worktree = same — served equals worktree)
+
+Conclusion: runtime diff equals the derived set. The test file appears in the runtime diff because the image ships `tests/` (4071->4073 files include `./tests/`). No file outside the derived set differs — STOP condition in S0 not triggered.
