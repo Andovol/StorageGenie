@@ -251,3 +251,7 @@ Read as: **D47** — W1: build Wardrobe into StorageGenie (not beside it, not in
 **2026-11-27, verbatim:** *"Both approved."* (answer to D48 and D49 as presented)
 
 Read as: **D48** — restore proof only (plan P1), then Wardrobe; Pantry photo style and web lookup parked; order C → restore proof → Wardrobe → rest of D, which resumes when the owner chooses. Replaces D21's order. **D49** — approve P2 (Wardrobe catalog) and P3 (outfits) as in `docs/plans/2026-11-27-wardrobe-phased-plan.md`: hidden until the Architect's end-to-end walk on mock clothes passes; real clothes only after the restore drill passes again with Wardrobe data; no paid AI; P4, garment web lookup and stage G not covered.
+
+**2026-12-02, verbatim:** *"D50 - as recommended."*
+
+Read as: **D50** — O3, read the Pantry kind: the catalog's kind tabs, counts and List and the item page use the accepted Pantry classification, else `asset_type`, else *Uncategorized*; Pantry wins a conflict; *Kind of item* becomes a choice of Pantry kinds (asks before clearing a date); searches already saved keep their old filter, new ones keep the filter they were saved with; **no bulk rewrite of live rows**. Estimate 2 builds + 2 deploys + 1 alignment before stage C closes; a bridge until P2 settles kind. Reviewed text and reviews SG-361/362/363/367/368: `docs/reviews/review-ledger.md`. Closes I43 once shipped.
