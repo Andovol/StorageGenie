@@ -231,7 +231,12 @@ def test_output_is_byte_identical_to_prechange_baseline() -> None:
         )
         assert {a.id for a in assets} == set(baseline)
         for asset in assets:
-            assert _asset_to_dict(asset, session) == baseline[asset.id]
+            # SG-372 (SG-369 kind): the seeded fixture carries asset_type tool
+            # with no classification assertion, so the effective kind recomputed
+            # from the fixture is tool (fallback to asset_type) — never copied
+            # from a failure diff.
+            expected = {**baseline[asset.id], "kind": baseline[asset.id]["asset_type"]}
+            assert _asset_to_dict(asset, session) == expected
 
         with TestClient(app) as client:
             for asset in assets:
@@ -239,7 +244,8 @@ def test_output_is_byte_identical_to_prechange_baseline() -> None:
                     f"/v1/assets/{asset.id}", params={"household_id": HOUSEHOLD_ID}
                 )
                 assert response.status_code == 200
-                assert response.json() == baseline[asset.id], (
+                expected_http = {**baseline[asset.id], "kind": baseline[asset.id]["asset_type"]}
+                assert response.json() == expected_http, (
                     f"HTTP detail diverged from baseline for {asset.id}"
                 )
     finally:

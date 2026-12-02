@@ -23,6 +23,7 @@ const assets: Asset[] = [
     household_id: "h1",
     display_name: "Drill",
     asset_type: "Hardware & Tools",
+    kind: "Hardware & Tools",
     status: "ACTIVE",
     quantity: null,
     unit: null,
@@ -36,6 +37,7 @@ const assets: Asset[] = [
     household_id: "h1",
     display_name: "Zap",
     asset_type: "Electronics & Gadgets",
+    kind: "Electronics & Gadgets",
     status: "DRAFT",
     quantity: null,
     unit: null,
@@ -49,6 +51,7 @@ const assets: Asset[] = [
     household_id: "h1",
     display_name: "Shirt",
     asset_type: "Apparel & Textiles",
+    kind: "Apparel & Textiles",
     status: "PENDING_REVIEW",
     quantity: null,
     unit: null,
@@ -62,6 +65,7 @@ const assets: Asset[] = [
     household_id: "h1",
     display_name: "Mystery",
     asset_type: "unknown",
+    kind: "unknown",
     status: "ARCHIVED",
     quantity: null,
     unit: null,
@@ -133,7 +137,10 @@ beforeEach(() => {
   api.apiPost.mockReset();
   api.apiPost.mockResolvedValue(undefined);
   const facets = {
-    asset_type: {
+    // SG-372 (SG-369/SG-371): tabs come from facets.kind; asset_type stays
+    // empty on purpose so the tabs below prove the kind source.
+    asset_type: {},
+    kind: {
       "Hardware & Tools": 1,
       "Electronics & Gadgets": 1,
       "Apparel & Textiles": 1,
@@ -154,6 +161,11 @@ beforeEach(() => {
     }
     if (path === "/v1/assets") {
       let items = assets;
+      // SG-372: kind tabs filter server-side with kind=; asset_type= is the
+      // raw legacy filter an older saved search still carries.
+      if (params?.kind) {
+        items = items.filter((asset) => (asset.kind ?? asset.asset_type) === params.kind);
+      }
       if (params?.asset_type) {
         items = items.filter((asset) => asset.asset_type === params.asset_type);
       }
@@ -214,23 +226,24 @@ describe("Catalog shell", () => {
     expect(screen.getByText("4 things")).toBeInTheDocument();
   });
 
-  test("the toolbar renders All plus one text tab per real asset_type vocabulary, no counts (SG-331 T1: counted pill -> text tab)", async () => {
+  test("the toolbar renders All plus one text tab per real kind vocabulary, no counts (SG-331 T1: counted pill -> text tab; SG-372: tabs from facets.kind via labelAssetType)", async () => {
     renderCatalog();
     await screen.findByText("Drill");
     const all = await screen.findByRole("button", { name: "All" });
     expect(all).toHaveAttribute("aria-pressed", "true");
     expect(all.style.fontSize).toBe("15px");
+    // SG-372: one tab per raw kind key; labels via labelAssetType (unknown -> Uncategorized).
     for (const key of ["Hardware & Tools", "Electronics & Gadgets", "Apparel & Textiles", "Uncategorized"]) {
       expect(screen.getByRole("button", { name: key })).toBeInTheDocument();
     }
     expect(screen.queryByRole("button", { name: "All (4)" })).not.toBeInTheDocument();
   });
 
-  test("category pills and cards share one vocabulary through the real server filter (SG-105 G4)", async () => {
+  test("category pills and cards share one vocabulary through the real server filter (SG-105 G4; SG-372: tab filters with kind=)", async () => {
     renderCatalog();
     await screen.findByText("Drill");
 
-    // The raw facet key is `unknown`; the pill must speak the same word the
+    // The raw kind key is `unknown`; the pill must speak the same word the
     // List column shows (SG-356 G1: cards carry no kind line).
     const pill = await screen.findByRole("button", { name: "Uncategorized" });
     // SG-356 G1: no card carries a kind line; the vocabulary lives in the
@@ -244,14 +257,14 @@ describe("Catalog shell", () => {
         api.apiGet.mock.calls.some(
           ([path, params]) =>
             path === "/v1/assets" &&
-            (params as Record<string, string> | undefined)?.asset_type === "unknown"
+            (params as Record<string, string> | undefined)?.kind === "unknown"
         )
       ).toBe(true)
     );
     expect(pill).toHaveAttribute("aria-pressed", "true");
   });
 
-  test("colliding asset_type keys stay separate pills with exact server filters (SG-118 G3)", async () => {
+  test("colliding kind keys stay separate pills with exact server filters (SG-118 G3; SG-372: one tab per raw kind key)", async () => {
     api.apiGet.mockImplementation((path: string) => {
       if (path === "/v1/households") {
         return Promise.resolve([{ id: "h1", name: "Home", created_at: "2026-09-01T00:00:00Z" }]);
@@ -259,9 +272,10 @@ describe("Catalog shell", () => {
       if (path === "/v1/assets/facets") {
         // `unknown` and the literal `Uncategorized` both normalize to
         // "Uncategorized" and carry the SAME count, which is the old
-        // first-key-wins / label-collision edge.
+        // first-key-wins / label-collision edge — kept separate per raw kind key.
         return Promise.resolve({
-          asset_type: { unknown: 2, Uncategorized: 2 },
+          asset_type: {},
+          kind: { unknown: 2, Uncategorized: 2 },
           status: {},
           has_evidence: {},
         });
@@ -289,7 +303,7 @@ describe("Catalog shell", () => {
         api.apiGet.mock.calls.some(
           ([p, params]) =>
             p === "/v1/assets" &&
-            (params as Record<string, string> | undefined)?.asset_type === "unknown"
+            (params as Record<string, string> | undefined)?.kind === "unknown"
         )
       ).toBe(true)
     );
@@ -300,7 +314,7 @@ describe("Catalog shell", () => {
         api.apiGet.mock.calls.some(
           ([p, params]) =>
             p === "/v1/assets" &&
-            (params as Record<string, string> | undefined)?.asset_type === "Uncategorized"
+            (params as Record<string, string> | undefined)?.kind === "Uncategorized"
         )
       ).toBe(true)
     );
@@ -320,7 +334,7 @@ describe("Catalog shell", () => {
     expect(main.style.paddingLeft).toBe("24px");
   });
 
-  test("a category tab filters server-side and carries the underline style when active (SG-331 T1: pill -> tab)", async () => {
+  test("a category tab filters server-side and carries the underline style when active (SG-331 T1: pill -> tab; SG-372: kind= filter)", async () => {
     renderCatalog();
     await screen.findByText("Drill");
     const pill = await screen.findByRole("button", { name: "Electronics & Gadgets" });
@@ -336,7 +350,7 @@ describe("Catalog shell", () => {
     const listCall = api.apiGet.mock.calls.find(
       ([path, params]) =>
         path === "/v1/assets" &&
-        (params as Record<string, string> | undefined)?.asset_type === "Electronics & Gadgets"
+        (params as Record<string, string> | undefined)?.kind === "Electronics & Gadgets"
     );
     expect(listCall).toBeTruthy();
   });
@@ -490,6 +504,14 @@ describe("Saved searches (SG-068)", () => {
     created_at: "2026-09-17T00:00:00Z",
   };
 
+  const savedKind = {
+    id: "s2",
+    household_id: "h1",
+    name: "Gadgets by kind",
+    query: { kind: "Electronics & Gadgets" },
+    created_at: "2026-09-17T00:00:00Z",
+  };
+
   function mockSavedSearches(items: unknown[]) {
     api.apiGet.mockImplementation((path: string, params?: Record<string, string>) => {
       if (path === "/v1/households") {
@@ -503,7 +525,9 @@ describe("Saved searches (SG-068)", () => {
       }
       if (path === "/v1/assets/facets") {
         return Promise.resolve({
-          asset_type: {
+          // SG-372: tabs from kind; asset_type empty proves the source.
+          asset_type: {},
+          kind: {
             "Hardware & Tools": 1,
             "Electronics & Gadgets": 1,
             "Apparel & Textiles": 1,
@@ -515,6 +539,9 @@ describe("Saved searches (SG-068)", () => {
       }
       if (path === "/v1/assets") {
         let listed = assets;
+        if (params?.kind) {
+          listed = listed.filter((asset) => (asset.kind ?? asset.asset_type) === params.kind);
+        }
         if (params?.asset_type) {
           listed = listed.filter((asset) => asset.asset_type === params.asset_type);
         }
@@ -552,20 +579,29 @@ describe("Saved searches (SG-068)", () => {
     promptSpy.mockRestore();
   });
 
-  test("the dropdown lists saved searches and applying one sets the same state and query", async () => {
-    mockSavedSearches([saved]);
+  test("the dropdown lists saved searches and applying one sets the same state and query (SG-371 G3; SG-372: kind tab vs Older-kind chip)", async () => {
+    // SG-372: an old asset_type search keeps the same items through the raw
+    // asset_type= filter with tabs on All plus the Older-kind chip; a kind
+    // search selects its tab and filters with kind=. Same property kept:
+    // applying sets the same state the pills/search box use.
+    mockSavedSearches([saved, savedKind]);
     renderCatalog();
     await screen.findByText("Drill");
 
     const select = await screen.findByLabelText("Saved searches");
     expect(screen.getByText("Electronics")).toBeInTheDocument();
+    expect(screen.getByText("Gadgets by kind")).toBeInTheDocument();
     fireEvent.change(select, { target: { value: "s1" } });
 
     await waitFor(() => expect(screen.getByLabelText("Search your things")).toHaveValue("zap"));
+    // Older search: tabs stay on All, the Older-kind chip names the stored filter.
+    expect(screen.getByRole("button", { name: "All" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("button", { name: "Electronics & Gadgets" })).toHaveAttribute(
       "aria-pressed",
-      "true"
+      "false"
     );
+    const olderChip = await screen.findByTestId("older-kind-chip");
+    expect(olderChip.textContent).toContain("Older kind: Electronics & Gadgets");
     await waitFor(() =>
       expect(
         api.apiGet.mock.calls.some(
@@ -577,6 +613,26 @@ describe("Saved searches (SG-068)", () => {
       ).toBe(true)
     );
     expect(screen.getByText("q: zap")).toBeInTheDocument();
+
+    // Kind search: selects its tab and filters server-side with kind=.
+    fireEvent.change(select, { target: { value: "s2" } });
+    await waitFor(() =>
+      expect(screen.getByRole("button", { name: "Electronics & Gadgets" })).toHaveAttribute(
+        "aria-pressed",
+        "true"
+      )
+    );
+    expect(screen.queryByTestId("older-kind-chip")).toBeNull();
+    await waitFor(() =>
+      expect(
+        api.apiGet.mock.calls.some(
+          ([path, params]) =>
+            path === "/v1/assets" &&
+            (params as Record<string, string>).kind === "Electronics & Gadgets" &&
+            (params as Record<string, string>).asset_type === undefined
+        )
+      ).toBe(true)
+    );
   });
 
   test("a saved name round-trips and renders as TEXT, never as markup", async () => {

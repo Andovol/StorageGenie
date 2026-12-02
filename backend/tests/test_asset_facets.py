@@ -135,7 +135,8 @@ def test_facets_empty_household_is_empty_maps_not_error(facets_fixtures) -> None
     with TestClient(app) as client:
         body = _facets(client, empty.id)
 
-    assert body == {"asset_type": {}, "status": {}, "has_evidence": {}}
+    # SG-372 (SG-369 kind): the empty household carries the new kind map too.
+    assert body == {"asset_type": {}, "kind": {}, "status": {}, "has_evidence": {}}
 
 
 def test_facets_aggregate_statements_compile_for_postgresql(facets_fixtures) -> None:  # type: ignore[no-untyped-def]

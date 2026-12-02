@@ -4,7 +4,7 @@ import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ItemInspectorDrawer } from "./ItemInspectorDrawer";
 import type { Asset, Assertion } from "../../api/types";
 
-const api = vi.hoisted(() => ({ apiGet: vi.fn(), apiPatch: vi.fn() }));
+const api = vi.hoisted(() => ({ apiGet: vi.fn(), apiPatch: vi.fn(), classifyAsset: vi.fn() }));
 vi.mock("../../api/client", () => api);
 
 function assertion(
@@ -54,7 +54,43 @@ const afterPatch: Asset = {
   ...baseAsset,
   version: 2,
   display_name: "Renamed Drill",
-  asset_type: "Home & Decor",
+};
+
+const pantryTaxonomy = {
+  plugins: [
+    {
+      plugin_id: "expiry-tracker",
+      version: "1.0.0",
+      categories: [
+        {
+          id: "household_chemicals",
+          name: "Household chemicals",
+          active: true,
+          notification: "basic-expiry",
+          opened_date_tracking: false,
+          chat: "fallback",
+        },
+        {
+          id: "medicine_pharma",
+          name: "Medicine/pharma",
+          active: true,
+          notification: "basic-expiry",
+          opened_date_tracking: false,
+          chat: "fallback",
+        },
+        {
+          id: "food_beverages",
+          name: "Food & beverages",
+          active: true,
+          notification: "basic-expiry",
+          opened_date_tracking: false,
+          chat: "fallback",
+        },
+      ],
+      date_types: ["expiry_date"],
+      units: ["piece"],
+    },
+  ],
 };
 
 function renderDrawer(asset: Asset = baseAsset, onClose = vi.fn()) {
@@ -70,7 +106,11 @@ function renderDrawer(asset: Asset = baseAsset, onClose = vi.fn()) {
 beforeEach(() => {
   api.apiGet.mockReset();
   api.apiPatch.mockReset();
-  api.apiGet.mockResolvedValue(baseAsset);
+  api.classifyAsset.mockReset();
+  api.classifyAsset.mockResolvedValue({ classification: { category: "medicine_pharma" } });
+  api.apiGet.mockImplementation((path: string) =>
+    Promise.resolve(path === "/v1/taxonomy" ? pantryTaxonomy : baseAsset)
+  );
   api.apiPatch.mockResolvedValue(afterPatch);
 });
 
@@ -161,39 +201,62 @@ describe("ItemInspectorDrawer", () => {
     expect(screen.queryByTestId("scene-honest-state")).not.toBeInTheDocument();
   });
 
-  test("Title + Category save PATCHes display_name/asset_type with If-Match", async () => {
+  test("Title + Kind change classifies and PATCHes name/amount/unit/condition only with If-Match (SG-371 G5; SG-372: no asset_type)", async () => {
+    // Same property kept: saving writes the edited fields — now a kind change
+    // goes through classification and the PATCH never carries asset_type.
     renderDrawer();
     await screen.findByTestId("inspector-drawer");
+    // Wait for the served taxonomy before editing: the panel resets the fields
+    // when the taxonomy lands, so typing earlier would be overwritten.
+    const kindSelect = await screen.findByLabelText("Kind of item");
+    await waitFor(() =>
+      expect(api.apiGet).toHaveBeenCalledWith("/v1/taxonomy")
+    );
+    await waitFor(() =>
+      expect(
+        (kindSelect as HTMLElement).querySelector('option[value="medicine_pharma"]')
+      ).not.toBeNull()
+    );
 
     fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Renamed Drill" } });
-    fireEvent.change(screen.getByLabelText("Kind of item"), { target: { value: "Home & Decor" } });
+    fireEvent.change(screen.getByLabelText("Kind of item"), { target: { value: "medicine_pharma" } });
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
+    await waitFor(() => expect(api.classifyAsset).toHaveBeenCalledWith("asset-1", "h1", "medicine_pharma", undefined));
     await waitFor(() =>
       expect(api.apiPatch).toHaveBeenCalledWith(
         "/v1/assets/asset-1",
-        expect.objectContaining({ display_name: "Renamed Drill", asset_type: "Home & Decor" }),
+        expect.objectContaining({ display_name: "Renamed Drill", quantity: 1, unit: "pcs", condition: "used" }),
         { household_id: "h1" },
         { "If-Match": "1" }
       )
     );
+    const patchBody = (api.apiPatch as unknown as { mock: { calls: unknown[][] } }).mock.calls[0][1] as Record<string, unknown>;
+    expect(patchBody).not.toHaveProperty("asset_type");
+    expect(patchBody).not.toHaveProperty("kind");
   });
 
-  test("a custom (passthrough) category is sent unchanged", async () => {
-    renderDrawer();
+  test("an older custom kind shows as current text and is never PATCHed as asset_type (SG-371 G5 retired passthrough; SG-372: choices from taxonomy)", async () => {
+    // Same property kept in its retired form: the older free-typed kind stays
+    // visible — now as current text with Choose a kind to replace it, never
+    // sent as asset_type. Saving unchanged sends no classification.
+    const customAsset: Asset = { ...baseAsset, asset_type: "Vintage Linens" };
+    api.apiGet.mockImplementation((path: string) =>
+      Promise.resolve(path === "/v1/taxonomy" ? pantryTaxonomy : customAsset)
+    );
+    renderDrawer(customAsset);
     await screen.findByTestId("inspector-drawer");
 
-    fireEvent.change(screen.getByLabelText("Kind of item"), { target: { value: "Vintage Linens" } });
+    expect(await screen.findByTestId("drawer-kind-current")).toHaveTextContent("Vintage Linens");
+    const kindControl = screen.getByLabelText("Kind of item") as HTMLSelectElement;
+    expect(kindControl.value).toBe("");
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
 
-    await waitFor(() =>
-      expect(api.apiPatch).toHaveBeenCalledWith(
-        "/v1/assets/asset-1",
-        expect.objectContaining({ asset_type: "Vintage Linens" }),
-        expect.anything(),
-        expect.anything()
-      )
-    );
+    await waitFor(() => expect(api.apiPatch).toHaveBeenCalled());
+    expect(api.classifyAsset).not.toHaveBeenCalled();
+    const patchBody = (api.apiPatch as unknown as { mock: { calls: unknown[][] } }).mock.calls[0][1] as Record<string, unknown>;
+    expect(patchBody).not.toHaveProperty("asset_type");
+    expect(patchBody).toHaveProperty("display_name", "Cordless Drill");
   });
 
   test("observed colors and description are read-only rows, with an honest absent state (SG-307 plain)", async () => {
@@ -260,46 +323,27 @@ describe("ItemInspectorDrawer", () => {
     expect(spy).toHaveBeenCalledWith({ queryKey: ["asset", "asset-1"] });
   });
 
-  test("category suggestions are served by /v1/taxonomy, not the hardcoded DQ1 list", async () => {
-    const taxonomy = {
-      plugins: [
-        {
-          plugin_id: "expiry-tracker",
-          version: "1.0.0",
-          categories: [
-            {
-              id: "household_chemicals",
-              name: "Household chemicals",
-              active: false,
-              notification: "basic-expiry",
-              opened_date_tracking: false,
-              chat: "fallback",
-            },
-          ],
-          date_types: ["expiry_date"],
-          units: ["piece"],
-        },
-      ],
-    };
-    api.apiGet.mockImplementation((path: string) =>
-      Promise.resolve(path === "/v1/taxonomy" ? taxonomy : baseAsset)
-    );
+  test("kind choices are served by /v1/taxonomy, not the hardcoded DQ1 list (SG-371 G5; SG-372: select from Pantry kinds)", async () => {
+    // Same property kept: the choices come from the served taxonomy — now as
+    // select options, never a free-text datalist.
     renderDrawer();
     await screen.findByTestId("inspector-drawer");
 
-    await waitFor(() =>
-      expect(
-        document.querySelector('#drawer-category-options option[value="Household chemicals"]')
-      ).not.toBeNull()
-    );
-    expect(api.apiGet).toHaveBeenCalledWith("/v1/taxonomy");
+    const kindControl = await screen.findByLabelText("Kind of item");
+    await waitFor(() => expect(api.apiGet).toHaveBeenCalledWith("/v1/taxonomy"));
+    const { within: withinDom } = await import("@testing-library/react");
+    const options = withinDom(kindControl as HTMLElement).getAllByRole("option").map((o) => (o as HTMLOptionElement).value);
+    expect(options).toContain("household_chemicals");
+    expect(options).toContain("medicine_pharma");
     // The live path no longer emits the retired DQ1 labels.
-    expect(
-      document.querySelector('#drawer-category-options option[value="Hardware & Tools"]')
-    ).toBeNull();
+    expect(options).not.toContain("Hardware & Tools");
+    expect(screen.queryByTestId("drawer-category-options")).toBeNull();
   });
 
-  test("an empty served taxonomy leaves the category input as free text (PG-SC-07)", async () => {
+  test("an empty served taxonomy leaves a usable Kind control (PG-SC-07; SG-371 G5; SG-372: Choose a kind still saves)", async () => {
+    // Same property kept: an empty taxonomy never breaks the panel — now the
+    // select keeps only Choose a kind and saving the title still works with no
+    // classification and no asset_type.
     const empty = {
       plugins: [
         { plugin_id: "empty-domain", version: "1.0.0", categories: [], date_types: [], units: [] },
@@ -312,17 +356,23 @@ describe("ItemInspectorDrawer", () => {
     await screen.findByTestId("inspector-drawer");
     await waitFor(() => expect(api.apiGet).toHaveBeenCalledWith("/v1/taxonomy"));
 
-    expect(document.querySelectorAll("#drawer-category-options option")).toHaveLength(0);
-    fireEvent.change(screen.getByLabelText("Kind of item"), { target: { value: "Vintage Linens" } });
+    const kindControl = screen.getByLabelText("Kind of item") as HTMLSelectElement;
+    expect(kindControl.tagName).toBe("SELECT");
+    expect(kindControl.value).toBe("");
+    expect(kindControl.querySelectorAll("option")).toHaveLength(1);
+    fireEvent.change(screen.getByLabelText("Title"), { target: { value: "Renamed Drill" } });
     fireEvent.click(screen.getByRole("button", { name: "Save changes" }));
     await waitFor(() =>
       expect(api.apiPatch).toHaveBeenCalledWith(
         "/v1/assets/asset-1",
-        expect.objectContaining({ asset_type: "Vintage Linens" }),
+        expect.objectContaining({ display_name: "Renamed Drill" }),
         expect.anything(),
         expect.anything()
       )
     );
+    expect(api.classifyAsset).not.toHaveBeenCalled();
+    const patchBody = (api.apiPatch as unknown as { mock: { calls: unknown[][] } }).mock.calls[0][1] as Record<string, unknown>;
+    expect(patchBody).not.toHaveProperty("asset_type");
   });
 });
 

@@ -108,7 +108,10 @@ function mockApi() {
     }
     if (path === "/v1/assets/facets") {
       return Promise.resolve({
-        asset_type: { product: 5 },
+        // SG-372 (SG-369/SG-371): tabs come from facets.kind, never asset_type.
+        // asset_type is empty on purpose so Product proves the kind source.
+        asset_type: {},
+        kind: { product: 5 },
         status: { ACTIVE: 5, ARCHIVED: 2 },
         has_evidence: { with: 0, without: 5 },
       });
@@ -210,7 +213,8 @@ describe("SG-331 T6 one attention line", () => {
         return Promise.resolve([{ id: "h1", name: "Home", created_at: "2026-09-01T00:00:00Z" }]);
       }
       if (path === "/v1/assets/facets") {
-        return Promise.resolve({ asset_type: { product: 1 }, status: { ACTIVE: 1 }, has_evidence: {} });
+        // SG-372: the Product tab below comes from kind, not asset_type.
+        return Promise.resolve({ asset_type: {}, kind: { product: 1 }, status: { ACTIVE: 1 }, has_evidence: {} });
       }
       if (path === "/v1/saved-searches") {
         return Promise.resolve({ items: [] });
@@ -241,7 +245,7 @@ describe("SG-331 T6 one attention line", () => {
         return Promise.resolve([{ id: "h1", name: "Home", created_at: "2026-09-01T00:00:00Z" }]);
       }
       if (path === "/v1/assets/facets") {
-        return Promise.resolve({ asset_type: { product: 2 }, status: { ACTIVE: 2 }, has_evidence: {} });
+        return Promise.resolve({ asset_type: {}, kind: { product: 2 }, status: { ACTIVE: 2 }, has_evidence: {} });
       }
       if (path === "/v1/saved-searches") {
         return Promise.resolve({ items: [] });

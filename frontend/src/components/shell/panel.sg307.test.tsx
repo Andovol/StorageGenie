@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { fireEvent, render, screen } from "@testing-library/react";
+import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ItemInspectorDrawer } from "./ItemInspectorDrawer";
@@ -10,8 +10,29 @@ import { CatalogPage } from "../../routes/CatalogPage";
 import { HouseholdProvider } from "../../hooks/HouseholdContext";
 import type { Asset } from "../../api/types";
 
-const api = vi.hoisted(() => ({ apiGet: vi.fn(), apiPatch: vi.fn() }));
+const api = vi.hoisted(() => ({ apiGet: vi.fn(), apiPatch: vi.fn(), classifyAsset: vi.fn() }));
 vi.mock("../../api/client", () => api);
+
+const pantryTaxonomy = {
+  plugins: [
+    {
+      plugin_id: "expiry-tracker",
+      version: "1.0.0",
+      categories: [
+        {
+          id: "food_beverages",
+          name: "Food & beverages",
+          active: true,
+          notification: "tiered",
+          opened_date_tracking: false,
+          chat: "category",
+        },
+      ],
+      date_types: ["expiry_date"],
+      units: ["piece"],
+    },
+  ],
+};
 
 function baseAsset(overrides: Partial<Asset> = {}): Asset {
   return {
@@ -43,9 +64,11 @@ function renderDrawer(item: Asset) {
 
 describe("SG-307 item panel plain words, square paper", () => {
   beforeEach(() => {
-    api.apiGet.mockImplementation((path: string) =>
-      path.includes("/v1/assets/") ? Promise.resolve(baseAsset()) : Promise.resolve(null)
-    );
+    api.apiGet.mockImplementation((path: string) => {
+      if (path === "/v1/taxonomy") return Promise.resolve(pantryTaxonomy);
+      if (path.includes("/v1/assets/")) return Promise.resolve(baseAsset());
+      return Promise.resolve(null);
+    });
   });
   afterEach(() => {
     vi.clearAllMocks();
@@ -78,11 +101,28 @@ describe("SG-307 item panel plain words, square paper", () => {
     expect(container.querySelector(".font-mono")).toBeNull();
   });
 
-  test("Kind of item reads the asset_type field in plain words", async () => {
-    renderDrawer(baseAsset({ asset_type: "unknown" }));
+  test("Kind of item reads the kind field in plain words (SG-371 G5; SG-372: effective kind, not asset_type)", async () => {
+    // Same property kept: the panel names the item's kind in plain words — now
+    // the effective kind (kind when present, else the older asset_type). The
+    // asset below carries asset_type unknown but kind food_beverages, so Food
+    // proves the kind source (asset_type alone would read Uncategorized).
+    const withKind = baseAsset({ asset_type: "unknown", kind: "food_beverages" });
+    api.apiGet.mockImplementation((path: string) => {
+      if (path === "/v1/taxonomy") return Promise.resolve(pantryTaxonomy);
+      if (path.includes("/v1/assets/")) return Promise.resolve(withKind);
+      return Promise.resolve(null);
+    });
+    renderDrawer(withKind);
     await screen.findByTestId("inspector-drawer");
-    expect(screen.getByTestId("drawer-category")).toHaveTextContent("Uncategorized");
-    expect(screen.getByLabelText("Kind of item")).toHaveValue("Uncategorized");
+    expect(screen.getByTestId("drawer-category")).toHaveTextContent("Food & beverages");
+    // Wait for the served taxonomy before reading the select: the panel sets
+    // the choice when the taxonomy lands.
+    const kindControl = screen.getByLabelText("Kind of item") as HTMLSelectElement;
+    await waitFor(() =>
+      expect(kindControl.querySelector('option[value="food_beverages"]')).not.toBeNull()
+    );
+    await waitFor(() => expect(kindControl.value).toBe("food_beverages"));
+    expect(screen.getByLabelText("Kind of item")).toHaveValue("food_beverages");
   });
 });
 

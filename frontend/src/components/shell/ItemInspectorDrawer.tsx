@@ -118,8 +118,8 @@ export function ItemInspectorDrawer({ asset, householdId, onClose }: ItemInspect
     [allPantryCategories]
   );
   const currentEffectiveKind = useMemo(
-    () => (current as Asset & { kind?: string }).kind ?? current.asset_type,
-    [current.id, current.version, (current as Asset & { kind?: string }).kind, current.asset_type]
+    () => current.kind ?? current.asset_type,
+    [current.id, current.version, current.kind, current.asset_type]
   );
   const isPantrySlug = useMemo(
     () => allPantryCategories.some((c) => c.id === currentEffectiveKind),
@@ -149,13 +149,13 @@ export function ItemInspectorDrawer({ asset, householdId, onClose }: ItemInspect
   // effective kind (Pantry slug where saved, else the older field).
   useEffect(() => {
     setTitle(current.display_name ?? "");
-    const eff = (current as Asset & { kind?: string }).kind ?? current.asset_type;
+    const eff = current.kind ?? current.asset_type;
     const isPantry = (expiryPlugin?.categories ?? []).some((c) => c.id === eff);
     setCategory(isPantry ? eff : "");
     setQuantity(current.quantity != null ? String(current.quantity) : "");
     setUnit(current.unit ?? "");
     setCondition(current.condition ?? "");
-  }, [current.id, current.version, current.display_name, (current as Asset & { kind?: string }).kind, current.asset_type, current.quantity, current.unit, current.condition, expiryPlugin]);
+  }, [current.id, current.version, current.display_name, current.kind, current.asset_type, current.quantity, current.unit, current.condition, expiryPlugin]);
 
   useEffect(() => {
     closeRef.current?.focus();
