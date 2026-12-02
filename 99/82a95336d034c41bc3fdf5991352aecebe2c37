@@ -28,3 +28,5 @@ Database: none. Restart: none.
 Read the AGENTS top section, the catalog-kind context pack, the SG-361 and SG-362 reports, and the sources listed above; did not read `STATE.md` or `docs/decisions/`; wrote nothing.
 Debug-Report-End
 moved=no
+
+Timing: started_at=2026-12-02T14:41:47Z ended_at=2026-12-02T14:42:35Z
