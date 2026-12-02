@@ -38,3 +38,5 @@ The defect is not simply two stored fields. It is two independently editable ans
 Read the AGENTS top section, the context pack, relevant named sources and the extras above; deliberately did not use `STATE.md`, `docs/decisions/`, later SG-362–369 packets, other reviews, or live data; wrote nothing.
 Debug-Report-End
 moved=no
+
+Timing: started_at=2026-12-02T14:36:05Z ended_at=2026-12-02T14:37:47Z
