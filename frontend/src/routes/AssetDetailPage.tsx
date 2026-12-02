@@ -757,7 +757,7 @@ function PackEditor({
           {isProposedActive && showDateRowResolved && (
             <span className="text-muted-foreground" style={{ fontSize: 13 }}>Proposed date</span>
           )}
-          <label style={{ display: "flex", flexDirection: "column", gap: 2, fontSize: 12 }} className="text-muted-foreground">
+          <label style={{ display: "flex", flexDirection: "column", gap: 2, fontSize: 13 }} className="text-muted-foreground">
             Date type
             <select
               aria-label="Date type"
@@ -765,7 +765,7 @@ function PackEditor({
               onChange={(e) => setDateTypeOverride(e.target.value)}
               disabled={dateDisabled}
               className="bg-background text-foreground border-border focus-ring"
-              style={{ padding: 4, borderRadius: 0, borderStyle: "solid", borderWidth: 1, fontSize: 12, minHeight: 44 }}
+              style={{ padding: 4, borderRadius: 0, borderStyle: "solid", borderWidth: 1, fontSize: 13, minHeight: 44 }}
             >
               {Object.entries(SG351_DATE_TYPE_LABELS).map(([v, l]) => (
                 <option key={v} value={v}>{l}</option>
@@ -1681,11 +1681,11 @@ export function AssetDetailPage() {
                   )}
                 </section>
 
-                <section aria-label="Use it up" style={{ marginBottom: 16 }}>
-                  <h3>Use it up</h3>
-                  {/* SG-351 G3: the live gone buttons are gone — every way a pack
-                      leaves lives at the pack (row Used up, editor Thrown/Given).
-                      Only Put back for an already-gone opened item stays here. */}
+                <section style={{ marginBottom: 16 }}>
+                  {/* SG-364 G5: the lone Use it up heading is gone (SG-351
+                      removed its buttons, not its heading); only the gone
+                      Put back stays here. Edit name and amount keeps its own
+                      section below. */}
                   {isGone ? (
                     <div style={{ display: "flex", gap: 8, alignItems: "center", flexWrap: "wrap" }}>
                       <span role="status" className="text-muted-foreground" style={{ fontSize: 13 }}>
@@ -1822,8 +1822,8 @@ export function AssetDetailPage() {
                       {rows.map(({ a, label, value }) => (
                         <div key={a.id}>
                           <div style={{ fontSize: 13 }}>{label}: {value}</div>
-                          <div className="text-muted-foreground" style={{ fontSize: 12, marginTop: 2, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
-                            <span>{plainSourceLabel(a.source_type)}</span>
+                          <div className="text-muted-foreground" style={{ fontSize: 13, marginTop: 2, display: "flex", gap: 6, flexWrap: "wrap", alignItems: "center" }}>
+                            {a.source_type !== "user" ? <span>{plainSourceLabel(a.source_type)}</span> : null}
                             <ProvenanceBadge state={a.review_state} />
                             {a.confidence != null ? <span>Confidence {String(a.confidence)}</span> : null}
                             {a.source_evidence_ids?.length ? <span>{a.source_evidence_ids.length} attached</span> : null}

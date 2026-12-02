@@ -1,0 +1,10 @@
+SG-364 PASS (after code) — 9 tests, 9 passed (twice)
+T-G1 header Add item link declares nowrap and minHeight >= 44 — PASS
+T-G2 no non-zero borderRadius in add form; both add actions minHeight >= 44 — PASS
+T-G3 add form shows app words beside date input and keeps YYYY-MM-DD payload — PASS
+T-G3 review card shows app words and Accept keeps YYYY-MM-DD — PASS
+T-G4 cue shows on overflow, hides when equal; region keyboard scrollable — PASS
+T-G5 item page has no Use it up heading; Edit name and amount stays — PASS
+T-G6 three user lines show no You entered; extraction line keeps Photo read — PASS
+T-G7 Date type label+select and Details muted lines are 13px — PASS
+T-G8 nameless evidence renders non-empty link text; no empty <a> — PASS

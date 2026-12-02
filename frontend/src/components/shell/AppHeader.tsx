@@ -94,6 +94,7 @@ export function AppHeader({ searchValue, onSearchChange }: AppHeaderProps) {
           gap: 6,
           backgroundColor: "hsl(var(--primary))",
           color: "hsl(var(--primary-foreground))",
+          whiteSpace: "nowrap",
         }}
       >
         <Upload size={16} aria-hidden="true" />

@@ -1,0 +1,7 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/routes/AssetDetailPage.sg272.test.tsx > AssetDetailPage SG-272 gone and put back > a live item offers the three reasons; Used up marks it gone
+ FAIL  src/routes/AssetDetailPage.sg272.test.tsx > AssetDetailPage SG-272 gone and put back > a gone item reads Gone with Put back and never a raw state name
+ FAIL  src/routes/AssetDetailPage.sg351.test.tsx > SG-351 G3 every way a pack leaves > T-G3: Thrown away in pack B editor marks pack B only; More has no live gone buttons; gone keeps Put back
+ FAIL  src/routes/AssetDetailPage.sg352.test.tsx > SG-352 G2 details in plain words > T-G2: no table, Amount statement with source beneath, no dash cells
+ Test Files  3 failed | 85 passed (88)
+      Tests  4 failed | 614 passed (618)

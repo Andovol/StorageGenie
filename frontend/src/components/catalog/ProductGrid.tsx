@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { Package } from "lucide-react";
 import type { Density } from "../shell/CatalogToolbar";
@@ -119,14 +119,43 @@ function TableView({
   const navigate = useNavigate();
   const openDetail = (item: CatalogProduct) =>
     onSelect ? onSelect(item.id) : navigate(`/assets/${item.id}?household_id=${householdId}`);
+  // SG-364 G4: the List says it scrolls — a one-line plain-words note (not a
+  // gradient fade, so it needs no extra theme work and reads aloud) that shows
+  // only while the table overflows and the end is not reached. The region keeps
+  // tabIndex 0 so keyboard users can scroll it.
+  const regionRef = useRef<HTMLDivElement | null>(null);
+  const [showCue, setShowCue] = useState(false);
+  useEffect(() => {
+    const el = regionRef.current;
+    if (!el) return;
+    const update = () => {
+      const overflowing = el.scrollWidth > el.clientWidth + 1;
+      const atEnd = el.scrollLeft + el.clientWidth >= el.scrollWidth - 1;
+      setShowCue(overflowing && !atEnd);
+    };
+    update();
+    el.addEventListener("scroll", update);
+    window.addEventListener("resize", update);
+    return () => {
+      el.removeEventListener("scroll", update);
+      window.removeEventListener("resize", update);
+    };
+  }, []);
 
   return (
     <div
+      ref={regionRef}
       data-testid="table-scroll"
       role="region"
       aria-label="Product results table"
+      tabIndex={0}
       style={{ overflowX: "auto" }}
     >
+      {showCue ? (
+        <div data-testid="table-scroll-cue" className="text-muted-foreground" style={{ fontSize: 13, padding: "4px 10px", whiteSpace: "nowrap" }}>
+          Swipe for more
+        </div>
+      ) : null}
       <table role="table" aria-label="Product results" style={{ width: "100%", borderCollapse: "collapse" }}>
         <colgroup>
           {COLUMNS.map((column) => (

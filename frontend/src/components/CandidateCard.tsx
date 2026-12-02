@@ -126,9 +126,12 @@ export function CandidateCard({
             .map(([key]) => {
             const label = plainFieldLabel(key);
             const isUseBy = key === "expiry_date" || key.endsWith("expiry_date");
+            const rawDate = String(values[key] ?? "");
+            const dateWords = rawDate ? formatUseByDate(rawDate) || "No date" : "No date";
             return <div key={key} className="border-border" style={{ padding: "8px 0", borderBottomStyle: "solid", borderBottomWidth: 1 }}>
               <label htmlFor={`candidate-field-${key}`} style={{ display: "block", fontWeight: 600 }}>{label}</label>
               <input id={`candidate-field-${key}`} aria-label={label} type={isUseBy ? "date" : undefined} value={String(values[key] ?? "")} placeholder="Unknown" onChange={(event) => setValues((previous) => ({ ...previous, [key]: event.target.value }))} className="bg-background text-foreground border-border focus-ring" style={{ width: "100%", boxSizing: "border-box", padding: 7, marginTop: 4, borderStyle: "solid", borderWidth: 1, borderRadius: 0, minHeight: 44 }} />
+              {isUseBy ? <span data-testid="candidate-date-words" className="text-muted-foreground" style={{ fontSize: 13, marginTop: 4, display: "block" }}>{dateWords}</span> : null}
             </div>;
           })}
           {Object.entries(candidate.fields).filter(([key]) => key !== "asset_type" && key !== "status").length === 0 && <div>Unknown</div>}

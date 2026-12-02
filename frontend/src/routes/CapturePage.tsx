@@ -52,7 +52,7 @@ export function CapturePage() {
           type="button"
           onClick={() => setImportOpen(true)}
           className={`${THEMED_CONTROL_CLASS} focus-ring`}
-          style={CONTROL_STYLE}
+          style={{ ...CONTROL_STYLE, minHeight: 44 }}
         >
           Add several from photos
         </button>

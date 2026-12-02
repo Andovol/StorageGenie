@@ -24,14 +24,15 @@ export function EvidenceGallery({ evidence, householdId }: { evidence: Ev[]; hou
             rel="noreferrer"
             aria-label={ariaLabel}
             title={e.sha256 ? `SHA256: ${e.sha256}` : e.id}
-            className="focus-ring border-border"
+            className="focus-ring border-border text-link"
             style={{
               display: "inline-block",
-              borderRadius: 6,
+              borderRadius: 0,
               borderStyle: "solid",
               borderWidth: 1,
               overflow: "hidden",
-              textDecoration: "none",
+              textDecoration: "underline",
+              textUnderlineOffset: 3,
             }}
           >
             {isFailed ? (
@@ -60,6 +61,11 @@ export function EvidenceGallery({ evidence, householdId }: { evidence: Ev[]; hou
                 }}
               />
             )}
+            {/* SG-364 G8: every evidence link carries visible text (file name,
+                else Photo) in the theme link colour — never an empty <a>. */}
+            <span className="text-link" style={{ fontSize: 13, padding: "4px 8px", display: "block", textAlign: "center", overflowWrap: "anywhere" }}>
+              {e.original_filename || "Photo"}
+            </span>
           </a>
         );
       })}

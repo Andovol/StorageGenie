@@ -267,7 +267,7 @@ export function AssetForm({ householdId, onCreated }: Props) {
           value={displayName}
           onChange={(e) => setDisplayName(e.target.value)}
           className="bg-background text-foreground border-border focus-ring"
-          style={{ width: "100%", padding: 8, borderStyle: "solid", borderWidth: 1, borderRadius: 6 }}
+          style={{ width: "100%", padding: 8, borderStyle: "solid", borderWidth: 1, borderRadius: 0 }}
           placeholder="e.g. Hammer"
         />
         <span className="text-muted-foreground" style={{ fontSize: 13 }}>Leave it blank and we use the photo's file name</span>
@@ -292,23 +292,24 @@ export function AssetForm({ householdId, onCreated }: Props) {
             value={useBy}
             onChange={(e) => setUseBy(e.target.value)}
             className="bg-background text-foreground border-border focus-ring"
-            style={{ width: "100%", padding: 8, borderStyle: "solid", borderWidth: 1, borderRadius: 6 }}
+            style={{ width: "100%", padding: 8, borderStyle: "solid", borderWidth: 1, borderRadius: 0 }}
           />
+          <span data-testid="add-date-words" className="text-muted-foreground" style={{ fontSize: 13 }}>{useBy ? formatUseByDate(useBy) || "No date" : "No date"}</span>
           <span className="text-muted-foreground" style={{ fontSize: 13 }}>Optional — saved with the item in the same step</span>
         </label>
       ) : null}
       <div style={{ display: "flex", gap: 12, flexWrap: "wrap" }}>
         <label style={{ flex: "1 1 140px", display: "flex", flexDirection: "column", gap: 4 }}>
           <span>Quantity</span>
-          <input value={quantity} onChange={(e) => setQuantity(e.target.value)} type="number" step="any" className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderStyle: "solid", borderWidth: 1, borderRadius: 6, minWidth: 0 }} />
+          <input value={quantity} onChange={(e) => setQuantity(e.target.value)} type="number" step="any" className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderStyle: "solid", borderWidth: 1, borderRadius: 0, minWidth: 0 }} />
         </label>
         <label style={{ flex: "1 1 140px", display: "flex", flexDirection: "column", gap: 4 }}>
           <span>Unit</span>
-          <input value={unit} onChange={(e) => setUnit(e.target.value)} placeholder="pcs, kg…" className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderStyle: "solid", borderWidth: 1, borderRadius: 6, minWidth: 0 }} />
+          <input value={unit} onChange={(e) => setUnit(e.target.value)} placeholder="pcs, kg…" className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderStyle: "solid", borderWidth: 1, borderRadius: 0, minWidth: 0 }} />
         </label>
         <label style={{ flex: "1 1 140px", display: "flex", flexDirection: "column", gap: 4 }}>
           <span>Condition</span>
-          <input value={condition} onChange={(e) => setCondition(e.target.value)} placeholder="new, used…" className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderStyle: "solid", borderWidth: 1, borderRadius: 6, minWidth: 0 }} />
+          <input value={condition} onChange={(e) => setCondition(e.target.value)} placeholder="new, used…" className="bg-background text-foreground border-border focus-ring" style={{ padding: 8, borderStyle: "solid", borderWidth: 1, borderRadius: 0, minWidth: 0 }} />
         </label>
       </div>
 
@@ -323,7 +324,7 @@ export function AssetForm({ householdId, onCreated }: Props) {
         style={{
           borderStyle: "dashed",
           borderWidth: 2,
-          borderRadius: 8,
+          borderRadius: 0,
           padding: 16,
           textAlign: "center",
         }}
@@ -388,7 +389,7 @@ export function AssetForm({ householdId, onCreated }: Props) {
           aria-label="An item with this name already exists"
           data-testid="same-name-warning"
           className="bg-accent border-accent"
-          style={{ padding: 10, borderStyle: "solid", borderWidth: 1, borderRadius: 6, fontSize: 13 }}
+          style={{ padding: 10, borderStyle: "solid", borderWidth: 1, borderRadius: 0, fontSize: 13 }}
         >
           {samePacks.length === 1 ? (
             <div>
@@ -425,7 +426,7 @@ export function AssetForm({ householdId, onCreated }: Props) {
         </div>
       )}
       {error && <div className="text-danger" style={{ fontSize: 13 }}>{error}</div>}
-      <button type="submit" disabled={submitting} className="bg-primary text-primary-foreground focus-ring" style={{ padding: "10px 16px", borderRadius: 6, border: "none", cursor: submitting ? "not-allowed" : "pointer" }}>
+      <button type="submit" disabled={submitting} className="bg-primary text-primary-foreground focus-ring" style={{ padding: "10px 16px", borderRadius: 0, minHeight: 44, border: "none", cursor: submitting ? "not-allowed" : "pointer" }}>
         {submitting ? "Adding…" : "Add to catalog"}
       </button>
     </form>
