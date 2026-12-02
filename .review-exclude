@@ -2,7 +2,8 @@
 STATE.md
 docs/decisions/*
 docs/reviews/review-ledger.md
-docs/worklogs/*
+docs/worklogs/SG-*
+docs/worklogs/2026-*
 docs/ratings.md
 docs/coder-profiles.md
 docs/backlog.md
