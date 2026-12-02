@@ -1,0 +1,16 @@
+# SG-366 G2 strings — counted in the served container's own files
+
+Old = `storagegenie-backend:release-sg360` image JS `index-5_dCiygD.js`; New = served container `8d2c61271e30` JS `index-CK3YRrb-.js` (via `docker exec`). Counts are `grep -o -F` occurrences. Before/after numbers are my expectation, labelled.
+
+- `Swipe for more`: OLD 0, NEW 1. Expectation (mine): 0 before, >= 1 after. MATCHES.
+- `candidate-date-words` (string counted): OLD 0, NEW 1. Expectation (mine): 0 before, >= 1 after. MATCHES. (Broader `date-words`: OLD 1, NEW 3.)
+- `Use it up`: OLD 5, NEW 3. Expectation (mine): heading gone, word may remain elsewhere. The lone item-page heading is gone (SG-364 G5; `AssetDetailPage.tsx` no longer renders it); the word remains on other pages, not a STOP: the pantry grid tile button (`frontend/src/routes/PantryPage.tsx:236`, `{goneMut.isPending ? "…" : "Use it up"}`) and the inspector drawer section (`frontend/src/components/shell/ItemInspectorDrawer.tsx:511-512`).
+- `Add several from photos`: OLD 1, NEW 1. Expectation (mine): >= 1 both. MATCHES.
+- `Finish checking this item in the Inbox first.`: OLD 1, NEW 1. Expectation (mine): >= 1 both. MATCHES.
+- Served CSS hash before/after: `879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a` both. Expectation (mine): equal. MATCHES.
+
+Local vite build of HEAD (with the image's own `VITE_API_BASE=https://storagegenie.dynv6.net`, read from `backend/Dockerfile` and `docker-compose.yml`) into `output/SG-366-scratch/vite-head`: produces `index-CK3YRrb-.js` `efe6c5987c028ea8907ae63c738b6e2cbfc56deec6fffd4bc7c5245fb5705e33`, CSS `879e0774…`, both `.woff2` identical, `index.html` `a3ffe4e7…` — name and hash EQUAL to the served files.
+
+W11 (not a STOP): `GET /assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2` on `127.0.0.1:8003` returns 200, content type `application/octet-stream`, 11144 B; the latin `.woff2` likewise 200, `application/octet-stream`, 30092 B. The fonts serve, typed as octet-stream rather than `font/woff2`.
+
+Honest limit: no screen was viewed in a browser here; the screens are not yet photographed (a shots slice follows); the change's tests are SG-364–SG-365's (frontend 621/621 at SG-365 gate); no item on the live app was changed here.

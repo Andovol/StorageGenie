@@ -1,0 +1,84 @@
+# SG-366 census — read-only, counts only (`sqlite3 "file:data/db/storagegenie.db?mode=ro"`)
+
+Table list enumerated from `sqlite_master` (`SELECT name FROM sqlite_master WHERE type='table' ORDER BY name`), not copied.
+
+BEFORE (G0, container `d9b62817a3f6`, image `6ddd6de8c2d7`):
+table_count=29
+alembic_version=1
+assertion=41
+asset=7
+asset_evidence=20
+asset_fts=7
+asset_fts_config=1
+asset_fts_data=9
+asset_fts_docsize=7
+asset_fts_idx=7
+asset_location=1
+asset_relation=1
+audit_event=106
+candidate=10
+enrich_snapshot=4
+evidence=27
+guardrail_event=2
+household=1
+idempotency_key=11
+job=11
+job_step=72
+location=1
+observation=20
+planning_suggestion=0
+provider_call=39
+reminder=4
+review_task=9
+saved_search=0
+source_attribution=0
+user=2
+
+AFTER (G3, container `8d2c61271e30`, image `a0eaac1b4e05`):
+table_count=29
+alembic_version=1
+assertion=41
+asset=7
+asset_evidence=20
+asset_fts=7
+asset_fts_config=1
+asset_fts_data=9
+asset_fts_docsize=7
+asset_fts_idx=7
+asset_location=1
+asset_relation=1
+audit_event=106
+candidate=10
+enrich_snapshot=4
+evidence=27
+guardrail_event=2
+household=1
+idempotency_key=11
+job=11
+job_step=72
+location=1
+observation=20
+planning_suggestion=0
+provider_call=39
+reminder=4
+review_task=9
+saved_search=0
+source_attribution=0
+user=2
+
+Comparison BEFORE vs AFTER: IDENTICAL in every table. `reminder` 4 -> 4; the startup log accounts for it (`reminders_created=0`). No write, no migration, no data repair. WAL sidecars at G0: `storagegenie.db-shm` 32768 B, `storagegenie.db-wal` 0 B; live DB opened `mode=ro` directly (same shape as SG-354/SG-360).
+Schema head in the database before and after: `20261102_sg279_candidate_state` (unchanged; no migration command run).
+
+## I52 — name diff vs SG-354 and SG-360
+
+Live enumerated names (29, this slice, before and after identical):
+alembic_version, assertion, asset, asset_evidence, asset_fts, asset_fts_config, asset_fts_data, asset_fts_docsize, asset_fts_idx, asset_location, asset_relation, audit_event, candidate, enrich_snapshot, evidence, guardrail_event, household, idempotency_key, job, job_step, location, observation, planning_suggestion, provider_call, reminder, review_task, saved_search, source_attribution, user
+
+SG-354 BEFORE names (30): the 29 above PLUS `asset_fts_content` (7 rows).
+SG-360 BEFORE/AFTER names (29): exactly the 29 above.
+
+Differences:
+1. `asset_fts_content`: present in SG-354's list, absent from the live `sqlite_master` enumeration and from SG-360's list. Reason: it is an FTS5 external-content shadow table — the virtual table is still declared `content='asset_fts_content'` (`SELECT sql FROM sqlite_master WHERE name='asset_fts'`), but the shadow table itself is absent from the live database. The shadow-table set therefore changed between SG-354 and SG-360 without a migration (head unchanged then and now, alembic diff empty), consistent with an FTS drop/recreate path rebuilding the virtual table without the external-content table. No user-data table gained or lost; all other FTS shadows identical (`asset_fts=7` = `asset` 7). Stable since SG-360.
+2. vs SG-360: NO differences — all 29 names match exactly.
+
+No other name present in one list and not the other.

@@ -1,0 +1,23 @@
+# SG-366 runtime diff — new image vs running image, whole `/app` tree
+
+Old (running at G0): `storagegenie-backend:release-sg360` = `6ddd6de8c2d7` (full `sha256:6ddd6de8c2d78faaaa60d3bcc52ff261198e1780f93384abd051e0892c85177e`).
+New (built this slice): `storagegenie-backend:latest` = `a0eaac1b4e05` (full `sha256:a0eaac1b4e05b508026eee6b069588df0c16496cb25a59111ebf221e9be53f47`), tagged `release-sg366` after the recreate.
+Method (authorised): `docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +'`, 4071 files each. Non-`./static/` trees: IDENTICAL (`diff` empty). No backend file differs.
+
+## Changed paths (all three; nothing else)
+
+- `./static/index.html` OLD `0b9c93d9befdb8a0028543eabbda4953e761fd696f5d32d85b6cbe2e5339e5` NEW `a3ffe4e72c5dd3bee32f36e1f8ca6798976afb0d52008de346abcaef5ec54ab6` (944 B both; NEW equals local vite build of HEAD, see SG-366_strings)
+- `./static/assets/index-5_dCiygD.js` OLD `3339258313ca8a4d876dd35443245d100e0ac299016a0d8ed2d3db295c177dfa` (389299 B) REMOVED
+- `./static/assets/index-CK3YRrb-.js` NEW `efe6c5987c028ea8907ae63c738b6e2cbfc56deec6fffd4bc7c5245fb5705e33` (390508 B) ADDED (= local vite build of HEAD)
+
+## Unchanged (expected identical)
+
+- `./static/assets/index-DaaZ0BbO.css` `879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a` both (7288 B) — expected identical (no stylesheet changed); matches, not a finding.
+- `./static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2` `c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2` both (11144 B)
+- `./static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2` `2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971` both (30092 B)
+
+## Derived expected set (quoted with my expectation, labelled)
+
+- Derived: `git diff --name-only 8d9b0177..HEAD -- backend/ ':!backend/alembic'` printed EMPTY (END_DERIVED with nothing before it).
+- My expectation, labelled as mine: backend set EMPTY (only frontend `App.tsx`, `AssetForm.tsx`, `CandidateCard.tsx`, `EvidenceGallery.tsx`, `ProductGrid.tsx`, `AppHeader.tsx`, `AssetDetailPage.tsx`, `CapturePage.tsx`, tests changed since `8d9b0177`); no dependency (`backend/pyproject.toml`, `backend/requirements.lock`, `frontend/package.json`, `frontend/package-lock.json` diff EMPTY); no migration (alembic diff EMPTY).
+- Served tree equals worktree: the served backend tree is byte-identical between the old and new images (non-static diff empty), and the worktree backend is byte-identical to the tagged commit's backend (derived diff empty), so the served backend equals the worktree backend.
