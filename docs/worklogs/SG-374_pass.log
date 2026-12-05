@@ -1,0 +1,8 @@
+SG-374 PASS log — new tests after fix, twice (4 passed each)
+run1 stamp 1796483111-1796483117
+....                                                                     [100%]
+4 passed, 8 deselected in 4.69s
+run2 stamp 1796483119-1796483124
+....                                                                     [100%]
+4 passed, 8 deselected in 4.02s
+--- full file 12 passed (8 old + 4 new) stamp 1796483127-1796483131 ---

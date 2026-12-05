@@ -1,0 +1,9 @@
+SG-374 gate — full backend suite (not requires_native_libs)
+first gate 1796483135-1796483243: 1 failed, 834 passed, 2 deselected
+FAILED tests/test_runbook_commands.py::test_readme_runbook_commands_match_sg086_form
+cause: synthetic main() made --prod-db/--prod-storage required=False, runbook guard regex found no required flags
+fix: keep required=True literals, relax to False only when --synthetic in argv
+second gate 1796483285-1796483390: 835 passed, 2 deselected, 0 failed
+--- summary lines only (gate-raw-2 tail) ---
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+835 passed, 2 deselected, 59 warnings in 99.44s (0:01:39)

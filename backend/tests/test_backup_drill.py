@@ -159,3 +159,387 @@ def test_guard_rejects_a_missing_production_db_on_a_scratch_path(tmp_path: Path)
     _, storage = _scratch_prod_pair(tmp_path)
     with pytest.raises(SystemExit, match="production DB not found"):
         DRILL._guard(tmp_path / "prod" / "db" / "absent.db", storage, tmp_path / "work")
+
+
+# ---------------------------------------------------------------------------
+# SG-374 synthetic mode: guard + semantic manifest (append-only; 8 above untouched)
+# ---------------------------------------------------------------------------
+
+import json as _sg374_json  # noqa: E402
+import os as _sg374_os  # noqa: E402
+import subprocess as _sg374_subprocess  # noqa: E402
+import sys as _sg374_sys  # noqa: E402
+from unittest import mock as _sg374_mock  # noqa: E402
+
+
+def _sg374_scratch_paths(tmp_path: Path, *, create: bool = True) -> tuple[Path, Path, Path, Path, Path]:
+    """Scratch root + 4 path args inside it; restore does NOT exist."""
+    scratch = tmp_path / "sg374-scratch"
+    source_db = scratch / "src" / "storagegenie.db"
+    source_storage = scratch / "src-storage"
+    work = scratch / "work"
+    restore = scratch / "restore"
+    if create:
+        source_db.parent.mkdir(parents=True, exist_ok=True)
+        source_db.write_bytes(b"sg374-fixture")
+        source_storage.mkdir(parents=True, exist_ok=True)
+    return scratch, source_db, source_storage, work, restore
+
+
+def _sg374_run_alembic_head(db_path: Path, storage_root: Path) -> None:
+    env = _sg374_os.environ.copy()
+    env["DATABASE_URL"] = f"sqlite:///{db_path}"
+    env["STORAGE_ROOT"] = str(storage_root)
+    env["SG_PROVIDER_ID"] = "fake"
+    env["SG_MODEL_ID"] = ""
+    env["OPENCODE_API_KEY"] = ""
+    env["JINA_API_KEY"] = ""
+    env["OPENROUTER_API_KEY"] = ""
+    env["SG_CONSENT"] = "false"
+    proc = _sg374_subprocess.run(
+        [_sg374_sys.executable, "-m", "alembic", "upgrade", "head"],
+        cwd=str(BACKEND_DIR),
+        env=env,
+        capture_output=True,
+        text=True,
+        timeout=120,
+    )
+    assert proc.returncode == 0, f"alembic upgrade head failed: {proc.stdout}\n{proc.stderr}"
+
+
+def _sg374_seed_fixture(db_path: Path, storage_root: Path, monkeypatch: pytest.MonkeyPatch) -> dict[str, object]:
+    """Alembic head on a scratch file + ORM inserts; two real storage files."""
+    from app.config import settings as _settings
+
+    monkeypatch.setattr(_settings, "storage_root", str(storage_root))
+    monkeypatch.setattr(_settings, "sg_provider_id", "fake")
+    monkeypatch.setattr(_settings, "sg_consent", False)
+    monkeypatch.setattr(_settings, "opencode_api_key", None)
+    monkeypatch.setattr(_settings, "jina_api_key", None)
+    monkeypatch.setattr(_settings, "openrouter_api_key", None)
+    monkeypatch.setattr(_settings, "sg_model_id", "")
+
+    storage_root.mkdir(parents=True, exist_ok=True)
+    _sg374_run_alembic_head(db_path, storage_root)
+
+    from sqlalchemy import create_engine
+    from sqlalchemy.orm import sessionmaker
+
+    engine = create_engine(f"sqlite:///{db_path}")
+    factory = sessionmaker(bind=engine)
+    session = factory()
+    try:
+        from app.models import Assertion, Asset, Evidence, Household
+        from app.models.evidence import asset_evidence
+
+        import hashlib as _hashlib
+
+        hh = Household(id="h-synth-1", name="Synthetic Household")
+        session.add(hh)
+        session.flush()
+
+        file1_rel = "h-synth-1/photo1.png"
+        file2_rel = "h-synth-1/photo2.png"
+        file1_bytes = b"\x89PNG\r\n\x1a\nsynthetic-photo-one-001"
+        file2_bytes = b"\x89PNG\r\n\x1a\nsynthetic-photo-two-002"
+        for rel, data in ((file1_rel, file1_bytes), (file2_rel, file2_bytes)):
+            target = storage_root / rel
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_bytes(data)
+        sha1 = _hashlib.sha256(file1_bytes).hexdigest()
+        sha2 = _hashlib.sha256(file2_bytes).hexdigest()
+        e1 = Evidence(
+            id="e-synth-1",
+            household_id=hh.id,
+            sha256=sha1,
+            media_type="image/png",
+            storage_key=file1_rel,
+            original_filename="photo1.png",
+            source_kind="upload",
+            size_bytes=len(file1_bytes),
+        )
+        e2 = Evidence(
+            id="e-synth-2",
+            household_id=hh.id,
+            sha256=sha2,
+            media_type="image/png",
+            storage_key=file2_rel,
+            original_filename="photo2.png",
+            source_kind="upload",
+            size_bytes=len(file2_bytes),
+        )
+        session.add_all([e1, e2])
+        session.flush()
+
+        a1 = Asset(
+            id="a-synth-1",
+            household_id=hh.id,
+            display_name="Red Jacket Winter",
+            asset_type="clothing",
+            status="ACTIVE",
+            quantity=2.0,
+            unit="pcs",
+            condition="good",
+            version=1,
+        )
+        a2 = Asset(
+            id="a-synth-2",
+            household_id=hh.id,
+            display_name="Blue Jeans Slim",
+            asset_type="clothing",
+            status="ACTIVE",
+            quantity=1.0,
+            unit="pcs",
+            condition="new",
+            version=1,
+        )
+        a3 = Asset(
+            id="a-synth-3",
+            household_id=hh.id,
+            display_name="Green Scarf Wool",
+            asset_type="accessory",
+            status="ARCHIVED",
+            quantity=5.0,
+            unit="pcs",
+            condition="worn",
+            version=3,
+        )
+        session.add_all([a1, a2, a3])
+        session.flush()
+
+        session.execute(asset_evidence.insert().values(asset_id=a1.id, evidence_id=e1.id))
+        session.execute(asset_evidence.insert().values(asset_id=a2.id, evidence_id=e1.id))
+        session.execute(asset_evidence.insert().values(asset_id=a3.id, evidence_id=e2.id))
+
+        as1 = Assertion(
+            id="as-synth-1",
+            asset_id=a1.id,
+            field_path="color",
+            value_json='{"value": "red"}',
+            source_type="user",
+            confidence=0.99,
+            review_state="accepted",
+            source_evidence_ids=None,
+        )
+        as2 = Assertion(
+            id="as-synth-2",
+            asset_id=a2.id,
+            field_path="size",
+            value_json='{"tags": ["a", "b"], "value": "M"}',
+            source_type="ai",
+            confidence=0.71,
+            review_state="pending",
+            source_evidence_ids='["e-synth-1"]',
+        )
+        as3 = Assertion(
+            id="as-synth-3",
+            asset_id=a3.id,
+            field_path="material",
+            value_json='{"value": "wool"}',
+            source_type="user",
+            confidence=None,
+            review_state="pending",
+            source_evidence_ids=None,
+        )
+        session.add_all([as1, as2, as3])
+        session.commit()
+    finally:
+        session.close()
+        engine.dispose()
+    return {"household_id": "h-synth-1", "db": db_path, "storage": storage_root}
+
+
+def test_sg374_synthetic_guard_allow_and_deny(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    # Accepted: scratch root inside tmp_path and paths inside it.
+    scratch, source_db, source_storage, work, restore = _sg374_scratch_paths(tmp_path)
+    DRILL.check_synthetic_paths(
+        scratch, source_db, source_storage, work, restore, allowed_parent=tmp_path
+    )
+
+    # Source outside the scratch root -> STOP naming the path.
+    outside = tmp_path / "outside.db"
+    outside.write_bytes(b"x")
+    with pytest.raises(SystemExit, match=r"STOP: .*outside\.db"):
+        DRILL.check_synthetic_paths(
+            scratch, outside, source_storage, work, tmp_path / "sg374-scratch" / "restore2",
+            allowed_parent=tmp_path,
+        )
+
+    # Symlink inside the root pointing outside -> STOP (resolve follows symlinks).
+    link = scratch / "link.db"
+    if link.exists() or link.is_symlink():
+        link.unlink()
+    link.symlink_to(outside)
+    with pytest.raises(SystemExit, match=r"STOP: .*link\.db"):
+        DRILL.check_synthetic_paths(
+            scratch, link, source_storage, work, tmp_path / "sg374-scratch" / "restore3",
+            allowed_parent=tmp_path,
+        )
+    link.unlink()
+
+    # Each deny-list path, simulated with a tmp_path stand-in through the same
+    # check function (never the real /data): a candidate inside the stand-in
+    # deny root -> STOP.
+    for index in range(5):
+        standin = tmp_path / f"sg374-fake-deny-{index}"
+        standin.mkdir(parents=True, exist_ok=True)
+        candidate = standin / "candidate.db"
+        candidate.write_bytes(b"x")
+        with pytest.raises(SystemExit, match=r"STOP: .*candidate\.db"):
+            DRILL.check_synthetic_paths(
+                scratch,
+                candidate,
+                source_storage,
+                work,
+                tmp_path / "sg374-scratch" / f"restore-deny-{index}",
+                allowed_parent=tmp_path,
+                deny_roots=[standin],
+            )
+
+    # Nothing opened before the STOP: mock the open/connect call
+    # (DRILL.sqlite3.connect); it must never fire on a refusal.
+    with _sg374_mock.patch.object(DRILL.sqlite3, "connect") as connect_mock:
+        with pytest.raises(SystemExit, match=r"STOP:"):
+            DRILL.check_synthetic_paths(
+                scratch, outside, source_storage, work, tmp_path / "sg374-scratch" / "restore4",
+                allowed_parent=tmp_path,
+            )
+        connect_mock.assert_not_called()
+    # Path.open must not fire either on a refusal.
+    with _sg374_mock.patch.object(Path, "open", autospec=True) as open_mock:
+        with pytest.raises(SystemExit, match=r"STOP:"):
+            DRILL.check_synthetic_paths(
+                scratch, outside, source_storage, work, tmp_path / "sg374-scratch" / "restore5",
+                allowed_parent=tmp_path,
+            )
+        open_mock.assert_not_called()
+
+
+def test_sg374_semantic_manifest_sections(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    db_path = tmp_path / "sg374-t2.db"
+    storage_root = tmp_path / "sg374-t2-storage"
+    _sg374_seed_fixture(db_path, storage_root, monkeypatch)
+
+    manifest = DRILL.build_semantic_manifest(db_path, storage_root)
+    # JSON-serialisable canonical form.
+    _sg374_json.dumps(manifest, sort_keys=True)
+
+    assert len(manifest["assets"]) == 3
+    assert len(manifest["assertions"]) == 3
+    assert len(manifest["asset_evidence"]) == 3
+    assert len(manifest["evidence"]) == 2
+    assert len(manifest["evidence_file_checks"]) == 2
+    assert len(manifest["storage_files"]) == 2
+    assert manifest["alembic_version"] == "20261102_sg279_candidate_state"
+    types_names = {(row["type"], row["name"]) for row in manifest["schema_objects"]}
+    assert ("table", "asset") in types_names
+    assert ("table", "asset_fts") in types_names
+    assert ("view", "asset_fts_content") in types_names
+    assert manifest["fts_probe"]["error"] is None
+    assert manifest["fts_probe"]["token"] == "Red"
+    assert len(manifest["fts_probe"]["rowids"]) >= 1
+    source_types = {row["source_type"] for row in manifest["assertions"]}
+    review_states = {row["review_state"] for row in manifest["assertions"]}
+    assert source_types == {"user", "ai"}
+    assert review_states == {"accepted", "pending"}
+    # Two assets share one evidence.
+    pairs = [(row["asset_id"], row["evidence_id"]) for row in manifest["asset_evidence"]]
+    assert ("a-synth-1", "e-synth-1") in pairs
+    assert ("a-synth-2", "e-synth-1") in pairs
+
+
+def test_sg374_manifest_equal_after_backup_copy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    db_path = tmp_path / "sg374-t3.db"
+    storage_root = tmp_path / "sg374-t3-storage"
+    _sg374_seed_fixture(db_path, storage_root, monkeypatch)
+
+    before = DRILL.build_semantic_manifest(db_path, storage_root)
+    backup_db = tmp_path / "sg374-t3-backup.db"
+    DRILL.consistent_backup(db_path, backup_db)
+    backup_storage = tmp_path / "sg374-t3-backup-storage"
+    shutil.copytree(storage_root, backup_storage)
+    after = DRILL.build_semantic_manifest(backup_db, backup_storage)
+
+    assert DRILL.compare_manifests(before, after) == []
+    assert DRILL.compare_manifests(before, before) == []
+
+
+def test_sg374_manifest_seen_to_fail_names_one_thing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import sqlite3 as _sqlite3
+
+    db_path = tmp_path / "sg374-t4.db"
+    storage_root = tmp_path / "sg374-t4-storage"
+    _sg374_seed_fixture(db_path, storage_root, monkeypatch)
+    before = DRILL.build_semantic_manifest(db_path, storage_root)
+
+    def _copy_pair(tag: str) -> tuple[Path, Path]:
+        copied_db = tmp_path / f"sg374-t4-{tag}.db"
+        copied_storage = tmp_path / f"sg374-t4-{tag}-storage"
+        if copied_storage.exists():
+            shutil.rmtree(copied_storage)
+        shutil.copy2(db_path, copied_db)
+        shutil.copytree(storage_root, copied_storage)
+        return copied_db, copied_storage
+
+    # (1) one asset quantity.
+    cdb, cst = _copy_pair("quantity")
+    with _sqlite3.connect(cdb) as connection:
+        connection.execute("UPDATE asset SET quantity = 99.0 WHERE id = 'a-synth-1'")
+        connection.commit()
+    after = DRILL.build_semantic_manifest(cdb, cst)
+    diffs = DRILL.compare_manifests(before, after)
+    assert diffs, "quantity change must yield differences"
+    assert all("assets" in line and "a-synth-1" in line for line in diffs), diffs
+    assert all("assert" not in line.split("assets")[0] for line in diffs), diffs
+    assert not any("storage_files" in line or "asset_evidence" in line for line in diffs), diffs
+
+    # (2) one assertion source_type.
+    cdb, cst = _copy_pair("sourcetype")
+    with _sqlite3.connect(cdb) as connection:
+        connection.execute("UPDATE assertion SET source_type = 'system' WHERE id = 'as-synth-2'")
+        connection.commit()
+    after = DRILL.build_semantic_manifest(cdb, cst)
+    diffs = DRILL.compare_manifests(before, after)
+    assert diffs, "source_type change must yield differences"
+    assert all("assertions" in line and "as-synth-2" in line for line in diffs), diffs
+    assert not any("assets[" in line or "storage_files" in line for line in diffs), diffs
+
+    # (3) drop one asset_evidence pair.
+    cdb, cst = _copy_pair("pair")
+    with _sqlite3.connect(cdb) as connection:
+        connection.execute(
+            "DELETE FROM asset_evidence WHERE asset_id = 'a-synth-1' AND evidence_id = 'e-synth-1'"
+        )
+        connection.commit()
+    after = DRILL.build_semantic_manifest(cdb, cst)
+    diffs = DRILL.compare_manifests(before, after)
+    assert diffs, "dropped pair must yield differences"
+    assert all("asset_evidence" in line for line in diffs), diffs
+    assert any("a-synth-1" in line and "e-synth-1" in line for line in diffs), diffs
+    assert not any(line.startswith("assets[") or line.startswith("assertions[") for line in diffs), diffs
+
+    # (4) flip one byte of one stored file: appears in both (e) and (e2).
+    cdb, cst = _copy_pair("byteflip")
+    target = cst / "h-synth-1" / "photo1.png"
+    payload = bytearray(target.read_bytes())
+    payload[10] ^= 0xFF
+    target.write_bytes(bytes(payload))
+    after = DRILL.build_semantic_manifest(cdb, cst)
+    diffs = DRILL.compare_manifests(before, after)
+    assert diffs, "flipped byte must yield differences"
+    assert any("evidence_file_checks" in line and "e-synth-1" in line for line in diffs), diffs
+    assert any("storage_files" in line and "photo1.png" in line for line in diffs), diffs
+    assert not any("a-synth-1" in line.split("evidence_file_checks")[0] if "evidence_file_checks" not in line else False for line in diffs), diffs
+
+    # (5) drop the view.
+    cdb, cst = _copy_pair("view")
+    with _sqlite3.connect(cdb) as connection:
+        connection.execute("DROP VIEW asset_fts_content")
+        connection.commit()
+    after = DRILL.build_semantic_manifest(cdb, cst)
+    diffs = DRILL.compare_manifests(before, after)
+    assert diffs, "dropped view must yield differences"
+    assert any("asset_fts_content" in line for line in diffs), diffs
+    assert all(
+        "schema_objects" in line or "fts_probe" in line for line in diffs
+    ), diffs

@@ -1,0 +1,73 @@
+SG-374 FAIL log — new tests before fix (expected AttributeError, 4 failed)
+stamp_start=1796483039 stamp_end=1796483043
+cmd: (cd backend && pytest -q tests/test_backup_drill.py -k sg374) with scratch env
+---
+FFFF                                                                     [100%]
+=================================== FAILURES ===================================
+__________________ test_sg374_synthetic_guard_allow_and_deny ___________________
+
+tmp_path = PosixPath('/home/andrei/StorageGenie/output/SG-374-scratch/pytest/test_sg374_synthetic_guard_all0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d4bbdeb3cb0>
+
+    def test_sg374_synthetic_guard_allow_and_deny(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        # Accepted: scratch root inside tmp_path and paths inside it.
+        scratch, source_db, source_storage, work, restore = _sg374_scratch_paths(tmp_path)
+>       DRILL.check_synthetic_paths(
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+            scratch, source_db, source_storage, work, restore, allowed_parent=tmp_path
+        )
+E       AttributeError: module 'sg086_backup_restore_drill' has no attribute 'check_synthetic_paths'
+
+tests/test_backup_drill.py:355: AttributeError
+____________________ test_sg374_semantic_manifest_sections _____________________
+
+tmp_path = PosixPath('/home/andrei/StorageGenie/output/SG-374-scratch/pytest/test_sg374_semantic_manifest_s0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d4bbdeb3260>
+
+    def test_sg374_semantic_manifest_sections(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        db_path = tmp_path / "sg374-t2.db"
+        storage_root = tmp_path / "sg374-t2-storage"
+        _sg374_seed_fixture(db_path, storage_root, monkeypatch)
+    
+>       manifest = DRILL.build_semantic_manifest(db_path, storage_root)
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'sg086_backup_restore_drill' has no attribute 'build_semantic_manifest'
+
+tests/test_backup_drill.py:423: AttributeError
+_________________ test_sg374_manifest_equal_after_backup_copy __________________
+
+tmp_path = PosixPath('/home/andrei/StorageGenie/output/SG-374-scratch/pytest/test_sg374_manifest_equal_afte0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d4bbc3cd100>
+
+    def test_sg374_manifest_equal_after_backup_copy(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        db_path = tmp_path / "sg374-t3.db"
+        storage_root = tmp_path / "sg374-t3-storage"
+        _sg374_seed_fixture(db_path, storage_root, monkeypatch)
+    
+>       before = DRILL.build_semantic_manifest(db_path, storage_root)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'sg086_backup_restore_drill' has no attribute 'build_semantic_manifest'
+
+tests/test_backup_drill.py:456: AttributeError
+_______________ test_sg374_manifest_seen_to_fail_names_one_thing _______________
+
+tmp_path = PosixPath('/home/andrei/StorageGenie/output/SG-374-scratch/pytest/test_sg374_manifest_seen_to_fa0')
+monkeypatch = <_pytest.monkeypatch.MonkeyPatch object at 0x7d4bbc3ceba0>
+
+    def test_sg374_manifest_seen_to_fail_names_one_thing(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+        import sqlite3 as _sqlite3
+    
+        db_path = tmp_path / "sg374-t4.db"
+        storage_root = tmp_path / "sg374-t4-storage"
+        _sg374_seed_fixture(db_path, storage_root, monkeypatch)
+>       before = DRILL.build_semantic_manifest(db_path, storage_root)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       AttributeError: module 'sg086_backup_restore_drill' has no attribute 'build_semantic_manifest'
+
+tests/test_backup_drill.py:473: AttributeError
+=========================== short test summary info ============================
+FAILED tests/test_backup_drill.py::test_sg374_synthetic_guard_allow_and_deny
+FAILED tests/test_backup_drill.py::test_sg374_semantic_manifest_sections - At...
+FAILED tests/test_backup_drill.py::test_sg374_manifest_equal_after_backup_copy
+FAILED tests/test_backup_drill.py::test_sg374_manifest_seen_to_fail_names_one_thing
+4 failed, 8 deselected in 4.34s
