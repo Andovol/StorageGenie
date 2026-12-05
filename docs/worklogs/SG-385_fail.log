@@ -1,0 +1,426 @@
+FFFFFFFFFFF                                                              [100%]
+=================================== FAILURES ===================================
+____________________________ test_a_new_raw_unknown ____________________________
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+>           from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ModuleNotFoundError: No module named 'app.services.asset_kind'
+
+backend/tests/test_sg385_asset_kind.py:57: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+sg385_db = (<sqlalchemy.orm.session.Session object at 0x79a40d7d9130>, '01a247eb-c4a0-7de3-a550-6a0c3f3818b3', sessionmaker(class...i/StorageGenie/output/SG-385-scratch/pytest/test_a_new_raw_unknown0/sg385.db), autoflush=True, expire_on_commit=False))
+
+    def test_a_new_raw_unknown(sg385_db) -> None:  # type: ignore[no-untyped-def]
+        session, hh, _factory = sg385_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Raw", asset_type="unknown")
+>       got = _assert_parity(session, aid)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend/tests/test_sg385_asset_kind.py:175: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/test_sg385_asset_kind.py:143: in _assert_parity
+    MODULE_FOR_KIND = _require_module_map()
+                      ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+            from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+        except ImportError:
+>           assert False, "MODULE_FOR_KIND missing (G2 not yet)"
+E           AssertionError: MODULE_FOR_KIND missing (G2 not yet)
+E           assert False
+
+backend/tests/test_sg385_asset_kind.py:59: AssertionError
+____________________________ test_b_classified_food ____________________________
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+>           from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ModuleNotFoundError: No module named 'app.services.asset_kind'
+
+backend/tests/test_sg385_asset_kind.py:57: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+sg385_db = (<sqlalchemy.orm.session.Session object at 0x79a40d559670>, '01a247eb-c5cc-75b0-ac19-5ef3d5a23c4f', sessionmaker(class...i/StorageGenie/output/SG-385-scratch/pytest/test_b_classified_food0/sg385.db), autoflush=True, expire_on_commit=False))
+
+    def test_b_classified_food(sg385_db) -> None:  # type: ignore[no-untyped-def]
+        session, hh, _factory = sg385_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Milk", asset_type="unknown")
+            _classify(client, aid, hh, "food_beverages")
+>       got = _assert_parity(session, aid)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend/tests/test_sg385_asset_kind.py:184: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/test_sg385_asset_kind.py:143: in _assert_parity
+    MODULE_FOR_KIND = _require_module_map()
+                      ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+            from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+        except ImportError:
+>           assert False, "MODULE_FOR_KIND missing (G2 not yet)"
+E           AssertionError: MODULE_FOR_KIND missing (G2 not yet)
+E           assert False
+
+backend/tests/test_sg385_asset_kind.py:59: AssertionError
+________________ test_c_reclassified_module_none_when_not_food _________________
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+>           from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ModuleNotFoundError: No module named 'app.services.asset_kind'
+
+backend/tests/test_sg385_asset_kind.py:57: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+sg385_db = (<sqlalchemy.orm.session.Session object at 0x79a40ccaba10>, '01a247eb-c6bc-7ef3-bac2-0d59ce1b0df6', sessionmaker(class...eGenie/output/SG-385-scratch/pytest/test_c_reclassified_module_non0/sg385.db), autoflush=True, expire_on_commit=False))
+
+    def test_c_reclassified_module_none_when_not_food(sg385_db) -> None:  # type: ignore[no-untyped-def]
+        session, hh, _factory = sg385_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Rice", asset_type="unknown")
+            _classify(client, aid, hh, "food_beverages")
+            _classify(client, aid, hh, "medicine_pharma")
+>       got = _assert_parity(session, aid)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend/tests/test_sg385_asset_kind.py:195: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/test_sg385_asset_kind.py:143: in _assert_parity
+    MODULE_FOR_KIND = _require_module_map()
+                      ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+            from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+        except ImportError:
+>           assert False, "MODULE_FOR_KIND missing (G2 not yet)"
+E           AssertionError: MODULE_FOR_KIND missing (G2 not yet)
+E           assert False
+
+backend/tests/test_sg385_asset_kind.py:59: AssertionError
+_________________ test_d_type_change_with_accepted_keeps_kind __________________
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+>           from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ModuleNotFoundError: No module named 'app.services.asset_kind'
+
+backend/tests/test_sg385_asset_kind.py:57: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+sg385_db = (<sqlalchemy.orm.session.Session object at 0x79a40c3a5730>, '01a247eb-c79a-7390-8fc0-a84225028923', sessionmaker(class...eGenie/output/SG-385-scratch/pytest/test_d_type_change_with_accept0/sg385.db), autoflush=True, expire_on_commit=False))
+
+    def test_d_type_change_with_accepted_keeps_kind(sg385_db) -> None:  # type: ignore[no-untyped-def]
+        session, hh, _factory = sg385_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Milk", asset_type="unknown")
+            _classify(client, aid, hh, "food_beverages")
+            before = _expected_kind(session, aid)
+            _patch_type(client, aid, hh, "tool")
+            after = _expected_kind(session, aid)
+        assert before == after == "food_beverages"
+>       got = _assert_parity(session, aid)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+backend/tests/test_sg385_asset_kind.py:209: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/test_sg385_asset_kind.py:143: in _assert_parity
+    MODULE_FOR_KIND = _require_module_map()
+                      ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+            from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+        except ImportError:
+>           assert False, "MODULE_FOR_KIND missing (G2 not yet)"
+E           AssertionError: MODULE_FOR_KIND missing (G2 not yet)
+E           assert False
+
+backend/tests/test_sg385_asset_kind.py:59: AssertionError
+______________ test_e_type_change_without_classification_follows _______________
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+>           from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ModuleNotFoundError: No module named 'app.services.asset_kind'
+
+backend/tests/test_sg385_asset_kind.py:57: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+sg385_db = (<sqlalchemy.orm.session.Session object at 0x79a40d70a210>, '01a247eb-c864-7f12-9fe0-92357774438d', sessionmaker(class...eGenie/output/SG-385-scratch/pytest/test_e_type_change_without_cla0/sg385.db), autoflush=True, expire_on_commit=False))
+
+    def test_e_type_change_without_classification_follows(sg385_db) -> None:  # type: ignore[no-untyped-def]
+        session, hh, _factory = sg385_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Chair", asset_type="furniture")
+>           _assert_parity(session, aid)
+
+backend/tests/test_sg385_asset_kind.py:217: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/test_sg385_asset_kind.py:143: in _assert_parity
+    MODULE_FOR_KIND = _require_module_map()
+                      ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+            from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+        except ImportError:
+>           assert False, "MODULE_FOR_KIND missing (G2 not yet)"
+E           AssertionError: MODULE_FOR_KIND missing (G2 not yet)
+E           assert False
+
+backend/tests/test_sg385_asset_kind.py:59: AssertionError
+________________________ test_f_newer_proposed_ignored _________________________
+
+    def _require_refresh():  # type: ignore[no-untyped-def]
+        try:
+>           from app.services.asset_kind import refresh_asset_kind  # noqa: PLC0415
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ModuleNotFoundError: No module named 'app.services.asset_kind'
+
+backend/tests/test_sg385_asset_kind.py:65: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+sg385_db = (<sqlalchemy.orm.session.Session object at 0x79a40c3a51f0>, '01a247eb-c8f1-7ea3-a81f-1733d7fa37c9', sessionmaker(class...geGenie/output/SG-385-scratch/pytest/test_f_newer_proposed_ignored0/sg385.db), autoflush=True, expire_on_commit=False))
+
+    def test_f_newer_proposed_ignored(sg385_db) -> None:  # type: ignore[no-untyped-def]
+        # Hand-made: the write path supersedes, so accepted+proposed coexisting
+        # cannot be reached via classify_asset alone.
+        from app.models.assertion import Assertion  # noqa: PLC0415
+    
+        session, hh, _factory = sg385_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Yogurt", asset_type="unknown")
+            _classify(client, aid, hh, "food_beverages")
+            t0 = datetime.datetime(2026, 1, 1, 12, 0, 0)
+            session.query(Assertion).filter(
+                Assertion.asset_id == aid, Assertion.field_path == CLASS_FIELD
+            ).update({"created_at": t0}, synchronize_session=False)
+            session.commit()
+            session.add(
+                Assertion(
+                    asset_id=aid,
+                    field_path=CLASS_FIELD,
+                    value_json=json.dumps({"category": "medicine_pharma", "label": "x", "profile": {}}),
+                    source_type="user",
+                    review_state="proposed",
+                    created_at=t0 + datetime.timedelta(seconds=60),
+                )
+            )
+            session.commit()
+            # A proposed write is not a kind writer: no refresh is owed here; the
+            # row must still read the accepted kind. Recompute parity manually.
+>           _require_refresh()
+
+backend/tests/test_sg385_asset_kind.py:250: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_refresh():  # type: ignore[no-untyped-def]
+        try:
+            from app.services.asset_kind import refresh_asset_kind  # noqa: PLC0415
+        except ImportError:
+>           assert False, "refresh_asset_kind missing (G2 not yet)"
+E           AssertionError: refresh_asset_kind missing (G2 not yet)
+E           assert False
+
+backend/tests/test_sg385_asset_kind.py:67: AssertionError
+___________________ test_g_equal_created_at_greater_id_wins ____________________
+
+    def _require_refresh():  # type: ignore[no-untyped-def]
+        try:
+>           from app.services.asset_kind import refresh_asset_kind  # noqa: PLC0415
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ModuleNotFoundError: No module named 'app.services.asset_kind'
+
+backend/tests/test_sg385_asset_kind.py:65: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+sg385_db = (<sqlalchemy.orm.session.Session object at 0x79a40c256e40>, '01a247eb-c998-7382-bb1b-1b711d2a0976', sessionmaker(class...eGenie/output/SG-385-scratch/pytest/test_g_equal_created_at_greate0/sg385.db), autoflush=True, expire_on_commit=False))
+
+    def test_g_equal_created_at_greater_id_wins(sg385_db) -> None:  # type: ignore[no-untyped-def]
+        # Hand-made: the route cannot force two rows to share created_at.
+        from app.models.assertion import Assertion  # noqa: PLC0415
+    
+        session, hh, _factory = sg385_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Tie", asset_type="unknown")
+            t0 = datetime.datetime(2026, 2, 2, 12, 0, 0)
+            session.add(
+                Assertion(
+                    id="00000000-0000-0000-0000-000000000001",
+                    asset_id=aid,
+                    field_path=CLASS_FIELD,
+                    value_json=json.dumps({"category": "food_beverages", "label": "a", "profile": {}}),
+                    source_type="user",
+                    review_state="accepted",
+                    created_at=t0,
+                )
+            )
+            session.add(
+                Assertion(
+                    id="ffffffff-ffff-ffff-ffff-ffffffffffff",
+                    asset_id=aid,
+                    field_path=CLASS_FIELD,
+                    value_json=json.dumps({"category": "medicine_pharma", "label": "b", "profile": {}}),
+                    source_type="user",
+                    review_state="accepted",
+                    created_at=t0,
+                )
+            )
+            session.commit()
+>           refresh = _require_refresh()
+                      ^^^^^^^^^^^^^^^^^^
+
+backend/tests/test_sg385_asset_kind.py:287: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_refresh():  # type: ignore[no-untyped-def]
+        try:
+            from app.services.asset_kind import refresh_asset_kind  # noqa: PLC0415
+        except ImportError:
+>           assert False, "refresh_asset_kind missing (G2 not yet)"
+E           AssertionError: refresh_asset_kind missing (G2 not yet)
+E           assert False
+
+backend/tests/test_sg385_asset_kind.py:67: AssertionError
+_______________________ test_h_candidate_created_has_row _______________________
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+>           from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           ModuleNotFoundError: No module named 'app.services.asset_kind'
+
+backend/tests/test_sg385_asset_kind.py:57: ModuleNotFoundError
+
+During handling of the above exception, another exception occurred:
+
+sg385_db = (<sqlalchemy.orm.session.Session object at 0x79a40c2e8650>, '01a247eb-ca31-7b01-a701-af7f39bd591a', sessionmaker(class...eGenie/output/SG-385-scratch/pytest/test_h_candidate_created_has_r0/sg385.db), autoflush=True, expire_on_commit=False))
+
+    def test_h_candidate_created_has_row(sg385_db) -> None:  # type: ignore[no-untyped-def]
+        from app.models.job import Job  # noqa: PLC0415
+        from app.services import candidates as candidates_svc  # noqa: PLC0415
+        from app.services.providers.schemas import ExtractionItem, ExtractionOutput  # noqa: PLC0415
+    
+        session, hh, _factory = sg385_db
+        job = Job(job_type="import", state="RUNNING", config_snapshot=json.dumps({"evidence_ids": []}), household_id=hh)
+        session.add(job)
+        session.commit()
+        extraction = ExtractionOutput(
+            items=[ExtractionItem(name="Shirt", confidence=1.0)],
+            unknowns=[],
+            needs_evidence=False,
+        )
+        candidate = candidates_svc.build_candidate_from_extraction(
+            session,
+            job,
+            extraction,
+            {"provider": "scripted", "model": "m", "prompt_template_version": "v", "provider_call_ids": []},
+        )
+        session.commit()
+        fetched = session.query(candidates_svc.Candidate).filter_by(id=candidate.id).one()
+        fetched.state = "accepted"
+        session.flush()
+        result = candidates_svc.commit_candidate(session, fetched)
+        session.commit()
+        assert result.get("created") is True
+>       _assert_parity(session, str(result["asset_id"]))
+
+backend/tests/test_sg385_asset_kind.py:325: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+backend/tests/test_sg385_asset_kind.py:143: in _assert_parity
+    MODULE_FOR_KIND = _require_module_map()
+                      ^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+    def _require_module_map():  # type: ignore[no-untyped-def]
+        try:
+            from app.services.asset_kind import MODULE_FOR_KIND  # noqa: PLC0415
+        except ImportError:
+>           assert False, "MODULE_FOR_KIND missing (G2 not yet)"
+E           AssertionError: MODULE_FOR_KIND missing (G2 not yet)
+E           assert False
+
+backend/tests/test_sg385_asset_kind.py:59: AssertionError
+__________________ test_i_backfill_insert_only_and_idempotent __________________
+
+tmp_path = PosixPath('/home/andrei/StorageGenie/output/SG-385-scratch/pytest/test_i_backfill_insert_only_an0')
+
+    def test_i_backfill_insert_only_and_idempotent(tmp_path) -> None:  # type: ignore[no-untyped-def]
+>       assert SCRIPT.exists(), "backfill command missing (G4 not yet)"
+E       AssertionError: backfill command missing (G4 not yet)
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/andrei/StorageGenie/backend/scripts/backfill_asset_kind.py').exists
+
+backend/tests/test_sg385_asset_kind.py:337: AssertionError
+_____________________ test_i2_backfill_refuses_live_paths ______________________
+
+tmp_path = PosixPath('/home/andrei/StorageGenie/output/SG-385-scratch/pytest/test_i2_backfill_refuses_live_0')
+
+    def test_i2_backfill_refuses_live_paths(tmp_path) -> None:  # type: ignore[no-untyped-def]
+>       assert SCRIPT.exists(), "backfill command missing (G4 not yet)"
+E       AssertionError: backfill command missing (G4 not yet)
+E       assert False
+E        +  where False = exists()
+E        +    where exists = PosixPath('/home/andrei/StorageGenie/backend/scripts/backfill_asset_kind.py').exists
+
+backend/tests/test_sg385_asset_kind.py:444: AssertionError
+_________________________ test_j_migration_up_down_up __________________________
+
+tmp_path = PosixPath('/home/andrei/StorageGenie/output/SG-385-scratch/pytest/test_j_migration_up_down_up0')
+
+    def test_j_migration_up_down_up(tmp_path) -> None:  # type: ignore[no-untyped-def]
+        versions = list(VERSIONS_GLOB.glob("*sg385*.py"))
+>       assert versions, "SG-385 migration revision missing (G1 not yet)"
+E       AssertionError: SG-385 migration revision missing (G1 not yet)
+E       assert []
+
+backend/tests/test_sg385_asset_kind.py:462: AssertionError
+=============================== warnings summary ===============================
+backend/venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/andrei/StorageGenie/backend/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend/venv/lib/python3.12/site-packages/starlette/testclient.py:53
+  /home/andrei/StorageGenie/backend/venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_sg385_asset_kind.py::test_a_new_raw_unknown - Asser...
+FAILED backend/tests/test_sg385_asset_kind.py::test_b_classified_food - Asser...
+FAILED backend/tests/test_sg385_asset_kind.py::test_c_reclassified_module_none_when_not_food
+FAILED backend/tests/test_sg385_asset_kind.py::test_d_type_change_with_accepted_keeps_kind
+FAILED backend/tests/test_sg385_asset_kind.py::test_e_type_change_without_classification_follows
+FAILED backend/tests/test_sg385_asset_kind.py::test_f_newer_proposed_ignored
+FAILED backend/tests/test_sg385_asset_kind.py::test_g_equal_created_at_greater_id_wins
+FAILED backend/tests/test_sg385_asset_kind.py::test_h_candidate_created_has_row
+FAILED backend/tests/test_sg385_asset_kind.py::test_i_backfill_insert_only_and_idempotent
+FAILED backend/tests/test_sg385_asset_kind.py::test_i2_backfill_refuses_live_paths
+FAILED backend/tests/test_sg385_asset_kind.py::test_j_migration_up_down_up - ...
+11 failed, 2 warnings in 3.40s
