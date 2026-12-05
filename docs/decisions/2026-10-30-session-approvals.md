@@ -271,3 +271,7 @@ Read as: the rider SG-373 serves SG-371/SG-372 before this close; the shots slic
 **2026-12-05, verbatim:** *"Both approved."*
 
 Read as: **D53** — adopt contract 0.71.0–0.74.0: record 0.74.0, refresh the contract cache, autonomy stays L3, no per-call session log until a written plan is signed off (sensitive areas declared), `close_check.sh` at every close, the fixed Gemini reviewer (D51, desk `D702`) stays outside 0.74's rotation. **D54** — P2 Wardrobe next: the next session drafts P2's first design (a catalog for mock clothes) and creates one private mockup artifact of the Wardrobe look (this is the artifact approval the project rule asks for); the plan for where *kind* permanently lives touches the app database and comes back to the owner as its own decision before any build; P2 packets get a second opinion; Wardrobe stays hidden until the mock-clothes walk passes. Second opinion: D53-A/B, Gemini (`docs/reviews/review-ledger.md`, 2026-12-05).
+
+**2026-12-05, verbatim:** *"D55 - continue now. You are already replying, so the quota is ok. :)"*
+
+Read as: **D55** — the Architect had proposed scheduling the session for Mon 8 Dec 06:00 (the starter's quota gate); the owner chose to run it now. Measured at START: weekly all-models 8% (the starter's gate was stale).
