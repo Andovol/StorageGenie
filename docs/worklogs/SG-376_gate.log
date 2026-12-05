@@ -1,0 +1,7 @@
+# SG-376 gate log (G8) — failure list + summary lines only
+
+- Run 1 (stamp 1796484912): `15 passed, 2 warnings in 8.09s` — 0 failed.
+- Run 2 (stamp 1796484923): `15 passed, 2 warnings in 8.14s` — 0 failed.
+- Failure list: none (both runs).
+- `ruff check` on `scripts/backup_restore_drill.py scripts/drill_seed.py tests/test_backup_drill.py tests/test_drill_seed.py` (stamp 1796484935): `All checks passed!`
+- No tracked file changed in this slice, so the full backend suite was not required and did not run. Packet-known failures (`test_facets_empty_household_is_empty_maps_not_error`, `test_sg136…byte_identical`): not observed — they belong to the full suite, which did not run; the two gate files pass fully.

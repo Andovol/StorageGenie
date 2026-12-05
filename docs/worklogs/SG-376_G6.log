@@ -1,0 +1,6 @@
+# SG-376 G6 — seen-to-fail on the restore (stamp 1796484899)
+
+- `sg376_seen_to_fail.py` (scratch-only; loads `backup_restore_drill.py` via importlib, stdlib only): pre-compare A vs B → 0 diffs.
+- Flipped byte 10 (`^= 0xFF`) of the first non-thumbnail `.png` photo in `B/storage` (file name redacted here to its suffix: a sha-named `.png` under the household shard; raw ids/paths stay in the scratch log, deleted at G9).
+- Re-compare A vs B → 3 diffs, all naming that one file and nothing else: two `(e)` lines on the flipped file's evidence row (`evidence_file_checks[…].actual_sha256`, `evidence_file_checks[…].status`: `ok` → `mismatch`) and one `(e2)` line on its storage path (`storage_files[<household-shard>/…png]`). No `assets[`, `assertions[`, `asset_evidence[`, `fts_probe`, `alembic_version` or `schema_objects[` line.
+- Byte restored from the in-memory original; sha matches; post-restore compare A vs B → 0 diffs. G6_SEEN_TO_FAIL=PASS.

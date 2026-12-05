@@ -1,0 +1,9 @@
+# SG-376 G4 — backup + restore, synthetic mode (stamp 1796484744)
+
+- `test ! -e output/SG-376-scratch/B` → B_ABSENT_PROVEN.
+- `python backend/scripts/backup_restore_drill.py --synthetic --scratch-root output/SG-376-scratch --source-db output/SG-376-scratch/A/db/storagegenie.db --source-storage output/SG-376-scratch/A/storage --work-dir output/SG-376-scratch/work --restore-dir output/SG-376-scratch/B` → exit 0:
+  - `[S1] BEFORE semantic manifest (read-only source)`: assets=7 assertions=43 asset_evidence=8 evidence=7 storage_files=19
+  - `[S2] consistent copy via SQLite native backup API (read-only source)`
+  - `[S3] AFTER semantic manifest (restored copy)`: `synthetic restore manifest identical: BEFORE == AFTER` (comparison empty, 0 diffs).
+- B layout after: `storagegenie.db` 421888 bytes + `storage/` shard dir (+ 0-byte `-wal` / 32768-byte `-shm` sidecars created by opening the WAL-mode copy read-only; no data; manifest ignores `-wal`/`-shm` by name).
+- Refusal probe (fresh `--restore-dir output/SG-376-scratch/refusal-probe`, proven absent; `/data/db/storagegenie.db` passed only as a string, never listed or opened): exit 1 with `STOP: source-db /data/db/storagegenie.db resolves to denied path /data/db (/data/db/storagegenie.db)` — deny-list first, before any open.

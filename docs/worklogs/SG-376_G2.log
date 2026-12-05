@@ -1,0 +1,6 @@
+# SG-376 G2 — seed + R0 read-back (seed stamp 1796484703, R0 stamp 1796484715)
+
+- `(cd backend && python scripts/drill_seed.py --base-url http://127.0.0.1:8013 --seed 375)` → exit 0. Result keys: seed 375, 7 asset ids, 6 evidence ids, import job + import asset present (full JSON in scratch `seed-A.json`, deleted at G9; household id never printed).
+- R0 via `output/SG-376-scratch/sg376_readback.py` (httpx, no app import): `GET /v1/assets?household_id=…&limit=100`, one `GET /v1/assets/{id}` per asset id, `GET /v1/assets?…&q=Jacket`, sha256 of every `GET /v1/evidence/{id}/file` body; canonical JSON with the household id redacted to `#HOUSEHOLD`.
+- R0: digest `cce1ed0c1ce53b9e9ed2df720015343f923a4a9bd22f030b48a99fd043d379b3`, 24144 bytes; listed 6, details 7, FTS 1, files 6.
+- Listed names (synthetic seed): Drill Blue Jeans, Drill Field Notebook, Drill Green Scarf, Drill Milk Bottle, Drill Photo Milk, Drill Red Jacket. Details add Drill Spare Batteries (the 7th; status ARCHIVED after the `gone` step, hence absent from the default list). Kinds present: accessory, beverage, clothing, food_beverages, stationery. FTS `q=Jacket` → Drill Red Jacket (exactly 1, non-empty). Detail statuses: 6 ACTIVE + 1 ARCHIVED.

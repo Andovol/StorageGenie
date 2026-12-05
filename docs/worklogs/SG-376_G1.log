@@ -1,0 +1,8 @@
+# SG-376 G1 — scratch place A + backend on 8013 (stamp 1796484554)
+
+- `mkdir -p output/SG-376-scratch/A/db output/SG-376-scratch/A/storage`
+- `(cd backend && DATABASE_URL=sqlite:///<repo>/output/SG-376-scratch/A/db/storagegenie.db STORAGE_ROOT=<repo>/output/SG-376-scratch/A/storage SG_PROVIDER_ID=fake SG_CONSENT=true SG_MODEL_ID= OPENCODE_API_KEY= JINA_API_KEY= OPENROUTER_API_KEY= python -m alembic upgrade head)` → exit 0, tail: `... 20261023_sg233_reminder -> 20261102_sg279_candidate_state`; `A/db/storagegenie.db` 405504 bytes.
+- Server: `(cd backend && <same env> PYTHONPATH=<repo>/output/SG-376-scratch python -m sg376_shim 8013)` via `setsid nohup`, log `output/SG-376-scratch/logs/backend-A.log`, PID file `output/SG-376-scratch/A.pid` corrected to the true server PID 4063370 (verified via /proc cmdline scan; the `$!` wrapper PID was stale).
+- `backend-A.log`: `Application startup complete`, `Uvicorn running on http://127.0.0.1:8013`.
+- Health: `curl http://127.0.0.1:8013/v1/health` → 200 (stamp 1796484695).
+- Scratch shim note: serves the stock `app.main:app`; the only delta is `reader.provider_registry = {"fake": ScriptedProvider(...)}` with the SG-375 payload, because the stock `FakeProvider(mode="valid")` payload is schema-INVALID by design (`extra="forbid"` + missing `confidence`/`unknowns`, `schemas.py:34,68`) and the import leg of `drill_seed.py` would otherwise end FAILED. Zero network, keys blank. Shim is scratch-only, deleted at G9; no app code changed.

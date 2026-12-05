@@ -1,0 +1,6 @@
+# SG-376 G3 — pause writes (stamp 1796484727)
+
+- `kill -TERM 4063370` (PID from `output/SG-376-scratch/A.pid`); exit observed after ~2 s; no SIGKILL needed. `kill -0` confirms stopped.
+- Proof method: `/proc/*/fd` scan (`readlink` of every fd compared against the A database path; `fuser` is present on this host but was not used as the proof). Holders of `A/db/storagegenie.db`: 0.
+- WAL state after stop: `storagegenie.db` 405504 bytes, `storagegenie.db-shm` 32768 bytes, `storagegenie.db-wal` 1095952 bytes — both sidecars remain.
+- `curl http://127.0.0.1:8013/v1/health` → 000 (connection refused); port 8013 free.

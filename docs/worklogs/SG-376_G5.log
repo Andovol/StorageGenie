@@ -1,0 +1,7 @@
+# SG-376 G5 — boot B on 8014 + R1 (boot stamp 1796484770, R1 stamp 1796484870, stop stamp 1796484874)
+
+- `(cd backend && DATABASE_URL=…/B/storagegenie.db STORAGE_ROOT=…/B/storage SG_PROVIDER_ID=fake SG_CONSENT=true SG_MODEL_ID= <blank keys> python -m sg376_shim 8014)` via `setsid nohup`; true PID 4076502 (PPID 1, via /proc cmdline scan) in `output/SG-376-scratch/B.pid`; log `logs/backend-B.log` shows `Application startup complete`.
+- Health 200 on `http://127.0.0.1:8014/v1/health` within ~10 s.
+- R1 (same read-back script, same seed JSON): digest `cce1ed0c1ce53b9e9ed2df720015343f923a4a9bd22f030b48a99fd043d379b3`, 24144 bytes; listed 6, details 7, FTS 1, files 6.
+- `cmp R0.json R1.json` → R0_R1_BYTE_EQUAL; `sha256sum` of both files → the same digest above.
+- Stop: `kill -TERM 4076502`, exit after ~2 s, no SIGKILL; `/proc/*/fd` scan holders of B db: 0; port 8014 refused after.
