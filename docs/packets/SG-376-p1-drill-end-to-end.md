@@ -3,7 +3,7 @@
 `PB-1`–`PB-6` bind (`CODER.md` §14). `PB-7` is not named: the full backend suite runs and must stay at its current failures (listed below), no new ones.
 
 **BASE REF: `origin/automation`.** The ref is what the packet requests; the commit it resolved to is what the report states back — two fields, never one.
-**DATABASE: synthetic scratch databases only.** **No live database or stored photo is read or written — not even read-only.** The live database (`/data/db`, `data/db/storagegenie.db`) and the live photo store (`/data/storage`, the `storage_data` volume, `data/storage`, `backend/data/`) are never opened, listed, hashed or copied. Port **8003** is never connected to except the health probe in G0. **No migration**, **no app code change** (only the files the scope names).
+**DATABASE: synthetic scratch databases only.** **No live database or stored photo is read or written — not even read-only.** The live database (`/data/db`, `data/db/storagegenie.db`) and the live photo store (`/data/storage`, the `storage_data` volume, `data/storage`, `backend/data/`) are never opened, listed, hashed or copied. **This includes proof of absence: never run `find`, `ls`, `stat`, `du` or any other command on a live path to show it was not touched** — SG-375 ran `find /data -newer` as such a proof, which lists the live store (I72). Proof is by construction: quote the paths your commands used. Port **8003** is never connected to except the health probe in G0. **No migration**, **no app code change** (only the files the scope names).
 **Restart: none.** No deploy, no container touched; P1 has no rider (plan P1: *"scripts, not the live app"*).
 **Provider: none.** `SG_PROVIDER_ID=fake`, every key blank; no `.env` opened; no spend.
 
