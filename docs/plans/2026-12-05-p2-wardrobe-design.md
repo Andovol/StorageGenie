@@ -34,6 +34,7 @@ Every field follows the existing assertion pattern (`backend/app/models/assertio
 
 | ID | Kind | What | Waits on |
 |---|---|---|---|
+| W-a0 | build (read-only) | Inventory of every reader of kind, `asset_type` or kind assertions (about 20 backend files) — added by D56's review | D56 |
 | W-a | build | Clothing module registered (no expiry); *kind* home per D56; leakage filters on list, counts, expiry and reminders; tests | D56 |
 | W-b | build | Wardrobe API: create/read/update a garment with its fields; wearer list from household people | W-a |
 | W-c | build | Add flow: photo → crop (original kept) → fields → save; hidden route | W-b |
@@ -50,4 +51,6 @@ One private mockup, approved under D54: Wardrobe gallery, viewer and add sheet i
 
 ## Open: where *kind* permanently lives → D56 (owner)
 
-Today the catalog's kind is computed per read: the newest accepted `plugin:expiry-tracker/classification` category, else `asset.asset_type` (`backend/app/services/effective_kind.py`, D50 bridge). A garment's part needs a home, and Pantry's bridge was promised a permanent one at P2. Options and the recommendation: the D56 decision item (after its second opinion).
+Today the catalog's kind is computed per read: the newest accepted `plugin:expiry-tracker/classification` category, else `asset.asset_type` (`backend/app/services/effective_kind.py`, D50 bridge). A garment's part needs a home, and Pantry's bridge was promised a permanent one at P2.
+
+**D56 final text (reviewed D56-A/B, Gemini, `docs/reviews/review-ledger.md`; owner's pick pending):** K1 assertions only · K2 two columns on the item · K3 reuse `asset_type` · **K4 a side table (recommended)** · K5 defer. K4 as reviewed: table `asset_kind(asset_id, module, kind, source_assertion_id nullable)`; a row written when an item is created and whenever its kind is accepted; every catalog read uses it (one rule, `json_extract` retired); module `pantry`, `clothing`, or empty = no module yet (the temporary map moves into the backend); live rows backfilled once by their own deploy slice after a fresh backup, with no existing item or fact row changed (D50); undo = previous image + drop the table, only while Wardrobe is hidden and holds only mock garments. Before the live backfill: W-a0 inventory, migration up/down/up on a scratch copy, read parity including tie order, zero-leakage tests over every reader, restore drill re-run with the table.
