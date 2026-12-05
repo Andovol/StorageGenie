@@ -1,0 +1,3197 @@
+{
+  "shotMeta": [
+    {
+      "n": "01",
+      "file": "01-panel-drill-light-375.png",
+      "hash": "50c3e3af9903",
+      "size": 22406
+    },
+    {
+      "n": "02",
+      "file": "02-panel-yogurt-dark-1440.png",
+      "hash": "452c01e0e915",
+      "size": 76472
+    },
+    {
+      "n": "03",
+      "file": "03-panel-olive-i59-light-375.png",
+      "hash": "2e8e84b192cb",
+      "size": 23589
+    },
+    {
+      "n": "04",
+      "file": "04-olive-details-light-375.png",
+      "hash": "9de7cd20a277",
+      "size": 77939
+    },
+    {
+      "n": "05",
+      "file": "05-olive-details-dark-1440.png",
+      "hash": "d13ac4550797",
+      "size": 97329
+    },
+    {
+      "n": "06",
+      "file": "06-oldsearch-light-1440.png",
+      "hash": "ffa82c2f2bf6",
+      "size": 62311
+    },
+    {
+      "n": "07",
+      "file": "07-oldsearch-light-375.png",
+      "hash": "f8fffd08d9b8",
+      "size": 41315
+    }
+  ],
+  "proofs": {
+    "01": {
+      "bodyBg": "rgb(243, 242, 239)",
+      "wrapperSel": "[data-testid=\"page-container\"]",
+      "wrapperBg": "rgba(0, 0, 0, 0)",
+      "headingFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "bodyFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btnFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btns": [
+        {
+          "label": "StorageGenie",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 24,
+          "tag": "a"
+        },
+        {
+          "label": "Menu",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 32,
+          "tag": "button"
+        },
+        {
+          "label": "Add item",
+          "bg": "rgb(31, 42, 68)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 12.74,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "label": "Gone",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 18,
+          "tag": "button"
+        },
+        {
+          "label": "All",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Hardware & Tools",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Food & beverages",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Uncategorized",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 24,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 24,
+          "tag": "button"
+        },
+        {
+          "label": "3",
+          "bg": "rgb(25, 27, 34)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "4",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Show them",
+          "bg": "rgb(243, 225, 221)",
+          "fg": "rgb(122, 46, 34)",
+          "ratio": 7.42,
+          "h": 16,
+          "tag": "a"
+        },
+        {
+          "label": "Olive Oil 10 Dec 2 packs",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 189,
+          "tag": "a"
+        },
+        {
+          "label": "Yogurt 15 Dec 2026",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 189,
+          "tag": "a"
+        },
+        {
+          "label": "Drill No date",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 189,
+          "tag": "a"
+        },
+        {
+          "label": "Rice No date",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 165,
+          "tag": "a"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 31,
+          "tag": "button"
+        },
+        {
+          "label": "Photo",
+          "bg": "rgb(25, 27, 34)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "Cut-out",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "In a scene",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "Save changes",
+          "bg": "rgb(25, 27, 34)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 15.36,
+          "h": 28,
+          "tag": "button"
+        },
+        {
+          "label": "−1",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "+1",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Used up",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Thrown away",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Given away",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Cut out the item again",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 46,
+          "tag": "button"
+        },
+        {
+          "label": "Make a styled photo",
+          "bg": "rgb(25, 27, 34)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 15.36,
+          "h": 46,
+          "tag": "button"
+        }
+      ],
+      "dateLines": [
+        {
+          "text": "10 Dec",
+          "color": "rgb(95, 69, 17)",
+          "bg": "rgb(239, 231, 211)",
+          "ratio": 7.26
+        },
+        {
+          "text": "15 Dec 2026",
+          "color": "rgb(25, 27, 34)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 15.36
+        },
+        {
+          "text": "No date",
+          "color": "rgb(95, 98, 107)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 5.44
+        },
+        {
+          "text": "No date",
+          "color": "rgb(95, 98, 107)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 5.44
+        },
+        {
+          "text": "1 left",
+          "color": "rgb(25, 27, 34)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 15.36
+        }
+      ],
+      "smallest": 13,
+      "under13": [],
+      "cardRadius": "0px",
+      "btnRadius": "0px",
+      "inpRadius": "0px",
+      "heights": [
+        {
+          "label": "Menu",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "Search your things",
+          "tag": "input",
+          "h": 30
+        },
+        {
+          "label": "Switch to dark theme",
+          "tag": "button",
+          "h": 32
+        },
+        {
+          "label": "Gone",
+          "tag": "button",
+          "h": 18
+        },
+        {
+          "label": "All",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Hardware & Tools",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Food & beverages",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Uncategorized",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Sort",
+          "tag": "select",
+          "h": 18
+        },
+        {
+          "label": "Photo grid",
+          "tag": "button",
+          "h": 24
+        },
+        {
+          "label": "List",
+          "tag": "button",
+          "h": 24
+        },
+        {
+          "label": "3",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "4",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Saved searches",
+          "tag": "select",
+          "h": 28
+        },
+        {
+          "label": "Close inspector",
+          "tag": "button",
+          "h": 31
+        },
+        {
+          "label": "Photo",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "Cut-out",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "In a scene",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "drawer-title-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "Kind of item",
+          "tag": "select",
+          "h": 36
+        },
+        {
+          "label": "drawer-quantity-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "drawer-unit-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "drawer-condition-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "Save changes",
+          "tag": "button",
+          "h": 28
+        },
+        {
+          "label": "Take off 1",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Put 1 back on the count",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Used up",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Thrown away",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Given away",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Cut out the item again",
+          "tag": "button",
+          "h": 46
+        },
+        {
+          "label": "Make a styled photo",
+          "tag": "button",
+          "h": 46
+        }
+      ],
+      "sw": 375,
+      "cw": 375,
+      "tableScroll": {
+        "sw": 428,
+        "cw": 327,
+        "sl": 0,
+        "w": 327
+      },
+      "kindControl": {
+        "type": "select",
+        "options": [
+          "Choose a kind",
+          "Food & beverages",
+          "Medicine/pharma",
+          "Cosmetics/personal care",
+          "Household chemicals",
+          "Documents/other",
+          "Non-perishable"
+        ],
+        "value": "",
+        "selectedText": "Choose a kind"
+      },
+      "kindCurrent": "Hardware & Tools",
+      "drawerHeading": "Drill",
+      "metaHeading": "Metadata",
+      "detailsLines": [],
+      "kindCount": 0,
+      "kindValue": null,
+      "uncategorizedPresent": true,
+      "hits": [],
+      "isoHits": [],
+      "olderEls": [],
+      "tabs": [
+        {
+          "label": "All",
+          "selected": "true",
+          "tag": "button"
+        },
+        {
+          "label": "Hardware & Tools",
+          "selected": "false",
+          "tag": "button"
+        },
+        {
+          "label": "Food & beverages",
+          "selected": "false",
+          "tag": "button"
+        },
+        {
+          "label": "Uncategorized",
+          "selected": "false",
+          "tag": "button"
+        }
+      ],
+      "rows": [
+        "Olive Oil",
+        "Yogurt",
+        "Drill",
+        "Rice"
+      ],
+      "bodyLen": 822
+    },
+    "02": {
+      "bodyBg": "rgb(18, 20, 25)",
+      "wrapperSel": "[data-testid=\"page-container\"]",
+      "wrapperBg": "rgba(0, 0, 0, 0)",
+      "headingFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "bodyFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btnFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btns": [
+        {
+          "label": "StorageGenie",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 24,
+          "tag": "a"
+        },
+        {
+          "label": "Catalog",
+          "bg": "rgb(232, 234, 240)",
+          "fg": "rgb(18, 20, 25)",
+          "ratio": 15.32,
+          "h": 28,
+          "tag": "a"
+        },
+        {
+          "label": "Pantry",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Capture",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Inbox0",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Planning",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Chat",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Analytics",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Expiry",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Settings",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 32,
+          "tag": "button"
+        },
+        {
+          "label": "Add item",
+          "bg": "rgb(185, 199, 232)",
+          "fg": "rgb(18, 20, 25)",
+          "ratio": 10.88,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "label": "Gone",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 18,
+          "tag": "button"
+        },
+        {
+          "label": "All",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Hardware & Tools",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(162, 166, 177)",
+          "ratio": 7.57,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Food & beverages",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(162, 166, 177)",
+          "ratio": 7.57,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Uncategorized",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(162, 166, 177)",
+          "ratio": 7.57,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 24,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(162, 166, 177)",
+          "ratio": 7.57,
+          "h": 24,
+          "tag": "button"
+        },
+        {
+          "label": "4",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "5",
+          "bg": "rgb(232, 234, 240)",
+          "fg": "rgb(18, 20, 25)",
+          "ratio": 15.32,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "6",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Show them",
+          "bg": "rgb(58, 31, 31)",
+          "fg": "rgb(240, 196, 190)",
+          "ratio": 9.56,
+          "h": 16,
+          "tag": "a"
+        },
+        {
+          "label": "Olive Oil Use by 10 Dec · 5 days 2 packs",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 350,
+          "tag": "a"
+        },
+        {
+          "label": "Yogurt Use by 15 Dec 2026",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 350,
+          "tag": "a"
+        },
+        {
+          "label": "Drill No date yet",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 350,
+          "tag": "a"
+        },
+        {
+          "label": "Rice No date yet",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 350,
+          "tag": "a"
+        },
+        {
+          "label": "",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 31,
+          "tag": "button"
+        },
+        {
+          "label": "Photo",
+          "bg": "rgb(232, 234, 240)",
+          "fg": "rgb(18, 20, 25)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "Cut-out",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "In a scene",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "Save changes",
+          "bg": "rgb(232, 234, 240)",
+          "fg": "rgb(18, 20, 25)",
+          "ratio": 15.32,
+          "h": 28,
+          "tag": "button"
+        },
+        {
+          "label": "−1",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "+1",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Used up",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Thrown away",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Given away",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Cut out the item again",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "Make a styled photo",
+          "bg": "rgb(232, 234, 240)",
+          "fg": "rgb(18, 20, 25)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "button"
+        }
+      ],
+      "dateLines": [
+        {
+          "text": "Use by 10 Dec · 5 days",
+          "color": "rgb(235, 215, 166)",
+          "bg": "rgb(55, 48, 27)",
+          "ratio": 9.25
+        },
+        {
+          "text": "Use by 15 Dec 2026",
+          "color": "rgb(232, 234, 240)",
+          "bg": "rgb(18, 20, 25)",
+          "ratio": 15.32
+        },
+        {
+          "text": "No date yet",
+          "color": "rgb(162, 166, 177)",
+          "bg": "rgb(18, 20, 25)",
+          "ratio": 7.57
+        },
+        {
+          "text": "No date yet",
+          "color": "rgb(162, 166, 177)",
+          "bg": "rgb(18, 20, 25)",
+          "ratio": 7.57
+        },
+        {
+          "text": "1 left",
+          "color": "rgb(232, 234, 240)",
+          "bg": "rgb(18, 20, 25)",
+          "ratio": 15.32
+        }
+      ],
+      "smallest": 13,
+      "under13": [],
+      "cardRadius": "0px",
+      "btnRadius": "0px",
+      "inpRadius": "0px",
+      "heights": [
+        {
+          "label": "Search your things",
+          "tag": "input",
+          "h": 30
+        },
+        {
+          "label": "Switch to light theme",
+          "tag": "button",
+          "h": 32
+        },
+        {
+          "label": "Gone",
+          "tag": "button",
+          "h": 18
+        },
+        {
+          "label": "All",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Hardware & Tools",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Food & beverages",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Uncategorized",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Sort",
+          "tag": "select",
+          "h": 18
+        },
+        {
+          "label": "Photo grid",
+          "tag": "button",
+          "h": 24
+        },
+        {
+          "label": "List",
+          "tag": "button",
+          "h": 24
+        },
+        {
+          "label": "4",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "5",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "6",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Saved searches",
+          "tag": "select",
+          "h": 28
+        },
+        {
+          "label": "Close inspector",
+          "tag": "button",
+          "h": 31
+        },
+        {
+          "label": "Photo",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "Cut-out",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "In a scene",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "drawer-title-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "Kind of item",
+          "tag": "select",
+          "h": 36
+        },
+        {
+          "label": "drawer-quantity-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "drawer-unit-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "drawer-condition-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "Save changes",
+          "tag": "button",
+          "h": 28
+        },
+        {
+          "label": "Take off 1",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Put 1 back on the count",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Used up",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Thrown away",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Given away",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Cut out the item again",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "Make a styled photo",
+          "tag": "button",
+          "h": 30
+        }
+      ],
+      "sw": 1425,
+      "cw": 1425,
+      "tableScroll": null,
+      "kindControl": {
+        "type": "select",
+        "options": [
+          "Choose a kind",
+          "Food & beverages",
+          "Medicine/pharma",
+          "Cosmetics/personal care",
+          "Household chemicals",
+          "Documents/other",
+          "Non-perishable"
+        ],
+        "value": "food_beverages",
+        "selectedText": "Food & beverages"
+      },
+      "kindCurrent": null,
+      "drawerHeading": "Yogurt",
+      "metaHeading": "Metadata",
+      "detailsLines": [],
+      "kindCount": 0,
+      "kindValue": null,
+      "uncategorizedPresent": true,
+      "hits": [],
+      "isoHits": [],
+      "olderEls": [],
+      "tabs": [
+        {
+          "label": "All",
+          "selected": "true",
+          "tag": "button"
+        },
+        {
+          "label": "Hardware & Tools",
+          "selected": "false",
+          "tag": "button"
+        },
+        {
+          "label": "Food & beverages",
+          "selected": "false",
+          "tag": "button"
+        },
+        {
+          "label": "Uncategorized",
+          "selected": "false",
+          "tag": "button"
+        }
+      ],
+      "rows": [
+        "Olive Oil",
+        "Yogurt",
+        "Drill",
+        "Rice"
+      ],
+      "bodyLen": 904
+    },
+    "s25dialog": {
+      "message": "This will clear the active date; the old value stays in the audit.",
+      "assetReqs": 0,
+      "clickRes": "clicked"
+    },
+    "s25readback": {
+      "yogurt": {
+        "id": "01a246a9-a837-7853-a9f1-3c2ff6d2b780",
+        "household_id": "01a246a9-a7b9-7ec0-b591-6461430bda1d",
+        "display_name": "Yogurt",
+        "asset_type": "unknown",
+        "kind": "food_beverages",
+        "status": "ACTIVE",
+        "quantity": 1,
+        "unit": null,
+        "condition": null,
+        "version": 1,
+        "created_at": "2026-12-05T14:44:13",
+        "updated_at": "2026-12-05T14:44:13",
+        "evidence": [],
+        "assertions": [
+          {
+            "id": "01a246a9-a838-74e1-9d0a-ef1bb2513dd7",
+            "field_path": "asset_type",
+            "value": "unknown",
+            "source_type": "user",
+            "confidence": null,
+            "review_state": "accepted",
+            "source_evidence_ids": null,
+            "created_at": "2026-12-05T14:44:13"
+          },
+          {
+            "id": "01a246a9-a838-74e1-9d0a-ef4a59c192be",
+            "field_path": "display_name",
+            "value": "Yogurt",
+            "source_type": "user",
+            "confidence": null,
+            "review_state": "accepted",
+            "source_evidence_ids": null,
+            "created_at": "2026-12-05T14:44:13"
+          },
+          {
+            "id": "01a246a9-a88f-7603-9a2a-2e1ed32edaa7",
+            "field_path": "plugin:expiry-tracker/classification",
+            "value": {
+              "category": "food_beverages",
+              "label": "Food & beverages",
+              "profile": {
+                "notification_tier": "upcoming",
+                "notification_days": 30,
+                "tier_defaults": {
+                  "critical": 1,
+                  "urgent": 7,
+                  "upcoming": 30
+                },
+                "opened_date_tracking": false,
+                "disposal_guidance": true
+              }
+            },
+            "source_type": "user",
+            "confidence": null,
+            "review_state": "accepted",
+            "source_evidence_ids": null,
+            "created_at": "2026-12-05T14:44:13"
+          },
+          {
+            "id": "01a246a9-a891-7c01-a127-96779de71ac8",
+            "field_path": "plugin:expiry-tracker/expiry_date",
+            "value": {
+              "status": "unknown"
+            },
+            "source_type": "deterministic",
+            "confidence": null,
+            "review_state": "superseded",
+            "source_evidence_ids": null,
+            "created_at": "2026-12-05T14:44:13"
+          },
+          {
+            "id": "01a246a9-a8ad-76b3-a361-2221a570619b",
+            "field_path": "plugin:expiry-tracker/expiry_date",
+            "value": {
+              "expiry_date": "2026-12-15",
+              "date_type": "expiry_date"
+            },
+            "source_type": "user",
+            "confidence": null,
+            "review_state": "accepted",
+            "source_evidence_ids": null,
+            "created_at": "2026-12-05T14:44:13"
+          },
+          {
+            "id": "01a246a9-a838-74e1-9d0a-ef2f3772ee06",
+            "field_path": "quantity",
+            "value": 1,
+            "source_type": "user",
+            "confidence": null,
+            "review_state": "accepted",
+            "source_evidence_ids": null,
+            "created_at": "2026-12-05T14:44:13"
+          },
+          {
+            "id": "01a246a9-a838-74e1-9d0a-ef3509cbebbf",
+            "field_path": "status",
+            "value": "ACTIVE",
+            "source_type": "user",
+            "confidence": null,
+            "review_state": "accepted",
+            "source_evidence_ids": null,
+            "created_at": "2026-12-05T14:44:13"
+          }
+        ],
+        "audit_events": [
+          {
+            "id": "01a246a9-a838-74e1-9d0a-ef5b9a446e81",
+            "actor": "api",
+            "action": "asset.create",
+            "before": null,
+            "after": {
+              "display_name": "Yogurt",
+              "asset_type": "unknown",
+              "status": "ACTIVE",
+              "quantity": 1,
+              "unit": null,
+              "condition": null,
+              "evidence_ids": null
+            },
+            "timestamp": "2026-12-05T14:44:13.495708"
+          },
+          {
+            "id": "01a246a9-a838-74e1-9d0a-ef635451697f",
+            "actor": "api",
+            "action": "asset.accepted",
+            "before": null,
+            "after": {
+              "review_state": "accepted"
+            },
+            "timestamp": "2026-12-05T14:44:13.495750"
+          },
+          {
+            "id": "01a246a9-a8af-7f91-afad-7dce2e082909",
+            "actor": "user",
+            "action": "expiry.manual_entry",
+            "before": {
+              "review_state": "needs_evidence"
+            },
+            "after": {
+              "review_state": "accepted",
+              "field_path": "plugin:expiry-tracker/expiry_date"
+            },
+            "timestamp": "2026-12-05T14:44:13.614807"
+          }
+        ],
+        "gone_reason": null
+      }
+    },
+    "03held": {
+      "heldId": "interception-job-51.0",
+      "heldUrl": "http://127.0.0.1:18383/v1/taxonomy",
+      "continueStamp": 1796482524,
+      "typedWhileHeld": "Olive Oil extra|3",
+      "after": {
+        "title": "Olive Oil extra",
+        "qty": "3",
+        "select": "food_beverages",
+        "selText": "Food & beverages"
+      },
+      "panelOpenedWhileHeld": true
+    },
+    "03": {
+      "bodyBg": "rgb(243, 242, 239)",
+      "wrapperSel": "[data-testid=\"page-container\"]",
+      "wrapperBg": "rgba(0, 0, 0, 0)",
+      "headingFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "bodyFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btnFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btns": [
+        {
+          "label": "StorageGenie",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 24,
+          "tag": "a"
+        },
+        {
+          "label": "Menu",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 32,
+          "tag": "button"
+        },
+        {
+          "label": "Add item",
+          "bg": "rgb(31, 42, 68)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 12.74,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "label": "Gone",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 18,
+          "tag": "button"
+        },
+        {
+          "label": "All",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Hardware & Tools",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Food & beverages",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Uncategorized",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 24,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 24,
+          "tag": "button"
+        },
+        {
+          "label": "3",
+          "bg": "rgb(25, 27, 34)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "4",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Show them",
+          "bg": "rgb(243, 225, 221)",
+          "fg": "rgb(122, 46, 34)",
+          "ratio": 7.42,
+          "h": 16,
+          "tag": "a"
+        },
+        {
+          "label": "Olive Oil 10 Dec 2 packs",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 189,
+          "tag": "a"
+        },
+        {
+          "label": "Yogurt 15 Dec 2026",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 189,
+          "tag": "a"
+        },
+        {
+          "label": "Drill No date",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 189,
+          "tag": "a"
+        },
+        {
+          "label": "Rice No date",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 165,
+          "tag": "a"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 31,
+          "tag": "button"
+        },
+        {
+          "label": "Photo",
+          "bg": "rgb(25, 27, 34)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "Cut-out",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "In a scene",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "Save changes",
+          "bg": "rgb(25, 27, 34)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 15.36,
+          "h": 28,
+          "tag": "button"
+        },
+        {
+          "label": "−1",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "+1",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Used up",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Thrown away",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Given away",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Cut out the item again",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 46,
+          "tag": "button"
+        },
+        {
+          "label": "Make a styled photo",
+          "bg": "rgb(25, 27, 34)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 15.36,
+          "h": 46,
+          "tag": "button"
+        }
+      ],
+      "dateLines": [
+        {
+          "text": "10 Dec",
+          "color": "rgb(95, 69, 17)",
+          "bg": "rgb(239, 231, 211)",
+          "ratio": 7.26
+        },
+        {
+          "text": "15 Dec 2026",
+          "color": "rgb(25, 27, 34)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 15.36
+        },
+        {
+          "text": "No date",
+          "color": "rgb(95, 98, 107)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 5.44
+        },
+        {
+          "text": "No date",
+          "color": "rgb(95, 98, 107)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 5.44
+        },
+        {
+          "text": "1 left",
+          "color": "rgb(25, 27, 34)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 15.36
+        }
+      ],
+      "smallest": 13,
+      "under13": [],
+      "cardRadius": "0px",
+      "btnRadius": "0px",
+      "inpRadius": "0px",
+      "heights": [
+        {
+          "label": "Menu",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "Search your things",
+          "tag": "input",
+          "h": 30
+        },
+        {
+          "label": "Switch to dark theme",
+          "tag": "button",
+          "h": 32
+        },
+        {
+          "label": "Gone",
+          "tag": "button",
+          "h": 18
+        },
+        {
+          "label": "All",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Hardware & Tools",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Food & beverages",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Uncategorized",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Sort",
+          "tag": "select",
+          "h": 18
+        },
+        {
+          "label": "Photo grid",
+          "tag": "button",
+          "h": 24
+        },
+        {
+          "label": "List",
+          "tag": "button",
+          "h": 24
+        },
+        {
+          "label": "3",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "4",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Saved searches",
+          "tag": "select",
+          "h": 28
+        },
+        {
+          "label": "Close inspector",
+          "tag": "button",
+          "h": 31
+        },
+        {
+          "label": "Photo",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "Cut-out",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "In a scene",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "drawer-title-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "Kind of item",
+          "tag": "select",
+          "h": 36
+        },
+        {
+          "label": "drawer-quantity-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "drawer-unit-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "drawer-condition-input",
+          "tag": "input",
+          "h": 34
+        },
+        {
+          "label": "Save changes",
+          "tag": "button",
+          "h": 28
+        },
+        {
+          "label": "Take off 1",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Put 1 back on the count",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Used up",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Thrown away",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Given away",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Cut out the item again",
+          "tag": "button",
+          "h": 46
+        },
+        {
+          "label": "Make a styled photo",
+          "tag": "button",
+          "h": 46
+        }
+      ],
+      "sw": 375,
+      "cw": 375,
+      "tableScroll": {
+        "sw": 428,
+        "cw": 327,
+        "sl": 0,
+        "w": 327
+      },
+      "kindControl": {
+        "type": "select",
+        "options": [
+          "Choose a kind",
+          "Food & beverages",
+          "Medicine/pharma",
+          "Cosmetics/personal care",
+          "Household chemicals",
+          "Documents/other",
+          "Non-perishable"
+        ],
+        "value": "food_beverages",
+        "selectedText": "Food & beverages"
+      },
+      "kindCurrent": null,
+      "drawerHeading": "Olive Oil",
+      "metaHeading": "Metadata",
+      "detailsLines": [],
+      "kindCount": 0,
+      "kindValue": null,
+      "uncategorizedPresent": true,
+      "hits": [],
+      "isoHits": [],
+      "olderEls": [],
+      "tabs": [
+        {
+          "label": "All",
+          "selected": "true",
+          "tag": "button"
+        },
+        {
+          "label": "Hardware & Tools",
+          "selected": "false",
+          "tag": "button"
+        },
+        {
+          "label": "Food & beverages",
+          "selected": "false",
+          "tag": "button"
+        },
+        {
+          "label": "Uncategorized",
+          "selected": "false",
+          "tag": "button"
+        }
+      ],
+      "rows": [
+        "Olive Oil",
+        "Yogurt",
+        "Drill",
+        "Rice"
+      ],
+      "bodyLen": 793
+    },
+    "04": {
+      "bodyBg": "rgb(243, 242, 239)",
+      "wrapperSel": "[data-testid=\"page-container\"]",
+      "wrapperBg": "rgba(0, 0, 0, 0)",
+      "headingFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "bodyFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btnFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btns": [
+        {
+          "label": "StorageGenie",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 24,
+          "tag": "a"
+        },
+        {
+          "label": "Menu",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 32,
+          "tag": "button"
+        },
+        {
+          "label": "Add item",
+          "bg": "rgb(31, 42, 68)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 12.74,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "label": "‹ Your things",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(31, 42, 68)",
+          "ratio": 12.74,
+          "h": 16,
+          "tag": "a"
+        },
+        {
+          "label": "Open full size",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(31, 42, 68)",
+          "ratio": 12.74,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "label": "Edit",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Used up",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Edit",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Used up",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Add another pack",
+          "bg": "rgb(31, 42, 68)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 12.74,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "History (3 changes)",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(31, 42, 68)",
+          "ratio": 12.74,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "More about this item",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(31, 42, 68)",
+          "ratio": 12.74,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Save shelf life",
+          "bg": "rgb(31, 42, 68)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 12.74,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "−1",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "+1",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Edit name and amount",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "olive.png",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(31, 42, 68)",
+          "ratio": 12.74,
+          "h": 146,
+          "tag": "a"
+        }
+      ],
+      "dateLines": [
+        {
+          "text": "Use by 10 Dec 2026",
+          "color": "rgb(25, 27, 34)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 15.36
+        },
+        {
+          "text": "1 · added 5 Dec",
+          "color": "rgb(95, 98, 107)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 5.44
+        },
+        {
+          "text": "Use by 5 Jun 2027",
+          "color": "rgb(25, 27, 34)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 15.36
+        },
+        {
+          "text": "2 · added 5 Dec",
+          "color": "rgb(95, 98, 107)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 5.44
+        },
+        {
+          "text": "1 left",
+          "color": "rgb(25, 27, 34)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 15.36
+        },
+        {
+          "text": "Expiry date: 10 Dec 2026",
+          "color": "rgb(25, 27, 34)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 15.36
+        }
+      ],
+      "smallest": 13,
+      "under13": [],
+      "cardRadius": "n/a",
+      "btnRadius": "0px",
+      "inpRadius": "0px",
+      "heights": [
+        {
+          "label": "Menu",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "Switch to dark theme",
+          "tag": "button",
+          "h": 32
+        },
+        {
+          "label": "INPUT",
+          "tag": "input",
+          "h": 2
+        },
+        {
+          "label": "Edit",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Used up",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Edit",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Used up",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Add another pack",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "History (3 changes)",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "More about this item",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Shelf life",
+          "tag": "select",
+          "h": 44
+        },
+        {
+          "label": "Save shelf life",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Take off 1",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Put 1 back on the count",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Edit name and amount",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Choose files",
+          "tag": "input",
+          "h": 2
+        }
+      ],
+      "sw": 375,
+      "cw": 375,
+      "tableScroll": null,
+      "kindControl": null,
+      "kindCurrent": null,
+      "drawerHeading": null,
+      "metaHeading": null,
+      "detailsLines": [
+        "Kind of item: Food & beverages",
+        "Name: Olive Oil",
+        "Expiry date: 10 Dec 2026",
+        "Amount: 1",
+        "Status: Live"
+      ],
+      "kindCount": 1,
+      "kindValue": "Kind of item: Food & beverages",
+      "uncategorizedPresent": false,
+      "hits": [],
+      "isoHits": [],
+      "olderEls": [],
+      "tabs": [],
+      "rows": [],
+      "bodyLen": 674
+    },
+    "05": {
+      "bodyBg": "rgb(18, 20, 25)",
+      "wrapperSel": "[data-testid=\"page-container\"]",
+      "wrapperBg": "rgba(0, 0, 0, 0)",
+      "headingFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "bodyFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btnFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btns": [
+        {
+          "label": "StorageGenie",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 24,
+          "tag": "a"
+        },
+        {
+          "label": "Catalog",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Pantry",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Capture",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Inbox0",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Planning",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Chat",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Analytics",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Expiry",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Settings",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 32,
+          "tag": "button"
+        },
+        {
+          "label": "Add item",
+          "bg": "rgb(185, 199, 232)",
+          "fg": "rgb(18, 20, 25)",
+          "ratio": 10.88,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "label": "‹ Your things",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(185, 199, 232)",
+          "ratio": 10.88,
+          "h": 16,
+          "tag": "a"
+        },
+        {
+          "label": "Open full size",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(185, 199, 232)",
+          "ratio": 10.88,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "label": "Edit",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Used up",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Edit",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Used up",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Add another pack",
+          "bg": "rgb(185, 199, 232)",
+          "fg": "rgb(18, 20, 25)",
+          "ratio": 10.88,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "History (3 changes)",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(185, 199, 232)",
+          "ratio": 10.88,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "More about this item",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(185, 199, 232)",
+          "ratio": 10.88,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Save shelf life",
+          "bg": "rgb(185, 199, 232)",
+          "fg": "rgb(18, 20, 25)",
+          "ratio": 10.88,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "−1",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "+1",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Edit name and amount",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(232, 234, 240)",
+          "ratio": 15.32,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "olive.png",
+          "bg": "rgb(18, 20, 25)",
+          "fg": "rgb(185, 199, 232)",
+          "ratio": 10.88,
+          "h": 146,
+          "tag": "a"
+        }
+      ],
+      "dateLines": [
+        {
+          "text": "Use by 10 Dec 2026",
+          "color": "rgb(232, 234, 240)",
+          "bg": "rgb(18, 20, 25)",
+          "ratio": 15.32
+        },
+        {
+          "text": "1 · added 5 Dec",
+          "color": "rgb(162, 166, 177)",
+          "bg": "rgb(18, 20, 25)",
+          "ratio": 7.57
+        },
+        {
+          "text": "Use by 5 Jun 2027",
+          "color": "rgb(232, 234, 240)",
+          "bg": "rgb(18, 20, 25)",
+          "ratio": 15.32
+        },
+        {
+          "text": "2 · added 5 Dec",
+          "color": "rgb(162, 166, 177)",
+          "bg": "rgb(18, 20, 25)",
+          "ratio": 7.57
+        },
+        {
+          "text": "1 left",
+          "color": "rgb(232, 234, 240)",
+          "bg": "rgb(18, 20, 25)",
+          "ratio": 15.32
+        },
+        {
+          "text": "Expiry date: 10 Dec 2026",
+          "color": "rgb(232, 234, 240)",
+          "bg": "rgb(18, 20, 25)",
+          "ratio": 15.32
+        }
+      ],
+      "smallest": 13,
+      "under13": [],
+      "cardRadius": "n/a",
+      "btnRadius": "0px",
+      "inpRadius": "0px",
+      "heights": [
+        {
+          "label": "Switch to light theme",
+          "tag": "button",
+          "h": 32
+        },
+        {
+          "label": "INPUT",
+          "tag": "input",
+          "h": 2
+        },
+        {
+          "label": "Edit",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Used up",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Edit",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Used up",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Add another pack",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "History (3 changes)",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "More about this item",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Shelf life",
+          "tag": "select",
+          "h": 44
+        },
+        {
+          "label": "Save shelf life",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Take off 1",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Put 1 back on the count",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Edit name and amount",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Choose files",
+          "tag": "input",
+          "h": 2
+        }
+      ],
+      "sw": 1425,
+      "cw": 1425,
+      "tableScroll": null,
+      "kindControl": null,
+      "kindCurrent": null,
+      "drawerHeading": null,
+      "metaHeading": null,
+      "detailsLines": [
+        "Kind of item: Food & beverages",
+        "Name: Olive Oil",
+        "Expiry date: 10 Dec 2026",
+        "Amount: 1",
+        "Status: Live"
+      ],
+      "kindCount": 1,
+      "kindValue": "Kind of item: Food & beverages",
+      "uncategorizedPresent": false,
+      "hits": [],
+      "isoHits": [],
+      "olderEls": [],
+      "tabs": [],
+      "rows": [],
+      "bodyLen": 739
+    },
+    "06listUrls": [
+      "http://127.0.0.1:18383/v1/assets?household_id=01a246a9-a7b9-7ec0-b591-6461430bda1d&limit=20&asset_type=unknown"
+    ],
+    "06": {
+      "bodyBg": "rgb(243, 242, 239)",
+      "wrapperSel": "[data-testid=\"page-container\"]",
+      "wrapperBg": "rgba(0, 0, 0, 0)",
+      "headingFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "bodyFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btnFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btns": [
+        {
+          "label": "StorageGenie",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 24,
+          "tag": "a"
+        },
+        {
+          "label": "Catalog",
+          "bg": "rgb(25, 27, 34)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 15.36,
+          "h": 28,
+          "tag": "a"
+        },
+        {
+          "label": "Pantry",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Capture",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Inbox0",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Planning",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Chat",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Analytics",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Expiry",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "Settings",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "a"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 32,
+          "tag": "button"
+        },
+        {
+          "label": "Add item",
+          "bg": "rgb(31, 42, 68)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 12.74,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "label": "Gone",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 18,
+          "tag": "button"
+        },
+        {
+          "label": "All",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Hardware & Tools",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Food & beverages",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Uncategorized",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 24,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 24,
+          "tag": "button"
+        },
+        {
+          "label": "4",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "5",
+          "bg": "rgb(25, 27, 34)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "6",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Delete",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Remove",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(31, 42, 68)",
+          "ratio": 12.74,
+          "h": 18,
+          "tag": "button"
+        },
+        {
+          "label": "Show them",
+          "bg": "rgb(243, 225, 221)",
+          "fg": "rgb(122, 46, 34)",
+          "ratio": 7.42,
+          "h": 16,
+          "tag": "a"
+        },
+        {
+          "label": "Olive Oil Use by 10 Dec · 5 days 2 packs",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 350,
+          "tag": "a"
+        },
+        {
+          "label": "Yogurt Use by 15 Dec 2026",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 350,
+          "tag": "a"
+        },
+        {
+          "label": "Rice No date yet",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 350,
+          "tag": "a"
+        }
+      ],
+      "dateLines": [
+        {
+          "text": "Use by 10 Dec · 5 days",
+          "color": "rgb(95, 69, 17)",
+          "bg": "rgb(239, 231, 211)",
+          "ratio": 7.26
+        },
+        {
+          "text": "Use by 15 Dec 2026",
+          "color": "rgb(25, 27, 34)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 15.36
+        },
+        {
+          "text": "No date yet",
+          "color": "rgb(95, 98, 107)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 5.44
+        }
+      ],
+      "smallest": 13,
+      "under13": [],
+      "cardRadius": "0px",
+      "btnRadius": "0px",
+      "inpRadius": "0px",
+      "heights": [
+        {
+          "label": "Search your things",
+          "tag": "input",
+          "h": 30
+        },
+        {
+          "label": "Switch to dark theme",
+          "tag": "button",
+          "h": 32
+        },
+        {
+          "label": "Gone",
+          "tag": "button",
+          "h": 18
+        },
+        {
+          "label": "All",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Hardware & Tools",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Food & beverages",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Uncategorized",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Sort",
+          "tag": "select",
+          "h": 18
+        },
+        {
+          "label": "Photo grid",
+          "tag": "button",
+          "h": 24
+        },
+        {
+          "label": "List",
+          "tag": "button",
+          "h": 24
+        },
+        {
+          "label": "4",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "5",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "6",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Saved searches",
+          "tag": "select",
+          "h": 28
+        },
+        {
+          "label": "Delete saved search",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Remove older kind filter",
+          "tag": "button",
+          "h": 18
+        }
+      ],
+      "sw": 1425,
+      "cw": 1425,
+      "tableScroll": null,
+      "kindControl": null,
+      "kindCurrent": null,
+      "drawerHeading": null,
+      "metaHeading": null,
+      "detailsLines": [],
+      "kindCount": 0,
+      "kindValue": null,
+      "uncategorizedPresent": true,
+      "hits": [],
+      "isoHits": [],
+      "olderEls": [
+        {
+          "tag": "div",
+          "text": "Older kind: UncategorizedRemove"
+        },
+        {
+          "tag": "span",
+          "text": "Older kind: Uncategorized"
+        }
+      ],
+      "tabs": [
+        {
+          "label": "All",
+          "selected": "true",
+          "tag": "button"
+        },
+        {
+          "label": "Hardware & Tools",
+          "selected": "false",
+          "tag": "button"
+        },
+        {
+          "label": "Food & beverages",
+          "selected": "false",
+          "tag": "button"
+        },
+        {
+          "label": "Uncategorized",
+          "selected": "false",
+          "tag": "button"
+        }
+      ],
+      "rows": [
+        "Olive Oil",
+        "Yogurt",
+        "Rice"
+      ],
+      "bodyLen": 424,
+      "listUrls": [
+        "http://127.0.0.1:18383/v1/assets?household_id=01a246a9-a7b9-7ec0-b591-6461430bda1d&limit=20&asset_type=unknown"
+      ]
+    },
+    "07listUrls": [
+      "http://127.0.0.1:18383/v1/assets?household_id=01a246a9-a7b9-7ec0-b591-6461430bda1d&limit=20&asset_type=unknown"
+    ],
+    "07": {
+      "bodyBg": "rgb(243, 242, 239)",
+      "wrapperSel": "[data-testid=\"page-container\"]",
+      "wrapperBg": "rgba(0, 0, 0, 0)",
+      "headingFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "bodyFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btnFont": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "btns": [
+        {
+          "label": "StorageGenie",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 24,
+          "tag": "a"
+        },
+        {
+          "label": "Menu",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 30,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 32,
+          "tag": "button"
+        },
+        {
+          "label": "Add item",
+          "bg": "rgb(31, 42, 68)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 12.74,
+          "h": 44,
+          "tag": "a"
+        },
+        {
+          "label": "Gone",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 18,
+          "tag": "button"
+        },
+        {
+          "label": "All",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Hardware & Tools",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Food & beverages",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "Uncategorized",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 29,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 24,
+          "tag": "button"
+        },
+        {
+          "label": "",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(95, 98, 107)",
+          "ratio": 5.44,
+          "h": 24,
+          "tag": "button"
+        },
+        {
+          "label": "3",
+          "bg": "rgb(25, 27, 34)",
+          "fg": "rgb(243, 242, 239)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "4",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 44,
+          "tag": "button"
+        },
+        {
+          "label": "Delete",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 26,
+          "tag": "button"
+        },
+        {
+          "label": "Remove",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(31, 42, 68)",
+          "ratio": 12.74,
+          "h": 18,
+          "tag": "button"
+        },
+        {
+          "label": "Show them",
+          "bg": "rgb(243, 225, 221)",
+          "fg": "rgb(122, 46, 34)",
+          "ratio": 7.42,
+          "h": 16,
+          "tag": "a"
+        },
+        {
+          "label": "Olive Oil 10 Dec 2 packs",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 189,
+          "tag": "a"
+        },
+        {
+          "label": "Yogurt 15 Dec 2026",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 189,
+          "tag": "a"
+        },
+        {
+          "label": "Rice No date",
+          "bg": "rgb(243, 242, 239)",
+          "fg": "rgb(25, 27, 34)",
+          "ratio": 15.36,
+          "h": 189,
+          "tag": "a"
+        }
+      ],
+      "dateLines": [
+        {
+          "text": "10 Dec",
+          "color": "rgb(95, 69, 17)",
+          "bg": "rgb(239, 231, 211)",
+          "ratio": 7.26
+        },
+        {
+          "text": "15 Dec 2026",
+          "color": "rgb(25, 27, 34)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 15.36
+        },
+        {
+          "text": "No date",
+          "color": "rgb(95, 98, 107)",
+          "bg": "rgb(243, 242, 239)",
+          "ratio": 5.44
+        }
+      ],
+      "smallest": 13,
+      "under13": [],
+      "cardRadius": "0px",
+      "btnRadius": "0px",
+      "inpRadius": "0px",
+      "heights": [
+        {
+          "label": "Menu",
+          "tag": "button",
+          "h": 30
+        },
+        {
+          "label": "Search your things",
+          "tag": "input",
+          "h": 30
+        },
+        {
+          "label": "Switch to dark theme",
+          "tag": "button",
+          "h": 32
+        },
+        {
+          "label": "Gone",
+          "tag": "button",
+          "h": 18
+        },
+        {
+          "label": "All",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Hardware & Tools",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Food & beverages",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Uncategorized",
+          "tag": "button",
+          "h": 29
+        },
+        {
+          "label": "Sort",
+          "tag": "select",
+          "h": 18
+        },
+        {
+          "label": "Photo grid",
+          "tag": "button",
+          "h": 24
+        },
+        {
+          "label": "List",
+          "tag": "button",
+          "h": 24
+        },
+        {
+          "label": "3",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "4",
+          "tag": "button",
+          "h": 44
+        },
+        {
+          "label": "Saved searches",
+          "tag": "select",
+          "h": 28
+        },
+        {
+          "label": "Delete saved search",
+          "tag": "button",
+          "h": 26
+        },
+        {
+          "label": "Remove older kind filter",
+          "tag": "button",
+          "h": 18
+        }
+      ],
+      "sw": 375,
+      "cw": 375,
+      "tableScroll": {
+        "sw": 428,
+        "cw": 327,
+        "sl": 0,
+        "w": 327
+      },
+      "kindControl": null,
+      "kindCurrent": null,
+      "drawerHeading": null,
+      "metaHeading": null,
+      "detailsLines": [],
+      "kindCount": 0,
+      "kindValue": null,
+      "uncategorizedPresent": true,
+      "hits": [],
+      "isoHits": [],
+      "olderEls": [
+        {
+          "tag": "div",
+          "text": "Older kind: UncategorizedRemove"
+        },
+        {
+          "tag": "span",
+          "text": "Older kind: Uncategorized"
+        }
+      ],
+      "tabs": [
+        {
+          "label": "All",
+          "selected": "true",
+          "tag": "button"
+        },
+        {
+          "label": "Hardware & Tools",
+          "selected": "false",
+          "tag": "button"
+        },
+        {
+          "label": "Food & beverages",
+          "selected": "false",
+          "tag": "button"
+        },
+        {
+          "label": "Uncategorized",
+          "selected": "false",
+          "tag": "button"
+        }
+      ],
+      "rows": [
+        "Olive Oil",
+        "Yogurt",
+        "Rice"
+      ],
+      "bodyLen": 330,
+      "listUrls": [
+        "http://127.0.0.1:18383/v1/assets?household_id=01a246a9-a7b9-7ec0-b591-6461430bda1d&limit=20&asset_type=unknown"
+      ]
+    },
+    "postRemove": {
+      "urls": [
+        "http://127.0.0.1:18383/v1/assets?household_id=01a246a9-a7b9-7ec0-b591-6461430bda1d&limit=20"
+      ]
+    }
+  },
+  "hid": "01a246a9-a7b9-7ec0-b591-6461430bda1d",
+  "runDate": "2026-12-05"
+}
