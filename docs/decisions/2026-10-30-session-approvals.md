@@ -275,3 +275,7 @@ Read as: **D53** — adopt contract 0.71.0–0.74.0: record 0.74.0, refresh the 
 **2026-12-05, verbatim:** *"D55 - continue now. You are already replying, so the quota is ok. :)"*
 
 Read as: **D55** — the Architect had proposed scheduling the session for Mon 8 Dec 06:00 (the starter's quota gate); the owner chose to run it now. Measured at START: weekly all-models 8% (the starter's gate was stale).
+
+**2026-12-05, verbatim:** *"D56 as recommended, D57 approved"*
+
+Read as: **D56** — K4: a side table `asset_kind(asset_id, module, kind, source_assertion_id nullable)` is the permanent home of (module, kind); a row is written on item create and on every accepted kind; every catalog read uses it; module `pantry`, `clothing`, or empty (no module yet); live rows backfilled once by their own deploy slice after a fresh backup, no existing item or fact row changed (D50 holds); undo only while Wardrobe is hidden with mock garments. First slice W-a0, a read-only inventory of every kind reader. Reviewed text: `docs/plans/2026-12-05-p2-wardrobe-design.md`; reviews D56-A/B (Gemini). **D57** — the Wardrobe look in the private mockup https://claude.ai/artifact/2nc68gAkBkkYNLmJfmDEnx is approved; screen packets and the W-e shots follow it.
