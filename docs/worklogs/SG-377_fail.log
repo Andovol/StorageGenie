@@ -1,0 +1,8 @@
+SG-377 FAIL (before fix, ItemInspectorDrawer.tsx with expiryPlugin dep)
+T-1 typing before /v1/taxonomy lands keeps name, amount, unit, condition and shows Food & beverages — FAIL
+  first assertion: expect(screen.getByLabelText("Title")).toHaveValue("Oat milk") — Received: Milk
+  (typed name thrown away when taxonomy lands; I59 reproduced)
+T-2 re-render with a different id shows the new item values — PASS (before)
+T-3 re-render same id at higher version shows the new name — PASS (before)
+T-4 Hardware & Tools with late taxonomy shows current text with Choose a kind — PASS (before)
+Counts: 1 failed | 3 passed (4) — frontend/src/components/shell/sg377-late-taxonomy.sg377.test.tsx

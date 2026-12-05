@@ -1,0 +1,8 @@
+SG-377 PASS (after fix, split effects, run 1 of 2)
+T-1 typing before /v1/taxonomy lands keeps name, amount, unit, condition and shows Food & beverages — PASS
+  first assertion: expect(kindControl.value).toBe("food_beverages") — Food & beverages selected; typed Oat milk/5/boxes/chilled kept
+T-2 re-render with a different id shows the new item values — PASS
+T-3 re-render same id at higher version shows the new name — PASS
+T-4 Hardware & Tools with late taxonomy shows current text with Choose a kind — PASS
+Counts: 4 passed (4) — frontend/src/components/shell/sg377-late-taxonomy.sg377.test.tsx, twice (second run same)
+Held-back promise (quoted): `const taxonomyPromise = new Promise<unknown>((resolve) => { resolveTaxonomy = resolve; });` + `resolveTaxonomy(taxonomyPantry)` after typing, no wait before typing.

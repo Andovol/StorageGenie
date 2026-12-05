@@ -143,19 +143,21 @@ export function ItemInspectorDrawer({ asset, householdId, onClose }: ItemInspect
     return false;
   }, [assertions]);
 
-  // Reset the editable fields when the record changes underneath us (e.g. after
-  // a successful PATCH or when a different asset is selected without unmount).
-  // SG-371 G5 replaces the SG-307 G2 asset_type read: the field reads the
-  // effective kind (Pantry slug where saved, else the older field).
+  // SG-377 I59: the record reset no longer depends on the taxonomy. Split in
+  // two so typed name/amount/unit/condition survive a late /v1/taxonomy land:
+  // (a) text fields reset only on the record keys; (b) the kind choice (a
+  // select fed by the taxonomy) resets on the record keys plus whether the
+  // effective kind is a Pantry slug. The kind choice cannot be edited before
+  // the taxonomy lands, so (b) running when isPantrySlug flips is correct.
   useEffect(() => {
     setTitle(current.display_name ?? "");
-    const eff = current.kind ?? current.asset_type;
-    const isPantry = (expiryPlugin?.categories ?? []).some((c) => c.id === eff);
-    setCategory(isPantry ? eff : "");
     setQuantity(current.quantity != null ? String(current.quantity) : "");
     setUnit(current.unit ?? "");
     setCondition(current.condition ?? "");
-  }, [current.id, current.version, current.display_name, current.kind, current.asset_type, current.quantity, current.unit, current.condition, expiryPlugin]);
+  }, [current.id, current.version, current.display_name, current.quantity, current.unit, current.condition]);
+  useEffect(() => {
+    setCategory(isPantrySlug && currentEffectiveKind ? currentEffectiveKind : "");
+  }, [current.id, current.version, currentEffectiveKind, isPantrySlug]);
 
   useEffect(() => {
     closeRef.current?.focus();
