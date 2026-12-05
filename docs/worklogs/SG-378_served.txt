@@ -1,0 +1,16 @@
+# SG-378 served artifact — counts from the served container's own files
+
+Served JS differs from the old one (hashes quoted in SG-378_runtime-diff.txt); its name and hash equal a local `vite build` of HEAD (see that file). Counts are from `grep -o ... | wc -l` on the served JS:
+
+- `Older kind`: old image 3, new served 3 (expected unchanged — the fix changes an effect's dependencies, not a string; ≥1 both)
+- `Choose a kind`: old image 5, new served 5 (expected unchanged; ≥1 both)
+- `Add several from photos`: old image 1, new served 1 (expected unchanged; ≥1 both)
+
+Served CSS hash before and after (expected equal): `879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a` 7288 B both.
+
+Served API, read-only, POST-free, household id never printed (taken from the database into a shell variable, never echoed):
+- `GET /v1/taxonomy` → 200, 1 plugin, 6 categories (ids not listed here; count only)
+- `GET /assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2` on `127.0.0.1:8003` → 200, content-type `application/octet-stream`, 30092 B
+- `GET /assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2` → 200, content-type `application/octet-stream`, 11144 B (W11, not a STOP)
+
+Honest limit: no screen is viewed in a browser here; the screens are photographed on a scratch app by the shots slices that follow; the change's tests are SG-377's; no item on the live app is changed here. State so.
