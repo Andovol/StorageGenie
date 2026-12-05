@@ -96,3 +96,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-372 | muse-1.3, xhigh | gate, 15 tests + type fix | stamps in report | 95 | yes | honest interim failures; fixed a product race in the tests instead of naming it | coder (minor) |
 | SG-373 | muse-1.3, xhigh | deploy rider | 181 s (stamps) | 96 | yes | clean | — |
 | SG-377 | muse-1.3, xhigh | one effect split + one test file | 290 s engine, 210 s stamps | 97 | yes | precise, test-first, honest FAIL-before | — |
+| SG-378 | muse-1.3, xhigh | deploy rider | 122 s (stamps) | 97 | yes | clean | — |
