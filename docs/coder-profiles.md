@@ -97,3 +97,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-373 | muse-1.3, xhigh | deploy rider | 181 s (stamps) | 96 | yes | clean | — |
 | SG-377 | muse-1.3, xhigh | one effect split + one test file | 290 s engine, 210 s stamps | 97 | yes | precise, test-first, honest FAIL-before | — |
 | SG-378 | muse-1.3, xhigh | deploy rider | 122 s (stamps) | 97 | yes | clean | — |
+| SG-379 | muse-1.3, xhigh | shots, 12 | 393 s (stamps) | 90 | yes | thorough DOM proofs; excuses a visible product gap as seed; misses layout defects in its own images | coder (minor) |
