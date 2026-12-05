@@ -279,3 +279,7 @@ Read as: **D55** — the Architect had proposed scheduling the session for Mon 8
 **2026-12-05, verbatim:** *"D56 as recommended, D57 approved"*
 
 Read as: **D56** — K4: a side table `asset_kind(asset_id, module, kind, source_assertion_id nullable)` is the permanent home of (module, kind); a row is written on item create and on every accepted kind; every catalog read uses it; module `pantry`, `clothing`, or empty (no module yet); live rows backfilled once by their own deploy slice after a fresh backup, no existing item or fact row changed (D50 holds); undo only while Wardrobe is hidden with mock garments. First slice W-a0, a read-only inventory of every kind reader. Reviewed text: `docs/plans/2026-12-05-p2-wardrobe-design.md`; reviews D56-A/B (Gemini). **D57** — the Wardrobe look in the private mockup https://claude.ai/artifact/2nc68gAkBkkYNLmJfmDEnx is approved; screen packets and the W-e shots follow it.
+
+**2026-12-05, verbatim:** *"D58 as recommended"*
+
+Read as: **D58** — S2 + B2: W-a1 (table, model, migration with downgrade, one `refresh_asset_kind` applying today's rule called by every writer, idempotent insert-only backfill command, parity tests; readers untouched) → deploy → backfill slice (to the owner first: fresh backup, dry run on a restored copy with zero differences, then live; `asset`/`assertion` unchanged) → W-a2 (every reader on the table, one tie order) → deploy → W-a3 (module filters at every leak site, Clothing module registered hidden) → deploy. Text: `docs/plans/2026-12-05-p2-wardrobe-design.md` § D58; reviews WA-A/B.
