@@ -24,6 +24,8 @@ malformed `value_json` cannot occur — every writer uses `json.dumps` — so no
 
 from __future__ import annotations
 
+from typing import Any
+
 from sqlalchemy import func, select
 from sqlalchemy.sql.elements import ColumnElement
 
@@ -76,6 +78,42 @@ def _assertion_sort_key(ass) -> tuple[float, str]:  # type: ignore[no-untyped-de
     return (ts_val, str(ass.id))
 
 
+def kind_and_winner(assertions: list[Any], fallback_asset_type: str) -> tuple[str, str | None]:
+    """SG-385 G2: the rule plus the winning row's id (one helper, no second copy).
+
+    Same rule as `kind_from_assertions` (newest ACCEPTED classification,
+    `created_at` DESC then `id` DESC; `category` string wins, else the
+    fallback `asset_type`), but also returns the winning accepted
+    classification's id — the row the SQL subquery in
+    `effective_kind_expression()` picks (`ORDER BY created_at DESC, id DESC
+    LIMIT 1` over accepted rows), even when its `category` is missing or
+    malformed and the kind falls back (mirroring `COALESCE(json_extract(...),
+    asset_type)`). `None` when no accepted classification exists.
+    `kind_from_assertions` calls this (its own result unchanged). Zero SELECTs.
+    """
+    import json as _json
+
+    candidates = [
+        ass
+        for ass in assertions
+        if ass.field_path == CLASSIFICATION_FIELD and ass.review_state == "accepted"
+    ]
+    if not candidates:
+        return fallback_asset_type, None
+    best = max(candidates, key=_assertion_sort_key)
+    winner_id = str(best.id)
+    try:
+        value = _json.loads(best.value_json)
+    except ValueError:
+        return fallback_asset_type, winner_id
+    if not isinstance(value, dict):
+        return fallback_asset_type, winner_id
+    category = value.get("category")
+    if isinstance(category, str) and category:
+        return category, winner_id
+    return fallback_asset_type, winner_id
+
+
 def kind_from_assertions(assertions: list, fallback_asset_type: str) -> str:  # type: ignore[no-untyped-def]
     """The same rule applied to already-loaded assertion rows (detail path).
 
@@ -86,21 +124,5 @@ def kind_from_assertions(assertions: list, fallback_asset_type: str) -> str:  # 
     preserved. A malformed `value_json` or missing/non-string `category`
     falls back, mirroring `COALESCE(json_extract(...), asset_type)` in SQL.
     """
-    import json as _json
-
-    candidates = [
-        ass
-        for ass in assertions
-        if ass.field_path == CLASSIFICATION_FIELD and ass.review_state == "accepted"
-    ]
-    if not candidates:
-        return fallback_asset_type
-    best = max(candidates, key=_assertion_sort_key)
-    try:
-        value = _json.loads(best.value_json)
-    except ValueError:
-        return fallback_asset_type
-    if not isinstance(value, dict):
-        return fallback_asset_type
-    category = value.get("category")
-    return category if isinstance(category, str) and category else fallback_asset_type
+    kind, _winner = kind_and_winner(assertions, fallback_asset_type)
+    return kind
