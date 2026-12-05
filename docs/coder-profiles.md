@@ -101,3 +101,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-380 | muse-1.3, xhigh | shots, 11 + two browser checks | 1247 s engine | 74 | yes | honest FAIL with causes named; fourth breach of the 1100 s stop; foreground driver lost the proofs | coder — owner and desk |
 | SG-381 | muse-1.3, xhigh | two small UI fixes + one test file | ≈330 s engine | 96 | yes | precise, test-first | — |
 | SG-382 | muse-1.3, xhigh | deploy rider | 185 s | 97 | yes | clean | — |
+| SG-383 | muse-1.3, xhigh | shots, 7 + two browser checks | ≈1068 s engine | 95 | yes | applied the background-driver lesson; inventive interception fallback, named | — |
