@@ -1,0 +1,8 @@
+SG-381 FAIL run 2026-12-05 src/routes/sg381-details-kind.sg381.test.tsx (5 tests | 2 failed | 3 passed)
+T-1 FAIL: asset_type unknown + kind food_beverages shows one Kind Food & beverages, no Uncategorized
+  first assertion: within(details).getByText("Kind of item: Food & beverages") — Unable to find, found "Kind of item: Uncategorized"
+T-5 FAIL: old asset_type search shows Older kind once; Remove drops asset_type
+  first assertion: expect(screen.getAllByText(/Older kind: Uncategorized/).length).toBe(1) — expected 3 to be 1
+T-2 PASS before: kind Hardware & Tools shows Kind of item Hardware & Tools
+T-3 PASS before: kind unknown shows Kind of item Uncategorized
+T-4 PASS before: Shelf life equal to effective kind stays hidden

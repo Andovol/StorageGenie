@@ -1,0 +1,8 @@
+SG-381 PASS run 2026-12-05 src/routes/sg381-details-kind.sg381.test.tsx (5 tests passed, twice)
+T-1 PASS: asset_type unknown + kind food_beverages shows one Kind Food & beverages, no Uncategorized
+  first assertion: within(details).getByText("Kind of item: Food & beverages") — found
+T-2 PASS: kind Hardware & Tools shows Kind of item Hardware & Tools
+T-3 PASS: kind unknown shows Kind of item Uncategorized
+T-4 PASS: Shelf life equal to effective kind stays hidden
+T-5 PASS: old asset_type search shows Older kind once; Remove drops asset_type
+  first assertion: expect(screen.getAllByText(/Older kind: Uncategorized/).length).toBe(1) — length 1

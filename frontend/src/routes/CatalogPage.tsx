@@ -302,11 +302,13 @@ export function CatalogPage() {
     const filters: string[] = [];
     if (qRaw.trim()) filters.push(`Search: ${qRaw.trim()}`);
     if (category !== CATEGORY_ALL) filters.push(labelAssetType(category));
-    if (legacyKind) filters.push(`Older kind: ${labelAssetType(legacyKind)}`);
+    // SG-381 G3: the Older-kind filter shows once as the content chip below
+    // (older-kind-chip with Remove); it is not repeated in activeFilters, so
+    // Clear all hides when nothing else is active.
     if (statusFilter === "gone") filters.push("Gone");
     if (sort !== "useby") filters.push(SORT_LABELS[sort]);
     return filters;
-  }, [qRaw, category, legacyKind, statusFilter, sort]);
+  }, [qRaw, category, statusFilter, sort]);
 
   const clearAll = () => {
     setQRaw("");

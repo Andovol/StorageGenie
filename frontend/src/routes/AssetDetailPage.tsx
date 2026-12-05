@@ -1812,7 +1812,7 @@ export function AssetDetailPage() {
 
                 <h3 className="detail-heading">Details</h3>
                 {(() => {
-                  const rows = detailVisible
+                  const baseRows = detailVisible
                     .filter((a) => {
                       if (plainFieldLabel(a.field_path) !== "Unit") return true;
                       return detailCombined === null;
@@ -1826,6 +1826,30 @@ export function AssetDetailPage() {
                       return { a, label, value };
                     })
                     .filter(({ value }) => value !== "—" && String(value ?? "").trim() !== "");
+                  // SG-381 G1: where a Kind of item statement exists, Details
+                  // shows the effective kind (labelAssetType(detail.kind), the
+                  // same value as the Kind of item line above) exactly once,
+                  // never the older asset_type value when a Pantry kind is
+                  // saved. Where no Kind statement exists, no line is added.
+                  // Shapes without a served `kind` (old tests) keep their
+                  // statement value so those keeps still hold.
+                  const servedKind = (asset as Asset & { kind?: unknown }).kind;
+                  const hasServedKind = typeof servedKind === "string" && servedKind !== "";
+                  let rows = baseRows;
+                  if (hasServedKind && baseRows.some((r) => r.label === "Kind of item")) {
+                    let kept = false;
+                    rows = [];
+                    for (const r of baseRows) {
+                      if (r.label !== "Kind of item") {
+                        rows.push(r);
+                        continue;
+                      }
+                      if (!kept) {
+                        rows.push({ ...r, value: kindLabel });
+                        kept = true;
+                      }
+                    }
+                  }
                   if (assertions.length === 0 || rows.length === 0) {
                     return <div style={{ fontSize: 13, color: "hsl(var(--ink-muted))" }}>No details</div>;
                   }

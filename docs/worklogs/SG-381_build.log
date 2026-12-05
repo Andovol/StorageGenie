@@ -1,0 +1,2 @@
+npm --prefix frontend run build -- --outDir output/SG-381-scratch/build — 1975 modules, built in 2.99s, exit 0
+index.html 0.94kB, css 7.29kB, js 393.09kB, 2 woff2

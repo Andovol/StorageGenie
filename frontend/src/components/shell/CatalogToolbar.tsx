@@ -133,14 +133,11 @@ export function CatalogToolbar({
     if (selectedSavedSearch.query.q) {
       savedSearchLabels.push(`q: ${selectedSavedSearch.query.q}`);
     }
-    // SG-371 G3: a search saved from now on stores `kind`; an old search with
-    // `asset_type` reads back as the Older-kind chip (CatalogPage owns the
-    // removable chip; this label names the same stored filter).
+    // SG-371 G3: a search saved from now on stores `kind`; SG-381 G3: an old
+    // search with `asset_type` shows once as the content Older-kind chip
+    // (CatalogPage owns the removable chip); the toolbar names no Older kind.
     if (selectedSavedSearch.query.kind) {
       savedSearchLabels.push(`kind: ${labelAssetType(selectedSavedSearch.query.kind)}`);
-    }
-    if (selectedSavedSearch.query.asset_type) {
-      savedSearchLabels.push(`Older kind: ${labelAssetType(selectedSavedSearch.query.asset_type)}`);
     }
     if (selectedSavedSearch.query.status) {
       savedSearchLabels.push(`status: ${selectedSavedSearch.query.status}`);

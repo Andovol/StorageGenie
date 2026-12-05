@@ -1,0 +1,1 @@
+eslint src — 1 error (known): frontend/src/App.household-nav.test.tsx 2:10 'fireEvent' defined but never used

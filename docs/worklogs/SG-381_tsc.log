@@ -1,0 +1,1 @@
+tsc --noEmit -p frontend/tsconfig.json — 0 errors, exit 0
