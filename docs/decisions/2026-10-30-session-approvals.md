@@ -283,3 +283,7 @@ Read as: **D56** — K4: a side table `asset_kind(asset_id, module, kind, source
 **2026-12-05, verbatim:** *"D58 as recommended"*
 
 Read as: **D58** — S2 + B2: W-a1 (table, model, migration with downgrade, one `refresh_asset_kind` applying today's rule called by every writer, idempotent insert-only backfill command, parity tests; readers untouched) → deploy → backfill slice (to the owner first: fresh backup, dry run on a restored copy with zero differences, then live; `asset`/`assertion` unchanged) → W-a2 (every reader on the table, one tie order) → deploy → W-a3 (module filters at every leak site, Clothing module registered hidden) → deploy. Text: `docs/plans/2026-12-05-p2-wardrobe-design.md` § D58; reviews WA-A/B.
+
+**2026-12-05, verbatim:** *"D59 approved"*
+
+Read as: **D59** — close the session now (context 316k); SG-385 stays undeployed (live `release-sg382`); the next session writes the SG-386 migration rider, gets it reviewed, and brings it to the owner before it runs.
