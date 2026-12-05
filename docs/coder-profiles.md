@@ -105,3 +105,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-374 | muse-1.3, xhigh | script + tests (P1) | 596 s | 95 | yes | careful guard, fixed an interim failure in product code and named it | — |
 | SG-375 | muse-1.3, xhigh | script + tests (P1) | 777 s | 85 | yes | good premise work; listed a live path to prove it was not touched | coder — owner and desk |
 | SG-376 | muse-1.3, xhigh | end-to-end drill (P1) | 527 s | 96 | yes | clean; obeyed the new no-listing line | — |
+| SG-384 | muse-1.3, xhigh | read-only inventory (P2) | 203 s | 91 | yes | fast, honest premises; grouped rows and swapped the asked count check for a method diff | packet + coder |
