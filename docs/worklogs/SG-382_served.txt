@@ -1,0 +1,20 @@
+# SG-382 served artifact — counts from the served container's own files
+
+Served JS differs from the old one (hashes quoted in SG-382_runtime-diff.txt); its name and hash equal a local `vite build` of HEAD (see that file). The proof the fix is served is the JS hash equality with a local build of HEAD, not a string. Counts are from `grep -o ... | wc -l` on the served JS:
+
+- `Older kind`: old image 3, new served 1 (expected fall, from three call sites to one — my expectation, labelled: the toolbar saved-label and the catalog active-filter copies are gone, the content chip keeps one; ≥1 both)
+- `Choose a kind`: old image 5, new served 5 (expected unchanged; ≥1 both)
+- `Add several from photos`: old image 1, new served 1 (expected unchanged; ≥1 both)
+
+No other page's string is claimed here; a string another page still uses stays — these three are the SG-381 scope (AssetDetailPage Details kind, CatalogPage/CatalogToolbar Older-kind chip). The Details fix changes a value, not a new string, so hash equality is the proof.
+
+Served CSS hash before and after (expected equal): `879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a` 7288 B both.
+
+Served API, read-only, POST-free, household id never printed (taken from the database into a shell variable, never echoed):
+- `GET /v1/taxonomy` → 200, 1 plugin, 6 categories (ids not listed here; count only)
+- `GET /assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2` on `127.0.0.1:8003` → 200, content-type `application/octet-stream`, 30092 B, hash `2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971`
+- `GET /assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2` names the CSS's other woff2; both woff2 byte-identical before/after (see runtime-diff file) (W11, not a STOP)
+
+Never changed an item on the live app.
+
+Honest limit: no screen is viewed in a browser here; the screens are photographed on a scratch app by the shots slices that follow; the change's tests are SG-381's; no item on the live app is changed here.

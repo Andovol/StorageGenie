@@ -1,0 +1,46 @@
+# SG-382 runtime diff — new image vs running image, whole served /app tree
+
+Method: `docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +'` on both images, sorted by path. 4074 files each. No mounts, no env file, no port.
+
+Derived expected set (derive it yourself; my expectation labelled as mine):
+- Derived: `git diff --name-only release-2026-12-05-sg378..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'` printed EMPTY (END_DERIVED with nothing before it).
+- My expectation, labelled as mine: backend set EMPTY — no backend file. `static/`: the JS bundle and `index.html` change, the CSS expected identical; the Instrument Sans `.woff2` files expected byte-identical. No dependency (`git diff --name-only release-2026-12-05-sg378..HEAD -- backend/pyproject.toml backend/requirements.lock frontend/package.json frontend/package-lock.json` empty). No migration (`git diff --name-only release-2026-12-05-sg378..HEAD -- backend/alembic` empty).
+- Test files appear in the runtime diff only if the image ships `tests/` — say which: the image ships `./tests/` (from `backend/tests`) plus `./venv/.../tests/`, but no backend test file changed (full `backend/` derived diff empty), so no test path appears in the measured diff.
+
+Measured diff (changed paths with both hashes; full-tree dumps not stored):
+```
+196c196
+< 8b7ea63f4c25911d5021851fb69fa3cc0c70d112f849e00c5787e01532aabc0f  ./static/assets/index-Cgcm9_0T.js
+---
+> 7df2fe92d33808129725b9bbb810944dd0bef209a50a2cbc2bbbd2f21755fb51  ./static/assets/index-C_ybEPFw.js
+200c200
+< 36e4157aed9d97fc0173a4d5bbc2c28ed6d308d59a3c346f21407b18eb298951  ./static/index.html
+---
+> 0d447831943547d7d1039ed4966fab44a348233a3af81eda531f3761c4c725b9  ./static/index.html
+```
+Interpretation: old JS `index-Cgcm9_0T.js` removed, new JS `index-C_ybEPFw.js` added; `static/index.html` changed. No other path differs — in particular no backend file (`./app/...`) differs (`diff | grep -E "^[<>]" | grep -v "./static/"` empty → NO-NON-STATIC-DIFF-CONFIRMED). Any measured backend file outside the derived set would have been STOP in S0 — none.
+
+Static before (served container `storagegenie-backend-1` before recreate, `docker exec`):
+- index.html `36e4157aed9d97fc0173a4d5bbc2c28ed6d308d59a3c346f21407b18eb298951` 944 B
+- JS `index-Cgcm9_0T.js` `8b7ea63f4c25911d5021851fb69fa3cc0c70d112f849e00c5787e01532aabc0f` 393262 B
+- CSS `index-DaaZ0BbO.css` `879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a` 7288 B
+- woff2 latin `instrument-sans-latin-wght-normal-BbzFLZTg.woff2` `2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971` 30092 B
+- woff2 latin-ext `instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2` `c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2` 11144 B
+
+Static after (served container's own files, `docker exec storagegenie-backend-1` after recreate; also `docker run` on `storagegenie-backend:latest` before recreate — same):
+- index.html `0d447831943547d7d1039ed4966fab44a348233a3af81eda531f3761c4c725b9` 944 B
+- JS `index-C_ybEPFw.js` `7df2fe92d33808129725b9bbb810944dd0bef209a50a2cbc2bbbd2f21755fb51` 393404 B
+- CSS `index-DaaZ0BbO.css` `879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a` 7288 B (identical)
+- woff2 latin `2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971` 30092 B (identical)
+- woff2 latin-ext `c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2` 11144 B (identical)
+
+Local `vite build` of HEAD into `output/SG-382-scratch/local-dist` with the image's own `VITE_API_BASE=https://storagegenie.dynv6.net` (read from `backend/Dockerfile` ARG):
+- index.html `0d447831943547d7d1039ed4966fab44a348233a3af81eda531f3761c4c725b9` 944 B
+- JS `index-C_ybEPFw.js` `7df2fe92d33808129725b9bbb810944dd0bef209a50a2cbc2bbbd2f21755fb51` 393404 B
+- CSS `879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a` 7288 B
+- woff2 hashes identical (see above)
+Name and hash equal the served artifact — the proof the fix is served.
+
+Served tree equals worktree: the served backend tree is byte-identical between the old and new images (non-static diff empty), and the worktree backend is byte-identical to the tagged commit's backend for the derived set (derived diff empty), so the served backend equals the worktree backend. Spot hashes: `backend/app/schemas/saved_search.py` `1b69cc81456b8d08bf1137833d427e2ffc34c4fbb9c1650f9ab1851f6e170619` identical in worktree and new image; `backend/app/services/effective_kind.py` `0191a2592cf4f790ebcfd869d20921ce2077d95f7c2e3e059aa18875ff73d850` identical in worktree and new image. Backend layers re-ran COPY but content identical — I do not assume; the diff plus these hashes prove it.
+
+Alembic diff: `git diff --name-only release-2026-12-05-sg378..HEAD -- backend/alembic` empty. Head `20261102_sg279_candidate_state` before (exec) and after (exec + DB); no migration command.

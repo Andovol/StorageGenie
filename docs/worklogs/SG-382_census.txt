@@ -1,0 +1,93 @@
+# SG-382 census — read-only, counts only (`sqlite3 "file:data/db/storagegenie.db?mode=ro"`)
+
+Table+view list enumerated from `sqlite_master` (`SELECT type, name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type, name`), not copied.
+
+G0 (container `7e972dddcbda`, image `f34b1ed083a3`):
+table_count=29, view_count=1, total_names=30
+alembic_version=1
+assertion=41
+asset=7
+asset_evidence=20
+asset_fts=7
+asset_fts_config=1
+asset_fts_data=9
+asset_fts_docsize=7
+asset_fts_idx=7
+asset_fts_content=7 (view)
+asset_location=1
+asset_relation=1
+audit_event=106
+candidate=10
+enrich_snapshot=4
+evidence=27
+guardrail_event=2
+household=1
+idempotency_key=11
+job=11
+job_step=72
+location=1
+observation=20
+planning_suggestion=0
+provider_call=39
+reminder=4
+review_task=9
+saved_search=0
+source_attribution=0
+user=2
+
+Typed list (`SELECT type, name ... ORDER BY type, name`):
+29 tables (all names above except `asset_fts_content`), 1 view (`asset_fts_content`).
+
+WAL sidecars at G0: `storagegenie.db-shm` 32768 B, `storagegenie.db-wal` 0 B; live DB opened `mode=ro` directly (same shape as SG-378, no byte copy needed per SG-295 I1).
+Schema head in the database: `20261102_sg279_candidate_state` (unchanged; no migration command run).
+
+G3 (container `1a3f9c252ecb`, image `81b56ebdf971`):
+table_count=29, view_count=1, total_names=30
+alembic_version=1
+assertion=41
+asset=7
+asset_evidence=20
+asset_fts=7
+asset_fts_config=1
+asset_fts_data=9
+asset_fts_docsize=7
+asset_fts_idx=7
+asset_fts_content=7 (view)
+asset_location=1
+asset_relation=1
+audit_event=106
+candidate=10
+enrich_snapshot=4
+evidence=27
+guardrail_event=2
+household=1
+idempotency_key=11
+job=11
+job_step=72
+location=1
+observation=20
+planning_suggestion=0
+provider_call=39
+reminder=4
+review_task=9
+saved_search=0
+source_attribution=0
+user=2
+Schema head: `20261102_sg279_candidate_state` (unchanged).
+
+## Name diff vs SG-382's list (this file)
+
+Live enumerated names (30, this slice): exactly the SG-382 30 names in this file (29 tables + 1 view `asset_fts_content`).
+
+Differences:
+1. None — all 30 names match exactly, same types (29 tables, 1 view). No table or view gained or lost. Reason: no migration, no write; read-only census only.
+
+## Name diff vs predecessor SG-378 (`docs/worklogs/SG-378_census.txt`)
+
+Live enumerated names (30): exactly the SG-378 30 names (29 tables + 1 view `asset_fts_content`).
+
+Differences:
+1. None — all 30 names match exactly, same types. Reason per difference: no schema change since `release-2026-12-05-sg378` (`git diff --name-only release-2026-12-05-sg378..HEAD -- backend/alembic` empty, head unchanged).
+2. Counts identical G0→G3 and vs SG-378 G0/G3 (including `reminder` 4→4, accounted by `reminders_created=0` in the startup log; `saved_search` 0→0, no write).
+
+No other name present in one list and not the other.
