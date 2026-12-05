@@ -8,6 +8,7 @@ from app.models.assertion import Assertion
 from app.models.asset import Asset
 from app.models.evidence import asset_evidence
 from app.services import audit_service, lifecycle
+from app.services.asset_kind import refresh_asset_kind
 from app.services.assertion_service import upsert_assertion
 from app.services.candidates import _deterministic_display_name
 
@@ -81,6 +82,8 @@ def create_asset(
             asset_evidence.insert(),
             [{"asset_id": asset.id, "evidence_id": eid} for eid in evidence_ids],
         )
+    # SG-385 W-a1: keep the side table equal at every write (same transaction).
+    refresh_asset_kind(db, asset)
     audit_service.record(
         db,
         actor=actor,
@@ -119,6 +122,10 @@ def update_asset(
             setattr(asset, field, payload[field])
             # Assertion supersession
             upsert_assertion(db, asset.id, field, payload[field], asset.household_id)
+    # SG-385 W-a1: only an `asset_type` change can move the kind on this path
+    # (the loop's other fields never name the classification field).
+    if "asset_type" in payload:
+        refresh_asset_kind(db, asset)
     asset.version = (asset.version or 1) + 1
     audit_service.record(
         db,

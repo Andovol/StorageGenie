@@ -23,6 +23,7 @@ from app.plugins.expiry_tracker import (
     requires_date_task,
 )
 from app.services import audit_service, lifecycle
+from app.services.asset_kind import refresh_asset_kind
 from app.services.enrich import scoring as enrich_scoring
 from app.services.enrich.jina import SOURCE_NAME as JINA_SOURCE_NAME
 from app.services.enrich.jina import EnrichDecisionRecord
@@ -960,6 +961,11 @@ def _create_asset_for_candidate(db: Session, candidate: Candidate) -> Asset:
         after={"event_type": "created", "source": "deterministic", "candidate_id": candidate.id},
         household_id=candidate.household_id,
     )
+    # SG-385 W-a1: candidate-committed items get a row in the same transaction.
+    # A classification cannot reach here: `ALLOWED_CANDIDATE_FIELDS` excludes
+    # the classification field (and `category_proposed` is a different path),
+    # so the row reads the `Asset.asset_type` fallback.
+    refresh_asset_kind(db, asset)
     return asset
 
 

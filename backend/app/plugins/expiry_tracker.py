@@ -21,6 +21,7 @@ from app.models.assertion import Assertion
 from app.models.evidence import asset_evidence
 from app.models.review_task import ReviewTask
 from app.services import audit_service
+from app.services.asset_kind import refresh_asset_kind
 from app.services.observations import Observation
 from app.services.providers.schemas import ExtractionOutput
 
@@ -644,6 +645,9 @@ def classify_asset(db: Session, asset: Asset, category: Category, tier: str | No
             )
             resolved_ids.add(orphan.id)
             resolved_tasks.append(orphan)
+    # SG-385 W-a1: the accepted classification is the kind-defining write —
+    # keep the side table equal in the same transaction (the caller commits).
+    refresh_asset_kind(db, asset)
     return {
         "classification": classification,
         "expiry_assertion": expiry_assertion,
