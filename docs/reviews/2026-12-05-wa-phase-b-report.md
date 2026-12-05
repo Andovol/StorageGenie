@@ -1,0 +1,16 @@
+ask_model model=gemini/gemini-4-hydrogen-high requested=gemini/gemini-4-hydrogen-high variant=default elapsed=39 exit=0 commit=1e0ea559e0e54d4a5eaf1f5f01b8e78cf517a137 excluded=2682 inlined=16 inline_bytes=142019 inline_dropped=1 excerpts=1 excerpt_bytes=614 denied=0
+**Files read beyond those named:** `docs/reviews/2026-12-05-wa-phase-b-prompt.md`, `AGENTS.md` (§2–§6), `CLAUDE.md`, `.review-include`, `.review-exclude`, `backend/app/config.py`, `docs/reviews/2026-12-05-wa-phase-a-prompt.md`, `backend/app/models/assertion.py`, `docs/plans/2026-11-27-wardrobe-phased-plan.md`. (Not inlined: `SG-384_inventory.md`, `SG-384_audit.md`, `expiry_tracker.py:355-358`, `20261102_sg279_candidate_state`.)
+
+### 1. Strongest case against the pick
+- **Parity bug in `update_asset`:** The pick writes `asset_kind` wherever `asset_type` changes (`update_asset` in `backend/app/services/asset_service.py`), which sets `asset.asset_type` and calls `upsert_assertion(db, asset.id, field, ...)`—not `plugin:expiry-tracker/classification`. Under `effective_kind_expression()` (`backend/app/services/effective_kind.py`), an accepted `classification` assertion overrides `asset.asset_type`. Writing `asset_type` to `asset_kind` in `update_asset` breaks parity whenever an accepted classification exists.
+- **Unbounded S2 sizing & deploy tax:** S2 adds 3 builds + 3 deploys (~130–260 s each; `wa-slicing-context.md`) + 1 backfill slice, yet concedes *"each build split again if its file count nears SG-371's 10 files"*. With ~20 backend files (`p2-wardrobe-design.md`) and 6 leak surfaces (`wa-slicing-context.md`), W-a2 or W-a3 can still breach the 1100 s cap (`opinion`: making S2's 3-way split premature without per-slice file counts).
+- **Underspecified `module` & writer discovery:** The pick omits how `module` (`pantry` vs `""`) is derived on create/accept (`wa-slicing-context.md`) and leaves *"every other accept path"* to builder search despite SG-384 proving completeness only by method diff (`wa-slicing-context.md`).
+
+### 2. Unverified premises challenged
+- **Inventory completeness:** `SG-384_inventory.md` and `SG-384_audit.md` are missing; since SG-384 missed `update_asset`, other writers (`_create_asset_for_candidate` in `candidates.py`, `merge_asset_redirect` in `asset_service.py`, or review endpoints) remain unverified.
+- **Tie order & `_write_assertion`:** `expiry_tracker.py:355-358` and `_write_assertion` (`expiry_tracker.py:591`) are absent, leaving `_active_assertion` tie behavior and how `classify_asset` gets `source_assertion_id` unverified.
+- **Slice sizes (<10 files / <1100 s):** Reader and leak-site files (`assets.py`, `expiry_engine.py`, reminders, exports, planning, saved searches) are missing, so claiming S3(b) equals SG-371 while W-a2/W-a3 fit is unverified.
+- **Live migration & checksums:** `20261102_sg279_candidate_state` and P1's restore scripts are missing; `batch_alter_table` downgrade safety and SQLite table checksum checks are unverified on live data.
+
+### 3. Observation that would settle disagreements
+Grouping `SG-384_inventory.md`'s 72 rows by distinct file (plus inspecting `expiry_tracker.py:345-605` and all `Assertion`/`asset_type` writers) for exact slice file counts, paired with a scratch-restore dry run of W-a1's migration (`up/down/up`), backfill, and zero-diff parity check against `effective_kind.py`.
