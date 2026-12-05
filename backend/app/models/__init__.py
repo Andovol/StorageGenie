@@ -1,5 +1,6 @@
 from app.db import Base
 from app.models.asset import Asset
+from app.models.asset_kind import AssetKind
 from app.models.assertion import Assertion
 from app.models.audit_event import AuditEvent
 from app.models.enrich_snapshot import EnrichSnapshot
@@ -20,6 +21,7 @@ from app.models.user import User
 __all__ = [
     "Assertion",
     "Asset",
+    "AssetKind",
     "AssetRelation",
     "AuditEvent",
     "Base",
