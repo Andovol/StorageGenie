@@ -107,3 +107,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-376 | muse-1.3, xhigh | end-to-end drill (P1) | 527 s | 96 | yes | clean; obeyed the new no-listing line | — |
 | SG-384 | muse-1.3, xhigh | read-only inventory (P2) | 203 s | 91 | yes | fast, honest premises; grouped rows and swapped the asked count check for a method diff | packet + coder |
 | SG-385 | muse-1.3, xhigh | schema + writers + script (P2) | 1036 s | 93 | yes | complete and honest; reported the packet's head-pin trap instead of editing old tests | packet |
+| SG-387 | muse-1.3, xhigh | two test fixes + gate | 364 s | 95 | yes | precise, classified all 64 grep hits; one can-fail probe hit a lookup error instead of the assertion | coder |
