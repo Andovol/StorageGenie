@@ -1,0 +1,7 @@
+# SG-388 audit — B2 live backfill of `asset_kind` (Muse 1.3 Contributor, xhigh)
+
+**Verdict: 94, no flag.** `Verification: PASS`, 310 s engine (19:21:04Z–19:26:14Z). Rehearsal then live: 7 assets, 0 rows → 7 rows; parity (a) SQL, (b) Python kind/module/winner, (c) SQL vs Python all **0** on the copy and live; `asset`/`assertion` checksums unchanged (`f3d77211…`/`4a5d0b59…`); second dry run 0; planted mismatches counted (kind 1, winner 1); restore proven, truncated copy refused. App down ≈78 s (held through backup, dry run, apply, checks); container and image unchanged; census: only `asset_kind` moved, 0 → 7. Backup `data/db/SG-388-backup-20261206T192334Z.db`.
+
+**Deduction (−6):** one post-apply parity read returned `OperationalError` and was retried once with the same read-only command (all zeros, RC 0). Read-only and disclosed, but the packet said any unexpected result stops; a retry rule for read probes belongs in the packet, not the run's judgment.
+
+**Finding for the owner (I88):** dry-run counts by module `{'None': 6, 'pantry': 1}`, by kind `dairy 2, meat 2, medicine 1, food_beverages 1, unknown 1`. Today's rule maps only `food_beverages` to Pantry, so 4 food-like items (`dairy`, `meat` — raw `asset_type` fallbacks, not taxonomy categories) carry no module. Today Pantry already lists only `category=food_beverages`, so nothing changed for the owner; but W-a3's module filters would keep them out of Pantry for good. To decide before W-a3.
