@@ -291,3 +291,7 @@ Read as: **D59** — close the session now (context 316k); SG-385 stays undeploy
 **2026-12-06, verbatim:** *"D60 - ok"*
 
 Read as: **D60** — run SG-386 (`docs/packets/SG-386-deploy-rider-asset-kind-migration.md`, commit `190c3d50` + Phase B fixes in `367689e9`) on the live database: rehearsal on copies, then stop → backup → `alembic upgrade head` (empty `asset_kind` table + index) → start, census, `release-sg386` tag; on `openai/gpt-6.1-terra` medium (sensitive slice). Reviews SG386-A/B (Gemini). SG-387 (gate 849/0) precedes it.
+
+**2026-12-06, verbatim:** *"D61 - O3. You will continue with Muse as default model, with Terra as a backup in case of issues or for ultra high complexity targeted changes."*
+
+Read as: **D61** — the SG-386 live rider reruns on Muse xhigh (SG-386r2), same plan as D60. Standing: Muse xhigh is the builder for every slice, sensitive ones included (replaces the D649 sensitive-slice limit for this project; `AGENTS.md` model policy); Terra 6.1 medium is the backup for Muse issues or ultra-high-complexity targeted changes. Desk to be told in the END report (#62) and on #112.
