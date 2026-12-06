@@ -109,3 +109,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-385 | muse-1.3, xhigh | schema + writers + script (P2) | 1036 s | 93 | yes | complete and honest; reported the packet's head-pin trap instead of editing old tests | packet |
 | SG-387 | muse-1.3, xhigh | two test fixes + gate | 364 s | 95 | yes | precise, classified all 64 grep hits; one can-fail probe hit a lookup error instead of the assertion | coder |
 | SG-386 | terra-6.1, medium | live migration rider (sensitive) | 100 s | 40 | no | first Terra run on this lane: safe, but stopped voluntarily in S0 with no named cause | coder |
+| SG-386r1 | terra-6.1, medium | live migration rider rerun (sensitive) | 168 s | 45 | no | stopped again before the first real-data step despite a packet line forbidding unnamed stops; pattern across two runs | coder |
