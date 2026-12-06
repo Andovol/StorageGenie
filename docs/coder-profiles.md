@@ -110,3 +110,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-387 | muse-1.3, xhigh | two test fixes + gate | 364 s | 95 | yes | precise, classified all 64 grep hits; one can-fail probe hit a lookup error instead of the assertion | coder |
 | SG-386 | terra-6.1, medium | live migration rider (sensitive) | 100 s | 40 | no | first Terra run on this lane: safe, but stopped voluntarily in S0 with no named cause | coder |
 | SG-386r1 | terra-6.1, medium | live migration rider rerun (sensitive) | 168 s | 45 | no | stopped again before the first real-data step despite a packet line forbidding unnamed stops; pattern across two runs | coder |
+| SG-386r2 | muse-1.3, xhigh | live migration rider (sensitive, D61) | 319 s | 97 | yes | completed where Terra stopped twice; read a packet clause by its purpose and proved it | packet |
