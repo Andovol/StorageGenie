@@ -7,7 +7,7 @@
 **BASE REF: `origin/automation`.** The ref is what the packet requests; the commit it resolved to is what the report states back — two fields, never one.
 **DATABASE: the live app database, one approved insert-only write.** `sqlite:////data/db/storagegenie.db`, on the host at `data/db/storagegenie.db`. A declared sensitive surface; this packet is the written plan the owner approved. **Any result other than the expected one, or any step outside this packet, stops the work and returns it to the owner. The only allowed stops are the ones this packet names; every stop names the check that failed and the value observed.**
 **Restart: one stop and one start of the backend container, no recreate, no build.**
-**Provider: none.** No key is read or printed, no `.env` is opened by you, **no spend**. Scratch containers get no `env_file` and run `--network none`.
+**Provider: none.** No key is read or printed, no `.env` is opened or printed by you (the two `docker compose run` commands load it into their container, as SG-386r2's migration run did; that is expected), **no spend**. Scratch containers get no `env_file` and run `--network none`.
 
 **Contract:** recorded `0.74.0` (`AGENTS.md`). **This lane denies reading the contract folder; do not try.** Your **own** contract's version line, as you received it, is the host evidence: echo it — **never the project file's line; if you received none, say exactly that.** A denial on that folder is expected and is not a STOP.
 
@@ -15,7 +15,7 @@
 
 ## Why this exists
 
-`release-sg386` (`docs/releases/2026-12-06-sg386.md`) put the `asset_kind` table live, empty. New item writes insert a row; existing items have none. Before any reader moves to the table (W-a2), every item needs its row, equal to today's rule. The tool exists in the serving image: `backend/scripts/backfill_asset_kind.py` — dry run by default; `--apply` inserts only missing rows in one transaction; never updates a row, never writes `asset` or `assertion`; refuses a live path without `--allow-live`. **The app is stopped for the live write** so the backup equals the state the script reads and no item write can race it (review B2-A).
+`release-sg386` (`docs/releases/2026-12-06-sg386.md`) put the `asset_kind` table live, empty. New item writes insert a row; existing items have none. Before any reader moves to the table (W-a2), every item needs its row, equal to today's rule. The tool exists in the serving image (its printed `docker exec` command needs a running app; with the app stopped, the same script runs through `docker compose run`, as SG-386r2's migration did): `backend/scripts/backfill_asset_kind.py` — dry run by default; `--apply` inserts only missing rows in one transaction; never updates a row, never writes `asset` or `assertion`; refuses a live path without `--allow-live`. **The app is stopped for the live write** so the backup equals the state the script reads and no item write can race it (review B2-A).
 
 **Today's rule, two ways (both must agree with every row):** SQL — `effective_kinds_for_ids` (`backend/app/services/effective_kind.py:55`); Python — `kind_and_winner` (`effective_kind.py:81`) with `MODULE_FOR_KIND` (`backend/app/services/asset_kind.py:17`), which also names the winning assertion (`source_assertion_id`).
 
@@ -70,7 +70,7 @@ Write `docs/worklogs/SG-388_parity.py` (no data in it). Run inside a one-shot `s
 
 Script and log: `docs/worklogs/SG-388_rehearse.py` (start from `docs/worklogs/SG-386r2_rehearse.py`), `docs/worklogs/SG-388_rehearsal.log`. **The copies hold the owner's real data: counts and hashes only.**
 
-1. A copy of the live database with **SQLite's backup API** in a one-shot container with `data/db` mounted read-only (SG-386r2 proved this). Parity on it: expected `assets_without_row` = `assets` − `asset_kind_rows` (rows may already exist from item writes since the deploy), (a)(b) 0 on existing rows, **(c) 0**.
+1. A copy of the live database with **SQLite's backup API** in a one-shot container with `data/db` mounted read-only (SG-386r2 proved this on this WAL file). Parity on it: expected `assets_without_row` = `assets` − `asset_kind_rows` (rows may already exist from item writes since the deploy), (a)(b) 0 on existing rows, **(c) 0**.
 2. On that copy, in a one-shot `release-sg386` container: `python /app/scripts/backfill_asset_kind.py --db <copy>` (dry run) — quote its counts by module and kind (kind names are taxonomy words, not owner data; quote them) and that it wrote nothing (copy hash unchanged). Then `--apply` → `inserted` equals the dry run's missing count; then `--apply` again → `inserted=0`.
 3. Parity after: `assets_without_row` 0, `rows_without_asset` 0, **(a) (b) (c) all 0**, `asset`/`assertion` checksums equal to step 1, integrity ok, FK 0.
 4. **The restore works:** take the step-1 backup copy as "the backup", replace a damaged copy with it (removing any `-wal`/`-shm`), prove hash equal to the backup, integrity ok, FK 0, counts equal; a deliberately truncated copy is refused.
@@ -79,6 +79,7 @@ Script and log: `docs/worklogs/SG-388_rehearse.py` (start from `docs/worklogs/SG
 
 ## G3 — The live backfill, in this order
 
+0. `docker compose config --images` names the backend image, and that tag resolves to `dc03738b…` (= `release-sg386`, the serving image); otherwise STOP in S0 — **`docker compose run` must never build**. The script does not open `STORAGE_ROOT`; the compose run's storage mount is untouched by it.
 1. Census before (read-only, enumerated `type IN ('table','view')`, every count) and parity on the live file (read-only, on a byte copy if WAL sits in a read-only mount).
 2. `docker compose stop backend`; confirm not running, no restart over 15 s. **State S1.**
 3. Backup with SQLite's backup API to `data/db/SG-388-backup-<UTC>.db`, retained, not removed by you; restore it to scratch and prove integrity, FK, revision and all counts equal to the stopped live file; its parity numbers equal step 1's. `sha256` of the live file.
@@ -96,7 +97,7 @@ Script and log: `docs/worklogs/SG-388_rehearse.py` (start from `docs/worklogs/SG
 - **Written:** `docs/worklogs/SG-388*` only in git; `output/SG-388-scratch/`; `data/db/SG-388-backup-<UTC>.db`; in the live database, only the missing `asset_kind` rows, through the one `--apply` (and the live file through S2's restore if it fires).
 - **No product, config, schema, migration, dependency or test byte. No build, no recreate, no image tag.** No other service touched. No repair of any row: a mismatch is reported, never fixed. Stored photos and files untouched.
 - **Stage only by exact paths**; `git status --short` clean and `git show --stat HEAD` holding only `docs/worklogs/SG-388*` for the report commit.
-- **Authorised runtimes:** the preflight, `date`, `rg`, the docker and compose commands named here, `curl` to `127.0.0.1`, read-only SQLite on the live file, the parity and rehearsal scripts and the backfill script on scratch copies, the two named live backfill commands, and the git commands in § Report. Never `docker rmi`, `image prune`, `system prune`, or `docker compose config` without `--images`.
+- **Authorised runtimes:** the preflight, `date`, `rg`, the docker and compose commands named here, `curl` to `127.0.0.1`, read-only SQLite on the live file, `ls`, `grep`, `sha256sum`, the parity and rehearsal scripts and the backfill script on scratch copies, the named live backfill commands (G3 steps 4–6: dry run, apply, second dry run), and the git commands in § Report. Never `docker rmi`, `image prune`, `system prune`, or `docker compose config` without `--images`.
 
 ## Hang bounds
 
