@@ -1,0 +1,130 @@
+[    0.0s] SG388-G2-START app stays up; copies under output/SG-388-scratch; counts/hashes only
+[    0.0s] + docker run --rm --network none --label sg388-scratch -v /home/andrei/StorageGenie/data/db:/live:ro -v /home/andrei/StorageGenie/output/SG-388-scratch:/scratch storagegenie-backend:release-sg386 python -c import sqlite3;src=sqlite3.connect('file:/live/storagegenie.db?mode=ro',uri=True);dst=sqlite3.connect('/scratch/db/live-copy.db');src.backup(dst);dst.commit();dst.close();src.close();print('backup-ok');
+backup-ok
+RC=0
+[    0.3s] step1 backup sha256=51e95b39fc6341ed… integrity=ok fk_violations=0 rev=20261205_sg385_asset_kind tables=31 ok=True
+[    0.3s] step1 counts asset=7 asset_kind=0 assertion=41
+[    0.3s] + docker run --rm --network none --label sg388-scratch -v /home/andrei/StorageGenie/output/SG-388-scratch:/scratch -v /home/andrei/StorageGenie/docs/worklogs:/worklogs:ro -e DATABASE_URL=sqlite:////scratch/dummy.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:release-sg386 python /worklogs/SG-388_parity.py --db /scratch/db/live-copy.db
+assets=7
+asset_kind_rows=0
+assets_without_row=7
+rows_without_asset=0
+mismatch_a=0
+mismatch_b_kind=0
+mismatch_b_module=0
+mismatch_b_winner=0
+mismatch_c=0
+asset_sha256=f3d77211c60941cfcb9e38000ea28f22b0dcc417e6936806641a8e6e74c06890
+assertion_sha256=4a5d0b594c9a26e486a2f1f77b30acef36be670594b71d929b840300f6af140f
+integrity_check=ok
+foreign_key_check=0
+alembic_revision=20261205_sg385_asset_kind
+RC=0
+[    1.4s] parity db/live-copy.db assets=7 ak=0 without=7 orphan=0 a=0 bk=0 bm=0 bw=0 c=0 ic=ok fk=0 rev=20261205_sg385_asset_kind
+[    1.4s] step1 expect without==assets-ak: 7==7-0 -> True
+[    1.4s] + docker run --rm --network none --label sg388-scratch -v /home/andrei/StorageGenie/output/SG-388-scratch:/scratch storagegenie-backend:release-sg386 python /app/scripts/backfill_asset_kind.py --db /scratch/db/work.db
+db=/scratch/db/work.db
+missing asset_kind rows=7
+counts by module={'None': 6, 'pantry': 1}
+counts by kind={'dairy': 2, 'food_beverages': 1, 'meat': 2, 'medicine': 1, 'unknown': 1}
+DRY-RUN would insert 7
+dry-run: nothing written (pass --apply to write)
+production command (owner word required): docker exec storagegenie-backend-1 python /app/scripts/backfill_asset_kind.py --db /data/db/storagegenie.db --apply --allow-live
+RC=0
+[    2.6s] step2 dry-run missing=7 expected-without=7 equal=True
+[    2.6s] step2 dry-run wrote-nothing=True
+[    2.6s] + docker run --rm --network none --label sg388-scratch -v /home/andrei/StorageGenie/output/SG-388-scratch:/scratch storagegenie-backend:release-sg386 python /app/scripts/backfill_asset_kind.py --db /scratch/db/work.db --apply
+db=/scratch/db/work.db
+missing asset_kind rows=7
+counts by module={'None': 6, 'pantry': 1}
+counts by kind={'dairy': 2, 'food_beverages': 1, 'meat': 2, 'medicine': 1, 'unknown': 1}
+APPLIED inserted=7
+production command (owner word required): docker exec storagegenie-backend-1 python /app/scripts/backfill_asset_kind.py --db /data/db/storagegenie.db --apply --allow-live
+RC=0
+[    3.7s] step2 apply inserted=7 dry=7 equal=True
+[    3.7s] + docker run --rm --network none --label sg388-scratch -v /home/andrei/StorageGenie/output/SG-388-scratch:/scratch storagegenie-backend:release-sg386 python /app/scripts/backfill_asset_kind.py --db /scratch/db/work.db --apply
+db=/scratch/db/work.db
+missing asset_kind rows=0
+counts by module={}
+counts by kind={}
+APPLIED inserted=0
+production command (owner word required): docker exec storagegenie-backend-1 python /app/scripts/backfill_asset_kind.py --db /data/db/storagegenie.db --apply --allow-live
+RC=0
+[    4.8s] step2 second apply inserted=0 expected-0=True
+[    4.8s] + docker run --rm --network none --label sg388-scratch -v /home/andrei/StorageGenie/output/SG-388-scratch:/scratch -v /home/andrei/StorageGenie/docs/worklogs:/worklogs:ro -e DATABASE_URL=sqlite:////scratch/dummy.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:release-sg386 python /worklogs/SG-388_parity.py --db /scratch/db/work.db
+assets=7
+asset_kind_rows=7
+assets_without_row=0
+rows_without_asset=0
+mismatch_a=0
+mismatch_b_kind=0
+mismatch_b_module=0
+mismatch_b_winner=0
+mismatch_c=0
+asset_sha256=f3d77211c60941cfcb9e38000ea28f22b0dcc417e6936806641a8e6e74c06890
+assertion_sha256=4a5d0b594c9a26e486a2f1f77b30acef36be670594b71d929b840300f6af140f
+integrity_check=ok
+foreign_key_check=0
+alembic_revision=20261205_sg385_asset_kind
+RC=0
+[    6.1s] parity db/work.db assets=7 ak=7 without=0 orphan=0 a=0 bk=0 bm=0 bw=0 c=0 ic=ok fk=0 rev=20261205_sg385_asset_kind
+[    6.1s] step3 after without=0 orphan=0 a=0 bk=0 bm=0 bw=0 c=0 asset_same=True assertion_same=True
+[    6.1s] + docker run --rm --network none --label sg388-scratch -v /home/andrei/StorageGenie/output/SG-388-scratch:/scratch -v /home/andrei/StorageGenie/docs/worklogs:/worklogs:ro -e DATABASE_URL=sqlite:////scratch/dummy.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:release-sg386 python /worklogs/SG-388_parity.py --db /scratch/db/failproof.db
+assets=7
+asset_kind_rows=7
+assets_without_row=0
+rows_without_asset=0
+mismatch_a=1
+mismatch_b_kind=1
+mismatch_b_module=0
+mismatch_b_winner=0
+mismatch_c=0
+asset_sha256=f3d77211c60941cfcb9e38000ea28f22b0dcc417e6936806641a8e6e74c06890
+assertion_sha256=4a5d0b594c9a26e486a2f1f77b30acef36be670594b71d929b840300f6af140f
+integrity_check=ok
+foreign_key_check=0
+alembic_revision=20261205_sg385_asset_kind
+kinds_involved=['row=__SG388_WRONG__|py=unknown', 'row=__SG388_WRONG__|sql=unknown']
+RC=0
+[    7.3s] parity db/failproof.db assets=7 ak=7 without=0 orphan=0 a=1 bk=1 bm=0 bw=0 c=0 ic=ok fk=0 rev=20261205_sg385_asset_kind
+[    7.3s] G1 kind-plant counted a=1 bk=1 PASS
+[    7.4s] + docker run --rm --network none --label sg388-scratch -v /home/andrei/StorageGenie/output/SG-388-scratch:/scratch -v /home/andrei/StorageGenie/docs/worklogs:/worklogs:ro -e DATABASE_URL=sqlite:////scratch/dummy.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:release-sg386 python /worklogs/SG-388_parity.py --db /scratch/db/failproof.db
+assets=7
+asset_kind_rows=7
+assets_without_row=0
+rows_without_asset=0
+mismatch_a=0
+mismatch_b_kind=0
+mismatch_b_module=0
+mismatch_b_winner=1
+mismatch_c=0
+asset_sha256=f3d77211c60941cfcb9e38000ea28f22b0dcc417e6936806641a8e6e74c06890
+assertion_sha256=4a5d0b594c9a26e486a2f1f77b30acef36be670594b71d929b840300f6af140f
+integrity_check=ok
+foreign_key_check=0
+alembic_revision=20261205_sg385_asset_kind
+kinds_involved=['winner-mismatch']
+RC=0
+[    8.6s] parity db/failproof.db assets=7 ak=7 without=0 orphan=0 a=0 bk=0 bm=0 bw=1 c=0 ic=ok fk=0 rev=20261205_sg385_asset_kind
+[    8.6s] G1 winner-plant counted bw=1 PASS
+[    8.6s] G1 fail-proof copies discarded
+[    8.6s] step4 restore hash_equal=True integrity=ok fk_violations=0 rev=20261205_sg385_asset_kind ok=True counts_equal=True
+[    8.6s] + docker run --rm --network none --label sg388-scratch -v /home/andrei/StorageGenie/output/SG-388-scratch:/scratch -v /home/andrei/StorageGenie/docs/worklogs:/worklogs:ro -e DATABASE_URL=sqlite:////scratch/dummy.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:release-sg386 python /worklogs/SG-388_parity.py --db /scratch/db/damaged.db
+assets=7
+asset_kind_rows=0
+assets_without_row=7
+rows_without_asset=0
+mismatch_a=0
+mismatch_b_kind=0
+mismatch_b_module=0
+mismatch_b_winner=0
+mismatch_c=0
+asset_sha256=f3d77211c60941cfcb9e38000ea28f22b0dcc417e6936806641a8e6e74c06890
+assertion_sha256=4a5d0b594c9a26e486a2f1f77b30acef36be670594b71d929b840300f6af140f
+integrity_check=ok
+foreign_key_check=0
+alembic_revision=20261205_sg385_asset_kind
+RC=0
+[    9.8s] parity db/damaged.db assets=7 ak=0 without=7 orphan=0 a=0 bk=0 bm=0 bw=0 c=0 ic=ok fk=0 rev=20261205_sg385_asset_kind
+[    9.8s] step4 truncated_bytes=399360 hash_equal=False ok=False unreadable DatabaseError refused=True
+[    9.8s] SG388-G2-ALL-PASS
