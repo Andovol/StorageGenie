@@ -1,0 +1,46 @@
+# SG-386r2 census — read-only live inventory, then name diff vs SG-382
+
+G3 inventory (app running, container `1a3f9c252ecb`, image `81b56ebdf971`):
+opened `data/db/storagegenie.db` with `sqlite3 mode=ro` directly (same shape
+as SG-382: `-wal` present 0 B, `-shm` present 32768 B, mount writable, so no
+byte copy needed per SG-295 I1).
+
+journal_mode=wal
+alembic revision: `20261102_sg279_candidate_state`
+asset_kind present: no
+table_count=29, view_count=1, total_names=30
+
+Enumerated `SELECT type, name FROM sqlite_master WHERE type IN ('table','view')
+ORDER BY type, name`:
+table alembic_version, table assertion, table asset, table asset_evidence,
+table asset_fts, table asset_fts_config, table asset_fts_data,
+table asset_fts_docsize, table asset_fts_idx, table asset_location,
+table asset_relation, table audit_event, table candidate,
+table enrich_snapshot, table evidence, table guardrail_event, table household,
+table idempotency_key, table job, table job_step, table location,
+table observation, table planning_suggestion, table provider_call,
+table reminder, table review_task, table saved_search,
+table source_attribution, table user, view asset_fts_content.
+
+Counts (every table):
+alembic_version=1, assertion=41, asset=7, asset_evidence=20, asset_fts=7,
+asset_fts_config=1, asset_fts_data=9, asset_fts_docsize=7, asset_fts_idx=7,
+asset_fts_content=7 (view), asset_location=1, asset_relation=1,
+audit_event=106, candidate=10, enrich_snapshot=4, evidence=27,
+guardrail_event=2, household=1, idempotency_key=11, job=11, job_step=72,
+location=1, observation=20, planning_suggestion=0, provider_call=39,
+reminder=4, review_task=9, saved_search=0, source_attribution=0, user=2.
+
+## Name diff vs `docs/worklogs/SG-382_census.txt`
+
+Live enumerated names (30): exactly the SG-382 30 names (29 tables + 1 view
+`asset_fts_content`).
+
+Differences:
+1. None — all 30 names match exactly, same types. No table or view gained or
+   lost. Reason: no migration and no write since `release-sg382`; the only
+   runs against the live file were read-only (`mode=ro` inventory and the
+   backup-API copy, which does not write). Counts identical to SG-382 G3 on
+   every table (including `reminder` 4→4: no daily-pass row landed between).
+
+No other name present in one list and not the other.

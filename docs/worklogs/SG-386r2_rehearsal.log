@@ -1,0 +1,68 @@
+[    0.0s] SG386R2-G3-START app stays up; copies under output/SG-386r2-scratch; counts/hashes only
+[    0.0s] + docker run --rm --network none --label sg386r2-scratch -v /home/andrei/StorageGenie/data/db:/live:ro -v /home/andrei/StorageGenie/output/SG-386r2-scratch:/scratch storagegenie-backend:latest python -c import sqlite3;src=sqlite3.connect('file:/live/storagegenie.db?mode=ro',uri=True);dst=sqlite3.connect('/scratch/live-copy.db');src.backup(dst);dst.commit();dst.close();src.close();print('backup-ok');
+backup-ok
+RC=0
+[    0.4s] live-copy sha256=7d5bac16dcf7459c integrity=ok fk_violations=0 rev=20261102_sg279_candidate_state tables=29 ok=True
+[    0.4s] + docker run --rm --network none --label sg386r2-scratch -v /home/andrei/StorageGenie/output/SG-386r2-scratch:/scratch -e DATABASE_URL=sqlite:////scratch/s1-upgrade.db storagegenie-backend:latest alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 20261102_sg279_candidate_state -> 20261205_sg385_asset_kind, asset_kind side table for the stored (module, kind) per item (SG-385, G1)
+RC=0
+[    1.5s] step1 verify integrity=ok fk_violations=0 rev=20261205_sg385_asset_kind ok=True
+[    1.5s] step1 objects_changed=[('index', 'ix_asset_kind_module'), ('table', 'asset_kind')] implicit_autoindex=[('index', 'sqlite_autoindex_asset_kind_1')]
+[    1.5s] step1 counts_equal=True
+[    1.5s] step1 asset_kind_count=0 integrity=ok fk_violations=0 fk_list=[('assertion', 'SET NULL'), ('asset', 'CASCADE')]
+[    1.5s] + docker run --rm --network none --label sg386r2-scratch -v /home/andrei/StorageGenie/output/SG-386r2-scratch:/scratch -e DATABASE_URL=sqlite:////scratch/s1-upgrade.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:latest python /scratch/write_path.py
+HAS_ASSET True
+BEFORE 0
+MID 1
+KIND_NONEMPTY True
+AFTER 0
+RC=0
+[    2.6s] step1 write_path {'HAS_ASSET': 'True', 'BEFORE': '0', 'MID': '1', 'KIND_NONEMPTY': 'True', 'AFTER': '0'} ok=True
+[    2.6s] STEP1 PASS
+[    2.7s] + docker run --rm --network none --label sg386r2-scratch -v /home/andrei/StorageGenie/output/SG-386r2-scratch:/scratch -e DATABASE_URL=sqlite:////scratch/s2-interrupted.db storagegenie-backend:latest python /scratch/kill_after_create.py
+KILLPOINT after create_table asset_kind; exiting
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 20261102_sg279_candidate_state -> 20261205_sg385_asset_kind, asset_kind side table for the stored (module, kind) per item (SG-385, G1)
+RC=99
+[    3.9s] step2 killer_rc=99 asset_kind_present=True ix_present=False rev=20261102_sg279_candidate_state
+[    3.9s] STEP2 damage_landed=True
+[    3.9s] + docker run --rm --network none --label sg386r2-scratch -v /home/andrei/StorageGenie/output/SG-386r2-scratch:/scratch -e DATABASE_URL=sqlite:////scratch/s2-interrupted.db storagegenie-backend:latest alembic upgrade head
+INFO  [alembic.runtime.migration] Context impl SQLiteImpl.
+INFO  [alembic.runtime.migration] Will assume non-transactional DDL.
+INFO  [alembic.runtime.migration] Running upgrade 20261102_sg279_candidate_state -> 20261205_sg385_asset_kind, asset_kind side table for the stored (module, kind) per item (SG-385, G1)
+RC=0
+[    5.3s] step2 rerun_rc=0 rev=20261205_sg385_asset_kind ix_present=False
+[    5.3s] STEP2 PASS (damage landed; re-run result reported either way)
+[    5.3s] step3 damaged_before_restore asset_kind=True ix=False rev=20261205_sg385_asset_kind damaged=True
+[    5.4s] step3 hash_equal_to_backup=True integrity=ok fk_violations=0 rev=20261102_sg279_candidate_state ok=True counts_equal=True
+[    5.4s] STEP3 PASS
+[    5.4s] + docker run -d --name sg386r2-step4 --label sg386r2-scratch --network none -v /home/andrei/StorageGenie/output/SG-386r2-scratch:/scratch -e DATABASE_URL=sqlite:////scratch/s3-restored.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:release-sg382
+86568caf45e7f703306016a1752057eec9e383071449f4146fbb10c9bee7902f
+RC=0
+[    8.0s] sg386r2-step4 GET /v1/health=200 GET /v1/households=200
+[    8.0s] + docker stop -t 20 sg386r2-step4
+sg386r2-step4
+RC=0
+[    8.7s] + docker rm sg386r2-step4
+sg386r2-step4
+RC=0
+[    8.8s] sg386r2-step4 scratch_container_removed_by_name=True
+[    8.8s] sg386r2-step4 PASS
+[    8.8s] + docker run -d --name sg386r2-step5 --label sg386r2-scratch --network none -v /home/andrei/StorageGenie/output/SG-386r2-scratch:/scratch -e DATABASE_URL=sqlite:////scratch/s5-upgraded.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:release-sg382
+e5e2b08afd77d941b1e8aeeb804f05ff1b447a027ee7e1655ffebf3f8cbc21f5
+RC=0
+[   11.6s] sg386r2-step5 GET /v1/health=200 GET /v1/households=200
+[   11.6s] + docker stop -t 20 sg386r2-step5
+sg386r2-step5
+RC=0
+[   12.4s] + docker rm sg386r2-step5
+sg386r2-step5
+RC=0
+[   12.6s] sg386r2-step5 scratch_container_removed_by_name=True
+[   12.6s] sg386r2-step5 PASS
+[   12.6s] step6 truncated_bytes=399360 hash_equal_to_backup=False verify_ok=False unreadable DatabaseError
+[   12.6s] STEP6 PASS (refused)
+[   12.6s] SG386R2-G3-ALL-PASS
