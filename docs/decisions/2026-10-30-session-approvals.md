@@ -295,3 +295,7 @@ Read as: **D60** — run SG-386 (`docs/packets/SG-386-deploy-rider-asset-kind-mi
 **2026-12-06, verbatim:** *"D61 - O3. You will continue with Muse as default model, with Terra as a backup in case of issues or for ultra high complexity targeted changes."*
 
 Read as: **D61** — the SG-386 live rider reruns on Muse xhigh (SG-386r2), same plan as D60. Standing: Muse xhigh is the builder for every slice, sensitive ones included (replaces the D649 sensitive-slice limit for this project; `AGENTS.md` model policy); Terra 6.1 medium is the backup for Muse issues or ultra-high-complexity targeted changes. Desk to be told in the END report (#62) and on #112.
+
+**2026-12-06, verbatim:** *"D62 - ok. You are in L3 mode. Proceed"*
+
+Read as: **D62** — run SG-388 (`docs/packets/SG-388-b2-asset-kind-backfill.md`, reviews B2-A/B): rehearse on a copy, then with the app stopped back up and insert the missing `asset_kind` rows with the script's own command, parity against both rules, start. L3 continues for P2 (W-a2, W-a3 next, D58); plans touching a sensitive area still go to the owner (`AGENTS.md`).

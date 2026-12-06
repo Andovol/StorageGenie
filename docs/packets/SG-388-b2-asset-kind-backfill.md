@@ -11,7 +11,7 @@
 
 **Contract:** recorded `0.74.0` (`AGENTS.md`). **This lane denies reading the contract folder; do not try.** Your **own** contract's version line, as you received it, is the host evidence: echo it — **never the project file's line; if you received none, say exactly that.** A denial on that folder is expected and is not a STOP.
 
-**Authority, verbatim:** owner, 2026-12-06: *"After it: the B2 backfill slice (to me first)"*; D58 (`docs/plans/2026-12-05-p2-wardrobe-design.md` § D58: *"fresh backup, restore it to scratch, dry-run the backfill there with zero differences against today's rule, then run live; asset/assertion counts and checksums unchanged"*); the owner's approval of this packet is recorded in `docs/decisions/` before dispatch.
+**Authority, verbatim:** owner, 2026-12-06: *"After it: the B2 backfill slice (to me first)"*; D58 (`docs/plans/2026-12-05-p2-wardrobe-design.md` § D58: *"fresh backup, restore it to scratch, dry-run the backfill there with zero differences against today's rule, then run live; asset/assertion counts and checksums unchanged"*); owner D62: *"D62 - ok. You are in L3 mode. Proceed"* (`docs/decisions/2026-10-30-session-approvals.md`).
 
 ## Why this exists
 
