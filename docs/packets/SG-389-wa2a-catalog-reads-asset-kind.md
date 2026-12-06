@@ -13,7 +13,7 @@
 
 ## Why this exists
 
-`asset_kind` (SG-385) holds one row per item, kept equal to the catalog rule at every writer, and is full on the live app (SG-388: 7 rows, parity 0). The catalog still computes the kind from assertions on every read (`backend/app/services/effective_kind.py:35-68`, `backend/app/api/v1/assets.py:206`). This slice moves the **catalog** reads to the table; analytics, chat, planning, the expiry domain and the catalog's `category=` filter stay on assertions (plan P1/P2). **While the table equals the rule, nothing visible changes**; the proof that reads use the table is a drift test.
+`asset_kind` (SG-385) holds one row per item, kept equal to the catalog rule at every writer, and is full on the live app (SG-388: 7 rows, parity 0). The catalog still computes the kind from assertions on every read (`backend/app/services/effective_kind.py:35-68`, `backend/app/api/v1/assets.py:206`). This slice moves the **catalog** reads to the table, including `category=` (newest accepted classification only, from the table); analytics, chat, planning and the expiry domain stay on assertions (plan P1/P2). **While the table equals the rule, nothing visible changes**; the proof that reads use the table is a drift test.
 
 ## G0 — Preflight
 
@@ -32,7 +32,7 @@ git rev-parse HEAD origin/automation
 
 Health 200 at start and end (the only use of port 8003). **`date +%s` at the start of every goal, quoted.** **Every file you write outside tracked paths goes under `output/SG-389-scratch/`; never `/tmp`, for anything.** **Run every command from the repository root.** `output/` itself and `output/dispatch` are never touched. Tests use the `get_db` override pattern (`backend/tests/test_sg385_asset_kind.py:83-94`).
 
-## G1 — Writer re-check (read-only; before any change)
+## G1 — Writer re-check (no product change; before any change)
 
 The table is only as good as its writers. Run and quote, every hit listed:
 
@@ -51,16 +51,18 @@ Add `backend/tests/test_sg389_catalog_reads_table.py`. Build items through the a
 - (b) `GET /v1/assets?household_id=…&kind=<planted>` lists the item; `kind=<rule value>` does not;
 - (c) `GET /v1/assets/facets?household_id=…` (the route `asset_facets` serves) counts it under the planted kind;
 - (d) the list item's `kind` equals the planted value;
-- (e) an item with **no** `asset_kind` row (deleted for the test) falls back to `asset_type` on (a)–(d);
-- (f) **unchanged on purpose:** `category=` still follows the accepted classification, not the planted row; `asset_type=` filter and facet still follow raw `asset_type`.
+- (e) an **unclassified** item with **no** `asset_kind` row (deleted for the test) falls back to `asset_type` on (a)–(d);
+- (f) **`category=` follows the newest accepted classification only:** an item with two accepted classification rows (food older, medicine newer — hand-set as `test_sg385_asset_kind.py` case (g) does, reason named inline) is listed under `category=medicine_pharma` and **not** under `category=food_beverages` (today it is listed under both: `_category_asset_ids` matches any accepted row, `assets.py:376-411`); an unclassified item whose `asset_type` equals a category slug is **not** listed under `category=` (accepted classifications only, as today);
+- (g) **unchanged on purpose:** the `asset_type=` filter and facet still follow raw `asset_type`.
 
-Run them before the change: (a)–(d) FAIL on an assertion (an import error alone is not a FAIL; make the FAIL reach an assertion); (e), (f) pass. Log `docs/worklogs/SG-389_fail.log`.
+Run them before the change: (a)–(d) and (f)'s two-accepted case FAIL on an assertion (an import error alone is not a FAIL; make the FAIL reach an assertion); (e), (f)'s unclassified case and (g) pass. Log `docs/worklogs/SG-389_fail.log`.
 
 ## G3 — The change
 
 - `effective_kind_expression()` (`effective_kind.py:35`) returns `COALESCE((SELECT asset_kind.kind FROM asset_kind WHERE asset_kind.asset_id = asset.id), asset.asset_type)` — a correlated scalar subquery on the `AssetKind` model, no `json_extract`. Keep the function name and signature: the `kind=` filter (`assets.py:288`), the facet (`assets.py:325`) and `effective_kinds_for_ids` (`effective_kind.py:55`) switch through it. Update the module docstring to say the catalog reads the table and the writer's rule stays in `kind_and_winner`.
 - `_asset_to_dict` (`assets.py:206`): `kind` from the item's `asset_kind` row, else `asset.asset_type` — one query per call is acceptable (single-item route), no new relationship needed; if you add one, say why.
-- **Do not change:** `kind_and_winner`, `kind_from_assertions` (the writer's rule; `refresh_asset_kind` uses them), `_category_asset_ids`, the raw `asset_type` filter/facet, the API response shapes, the frontend, analytics, chat, planning, the expiry plugin or engine. **No migration.**
+- `_category_asset_ids` (`assets.py:376`): ids whose `asset_kind.kind == category` **and** `asset_kind.source_assertion_id IS NOT NULL` (the newest accepted classification, as the table records it); unknown slug still `None`, empty still an empty page.
+- **Do not change:** `kind_and_winner`, `kind_from_assertions` (the writer's rule; `refresh_asset_kind` uses them), the raw `asset_type` filter/facet, the API response shapes, the frontend, analytics, chat, planning, the expiry plugin or engine. **No migration.**
 
 One commit per goal: `SG-389 G2: …`, `SG-389 G3: …`. Then G2's tests PASS, twice; log `docs/worklogs/SG-389_pass.log`.
 
@@ -72,11 +74,11 @@ One commit per goal: `SG-389 G2: …`, `SG-389 G3: …`. Then G2's tests PASS, t
 
 - **A1** — Preflight literal; health 200 start and end; phase seconds from the stamps.
 - **A2** — G1's grep quoted, every hit classified; no kind-changing path without a refresh (or a STOP naming it).
-- **A3** — FAIL log: (a)–(d) fail on assertions before the change; (e), (f) pass.
+- **A3** — FAIL log: (a)–(d) and (f)'s two-accepted case fail on assertions before the change; (e), (f)'s unclassified case and (g) pass.
 - **A4** — Only `effective_kind.py` and `assets.py` changed in `backend/app` (`git diff --stat` quoted); no `json_extract` left in `effective_kind_expression`; the writer's rule functions byte-identical (`git diff` shows none of their lines).
 - **A5** — PASS twice; gate exact counts, 0 failed; lint of the changed files clean.
 - **A6** — No live database or stored file touched; no key or `.env`; scratch removed by exact path (`rm -rf output/SG-389-scratch`), the removal shown.
-- **A7** — `PB-3` vacuity: a failure would look like a kind-changing path with no refresh, a drift test that passes before the change, a reader still computing from assertions (planted drift ignored), a `category=` or `asset_type=` result that moved, a red gate. Say which you checked.
+- **A7** — `PB-3` vacuity: a failure would look like a kind-changing path with no refresh, a drift test that passes before the change, a reader still computing from assertions (planted drift ignored), `category=` still matching an older accepted row, an `asset_type=` result that moved, a red gate. Say which you checked.
 - **A8** — `HEAD` equals `origin/automation` after your push, both hashes quoted. The last line is `Verification: PASS`, or `Verification: STOPPED — <check> = <value>`, or `FAIL`.
 
 ## Scope ceiling
@@ -84,7 +86,7 @@ One commit per goal: `SG-389 G2: …`, `SG-389 G3: …`. Then G2's tests PASS, t
 - **Written:** `backend/app/services/effective_kind.py`, `backend/app/api/v1/assets.py` (G3 only, as named); `backend/tests/test_sg389_catalog_reads_table.py`; `docs/worklogs/SG-389*`; `output/SG-389-scratch/`.
 - **Nothing else:** no other product, config, schema, migration, dependency or test byte; no old test edited. No live database, stored file, container, image or host change. No deploy (SG-390 serves it).
 - **Stage only by exact paths**, never `git add -A` or `git add .`; `git status --short` clean at the end.
-- **Authorised runtimes:** the preflight, `date`, `rg`, pytest, `ruff`, `rm -rf output/SG-389-scratch` (exactly that path), and the git commands in § Report. No install, no server, no Docker, no browser.
+- **Authorised runtimes:** the preflight, `date`, `rg`, pytest, `ruff`, `rm -rf output/SG-389-scratch` (exactly that path), `git add`/`git commit` by exact path, and the git commands in § Report. No install, no server, no Docker, no browser.
 
 ## Hang bounds
 
