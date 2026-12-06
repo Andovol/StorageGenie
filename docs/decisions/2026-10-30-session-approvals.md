@@ -303,3 +303,7 @@ Read as: **D62** — run SG-388 (`docs/packets/SG-388-b2-asset-kind-backfill.md`
 **2026-12-06, verbatim:** *"D63 - ok, but lets prepare here in advance so that we can keep next session fast and slim."*
 
 Read as: **D63** — W-a2 runs in a fresh session; this session first prepares it: the W-a2 slicing plan (reviewed, Gemini two-phase) and the first build packet, committed, so the next session starts by dispatching.
+
+**2026-12-06, verbatim:** *"D64 - ok. Do not give me decisions during the close, it doesn't make sense."*
+
+Read as: **D64** — W-a2 narrowed to the catalog (`docs/plans/2026-12-06-w-a2-slicing.md`): catalog reads `asset_kind`; analytics, chat, planning and the expiry domain stay on assertions with one tie order; module isolation from `asset_kind.module` in W-a3. **Directive:** a closing turn brings no decision items; open questions go to the next session's first report.
