@@ -11,7 +11,7 @@
 
 **Contract:** recorded `0.74.0` (`AGENTS.md`). **This lane denies reading the contract folder; do not try.** Your **own** contract's version line, as you received it, is the host evidence: echo it — **never the project file's line; if you received none, say exactly that.** A denial on that folder is expected and is not a STOP.
 
-**Authority, verbatim:** owner, 2026-12-06: *"Gemini packet review, then bring SG-386 to me before it runs (live database)."*; D58 (W-a slicing, S2 + B2, `docs/plans/2026-12-05-p2-wardrobe-design.md` § D58); the owner's approval of this packet is recorded in `docs/decisions/` before dispatch. **Runs after SG-387** (`docs/packets/SG-387-head-pins-gate.md`: the two head-pinned tests fixed and the full gate green). Shaped on SG-295 (`docs/packets/SG-295-deploy-rider-candidate-state-migration.md`, rated 97).
+**Authority, verbatim:** owner, 2026-12-06: *"Gemini packet review, then bring SG-386 to me before it runs (live database)."*; D58 (W-a slicing, S2 + B2, `docs/plans/2026-12-05-p2-wardrobe-design.md` § D58); owner D60: *"D60 - ok"* (`docs/decisions/2026-10-30-session-approvals.md`). **Runs after SG-387** (`docs/packets/SG-387-head-pins-gate.md`: the two head-pinned tests fixed and the full gate green). Shaped on SG-295 (`docs/packets/SG-295-deploy-rider-candidate-state-migration.md`, rated 97).
 
 ## Why this exists
 

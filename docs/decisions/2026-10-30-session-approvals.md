@@ -287,3 +287,7 @@ Read as: **D58** — S2 + B2: W-a1 (table, model, migration with downgrade, one 
 **2026-12-05, verbatim:** *"D59 approved"*
 
 Read as: **D59** — close the session now (context 316k); SG-385 stays undeployed (live `release-sg382`); the next session writes the SG-386 migration rider, gets it reviewed, and brings it to the owner before it runs.
+
+**2026-12-06, verbatim:** *"D60 - ok"*
+
+Read as: **D60** — run SG-386 (`docs/packets/SG-386-deploy-rider-asset-kind-migration.md`, commit `190c3d50` + Phase B fixes in `367689e9`) on the live database: rehearsal on copies, then stop → backup → `alembic upgrade head` (empty `asset_kind` table + index) → start, census, `release-sg386` tag; on `openai/gpt-6.1-terra` medium (sensitive slice). Reviews SG386-A/B (Gemini). SG-387 (gate 849/0) precedes it.
