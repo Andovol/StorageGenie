@@ -53,7 +53,7 @@ git rev-parse HEAD origin/automation
 
 `docker version` prints a **Server** section; otherwise STOP as BLOCKED with the verbatim error. **`date +%s` at the start of every goal, quoted**; the report computes each phase's seconds from them. **Run every command from the repository root.** Scratch stays in `output/SG-386-scratch/`; **never `/tmp`, for anything, including `curl -o`** (the lane denies it), removed by exact path at the end; never touch `output/` itself or `output/dispatch`.
 
-**The gate this build rests on:** `docs/worklogs/SG-387_report.md` ends `Verification: PASS` and its gate log `docs/worklogs/SG-387_gate.log` shows **0 failed**; quote both lines. Take SG-387's report commit from `git log --format=%H -1 -- docs/worklogs/SG-387_report.md`; `git diff --name-only <that commit>..HEAD` lists only paths under `docs/` (the Architect's audit and records); quote it. **Anything else — a red or missing SG-387, or a code path changed since — is a STOP in S0.** You do not run the suite here.
+**The gate this build rests on:** `docs/worklogs/SG-387_report.md` ends `Verification: PASS` and its gate log `docs/worklogs/SG-387_gate.log` shows **0 failed**; quote both lines. Take SG-387's report commit from `git log --format=%H -1 -- docs/worklogs/SG-387_report.md`; `git diff --name-only <that commit>..HEAD` lists only `STATE.md` and paths under `docs/` (the Architect's audit and records); quote it. **Anything else — a red or missing SG-387, or a code path changed since — is a STOP in S0.** You do not run the suite here.
 
 ## G1 — Pre-state and the previous image, changing nothing live
 
@@ -122,7 +122,7 @@ The lane's `RUN_BUDGET_S` (2100 s) is the ceiling. Expected ≈800 s (`UNVERIFIE
 ## Acceptance criteria
 
 - **A1** — Preflight literal; socket-first proven; health 200 start and end; `date +%s` at every goal.
-- **A2** — SG-387's PASS line and 0-failed gate line quoted; the diff since its report commit is `docs/` only.
+- **A2** — SG-387's PASS line and 0-failed gate line quoted; the diff since its report commit is `STATE.md` and `docs/` only.
 - **A3** — G1's pre-state quoted; the rollback override names `release-sg382`; backup path ignored; no rights probe on a real object.
 - **A4** — G2: one build; runtime diff equals the derived set (derived list and my expectation both quoted); `static/` identical.
 - **A5** — G3: inventory and census name diff written; reference comparison shown, or a STOP with the difference verbatim; the six rehearsal steps in the log — the damaged state named, the re-run result reported, the restore matched by hash, the write path made one row and rolled back, the previous image served health and a read route on the restored and on the upgraded file, the truncated copy refused.
