@@ -430,7 +430,10 @@ def test_sg374_semantic_manifest_sections(tmp_path: Path, monkeypatch: pytest.Mo
     assert len(manifest["evidence"]) == 2
     assert len(manifest["evidence_file_checks"]) == 2
     assert len(manifest["storage_files"]) == 2
-    assert manifest["alembic_version"] == "20261102_sg279_candidate_state"
+    from alembic.script import ScriptDirectory as _sg387_ScriptDirectory
+    _sg387_heads = _sg387_ScriptDirectory(str(BACKEND_DIR / "alembic")).get_heads()
+    assert len(_sg387_heads) == 1, _sg387_heads
+    assert manifest["alembic_version"] == _sg387_heads[0]
     types_names = {(row["type"], row["name"]) for row in manifest["schema_objects"]}
     assert ("table", "asset") in types_names
     assert ("table", "asset_fts") in types_names

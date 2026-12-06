@@ -113,7 +113,7 @@ def test_sg279_rehearsal_upgrade_and_downgrade(tmp_path: Path, monkeypatch: pyte
     assert len(before["fts"]) == 1, before["fts"]
 
     # --- upgrade to head (new migration) ---
-    command.upgrade(config, "head")
+    command.upgrade(config, NEW_HEAD)
     after = _snapshot(engine)
     print(f"SG279_AFTER rev={after['rev']} candidate_rows={len(after['cand_rows'])} counts={after['counts']}")
     print(f"SG279_AFTER_FTS={after['fts']}")
@@ -232,7 +232,7 @@ def test_sg279_rehearsal_upgrade_and_downgrade(tmp_path: Path, monkeypatch: pyte
     print("SG279_CHECK downgrade success restores five-state and data intact: PASS")
 
     # --- back to new head for refusal branches ---
-    command.upgrade(config, "head")
+    command.upgrade(config, NEW_HEAD)
     assert _snapshot(engine)["rev"] == NEW_HEAD
 
     # refusal with a split row
