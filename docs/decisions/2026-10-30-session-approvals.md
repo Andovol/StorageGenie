@@ -299,3 +299,7 @@ Read as: **D61** — the SG-386 live rider reruns on Muse xhigh (SG-386r2), same
 **2026-12-06, verbatim:** *"D62 - ok. You are in L3 mode. Proceed"*
 
 Read as: **D62** — run SG-388 (`docs/packets/SG-388-b2-asset-kind-backfill.md`, reviews B2-A/B): rehearse on a copy, then with the app stopped back up and insert the missing `asset_kind` rows with the script's own command, parity against both rules, start. L3 continues for P2 (W-a2, W-a3 next, D58); plans touching a sensitive area still go to the owner (`AGENTS.md`).
+
+**2026-12-06, verbatim:** *"D63 - ok, but lets prepare here in advance so that we can keep next session fast and slim."*
+
+Read as: **D63** — W-a2 runs in a fresh session; this session first prepares it: the W-a2 slicing plan (reviewed, Gemini two-phase) and the first build packet, committed, so the next session starts by dispatching.
