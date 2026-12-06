@@ -24,6 +24,8 @@ mkdir -p output/SG-387-scratch/pytest output/SG-387-scratch/db
 export TMPDIR="$PWD/output/SG-387-scratch"
 export PATH="$PWD/backend/venv/bin:$PATH"
 export PYTEST_ADDOPTS="--basetemp=$PWD/output/SG-387-scratch/pytest"
+export DATABASE_URL="sqlite:///$PWD/output/SG-387-scratch/db/gate.db"
+export STORAGE_ROOT="$PWD/output/SG-387-scratch/storage"
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8003/v1/health
 git rev-parse HEAD origin/automation
 ```
