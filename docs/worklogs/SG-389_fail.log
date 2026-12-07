@@ -1,0 +1,156 @@
+FFFF.F..                                                                 [100%]
+=================================== FAILURES ===================================
+_________________________ test_a_detail_follows_table __________________________
+
+sg389_db = (<sqlalchemy.orm.session.Session object at 0x7525799f16a0>, '01a250ac-03da-7a12-9ce2-524dc1ab18bb', sessionmaker(class...rageGenie/output/SG-389-scratch/pytest/test_a_detail_follows_table0/sg389.db), autoflush=True, expire_on_commit=False))
+
+    def test_a_detail_follows_table(sg389_db) -> None:  # type: ignore[no-untyped-def]
+        _session, hh, _factory = sg389_db
+        aid = _make_drift_item(sg389_db)
+        with TestClient(app) as client:
+            r = client.get(f"/v1/assets/{aid}", params={"household_id": hh})
+            assert r.status_code == 200, r.text
+>           assert r.json()["kind"] == PLANTED_KIND, (
+                f"detail kind {r.json()['kind']!r} != planted {PLANTED_KIND!r}"
+            )
+E           AssertionError: detail kind 'food_beverages' != planted 'cosmetics_personal_care'
+E           assert 'food_beverages' == 'cosmetics_personal_care'
+E             
+E             - cosmetics_personal_care
+E             + food_beverages
+
+tests/test_sg389_catalog_reads_table.py:110: AssertionError
+_______________________ test_b_kind_filter_follows_table _______________________
+
+sg389_db = (<sqlalchemy.orm.session.Session object at 0x752579849d00>, '01a250ac-05a6-7561-99f3-97490b3a8c81', sessionmaker(class...eGenie/output/SG-389-scratch/pytest/test_b_kind_filter_follows_tab0/sg389.db), autoflush=True, expire_on_commit=False))
+
+    def test_b_kind_filter_follows_table(sg389_db) -> None:  # type: ignore[no-untyped-def]
+        _session, hh, _factory = sg389_db
+        aid = _make_drift_item(sg389_db)
+        with TestClient(app) as client:
+            r = client.get(
+                "/v1/assets", params={"household_id": hh, "kind": PLANTED_KIND}
+            )
+            assert r.status_code == 200, r.text
+            ids = [it["id"] for it in r.json()["items"]]
+>           assert aid in ids, f"planted kind filter missed {aid}: {ids}"
+E           AssertionError: planted kind filter missed 01a250ac-05af-7070-a9b5-0b3d496945af: []
+E           assert '01a250ac-05af-7070-a9b5-0b3d496945af' in []
+
+tests/test_sg389_catalog_reads_table.py:124: AssertionError
+_______________________ test_c_facet_counts_planted_kind _______________________
+
+sg389_db = (<sqlalchemy.orm.session.Session object at 0x752578f49040>, '01a250ac-0663-7e51-aea5-56bd0bd03c26', sessionmaker(class...eGenie/output/SG-389-scratch/pytest/test_c_facet_counts_planted_ki0/sg389.db), autoflush=True, expire_on_commit=False))
+
+    def test_c_facet_counts_planted_kind(sg389_db) -> None:  # type: ignore[no-untyped-def]
+        _session, hh, _factory = sg389_db
+        _make_drift_item(sg389_db)
+        with TestClient(app) as client:
+            r = client.get("/v1/assets/facets", params={"household_id": hh})
+            assert r.status_code == 200, r.text
+            kinds = r.json()["kind"]
+>           assert kinds.get(PLANTED_KIND, 0) == 1, f"facet {kinds!r} missing planted count 1"
+E           AssertionError: facet {'food_beverages': 1} missing planted count 1
+E           assert 0 == 1
+E            +  where 0 = <built-in method get of dict object at 0x7525785b8140>('cosmetics_personal_care', 0)
+E            +    where <built-in method get of dict object at 0x7525785b8140> = {'food_beverages': 1}.get
+
+tests/test_sg389_catalog_reads_table.py:138: AssertionError
+_____________________ test_d_list_item_kind_follows_table ______________________
+
+sg389_db = (<sqlalchemy.orm.session.Session object at 0x7525786967b0>, '01a250ac-071e-71b0-93ad-80a69b8cd403', sessionmaker(class...eGenie/output/SG-389-scratch/pytest/test_d_list_item_kind_follows_0/sg389.db), autoflush=True, expire_on_commit=False))
+
+    def test_d_list_item_kind_follows_table(sg389_db) -> None:  # type: ignore[no-untyped-def]
+        _session, hh, _factory = sg389_db
+        aid = _make_drift_item(sg389_db)
+        with TestClient(app) as client:
+            r = client.get("/v1/assets", params={"household_id": hh})
+            assert r.status_code == 200, r.text
+            rows = {it["id"]: it for it in r.json()["items"]}
+            assert aid in rows, f"drift item {aid} missing from list"
+>           assert rows[aid]["kind"] == PLANTED_KIND, (
+                f"list kind {rows[aid]['kind']!r} != planted {PLANTED_KIND!r}"
+            )
+E           AssertionError: list kind 'food_beverages' != planted 'cosmetics_personal_care'
+E           assert 'food_beverages' == 'cosmetics_personal_care'
+E             
+E             - cosmetics_personal_care
+E             + food_beverages
+
+tests/test_sg389_catalog_reads_table.py:150: AssertionError
+_________________ test_f_category_follows_newest_accepted_only _________________
+
+sg389_db = (<sqlalchemy.orm.session.Session object at 0x7525785463f0>, '01a250ac-08d2-74b3-8cb9-0769bd545389', sessionmaker(class...eGenie/output/SG-389-scratch/pytest/test_f_category_follows_newest0/sg389.db), autoflush=True, expire_on_commit=False))
+
+    def test_f_category_follows_newest_accepted_only(sg389_db) -> None:  # type: ignore[no-untyped-def]
+        # Hand-made: the route cannot hold two ACCEPTED rows (the second classify
+        # supersedes the first via `_write_assertion`), so both rows are inserted
+        # directly with distinct timestamps, as `test_sg385_asset_kind.py` case (g)
+        # does for its tie case.
+        from app.models.assertion import Assertion  # noqa: PLC0415
+    
+        session, hh, _factory = sg389_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Two Accept", asset_type="unknown")
+            t0 = datetime.datetime(2026, 3, 3, 12, 0, 0)
+            session.add(
+                Assertion(
+                    asset_id=aid,
+                    field_path=CLASS_FIELD,
+                    value_json=json.dumps({"category": "food_beverages", "label": "a", "profile": {}}),
+                    source_type="user",
+                    review_state="accepted",
+                    created_at=t0,
+                )
+            )
+            session.add(
+                Assertion(
+                    asset_id=aid,
+                    field_path=CLASS_FIELD,
+                    value_json=json.dumps({"category": NEWER_KIND, "label": "b", "profile": {}}),
+                    source_type="user",
+                    review_state="accepted",
+                    created_at=t0 + datetime.timedelta(seconds=60),
+                )
+            )
+            session.commit()
+            from app.services.asset_kind import refresh_asset_kind  # noqa: PLC0415
+            from app.models.asset import Asset  # noqa: PLC0415
+    
+            asset = session.query(Asset).filter_by(id=aid).one()
+            refresh_asset_kind(session, asset)
+            session.commit()
+            # newest accepted wins: listed under medicine, NOT under food.
+            r_new = client.get(
+                "/v1/assets", params={"household_id": hh, "category": NEWER_KIND}
+            )
+            assert r_new.status_code == 200, r_new.text
+            assert aid in [it["id"] for it in r_new.json()["items"]], r_new.json()
+            r_old = client.get(
+                "/v1/assets", params={"household_id": hh, "category": "food_beverages"}
+            )
+            assert r_old.status_code == 200, r_old.text
+>           assert aid not in [it["id"] for it in r_old.json()["items"]], (
+                f"category still matches older accepted row: {r_old.json()}"
+            )
+E           AssertionError: category still matches older accepted row: {'items': [{'id': '01a250ac-08de-75d3-9f51-60f6a0d1eaf9', 'household_id': '01a250ac-08d2-74b3-8cb9-0769bd545389', 'display_name': 'Two Accept', 'asset_type': 'unknown', 'kind': 'medicine_pharma', 'status': 'ACTIVE', 'quantity': None, 'unit': None, 'condition': None, 'version': 1, 'created_at': '2026-12-07T13:23:01', 'gone_reason': None, 'evidence_ids': []}], 'next_cursor': None}
+E           assert '01a250ac-08de-75d3-9f51-60f6a0d1eaf9' not in ['01a250ac-08de-75d3-9f51-60f6a0d1eaf9']
+
+tests/test_sg389_catalog_reads_table.py:230: AssertionError
+=============================== warnings summary ===============================
+venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/andrei/StorageGenie/backend/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+venv/lib/python3.12/site-packages/starlette/testclient.py:53
+  /home/andrei/StorageGenie/backend/venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_sg389_catalog_reads_table.py::test_a_detail_follows_table
+FAILED tests/test_sg389_catalog_reads_table.py::test_b_kind_filter_follows_table
+FAILED tests/test_sg389_catalog_reads_table.py::test_c_facet_counts_planted_kind
+FAILED tests/test_sg389_catalog_reads_table.py::test_d_list_item_kind_follows_table
+FAILED tests/test_sg389_catalog_reads_table.py::test_f_category_follows_newest_accepted_only
+5 failed, 3 passed, 2 warnings in 3.17s
