@@ -323,3 +323,7 @@ Read as: **D68** — SG-396r1 repairs the 3 items whose kind is only proposed; t
 **2026-12-07, verbatim:** *"D69 - ok,  but alraedy prepare the slice in this session"*
 
 Read as: **D69** — close this session; before closing, prepare W-a3's first slice (done: plan `docs/plans/2026-12-07-w-a3-slicing.md`, packet `docs/packets/SG-397-wa3a-module-filter.md`, reviewed SG397-A/B). The next session dispatches it.
+
+**2026-12-07, verbatim:** *"D70 - ok"*
+
+Read as: **D70** — the Pantry screen keeps asking by classification (`category=food_beverages`) for now; it switches to `module=pantry`, with shots, inside the first Wardrobe screen slice (W-b), when clothing items exist to show the difference. W-a3 is complete (`release-sg402`). W-b itself is a new stage and needs its own approval.
