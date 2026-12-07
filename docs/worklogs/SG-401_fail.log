@@ -1,0 +1,14 @@
+# SG-401 G2 FAIL log (before G3) — failure list and summary only
+
+```
+FAILED tests/test_sg401_analytics_module.py::test_n1_compute_stats_leaves_out_clothing
+FAILED tests/test_sg401_analytics_module.py::test_n2_analytics_route_matches_compute_stats
+FAILED tests/test_sg401_analytics_module.py::test_n3_filter_reads_the_table_not_the_kind_word
+3 failed, 2 warnings in 2.23s
+```
+
+First failing assertion per test (all on a garment assertion, no import error):
+
+- N1 `test_n1_compute_stats_leaves_out_clothing`: `counts["food_beverages"] == 1` → `assert 2 == 1` (food + g2 counted).
+- N2 `test_n2_analytics_route_matches_compute_stats`: route stat `category.food_beverages == 1` → `assert 2 == 1`.
+- N3 `test_n3_filter_reads_the_table_not_the_kind_word`: `uncategorized == 1` → `assert 2 == 1` (no-row + g1 counted).

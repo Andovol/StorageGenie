@@ -197,11 +197,29 @@ def test_m1_expiry_status_hides_clothing(sg397_db) -> None:
 def test_m1_opened_countdown_hides_clothing(sg397_db) -> None:
     session, household_id, _factory = sg397_db
     fx = _build(session, household_id)
+    # c1 is a control in the one tracking category: without the filter it is
+    # a row, so the test can fail — g3 is classified in the same tracking
+    # category and would be a row exactly like c1 if the filter went.
+    c1 = asset_service.create_asset(
+        session, household_id, {"display_name": "SG397 Cream", "asset_type": "unknown"}
+    )
+    _classify(session, c1, "cosmetics_personal_care")
+    g3 = asset_service.create_asset(
+        session, household_id, {"display_name": "SG397 Gown", "asset_type": "top"}
+    )
+    _classify(session, g3, "cosmetics_personal_care")
+    row = session.query(AssetKind).filter_by(asset_id=g3.id).one()
+    row.module = "clothing"
+    session.commit()
+    assert _module(session, c1.id) is None
+    assert _module(session, g3.id) == "clothing"
     client = TestClient(app)
     r = client.get("/v1/plugins/expiry-tracker/opened", params={"household_id": household_id})
     assert r.status_code == 200, r.text
     got = _ids(r.json()["rows"])
-    # None of the fixtures track opened dates today (food/medicine are not
+    assert c1.id in got
+    assert g3.id not in got, "SG-397: clothing never shows on opened countdown (W-a3)"
+    # None of the older fixtures track opened dates (food/medicine are not
     # tracking categories), so all are absent today; the garment assertions
     # are defensive: they must stay absent once module and classification differ.
     assert fx["g1"].id not in got
