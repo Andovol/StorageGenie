@@ -1,0 +1,24 @@
+# SG-398 served evidence — hashes, exclude counts, surfaces before/after
+
+Served container `2387173efe44e8c02bfab83edb5ac2df2b64373538f50a7f687e1af997680cca`, image `sha256:a1437a32cc1bc59ee2b038f8ed9bf67938fd0a75e42386d7d1193299190a7ebe`.
+
+Served hashes equal HEAD's, each pair quoted:
+served /app/app/api/v1/reminders.py 7ed3faec0a00326fce397cac0a5a86e393403fbe2e8999344e312436bf6dc206 == worktree backend/app/api/v1/reminders.py 7ed3faec0a00326fce397cac0a5a86e393403fbe2e8999344e312436bf6dc206
+served /app/app/services/asset_kind.py 7cb26e1e69940a6eb252dcca962b8f9bc7a96c855dc98f76eb78976bb0bdfa69 == worktree backend/app/services/asset_kind.py 7cb26e1e69940a6eb252dcca962b8f9bc7a96c855dc98f76eb78976bb0bdfa69
+served /app/app/services/expiry_engine.py 52afd023598eae6e2154668f9823c45e7c137cba5b311879de8d3832ac11e28b == worktree backend/app/services/expiry_engine.py 52afd023598eae6e2154668f9823c45e7c137cba5b311879de8d3832ac11e28b
+served /app/app/services/opened_countdown.py 18a05ea4fa6a7fa59fa3bd6f1291c7bc1b1e96ac82c79a73bd0e34692a430c97 == worktree backend/app/services/opened_countdown.py 18a05ea4fa6a7fa59fa3bd6f1291c7bc1b1e96ac82c79a73bd0e34692a430c97
+served /app/app/services/planning/service.py bfa864ff0a558fea9774e7ba8b80da396ef257f6e91219952ef63edb857b9d4a == worktree backend/app/services/planning/service.py bfa864ff0a558fea9774e7ba8b80da396ef257f6e91219952ef63edb857b9d4a
+
+`grep -c exclude_module` on the served files, quoted:
+app/services/asset_kind.py 1 (one definition)
+app/api/v1/reminders.py 2 (one import, one call)
+app/services/expiry_engine.py 2
+app/services/opened_countdown.py 2
+app/services/planning/service.py 2
+
+Surfaces (household id from the database, never printed; row key from `backend/app/api/v1/plugins.py`, `backend/app/api/v1/reminders.py`):
+before (G0): `GET /v1/plugins/expiry-tracker/status` 200 rows=1; `GET /v1/plugins/expiry-tracker/opened` 200 rows=0; `GET /v1/reminders` 200 items=4; `GET /v1/assets/facets` 200 kind=food_beverages=4,meat=1,medicine=1,unknown=1
+after (G2): `GET /v1/plugins/expiry-tracker/status` 200 rows=1; `GET /v1/plugins/expiry-tracker/opened` 200 rows=0; `GET /v1/reminders` 200 items=4; `GET /v1/assets/facets` 200 kind=food_beverages=4,meat=1,medicine=1,unknown=1
+Equal before and after — no live item has module `clothing`, so the filter removes nothing.
+`GET /v1/taxonomy` 200 categories=1 (count only).
+`GET /v1/plugins/expiry-tracker/status?category=food_beverages` 200 (status code only).

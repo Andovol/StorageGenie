@@ -1,0 +1,27 @@
+# SG-398 runtime diff — served `/app` tree old vs new (changed paths with both hashes)
+
+Old image: `storagegenie-backend:release-sg395` = `sha256:de005222a03d897a932f04a9d27f39217994add0c85a84f06e2a06d5459516e8`
+New image: `storagegenie-backend:latest` = `sha256:a1437a32cc1bc59ee2b038f8ed9bf67938fd0a75e42386d7d1193299190a7ebe`
+Method (authorised): `docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +'` — no mounts, no env file, no port.
+Full dumps in scratch (`old-tree.sha` 4086 lines, `new-tree.sha` 4087 lines); only changed paths below.
+
+Derived expected set (from `git diff --name-only release-2026-12-07-sg395..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'`):
+backend/app/api/v1/reminders.py
+backend/app/services/asset_kind.py
+backend/app/services/expiry_engine.py
+backend/app/services/opened_countdown.py
+backend/app/services/planning/service.py
+Plus `backend/tests/test_sg397_module_filter.py` added if the image ships `tests/` (SG-395 measured it does — yes).
+Packet expectation quoted: the five files named there; `static/` identical; no dependency; no migration.
+
+Measured:
+CHANGED ./app/api/v1/reminders.py old=219cbbb35e884e8b0c2bf4e48cc14ea6eb0793759a0341c0ac6304f9aa0d37a9 new=7ed3faec0a00326fce397cac0a5a86e393403fbe2e8999344e312436bf6dc206
+CHANGED ./app/services/asset_kind.py old=7b65746a71421f1db492933d93b92cc37aab6417c852a48fc8f509939cfb5d22 new=7cb26e1e69940a6eb252dcca962b8f9bc7a96c855dc98f76eb78976bb0bdfa69
+CHANGED ./app/services/expiry_engine.py old=e5aa396b4143eeb27512743f275429dcf9105b73f669914657b9d12adf555b41 new=52afd023598eae6e2154668f9823c45e7c137cba5b311879de8d3832ac11e28b
+CHANGED ./app/services/opened_countdown.py old=b36c3ba465310f7c15149adb95a8a63e2621fe8088d1d07db0208ab273bdd5c1 new=18a05ea4fa6a7fa59fa3bd6f1291c7bc1b1e96ac82c79a73bd0e34692a430c97
+CHANGED ./app/services/planning/service.py old=ae4228a7fdff94742064ac481742e26acce35fa5001b50f4b3896c86d1c99831 new=bfa864ff0a558fea9774e7ba8b80da396ef257f6e91219952ef63edb857b9d4a
+ADDED ./tests/test_sg397_module_filter.py new=4349c596a5cd5c53805e8294637cafac05cc5ed1b3be73c9fc9ecdf549b140b4
+`static/`: identical (no changed/added/removed path under `./static`).
+No other backend file outside the derived set changed; no removal.
+Alembic diff: `git diff release-2026-12-07-sg395..HEAD -- backend/alembic` empty (no migration).
+Dependency diff: `requirements.txt`/`pyproject.toml` empty (no dependency).
