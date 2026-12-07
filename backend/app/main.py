@@ -24,6 +24,7 @@ from app.api.v1.reminders import router as reminders_router
 from app.api.v1.review_tasks import router as review_tasks_router
 from app.api.v1.settings import router as settings_router
 from app.api.v1.users import router as users_router
+from app.api.v1.wardrobe import router as wardrobe_router
 from app.config import settings
 
 app = FastAPI(title="StorageGenie", version="0.1.0")
@@ -83,6 +84,7 @@ app.include_router(planning_router, prefix="/v1")
 app.include_router(analytics_router, prefix="/v1")
 app.include_router(reminders_router, prefix="/v1")
 app.include_router(settings_router, prefix="/v1")
+app.include_router(wardrobe_router, prefix="/v1")
 
 
 def _static_root() -> Path:

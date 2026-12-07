@@ -59,6 +59,10 @@ class Settings(BaseSettings):
     # Deliberately SEPARATE from the locations flag so each batched migration
     # word flips only its own surface. Defaults OFF; never flipped in a slice.
     sg_relations_enabled: bool = False
+    # SG-403 dormancy gate: the hidden Wardrobe routes are inert until the
+    # owner's word after the mock-clothes walk (D49). Defaults OFF; never
+    # flipped in a slice.
+    sg_wardrobe_enabled: bool = False
 
     model_config = {"env_file": ".env", "extra": "ignore"}
 

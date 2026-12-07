@@ -157,7 +157,7 @@ def test_r3_display_name_optional(sg403_db) -> None:
 
 def test_r4_validation_422_nothing_written(sg403_db) -> None:
     c: TestClient = sg403_db["client"]
-    h1, h2 = sg403_db["h1"], sg403_db["h2"]
+    h1 = sg403_db["h1"]
     u2 = sg403_db["u2"]
     factory = sg403_db["factory"]
     bad_bodies = [
