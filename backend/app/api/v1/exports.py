@@ -34,6 +34,17 @@ def export_catalog(household_id: str = Query(...), db: Session = Depends(get_db)
     with db.begin():
         assets = db.query(Asset).filter_by(household_id=household_id).all()
         evidence = db.query(Evidence).filter_by(household_id=household_id).all()
+        # SG-399 W-a3b1: one batched asset_kind read for the household (never
+        # one query per asset); a missing row gives null kind/module.
+        from app.models.asset_kind import AssetKind as _ExportKind
+
+        _kind_rows = (
+            db.query(_ExportKind)
+            .join(Asset, _ExportKind.asset_id == Asset.id)
+            .filter(Asset.household_id == household_id)
+            .all()
+        )
+        _kind_by_asset = {row.asset_id: row for row in _kind_rows}
         assertion_rows = (
             db.query(Assertion)
             .join(Asset, Assertion.asset_id == Asset.id)
@@ -63,6 +74,8 @@ def export_catalog(household_id: str = Query(...), db: Session = Depends(get_db)
                     "asset_type": a.asset_type,
                     "status": a.status,
                     "version": a.version,
+                    "kind": _kind_by_asset[a.id].kind if a.id in _kind_by_asset else None,
+                    "module": _kind_by_asset[a.id].module if a.id in _kind_by_asset else None,
                 }
                 for a in assets
             ],

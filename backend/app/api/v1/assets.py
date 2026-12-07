@@ -258,6 +258,7 @@ def _apply_asset_filters(
     status: str | None,
     has_evidence: bool | None,
     kind: str | None = None,
+    module: str | None = None,
 ) -> OrmQuery[Asset]:
     """The ONE filter set shared by `list_assets` and `asset_facets`.
 
@@ -266,6 +267,8 @@ def _apply_asset_filters(
     selecting it rather than only-the-selected-zero. `kind` matches the
     effective kind (SG-369 G1) in the SAME query, before cursor/`LIMIT`.
     `asset_type=` and `category=` keep their exact pre-slice meaning.
+    `module=` (SG-399 W-a3b1) keeps only items with an `asset_kind` row with
+    `module = <value>` (`EXISTS`, never the kind word nor `asset_type`).
     """
     if q:
         # MATCH is deliberately narrowed before the other filters are applied.
@@ -291,6 +294,10 @@ def _apply_asset_filters(
             query = query.filter(~Asset.id.in_(evidence_subquery))
     if kind:
         query = query.filter(effective_kind_expression() == kind)
+    if module:
+        from app.services.asset_kind import only_module
+
+        query = only_module(query, Asset.id, module)
     return query
 
 
@@ -303,6 +310,7 @@ def _facet_queries(
     status: str | None,
     has_evidence: bool | None,
     kind: str | None = None,
+    module: str | None = None,
 ) -> dict[str, OrmQuery[Any]]:
     """Build (never execute) the aggregate query for each analyzed dimension.
 
@@ -323,24 +331,52 @@ def _facet_queries(
 
     base: OrmQuery[Any] = db.query(Asset).filter(Asset.household_id == household_id)
     kind_base = _apply_asset_filters(
-        base, db, q=q, asset_type=asset_type, status=status, has_evidence=has_evidence, kind=None
+        base,
+        db,
+        q=q,
+        asset_type=asset_type,
+        status=status,
+        has_evidence=has_evidence,
+        kind=None,
+        module=module,
     )
     if status is None:
         kind_base = kind_base.filter(Asset.status != _ARCHIVED)
     kind_expr = effective_kind_expression()
     return {
         "asset_type": _apply_asset_filters(
-            base, db, q=q, asset_type=None, status=status, has_evidence=has_evidence, kind=kind
+            base,
+            db,
+            q=q,
+            asset_type=None,
+            status=status,
+            has_evidence=has_evidence,
+            kind=kind,
+            module=module,
         )
         .with_entities(Asset.asset_type, func.count())
         .group_by(Asset.asset_type),
         "status": _apply_asset_filters(
-            base, db, q=q, asset_type=asset_type, status=None, has_evidence=has_evidence, kind=kind
+            base,
+            db,
+            q=q,
+            asset_type=asset_type,
+            status=None,
+            has_evidence=has_evidence,
+            kind=kind,
+            module=module,
         )
         .with_entities(Asset.status, func.count())
         .group_by(Asset.status),
         "has_evidence": _apply_asset_filters(
-            base, db, q=q, asset_type=asset_type, status=status, has_evidence=None, kind=kind
+            base,
+            db,
+            q=q,
+            asset_type=asset_type,
+            status=status,
+            has_evidence=None,
+            kind=kind,
+            module=module,
         ),
         "kind": kind_base.with_entities(kind_expr.label("kind"), func.count()).group_by(kind_expr),
     }
@@ -414,6 +450,7 @@ def list_assets(
     has_evidence: bool | None = Query(default=None),
     category: str | None = Query(default=None),
     kind: str | None = Query(default=None),
+    module: str | None = Query(default=None),
     cursor: str | None = Query(default=None),
     limit: int = Query(default=20, ge=1, le=100),
     db: Session = Depends(get_db),  # type: ignore[no-untyped-def]
@@ -443,6 +480,7 @@ def list_assets(
         status=status,
         has_evidence=has_evidence,
         kind=kind,
+        module=module,
     )
     # SG-188 (D8): the default catalog is the live catalog -- ARCHIVED rows
     # surface only when explicitly requested with `status=ARCHIVED`.
@@ -517,6 +555,7 @@ def asset_facets(
     status: str | None = Query(default=None),
     has_evidence: bool | None = Query(default=None),
     kind: str | None = Query(default=None),
+    module: str | None = Query(default=None),
     db: Session = Depends(get_db),
 ) -> dict[str, dict[str, int]]:
     """Catalog facet counts per analyzed dimension (Phase 4 "advanced filters").
@@ -535,6 +574,7 @@ def asset_facets(
         status=status,
         has_evidence=has_evidence,
         kind=kind,
+        module=module,
     )
     asset_type_counts = {str(key): int(count) for key, count in queries["asset_type"].all()}
     status_counts = {str(key): int(count) for key, count in queries["status"].all()}

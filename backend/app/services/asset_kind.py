@@ -45,6 +45,26 @@ def exclude_module(query, asset_id_column, module: str = "clothing"):  # type: i
     return query.filter(~subq)
 
 
+def only_module(query, asset_id_column, module: str):  # type: ignore[no-untyped-def]
+    """SG-399 W-a3b1: keep only items whose `asset_kind.module` is `module`.
+
+    `EXISTS (asset_kind row of this item with module = <module>)`, the mirror
+    of `exclude_module`'s correlated-`EXISTS` shape, so an item with no row or
+    `module IS NULL` is dropped and the kind word / `asset_type` are never
+    read. An unknown value matches no row, yielding an empty page (200).
+    """
+    from sqlalchemy import select
+
+    from app.models.asset_kind import AssetKind
+
+    subq = (
+        select(AssetKind.asset_id)
+        .where(AssetKind.asset_id == asset_id_column, AssetKind.module == module)
+        .exists()
+    )
+    return query.filter(subq)
+
+
 def refresh_asset_kind(db, asset) -> object:  # type: ignore[no-untyped-def]
     """Insert or update the item's one `asset_kind` row (same transaction).
 
