@@ -44,10 +44,10 @@ Health 200 at start and end (the only use of port 8003). **`date +%s` at the sta
 
 ## G2 — Tests first (FAIL)
 
-Add `backend/tests/test_sg399_module_param.py`, `get_db` override pattern, items made through `asset_service.create_asset` so `asset_kind` rows come from the real writer. Fixture per test: food item (`asset_type="food_beverages"`, module `pantry`), garment (`asset_type="top"`, module `clothing`), medicine item (`asset_type="medicine"`, module NULL), one item with its `asset_kind` row deleted by hand (no row), and one ARCHIVED garment.
+Add `backend/tests/test_sg399_module_param.py`, `get_db` override pattern, items made through `asset_service.create_asset` so `asset_kind` rows come from the real writer. Fixture per test: food item (`asset_type="food_beverages"`, module `pantry`), garment (`asset_type="top"`, module `clothing`), medicine item (`asset_type="medicine"`, module NULL), one item with its `asset_kind` row deleted by hand (no row), and one ARCHIVED garment (archive it the way older tests do — through the lifecycle service if `create_asset` refuses a status, else by setting `status` by hand; say which).
 
 - **C1** `GET /v1/assets?module=clothing` lists exactly the active garment; `module=pantry` exactly the food item; `module=garden` → 200 with `items == []`. Without `module`, the list equals the list a request with no `module` returns today — all four active items, assert each id.
-- **C2** `module=` combines with the other filters in the same query: `module=clothing&status=ARCHIVED` lists the archived garment only; `module=pantry&kind=top` → empty.
+- **C2** `module=` combines with the other filters in the same query: add one ARCHIVED food item in this test only; `module=clothing&status=ARCHIVED` lists the archived garment and not the archived food item (so it fails before G3, SG399-B); `module=pantry&kind=top` → empty.
 - **C3** `GET /v1/assets/facets?module=clothing`: the `kind` map is `{"top": 1}`; the `status` map counts both garments (ACTIVE and ARCHIVED); without `module`, the maps equal today's (assert the `kind` map in full).
 - **C4** the filter reads the table: set the garment's `asset_kind.module` to NULL by hand → `module=clothing` no longer lists it, while its `asset_type` is still `top`.
 - **E1** `GET /v1/export`: each asset dict carries `kind` and `module` equal to its `asset_kind` row (`"top"`/`"clothing"`, `"food_beverages"`/`"pantry"`, `"medicine"`/`null`); the no-row item carries `null` for both; **every** item is exported (5 assets: archived and garments included); every pre-existing key is unchanged.
@@ -82,7 +82,7 @@ Commits `SG-399 G2: …`, `SG-399 G3: …`. G2 tests PASS twice; log `docs/workl
 - **Written:** `backend/app/api/v1/assets.py` (the parameter and its pass-through), `backend/app/api/v1/exports.py` (two keys, one batched read), `backend/app/services/asset_kind.py` (the predicate); `backend/tests/test_sg399_module_param.py`; an old test's expectation only in the G1 shape; `docs/worklogs/SG-399*`; `output/SG-399-scratch/`.
 - **Nothing else:** no other product, config, prompt, schema, migration, dependency or frontend byte. No live database, stored file, container, image or host change. No deploy (a rider serves it).
 - **Stage only by exact paths**, never `git add -A` or `git add .`; `git status --short` clean at the end.
-- **Authorised runtimes:** the preflight, `date`, `rg`, pytest, `ruff`, `rm -rf output/SG-399-scratch` (exactly that path), `git add`/`git commit` by exact path, and the git commands in § Report. No install, no server, no Docker, no browser.
+- **Authorised runtimes:** the preflight, `date`, `rg`, pytest, `ruff`, `rm -rf output/SG-399-scratch` (exactly that path), `git add`/`git commit` by exact path, `git diff`, `git status`, `git log`, and the git commands in § Report. No install, no server, no Docker, no browser.
 
 ## Hang bounds
 
