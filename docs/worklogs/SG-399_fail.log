@@ -1,0 +1,6 @@
+FAILED backend/tests/test_sg399_module_param.py::test_c1_module_filters_by_table
+FAILED backend/tests/test_sg399_module_param.py::test_c2_module_combines_with_other_filters
+FAILED backend/tests/test_sg399_module_param.py::test_c3_module_narrows_facets
+FAILED backend/tests/test_sg399_module_param.py::test_c4_filter_reads_table_not_kind_word
+FAILED backend/tests/test_sg399_module_param.py::test_e1_export_carries_kind_and_module
+5 failed, 2 warnings in 2.63s
