@@ -1,0 +1,7 @@
+Second opinion, Phase B (critique), for StorageGenie. after: D65-A sha256=8bd0bebbec48d3c9eec046ca715c2fd489efe6d274983363f3eb21dcfedc1bf0
+
+Read `AGENTS.md` (first section only), the pack `docs/reviews/2026-12-07-d65-context.md`, Phase A's report `docs/reviews/2026-12-07-d65-phase-a-report.md`, the plan `docs/plans/2026-12-07-d65-food-kind-at-source.md`, and `backend/app/services/candidates.py:600-760`, `backend/app/services/candidates.py:860-980`, `backend/app/services/candidates.py:1250-1330`, `backend/app/services/asset_service.py:100-140`, `backend/app/services/asset_kind.py`, `backend/app/services/assertion_service.py`. List every file you read beyond those.
+
+The Architect's pick is the plan, verbatim in the file (F1–F3 and slices SG-394/395/396). Not adopted from Phase A: its approach 5 (map food sub-kinds to pantry in MODULE_FOR_KIND) — that is option O2 of the decision text, which the owner did not choose.
+
+Answer: (1) the strongest case against the plan, with evidence; (2) unverified premises and every load-bearing fact you could not check, challenged — including what `update_asset` writes besides `asset_type` and whether the repair could accept a classification; (3) what SG-394's tests and SG-396's checks must prove so no non-food item becomes `food_beverages` and no other row moves; (4) the observation that would settle any disagreement. Label anything without evidence `opinion`. Under 400 words. Do not ask questions back.
