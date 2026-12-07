@@ -17,6 +17,7 @@ from app.models.asset import Asset
 from app.models.household import Household
 from app.models.reminder import Reminder
 from app.services import expiry_engine, lifecycle
+from app.services.asset_kind import exclude_module
 from app.services.reminders.service import window_days_for
 
 router = APIRouter()
@@ -79,9 +80,12 @@ def list_reminders(
     if db.query(Household).filter_by(id=household_id).first() is None:
         raise HTTPException(status_code=404, detail="Household not found")
     rows = (
-        db.query(Reminder)
-        .join(Asset, Asset.id == Reminder.asset_id)
-        .filter(Reminder.household_id == household_id, lifecycle.active_clause())
+        exclude_module(
+            db.query(Reminder)
+            .join(Asset, Asset.id == Reminder.asset_id)
+            .filter(Reminder.household_id == household_id, lifecycle.active_clause()),
+            Reminder.asset_id,
+        )
         .order_by(
             case((Reminder.status == "unread", 0), else_=1),
             Reminder.days_remaining,

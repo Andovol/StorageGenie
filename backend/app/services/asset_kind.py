@@ -25,6 +25,26 @@ MODULE_FOR_KIND: dict[str, str] = {
 }
 
 
+def exclude_module(query, asset_id_column, module: str = "clothing"):  # type: ignore[no-untyped-def]
+    """SG-397 W-a3a: keep items whose `asset_kind.module` is not `module`.
+
+    `NOT EXISTS (asset_kind row of this item with module = <module>)`, so an
+    item with no row is kept and `module IS NULL` is kept — never an
+    `outerjoin` with `module != <module>` alone, which drops NULL and missing
+    rows (SQL `NULL != x` is unknown).
+    """
+    from sqlalchemy import select
+
+    from app.models.asset_kind import AssetKind
+
+    subq = (
+        select(AssetKind.asset_id)
+        .where(AssetKind.asset_id == asset_id_column, AssetKind.module == module)
+        .exists()
+    )
+    return query.filter(~subq)
+
+
 def refresh_asset_kind(db, asset) -> object:  # type: ignore[no-untyped-def]
     """Insert or update the item's one `asset_kind` row (same transaction).
 

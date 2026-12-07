@@ -37,6 +37,7 @@ from app.models.guardrail_event import GuardrailEvent
 from app.models.planning_suggestion import PlanningSuggestion
 from app.models.provider_call import ProviderCall
 from app.services import lifecycle
+from app.services.asset_kind import exclude_module
 from app.services.providers import reader as reader_mod
 from app.services.providers.router import (
     ProviderError,
@@ -110,8 +111,12 @@ def build_catalog(db: Session, household_id: str) -> list[dict[str, Any]]:  # no
     N+1 query overhead during LLM planning context construction.
     """
     assets = (
-        db.query(Asset)
-        .filter(Asset.household_id == household_id, lifecycle.active_clause())
+        exclude_module(
+            db.query(Asset).filter(
+                Asset.household_id == household_id, lifecycle.active_clause()
+            ),
+            Asset.id,
+        )
         .order_by(Asset.display_name)
         .all()
     )

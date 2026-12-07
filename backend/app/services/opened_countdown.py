@@ -32,6 +32,7 @@ from app.models.assertion import Assertion
 from app.models.asset import Asset
 from app.plugins.expiry_tracker import CATEGORIES, OPENED_DATE_FIELD
 from app.services import lifecycle
+from app.services.asset_kind import exclude_module
 from app.services.expiry_engine import _accepted_classification_slug
 
 WINDOW_SOURCE_CATEGORY_DEFAULT = "category_default"
@@ -83,8 +84,12 @@ def compute_opened_countdown(
     """
     rows: list[dict[str, Any]] = []
     assets = (
-        db.query(Asset)
-        .filter(Asset.household_id == household_id, lifecycle.active_clause())
+        exclude_module(
+            db.query(Asset).filter(
+                Asset.household_id == household_id, lifecycle.active_clause()
+            ),
+            Asset.id,
+        )
         .order_by(Asset.id)
         .all()
     )
