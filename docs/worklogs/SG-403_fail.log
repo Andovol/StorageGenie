@@ -1,0 +1,12 @@
+SG-403 G2 FAIL run (pre-change, BASE 7b76e07c): backend/tests/test_sg403_wardrobe_api.py
+FAILED tests/test_sg403_wardrobe_api.py::test_r1_flag_off_404 - assert 405 == 404 (POST /v1/wardrobe/garments: no route yet -> 405; the three GETs 404 as expected)
+FAILED tests/test_sg403_wardrobe_api.py::test_r2_palette_exact - assert 404 == 200
+FAILED tests/test_sg403_wardrobe_api.py::test_r3_create_full_shape - assert 405 == 201
+FAILED tests/test_sg403_wardrobe_api.py::test_r3_display_name_optional - assert 405 == 201
+FAILED tests/test_sg403_wardrobe_api.py::test_r4_validation_422_nothing_written - assert 405 == 422
+FAILED tests/test_sg403_wardrobe_api.py::test_r4_unknown_household_404 - assert 405 == 404
+FAILED tests/test_sg403_wardrobe_api.py::test_r5_list_scope_order_filters - assert 405 == 201
+FAILED tests/test_sg403_wardrobe_api.py::test_r6_read_one - assert 405 == 201
+FAILED tests/test_sg403_wardrobe_api.py::test_r7_never_pantry_or_expiry - assert 405 == 201
+9 failed, 2 warnings in 2.86s
+Note: R1 strict 4x404 FAILs only because POST has no route yet (405 from SPA fallback); GETs 404. No import error.
