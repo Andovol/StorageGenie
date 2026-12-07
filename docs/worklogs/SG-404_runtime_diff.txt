@@ -1,0 +1,21 @@
+# SG-404 runtime diff — running image vs new image, whole served /app tree
+
+Method: `docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +'` on both images (no mounts, no env file, no port); full dumps in `output/SG-404-scratch/tree_old.txt` (4089 lines) and `output/SG-404-scratch/tree_new.txt` (4092 lines). Only changed paths with both hashes below — not full-tree dumps.
+
+Old image: `storagegenie-backend:release-sg402` = `sha256:95c3475370368236e23a409fe605ddf0acb6cd07f88b7eda453d198fa6675a18` (the running image before the recreate).
+New image: `storagegenie-backend:latest` = `sha256:b6ba476aeef430b8c0eef27500010a1de3342b820b0ae573a43efa6ca4c3394c` (after one `docker compose build backend`, rc 0).
+
+Derived expected set myself with `git diff --name-only release-2026-12-07-sg402..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'` (my expectation, labelled as such):
+`backend/app/api/v1/wardrobe.py` (new), `backend/app/services/wardrobe.py` (new), `backend/app/config.py`, `backend/app/main.py`.
+Plus `backend/tests/test_sg403_wardrobe_api.py` added (the packet's expectation; the image ships `tests/` — yes: ADDED).
+
+Measured:
+C ./app/config.py old=8dd0c83a6ff72bea42fb88c12be7cc327039ab83151ba20c223e17698f8585a1 new=16bc70650138a21ee3ba5d3411dffaea5aab36c1647582d784273d721d6e72e2
+C ./app/main.py old=49b63485456f9fa5cf272e27ceeff700bc4b3a78aaf958b921498e5cfc4def02 new=576dd330136ea756a7d6773d42c412c1abf751084ba7492231acc153eaed388e
+A ./app/api/v1/wardrobe.py new=46628d5db3119346297a55721910f76ff2bafc9e48848af907401715afa31c8d
+A ./app/services/wardrobe.py new=d530e6365020fdf2140d8e992de0eb4f971e2daa7cac3bf016fe40c2c159ad3d
+A ./tests/test_sg403_wardrobe_api.py new=bfa74fd6ac614a4ba7b7ba6274d6de6fcc546a4b891e3debbaa11d364fbec498
+
+Added=3, removed=0, changed=2. Zero other CHANGED. Any measured backend file outside the derived set would have been a STOP in S0 — none.
+`static/` identical: 5 files under `./static/` in both images, hashes equal.
+`backend/alembic` identical: 122 alembic-related paths equal; `git diff release-2026-12-07-sg402..HEAD -- backend/alembic` empty; no dependency (`backend/requirements.txt`, `backend/pyproject.toml`, `backend/Dockerfile`, `docker-compose.yml` unchanged vs the release tag).

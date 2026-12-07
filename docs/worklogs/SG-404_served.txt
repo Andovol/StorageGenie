@@ -1,0 +1,29 @@
+# SG-404 served files — served container vs HEAD
+
+Served container `e8a93b2e88aa20d665255b7f1ca5dd0ec45849d01a531e05bfb80e013a5d5221` (`docker exec ... sha256sum /app/<path>`), HEAD worktree (`sha256sum backend/<path>`). Each pair quoted.
+
+FILE app/api/v1/wardrobe.py
+served 46628d5db3119346297a55721910f76ff2bafc9e48848af907401715afa31c8d
+head   46628d5db3119346297a55721910f76ff2bafc9e48848af907401715afa31c8d
+equal yes
+
+FILE app/services/wardrobe.py
+served d530e6365020fdf2140d8e992de0eb4f971e2daa7cac3bf016fe40c2c159ad3d
+head   d530e6365020fdf2140d8e992de0eb4f971e2daa7cac3bf016fe40c2c159ad3d
+equal yes
+
+FILE app/config.py
+served 16bc70650138a21ee3ba5d3411dffaea5aab36c1647582d784273d721d6e72e2
+head   16bc70650138a21ee3ba5d3411dffaea5aab36c1647582d784273d721d6e72e2
+equal yes
+
+FILE app/main.py
+served 576dd330136ea756a7d6773d42c412c1abf751084ba7492231acc153eaed388e
+head   576dd330136ea756a7d6773d42c412c1abf751084ba7492231acc153eaed388e
+equal yes
+
+`grep -c 'sg_wardrobe_enabled'` (quoted):
+served /app/app/config.py:1 (packet expected 1)
+served /app/app/api/v1/wardrobe.py:2 (packet expected 2)
+
+Switch in the running app: `docker exec <backend> python -c "from app.config import settings; print(settings.sg_wardrobe_enabled)"` → `False` (quoted; it prints one boolean and nothing else).
