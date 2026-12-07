@@ -1,0 +1,18 @@
+ask_model model=gemini/gemini-4-hydrogen-high requested=gemini/gemini-4-hydrogen-high variant=default elapsed=52 exit=0 commit=801285d04cf20b3fd6dcb544db6c8fb0c4c0b40c excluded=2792 inlined=22 inline_bytes=137367 inline_dropped=1 excerpts=1 excerpt_bytes=1505 denied=0
+Extra files read beyond prompt list: `backend/app/api/v1/assets.py`, `backend/app/models/assertion.py`.
+
+**1. Storage using existing primitives**
+- **Garment + Part (`asset.asset_type` + `asset_kind`):** Create an `Asset` via `create_asset` (`backend/app/services/asset_service.py:38-107`) with `asset_type` set to one of the 6 garment parts (`top`, `jacket`, `bottom`, `one-piece`, `shoes`, `accessory`). `create_asset` writes an accepted `asset_type` assertion (`asset_service.py:54-62`) and calls `refresh_asset_kind` (`asset_service.py:77`), which populates `AssetKind.module = "clothing"` via `MODULE_FOR_KIND` (`backend/app/services/asset_kind.py:17-25,66-95`).
+- **Main colour, second colour, label size, wearer:** Store as accepted `Assertion` rows (`backend/app/models/assertion.py:13-28`) via `upsert_assertion` (`backend/app/services/assertion_service.py:9-40`) under `field_path` keys `plugin:wardrobe/colour`, `plugin:wardrobe/colour2`, `plugin:wardrobe/size`, and `plugin:wardrobe/wearer` (`docs/plans/2026-12-05-p2-wardrobe-design.md:21-24`). `source_type` and `review_state="accepted"` preserve per-field provenance. Omit optional `colour2`/`size`/unassigned `wearer` assertions (`opinion`: return `wearer: null` / Unassigned when absent).
+- **List/Read:** Filter garments with `only_module(query, Asset.id, "clothing")` (`backend/app/services/asset_kind.py:47-63`) and eager-load `Asset.assertions` via `selectinload` (`backend/app/api/v1/assets.py`, `get_asset`).
+
+**2. Staying hidden and off Pantry/expiry surfaces**
+- **Hidden switch:** Add `sg_wardrobe_enabled: bool = False` in `Settings` (`backend/app/config.py:49-58`), and gate the Wardrobe `APIRouter` with a router-level `Depends` returning HTTP 404 when false, matching `_require_locations_enabled` (`backend/app/api/v1/locations.py:23-28`).
+- **Pantry/expiry isolation:** `AssetKind.module = "clothing"` separates garments from `pantry` (`asset_kind.py:17-25`) via `exclude_module`/`only_module` (`asset_kind.py:28-63`). Do not register a taxonomy in `backend/app/plugins/registry.py:82-88` yet (`opinion`: registering now would expose clothing categories in `get_taxonomy` at `assets.py` before the switch flips) and never write `plugin:expiry-tracker/classification`.
+
+**3. Validation and household isolation**
+- **Validation:** Enforce `part` in the 6 `clothing` keys (`asset_kind.py:19-24`), `colour` required and `colour2` optional within one server-defined 16-colour palette (`p2-wardrobe-design.md:21-22`), `size` optional trimmed `<= 12` characters (`p2-wardrobe-design.md:23`), and `wearer` either Unassigned or an existing `User.id` (`backend/app/models/user.py:11-15`) belonging to that household (`backend/app/api/v1/users.py:11-16`).
+- **Isolation:** Verify `Household` exists on create/list (`users.py:13-15`), scope list queries by `Asset.household_id == household_id`, raise 403 on household mismatch (`assets.py`, `get_asset`), and return 404 on single-garment read if `AssetKind.module != "clothing"` (`opinion`).
+
+**4. Riskiest unverified premise**
+The design assumes the general catalog leaves garments out until the switch flips (`p2-wardrobe-design.md:33`), yet `_apply_asset_filters`, `list_assets`, `asset_facets`, and `get_asset` in `backend/app/api/v1/assets.py` do not call `exclude_module(..., "clothing")` when `module` is omitted. Unfiltered `/v1/assets` calls—and any Pantry/expiry readers not inspected in this snapshot (`opinion`)—would expose newly created garments.
