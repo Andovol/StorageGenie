@@ -116,3 +116,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-390 | muse-1.3, xhigh | two-test fixture repair + gate | 626 s | 94 | yes | exact two-test change, honest can-fail; ran a 118 s suite under its own 120 s tool timeout twice | coder |
 | SG-391 | muse-1.3, xhigh | deploy rider | 218 s | 97 | yes | clean rider; quoted json_extract before/after by line | — |
 | SG-392 | muse-1.3, xhigh | 16 one-line edits + tie tests | 518 s | 97 | yes | exact enumeration, both-order tests as asked, honest pre-change split | — |
+| SG-393 | muse-1.3, xhigh | deploy rider | 246 s | 97 | yes | clean rider; per-file served/head hash pairs | — |
