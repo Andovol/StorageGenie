@@ -1,0 +1,159 @@
+........................................................................ [  8%]
+........................................................................ [ 16%]
+........................................................................ [ 25%]
+........................................................................ [ 33%]
+........................................................................ [ 42%]
+........................................................................ [ 50%]
+........................................................................ [ 58%]
+........................................................................ [ 67%]
+........................................................................ [ 75%]
+........................................................................ [ 84%]
+........................................................................ [ 92%]
+................................FF...............................        [100%]
+=================================== FAILURES ===================================
+_________________________ test_g_tie_breaker_higher_id _________________________
+
+sg369_db = (<sqlalchemy.orm.session.Session object at 0x719da39cce30>, '01a250af-129f-7060-a0f9-c0c84086efd3', '01a250af-129f-7060-a0f9-c0d05f5274b8')
+
+    def test_g_tie_breaker_higher_id(sg369_db) -> None:  # type: ignore[no-untyped-def]
+        # Hand-made: the route cannot force two rows to share created_at.
+        from app.models.assertion import Assertion
+    
+        session, hh, _ = sg369_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Tie", asset_type="unknown")
+            t0 = datetime.datetime(2026, 2, 2, 12, 0, 0)
+            session.add(
+                Assertion(
+                    id="00000000-0000-0000-0000-000000000001",
+                    asset_id=aid,
+                    field_path=CLASS_FIELD,
+                    value_json=json.dumps({"category": "food_beverages", "label": "a", "profile": {}}),
+                    source_type="user",
+                    review_state="accepted",
+                    created_at=t0,
+                )
+            )
+            session.add(
+                Assertion(
+                    id="ffffffff-ffff-ffff-ffff-ffffffffffff",
+                    asset_id=aid,
+                    field_path=CLASS_FIELD,
+                    value_json=json.dumps({"category": "medicine_pharma", "label": "b", "profile": {}}),
+                    source_type="user",
+                    review_state="accepted",
+                    created_at=t0,
+                )
+            )
+            session.commit()
+>           _assert_agree(client, aid, hh, "medicine_pharma")
+
+tests/test_sg369_effective_kind.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = <starlette.testclient.TestClient object at 0x719dbdd2c410>
+asset_id = '01a250af-12aa-7a02-9514-abbb29eaa1de'
+household_id = '01a250af-129f-7060-a0f9-c0c84086efd3'
+expected_kind = 'medicine_pharma'
+
+    def _assert_agree(client: TestClient, asset_id: str, household_id: str, expected_kind: str) -> None:
+>       assert _item_kind(client, asset_id, household_id) == expected_kind
+E       AssertionError: assert 'unknown' == 'medicine_pharma'
+E         
+E         - medicine_pharma
+E         + unknown
+
+tests/test_sg369_effective_kind.py:109: AssertionError
+----------------------------- Captured stderr call -----------------------------
+INFO  [app.services.reminders.daily] Daily reminder pass completed as_of=2026-12-07 households_visited=14 reminders_created=0 errors=0
+INFO:     app.services.reminders.daily - Daily reminder pass completed as_of=2026-12-07 households_visited=14 reminders_created=0 errors=0
+INFO  [httpx] HTTP Request: POST http://testserver/v1/assets?household_id=01a250af-129f-7060-a0f9-c0c84086efd3 "HTTP/1.1 201 Created"
+INFO:     httpx - HTTP Request: POST http://testserver/v1/assets?household_id=01a250af-129f-7060-a0f9-c0c84086efd3 "HTTP/1.1 201 Created"
+INFO  [httpx] HTTP Request: GET http://testserver/v1/assets/01a250af-12aa-7a02-9514-abbb29eaa1de?household_id=01a250af-129f-7060-a0f9-c0c84086efd3 "HTTP/1.1 200 OK"
+INFO:     httpx - HTTP Request: GET http://testserver/v1/assets/01a250af-12aa-7a02-9514-abbb29eaa1de?household_id=01a250af-129f-7060-a0f9-c0c84086efd3 "HTTP/1.1 200 OK"
+------------------------------ Captured log call -------------------------------
+INFO     app.services.reminders.daily:daily.py:75 Daily reminder pass completed as_of=2026-12-07 households_visited=14 reminders_created=0 errors=0
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/v1/assets?household_id=01a250af-129f-7060-a0f9-c0c84086efd3 "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/v1/assets/01a250af-12aa-7a02-9514-abbb29eaa1de?household_id=01a250af-129f-7060-a0f9-c0c84086efd3 "HTTP/1.1 200 OK"
+_______________________ test_h_retired_slug_still_counts _______________________
+
+sg369_db = (<sqlalchemy.orm.session.Session object at 0x719da39adf70>, '01a250af-1389-7333-944f-78b2929bc394', '01a250af-1389-7333-944f-78c25cda38a1')
+
+    def test_h_retired_slug_still_counts(sg369_db) -> None:  # type: ignore[no-untyped-def]
+        # Hand-made: canonical_category rejects slugs outside CATEGORIES.
+        from app.models.assertion import Assertion
+    
+        session, hh, _ = sg369_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Legacy", asset_type="unknown")
+            session.add(
+                Assertion(
+                    asset_id=aid,
+                    field_path=CLASS_FIELD,
+                    value_json=json.dumps(
+                        {"category": "pantry_legacy", "label": "Legacy", "profile": {}}
+                    ),
+                    source_type="user",
+                    review_state="accepted",
+                )
+            )
+            session.commit()
+>           _assert_agree(client, aid, hh, "pantry_legacy")
+
+tests/test_sg369_effective_kind.py:236: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = <starlette.testclient.TestClient object at 0x719dbe3ddc40>
+asset_id = '01a250af-1395-79c1-9568-62f26e263111'
+household_id = '01a250af-1389-7333-944f-78b2929bc394'
+expected_kind = 'pantry_legacy'
+
+    def _assert_agree(client: TestClient, asset_id: str, household_id: str, expected_kind: str) -> None:
+>       assert _item_kind(client, asset_id, household_id) == expected_kind
+E       AssertionError: assert 'unknown' == 'pantry_legacy'
+E         
+E         - pantry_legacy
+E         + unknown
+
+tests/test_sg369_effective_kind.py:109: AssertionError
+----------------------------- Captured stderr call -----------------------------
+INFO  [app.services.reminders.daily] Daily reminder pass completed as_of=2026-12-07 households_visited=14 reminders_created=0 errors=0
+INFO:     app.services.reminders.daily - Daily reminder pass completed as_of=2026-12-07 households_visited=14 reminders_created=0 errors=0
+INFO  [httpx] HTTP Request: POST http://testserver/v1/assets?household_id=01a250af-1389-7333-944f-78b2929bc394 "HTTP/1.1 201 Created"
+INFO:     httpx - HTTP Request: POST http://testserver/v1/assets?household_id=01a250af-1389-7333-944f-78b2929bc394 "HTTP/1.1 201 Created"
+INFO  [httpx] HTTP Request: GET http://testserver/v1/assets/01a250af-1395-79c1-9568-62f26e263111?household_id=01a250af-1389-7333-944f-78b2929bc394 "HTTP/1.1 200 OK"
+INFO:     httpx - HTTP Request: GET http://testserver/v1/assets/01a250af-1395-79c1-9568-62f26e263111?household_id=01a250af-1389-7333-944f-78b2929bc394 "HTTP/1.1 200 OK"
+------------------------------ Captured log call -------------------------------
+INFO     app.services.reminders.daily:daily.py:75 Daily reminder pass completed as_of=2026-12-07 households_visited=14 reminders_created=0 errors=0
+INFO     httpx:_client.py:1025 HTTP Request: POST http://testserver/v1/assets?household_id=01a250af-1389-7333-944f-78b2929bc394 "HTTP/1.1 201 Created"
+INFO     httpx:_client.py:1025 HTTP Request: GET http://testserver/v1/assets/01a250af-1395-79c1-9568-62f26e263111?household_id=01a250af-1389-7333-944f-78b2929bc394 "HTTP/1.1 200 OK"
+=============================== warnings summary ===============================
+venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/andrei/StorageGenie/backend/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+venv/lib/python3.12/site-packages/starlette/testclient.py:53
+  /home/andrei/StorageGenie/backend/venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+tests/test_candidates.py: 3 warnings
+tests/test_foundations.py: 3 warnings
+tests/test_saved_searches.py: 3 warnings
+tests/test_search.py: 3 warnings
+tests/test_sg048_name_optional.py: 6 warnings
+tests/test_sg100_snapshot_persistence.py: 3 warnings
+tests/test_sg113_locations.py: 3 warnings
+tests/test_sg114_relations.py: 3 warnings
+tests/test_sg233_reminders.py: 9 warnings
+tests/test_sg235_daily_caller.py: 8 warnings
+tests/test_sg279_candidate_state.py: 4 warnings
+tests/test_sg279_rehearsal.py: 6 warnings
+tests/test_signals.py: 3 warnings
+  /home/andrei/StorageGenie/backend/venv/lib/python3.12/site-packages/alembic/config.py:604: DeprecationWarning: No path_separator found in configuration; falling back to legacy splitting on spaces, commas, and colons for prepend_sys_path.  Consider adding path_separator=os to Alembic config.
+    util.warn_deprecated(
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_sg369_effective_kind.py::test_g_tie_breaker_higher_id - Ass...
+FAILED tests/test_sg369_effective_kind.py::test_h_retired_slug_still_counts
+2 failed, 855 passed, 2 deselected, 59 warnings in 116.08s (0:01:56)
