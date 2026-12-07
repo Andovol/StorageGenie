@@ -121,3 +121,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-395 | muse-1.3, xhigh | deploy rider | ≈250 s | 97 | yes | clean rider; kept the live script to print-only | — |
 | SG-396 | muse-1.3, xhigh | live repair rehearsal → S0 stop | ≈375 s | 97 | yes | stopped exactly on the named check; characterised the selection on scratch without touching live | — |
 | SG-396r1 | muse-1.3, xhigh | live data repair | ≈400 s | 92 | yes | order and states held; after-checks before start | two script-bug cycles; quoting retry while app stopped |
+| SG-397 | muse-1.3, xhigh | query filter at 4 sites + tests | 482 s | 92 | yes | correct NOT EXISTS shape; found the countdown file the packet mis-cited | a test with only absence asserts; report overclaimed coverage and omitted publish hashes |
