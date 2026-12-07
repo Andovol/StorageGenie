@@ -1,6 +1,6 @@
 # SG-397 audit — W-a3a: expiry, reminders and planning never show a clothing item (Muse 1.3 Contributor, xhigh)
 
-**Verdict: 92, no flag.** Engine 482 s (19:25:21Z–19:33:23Z) against ≈700 s expected; well under the 1,100 s stop. Gate **902 passed, 0 failed, 2 deselected** = 896 + 6 new, exact. `ruff` clean. Publish verified by me: `HEAD` = `origin/automation` = `fc911f0a`, note `Dispatch-ID: SG-397` present on `refs/notes/storagegenie-coder-reports`.
+**Verdict: 94, no flag** (corrected from 92 after SG-399: the −2 for A8 is withdrawn — a report cannot hold its own commit's hash; the receipt note carries it; packet defect). Engine 482 s (19:25:21Z–19:33:23Z) against ≈700 s expected; well under the 1,100 s stop. Gate **902 passed, 0 failed, 2 deselected** = 896 + 6 new, exact. `ruff` clean. Publish verified by me: `HEAD` = `origin/automation` = `fc911f0a`, note `Dispatch-ID: SG-397` present on `refs/notes/storagegenie-coder-reports`.
 
 **Checked by me, not taken from the report:**
 - **Product diff** (`git diff -U0 47a55eb6..HEAD -- backend/app`): one helper `exclude_module` in `asset_kind.py` (correlated `NOT EXISTS` on `asset_kind` with `module = 'clothing'`, so a NULL module or a missing row is kept — the SG397-A shape) and its call at four sites: `expiry_engine.compute_status`, `opened_countdown.compute_opened_countdown`, `reminders.list_reminders`, `planning/service.build_catalog`. Nothing else under `backend/app`. `record_due` is covered through `compute_status` (it reads its rows) — accepted; M2 proves it.

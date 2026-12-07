@@ -121,5 +121,6 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-395 | muse-1.3, xhigh | deploy rider | ≈250 s | 97 | yes | clean rider; kept the live script to print-only | — |
 | SG-396 | muse-1.3, xhigh | live repair rehearsal → S0 stop | ≈375 s | 97 | yes | stopped exactly on the named check; characterised the selection on scratch without touching live | — |
 | SG-396r1 | muse-1.3, xhigh | live data repair | ≈400 s | 92 | yes | order and states held; after-checks before start | two script-bug cycles; quoting retry while app stopped |
-| SG-397 | muse-1.3, xhigh | query filter at 4 sites + tests | 482 s | 92 | yes | correct NOT EXISTS shape; found the countdown file the packet mis-cited | a test with only absence asserts; report overclaimed coverage and omitted publish hashes |
-| SG-398 | muse-1.3, xhigh | deploy rider | 325 s | 95 | yes | clean rider; measured every UNVERIFIED value | A9 hashes pointed at a log, not quoted (second time) |
+| SG-397 | muse-1.3, xhigh | query filter at 4 sites + tests | 482 s | 94 | yes | correct NOT EXISTS shape; found the countdown file the packet mis-cited | a test with only absence asserts; report overclaimed coverage and omitted publish hashes |
+| SG-398 | muse-1.3, xhigh | deploy rider | 325 s | 97 | yes | clean rider; measured every UNVERIFIED value | — (A9 ask was impossible; packet) |
+| SG-399 | muse-1.3, xhigh | shared filter param + export keys + tests | 1072 s | 93 | yes | classified every export reader; named that a file cannot hold its own hash | ran the gate from the repo root first (13 failed), ≈440 s lost |

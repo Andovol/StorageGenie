@@ -1,6 +1,6 @@
 # SG-398 audit — deploy rider serving W-a3a (SG-397) (Muse 1.3 Contributor, xhigh)
 
-**Verdict: 95, no flag.** Engine 325 s (19:35:30Z–19:40:55Z) against ≈250 s expected (builder's own stamps 126 s G0→report). State **S1, no rollback**. Publish verified by me: `origin/automation` = `532aa639`, note `Dispatch-ID: SG-398` present.
+**Verdict: 97, no flag** (corrected from 95 after SG-399: the −2 for A9 is withdrawn — a report cannot hold its own commit's hash; packet defect). Engine 325 s (19:35:30Z–19:40:55Z) against ≈250 s expected (builder's own stamps 126 s G0→report). State **S1, no rollback**. Publish verified by me: `origin/automation` = `532aa639`, note `Dispatch-ID: SG-398` present.
 
 **Checked by me, not taken from the report:**
 - Commit `532aa639` touches only `docs/worklogs/SG-398*` (4 files, `git diff --stat 134d9905 origin/automation`).
