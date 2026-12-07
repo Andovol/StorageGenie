@@ -1,6 +1,6 @@
 # SG-389 audit — the catalog reads `asset_kind` (Muse 1.3 Contributor, xhigh)
 
-**Verdict: 93, no flag. Deductions: packet.** The product change is exactly what the packet asked, and the new tests drive the real paths. The full gate is **2 failed, 855 passed, 2 deselected** (116 s): two old `test_sg369` tests hand-insert classification rows without running the writer, so the table disagrees with them. The packet forbade editing old tests and did not name these two as expected updates, so the Coder correctly reported them and changed nothing. The repair is SG-389a, before the deploy rider SG-390. Engine time was 506 s (13:20:22Z–13:28:48Z) against ≈600 s expected. `published_head=yes`, and the receipt note `Dispatch-ID: SG-389` is on `c7f0406b`.
+**Verdict: 93, no flag. Deductions: packet.** The product change is exactly what the packet asked, and the new tests drive the real paths. The full gate is **2 failed, 855 passed, 2 deselected** (116 s): two old `test_sg369` tests hand-insert classification rows without running the writer, so the table disagrees with them. The packet forbade editing old tests and did not name these two as expected updates, so the Coder correctly reported them and changed nothing. The repair is SG-390, before the deploy rider SG-391. Engine time was 506 s (13:20:22Z–13:28:48Z) against ≈600 s expected. `published_head=yes`, and the receipt note `Dispatch-ID: SG-389` is on `c7f0406b`.
 
 ## Checked by the Architect (direct reads, 2026-12-07)
 
@@ -16,7 +16,7 @@
 
 1. **Failure class:** prompt gap.
 2. **Root cause:** the packet switched a read from source rows to a derived table without enumerating the tests that write the source rows directly and then read through the switched path. My G4 rule ("expected only if this packet names the behaviour") then correctly blocked the fix.
-3. **Exact correction:** SG-389a. The two fixtures run `refresh_asset_kind` before asserting, with their expectations unchanged.
+3. **Exact correction:** SG-390. The two fixtures run `refresh_asset_kind` before asserting, with their expectations unchanged.
 4. **Recurrence guard:** a packet that moves a read onto a derived table greps the tests for direct writes of the source rows that are then read through the moved path, and names each one as an expected fixture update. This is the same shape as `PG-SC-11` for head pins. Added to STATE's packet rules.
 5. **Owner impact:** one extra slice, about 6 minutes of engine time. Cost: unavailable.
 
