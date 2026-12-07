@@ -17,7 +17,9 @@ from app.models.job import Job, JobStep
 from app.models.review_task import ReviewTask
 from app.models.base import TimestampMixin, new_id
 from app.plugins.expiry_tracker import (
+    CATEGORIES,
     MANUAL_ENTRY_TASK_TYPE,
+    _CATEGORY_ALIASES,
     has_accepted_expiry_or_clear,
     manual_task_change,
     requires_date_task,
@@ -183,6 +185,49 @@ def _extraction_value_field(
         template_version=template_version,
         provider_call_id=provider_call_id,
     )
+
+
+def _resolves_to_non_food_category(value: object) -> bool:
+    """SG-394 (D65/F1): True when the slug names a known category other than `food_beverages`.
+
+    Same lookup as `canonical_category` (`expiry_tracker._CATEGORY_ALIASES` +
+    `CATEGORIES`: key `strip().lower().replace("_", " ")` through the aliases,
+    else `strip().lower()`) but ignoring the category's `active` flag — an
+    unknown slug (`"dairy"`, `"snack"`) is food, `"food"` is `food_beverages`.
+    """
+
+    if not isinstance(value, str):
+        return False
+    slug = _CATEGORY_ALIASES.get(value.strip().lower().replace("_", " "), value.strip().lower())
+    if slug not in CATEGORIES:
+        return False
+    return slug != "food_beverages"
+
+
+def _food_kind_value(
+    template_version: object, category_proposed: object, asset_type: object
+) -> object:
+    """SG-394 (D65/F1): the `asset_type` value a food import writes for one item.
+
+    A food job (recorded `prompt_template_version` starting with
+    `extract-food-`) whose item has a non-empty `category_proposed` that does
+    not resolve to a known category other than `food_beverages` — and whose own
+    `asset_type` does not either — writes `food_beverages`; the extractor's
+    sub-kind stays on the proposal's item list. Everything else (non-food job,
+    empty/other category, null kind) writes the raw value exactly as before.
+    """
+
+    if asset_type is None:
+        return None
+    if not isinstance(template_version, str) or not template_version.startswith("extract-food-"):
+        return asset_type
+    if not isinstance(category_proposed, str) or not category_proposed.strip():
+        return asset_type
+    if _resolves_to_non_food_category(category_proposed):
+        return asset_type
+    if _resolves_to_non_food_category(asset_type):
+        return asset_type
+    return "food_beverages"
 
 
 def _review_state_for(field_path: str, confidence: float | None) -> str:
@@ -702,7 +747,9 @@ def build_candidate_from_extraction(
             ("brand", item.brand),
             ("quantity", item.quantity),
             ("unit", item.unit),
-            ("asset_type", item.asset_type),
+            # SG-394 (D65/F1): a food import writes `food_beverages` as the kind;
+            # the extractor's sub-kind stays on the proposal's item list.
+            ("asset_type", _food_kind_value(version, item.category_proposed, item.asset_type)),
             # SG-080 G3: category_proposed rides the candidate as a gated
             # proposal (always review_state="proposed" at commit).
             ("category_proposed", item.category_proposed),
@@ -1314,6 +1361,10 @@ def _split_child_fields(
         "category_proposed",
     ):
         value = item.get(field_name)
+        if field_name == "asset_type":
+            # SG-394 (D65/F1): the split child follows the same food-kind rule,
+            # from the proposal's recorded template version — never the setting.
+            value = _food_kind_value(version, item.get("category_proposed"), value)
         if value is not None:
             fields[field_name] = _provenance(
                 value,
