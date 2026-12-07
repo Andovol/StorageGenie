@@ -1,0 +1,45 @@
+# SG-391 runtime diff — served /app tree, old vs new image (changed paths with both hashes)
+
+Old image: `storagegenie-backend:release-sg386` (`sha256:dc03738b728c…`, the
+running image at G0). New image: `storagegenie-backend:latest` after one
+`docker compose build backend` (`sha256:39039ae38d5c…`).
+Method (authorised): `docker run --rm --network none --entrypoint sh <image>
+-c 'cd /app && find . -type f -exec sha256sum {} +'` — no mounts, no env file,
+no port. Old tree 4081 files, new tree 4082 files. Full-tree dumps stayed in
+scratch; only changed paths are recorded here.
+
+## Derived expected set (my expectation, labelled per packet)
+
+Command: `git diff --name-only release-2026-12-06-sg386..HEAD -- backend/
+':!backend/alembic' ':!backend/tests'` →
+- `backend/app/api/v1/assets.py`
+- `backend/app/services/effective_kind.py`
+`static/` diff (`git diff --name-only release-2026-12-06-sg386..HEAD --
+static/ frontend/static/`): empty — identical.
+Alembic diff (`git diff release-2026-12-06-sg386..HEAD -- backend/alembic`):
+empty — no migration.
+
+## Measured runtime diff (whole served /app tree)
+
+CHANGED `app/api/v1/assets.py`
+  old=`c7eb87491392b45ef37880bf470c07af243bcc6f94f233fd5ea6d2247b537748`
+  new=`24fe65ec1eb6483d23f0b037392a4ee10d07e705e1c687e387cea33e8e613293`
+  worktree `HEAD`=`24fe65ec1eb6483d23f0b037392a4ee10d07e705e1c687e387cea33e8e613293` — equal.
+CHANGED `app/services/effective_kind.py`
+  old=`a1aefea72c178a5d6d6b7c98403b5b5017d2c063f2d4f6ffa9ffe8647d364c5e`
+  new=`a4968e1a0e0d519c46c70d77412b607f3987f41949de7d21aca32b776c7a4307`
+  worktree `HEAD`=`a4968e1a0e0d519c46c70d77412b607f3987f41949de7d21aca32b776c7a4307` — equal.
+CHANGED `tests/test_sg369_effective_kind.py`
+  old=`e2e061d317242d0e27cbffff8d7639ec8184497c9da46dcdde2a81a912447102`
+  new=`047e34e5cf65bb94aec303d73cade214c2d3e930b6dcd479074ec3b6fbb05b45`
+  (SG-390 gate repair; the image ships `tests/`, so test files appear here.)
+ADDED `tests/test_sg389_catalog_reads_table.py`
+  new=`3716c2ed7788c19dab7d6bd3cfcf07e4c48eb5b8c31c667b7f7dddcd4414ec1a`
+  (SG-389 drift tests; same reason.)
+REMOVED: none.
+`static/` measured diff: 0 files — byte-identical.
+
+Non-test backend files outside the derived set: none. The image ships
+`tests/`, so the two test paths above appear as the SG-389/SG-390 test-only
+changes (`git diff --name-only release-2026-12-06-sg386..HEAD -- backend/`
+lists exactly these 4 paths: the 2 app files plus the 2 test files).

@@ -1,0 +1,47 @@
+# SG-391 census — read-only live inventory, then name diff vs SG-386r2
+
+G0 inventory (app running, container `c40fb667b195`, image `dc03738b728c…`):
+opened `data/db/storagegenie.db` with `sqlite3 mode=ro` directly (same shape
+as SG-388: `-wal` present 0 B, `-shm` present 32768 B, mount writable —
+`touch data/db/.writetest` succeeded — so no byte copy needed per SG-295 I1).
+
+journal_mode: not re-printed (SG-388: wal); alembic revision:
+`20261205_sg385_asset_kind` (before and after).
+table_count=30, view_count=1, total_names=31
+
+Enumerated `SELECT type, name FROM sqlite_master WHERE type IN ('table','view')
+ORDER BY type, name`:
+table alembic_version, table assertion, table asset, table asset_evidence,
+table asset_fts, table asset_fts_config, table asset_fts_data,
+table asset_fts_docsize, table asset_fts_idx, table asset_kind,
+table asset_location, table asset_relation, table audit_event,
+table candidate, table enrich_snapshot, table evidence, table guardrail_event,
+table household, table idempotency_key, table job, table job_step,
+table location, table observation, table planning_suggestion,
+table provider_call, table reminder, table review_task, table saved_search,
+table source_attribution, table user, view asset_fts_content.
+
+Counts (every table, G0 = G3 identical):
+alembic_version=1, assertion=41, asset=7, asset_evidence=20, asset_fts=7,
+asset_fts_config=1, asset_fts_data=9, asset_fts_docsize=7, asset_fts_idx=7,
+asset_kind=7, asset_location=1, asset_relation=1, audit_event=106,
+candidate=10, enrich_snapshot=4, evidence=27, guardrail_event=2, household=1,
+idempotency_key=11, job=11, job_step=72, location=1, observation=20,
+planning_suggestion=0, provider_call=39, reminder=4, review_task=9,
+saved_search=0, source_attribution=0, user=2, asset_fts_content=7 (view).
+
+G3 inventory (app running, container `429749dfddeba`, image `39039ae38d5c…`):
+same enumerated list, same 31 names, every count identical
+(`reminder` 4 → 4, accounted by `reminders_created=0` in the startup log).
+
+## Name diff vs `docs/worklogs/SG-386r2_census.txt`
+
+SG-386r2 enumerated 30 names (29 tables + 1 view, no `asset_kind`).
+Live enumerated names (31): the same 30 plus one addition.
+
+Differences:
+1. `table asset_kind` present live, absent in SG-386r2. Reason: migration
+   `20261205_sg385_asset_kind` landed after SG-386r2 and SG-388 filled 7 rows
+   (parity 0); this slice wrote nothing. Expected.
+
+No other name present in one list and not the other.
