@@ -40,18 +40,18 @@ Health 200 at start and end (the only use of port 8003). **`date +%s` at the sta
 
 ## G2 — Tests first (FAIL)
 
-Add `backend/tests/test_sg397_module_filter.py`, `get_db` override pattern, items made through `asset_service.create_asset` (so `asset_kind` rows are written by the real writer). Fixture per test: one food item (`asset_type="food_beverages"`, module pantry), one garment (`asset_type="top"`, module clothing), one medicine item (`asset_type="medicine"`, module NULL), each with an accepted expiry date; the food and medicine items with an accepted classification (`food_beverages`, `medicine_pharma`); **the garment with no classification** (an accepted classification is a kind and would move the garment out of `clothing` — known limit of the rule, the Wardrobe never classifies; SG397-A); and one item with its `asset_kind` row deleted (no row → shown). If a surface lists only classified items, say so and show the garment is absent there both before and after (a site with no leak is reported, not changed).
+Add `backend/tests/test_sg397_module_filter.py`, `get_db` override pattern, items made through `asset_service.create_asset` (so `asset_kind` rows are written by the real writer). Fixture per test: one food item (`asset_type="food_beverages"`, module pantry), one garment (`asset_type="top"`, module clothing), one medicine item (`asset_type="medicine"`, module NULL), each with an accepted expiry date; the food and medicine items with an accepted classification (`food_beverages`, `medicine_pharma`); **two garments**: (g1) unclassified (`asset_type="top"`, module `clothing` through the real writer) and (g2) given an accepted `food_beverages` classification **and then its `asset_kind` row set by hand to `module="clothing"`** (reason inline: the expiry, countdown and reminder-creating readers skip unclassified items, and today a classification also moves the module, so only a hand-set row shows that the filter reads the table — the case W-b's garments will create; SG397-B); and one item with its `asset_kind` row deleted (no row → shown). Expiry facts and classifications may be hand-made `Assertion` rows where the service refuses an unclassified item (SG397-B), as older tests do.
 
-- **M1** expiry status (route `GET /v1/plugins/expiry-tracker/status`, with and without `category=food_beverages`) and the opened-countdown read: garment absent; food, medicine and the no-row item present where they are today.
-- **M2** reminders: the reminder-creating pass run for the fixture creates no reminder for the garment; a reminder row inserted by hand for the garment is absent from `GET` reminders list; the others present.
-- **M3** planning `build_catalog`: garment absent; the others present.
+- **M1** expiry status (route `GET /v1/plugins/expiry-tracker/status`, with and without `category=food_beverages`) and the opened-countdown read: g1 and g2 absent; food, medicine and the no-row item present where they are today.
+- **M2** reminders: the reminder-creating pass creates no reminder for g1 or g2; a reminder row inserted by hand for g2 is absent from the `GET` reminders list; the others present.
+- **M3** planning `build_catalog`: g1 and g2 absent; the others present.
 - **M4** a garment whose `asset_kind.module` is later changed to NULL (by refreshing after setting `asset_type="unknown"` through `update_asset`) appears again — the filter reads the table, not the kind word.
 
-Run before the change; log `docs/worklogs/SG-397_fail.log`. Each case at a site that leaks today FAILs on an assertion (an import error is not a FAIL); a case at a site that does not leak today passes — name it with the reason; M4 may pass — say which.
+Run before the change; log `docs/worklogs/SG-397_fail.log`. M1–M3 FAIL on an assertion through g2 (and M3 through g1); an import error is not a FAIL; M4 may pass — say which.
 
 ## G3 — The change
 
-One helper in `backend/app/services/asset_kind.py`, e.g. `exclude_module(query, asset_id_column, module="clothing")` (name yours), implemented as `NOT EXISTS (asset_kind row of this item with module = 'clothing')` so an item with no row is kept and `module IS NULL` is kept — **never** `outerjoin(...)` with `module != 'clothing'` alone, which drops NULL and missing rows (SQL `NULL != x` is unknown; SG397-A). Use it at every G1 site, nothing else in those functions. **Do not change:** `MODULE_FOR_KIND`, `refresh_asset_kind`, `effective_kind.py`, the catalog list/facets/saved searches, exports, analytics, chat, any API response shape, the frontend, any migration. Commits `SG-397 G2: …`, `SG-397 G3: …`. G2 tests PASS twice; log `docs/worklogs/SG-397_pass.log`.
+One helper in `backend/app/services/asset_kind.py`, e.g. `exclude_module(query, asset_id_column, module="clothing")` (name yours), implemented as `NOT EXISTS (asset_kind row of this item with module = 'clothing')` so an item with no row is kept and `module IS NULL` is kept — **never** `outerjoin(...)` with `module != 'clothing'` alone, which drops NULL and missing rows (SQL `NULL != x` is unknown; SG397-A). Use it at **every** G1 site, including a site that does not leak today (defensive: the rule must hold once a garment's module and classification differ), nothing else in those functions. **Do not change:** `MODULE_FOR_KIND`, `refresh_asset_kind`, `effective_kind.py`, the catalog list/facets/saved searches, exports, analytics, chat, any API response shape, the frontend, any migration. Commits `SG-397 G2: …`, `SG-397 G3: …`. G2 tests PASS twice; log `docs/worklogs/SG-397_pass.log`.
 
 ## G4 — The full gate
 
@@ -61,7 +61,7 @@ One helper in `backend/app/services/asset_kind.py`, e.g. `exclude_module(query, 
 
 - **A1** — Preflight literal; health 200 start and end; phase seconds from the stamps.
 - **A2** — G1 searches quoted, every hit classified; differences from my four expected sites named; the old-test list (or *none*).
-- **A3** — FAIL log: every case at a leaking site fails on an assertion before G3; non-leaking sites and M4 named with their pre-change state.
+- **A3** — FAIL log: M1–M3 fail on an assertion before G3; M4's pre-change state named.
 - **A4** — `git diff -U0 backend/app` quoted: only the helper and its calls at the G1 sites.
 - **A5** — PASS twice; gate exact counts, 0 failed; lint clean.
 - **A6** — No live database or stored file touched; no key or `.env`; scratch removed by exact path (`rm -rf output/SG-397-scratch`) after the gate, the removal shown.
