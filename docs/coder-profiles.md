@@ -125,3 +125,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-398 | muse-1.3, xhigh | deploy rider | 325 s | 97 | yes | clean rider; measured every UNVERIFIED value | — (A9 ask was impossible; packet) |
 | SG-399 | muse-1.3, xhigh | shared filter param + export keys + tests | 1072 s | 93 | yes | classified every export reader; named that a file cannot hold its own hash | ran the gate from the repo root first (13 failed), ≈440 s lost |
 | SG-400 | muse-1.3, xhigh | deploy rider | 407 s | 97 | yes | before-reads as a control for the new parameter; export never written | — |
+| SG-401 | muse-1.3, xhigh | one-function filter + tests + test rework | 455 s | 97 | yes | kept one activity rule; FAIL-first held on every test | long report |
