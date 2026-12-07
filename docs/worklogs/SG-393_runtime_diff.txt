@@ -1,0 +1,35 @@
+# SG-393 runtime diff — served /app tree, old vs new image (changed paths with both hashes)
+
+Old image: `storagegenie-backend:release-sg391` = `sha256:39039ae38d5c3945e3df108abfbe461b6e4bac6112a520a4fca9a1cd733b82b7` (4082 files).
+New image: `storagegenie-backend:latest` after build = `sha256:141a46a630c38626f3b66f100f548fda15ff7250e78d50224410404affe48efa` (4083 files).
+Method: authorised `docker run --rm --network none --entrypoint sh <tag> -c 'cd /app && find . -type f -exec sha256sum {} +'` on both tags; dumps stayed in `output/SG-393-scratch/` (removed at close).
+`./app/*` below = `backend/app/*` in the worktree; `./tests/*` = `backend/tests/*`.
+
+Derived expected backend set (`git diff --name-only release-2026-12-07-sg391..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'`):
+backend/app/api/v1/assets.py
+backend/app/plugins/expiry_tracker.py
+backend/app/services/analytics/service.py
+backend/app/services/asset_service.py
+backend/app/services/chat/service.py
+backend/app/services/expiry_engine.py
+backend/app/services/opened_countdown.py
+backend/app/services/planning/service.py
+My expectation, labelled UNVERIFIED in the packet: the same eight files named in § Why.
+`git diff --name-only release-2026-12-07-sg391..HEAD -- backend/` lists exactly these 8 plus `backend/tests/test_sg392_tie_order.py` (9 paths).
+
+Measured (9 changed paths; old=None means added):
+./app/api/v1/assets.py old=24fe65ec1eb6483d23f0b037392a4ee10d07e705e1c687e387cea33e8e613293 new=3e1b2c79d701283284951bec213f180a7f85912bfa7029174a9741756f7a9e29
+./app/plugins/expiry_tracker.py old=71915cc4a980e3b2a36dc204ca7e870d683698f7ed324148d6ca2720dfb6a45e new=67c733954b06c12ad069572c65fee883bf34ce18f2788eecfdd5be00cbbea041
+./app/services/analytics/service.py old=fc6be8a337e319efa63e470c56b28a0d15788b8cf4e5f9211ab04294a144fe9e new=7ab7c453808472b8eb055890544161be5ab13cad3e86defb70ed4d9d04634c9c
+./app/services/asset_service.py old=ff09b3a8af8a2411e1cc271ab93626d586fc17fc0daece5e796b5df6e485cadf new=dfcef908f31e9db5f3e49391d89d11e1f87073a7d59552e6727ed2a5d7368f26
+./app/services/chat/service.py old=3516d945816feb2375d8c78269545b0a744037ac17739367e5fd3c6551bcd0c3 new=54ceea945186dc60de06efd308bf1c57b642462700e241849c465a79e34b82aa
+./app/services/expiry_engine.py old=3c2f3e16246d393529ffe33470e24c9e97cade105211adc3146b2c3207343f8e new=e5aa396b4143eeb27512743f275429dcf9105b73f669914657b9d12adf555b41
+./app/services/opened_countdown.py old=5e4760d38e1aa7a0a0e0b13a4100610a7ecca00faf81c3f504d40fb8c5903d37 new=b36c3ba465310f7c15149adb95a8a63e2621fe8088d1d07db0208ab273bdd5c1
+./app/services/planning/service.py old=7f582663d8cded1aff8bdd6467f858053e749c54ba7aee7ab16d784bed742887 new=ae4228a7fdff94742064ac481742e26acce35fa5001b50f4b3896c86d1c99831
+./tests/test_sg392_tie_order.py old=None new=660841aacb00cfcca415b5fc0fd0e294cf2b2d766b6e3291cbc2c1cbd108fdec
+
+Non-test backend file outside the derived set: none (would have been a STOP in S0).
+Test files appear only because the image ships `tests/` (1 added test, named above).
+`static/` measured diff 0 files — byte-identical.
+No dependency (`git diff release-2026-12-07-sg391..HEAD -- backend/pyproject.toml backend/requirements.lock frontend/package.json frontend/package-lock.json` empty).
+No migration (`git diff release-2026-12-07-sg391..HEAD -- backend/alembic` empty; head unchanged).

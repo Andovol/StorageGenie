@@ -1,0 +1,48 @@
+# SG-393 census — read-only live inventory, then name diff vs SG-391
+
+G0 inventory (app running, container `429749dfddeba58096dad7fc381a9eb653f434f787d9ca42f692b02e72ee1002`, image `sha256:39039ae38d5c3945e3df108abfbe461b6e4bac6112a520a4fca9a1cd733b82b7`):
+opened `data/db/storagegenie.db` with `sqlite3 "file:data/db/storagegenie.db?mode=ro"` directly (same shape
+as SG-391: `-wal` present 0 B, `-shm` present 32768 B, host bind mount writable,
+so no byte copy per SG-295 I1). No write, no migration, no data repair.
+
+journal_mode: not re-printed (SG-391: wal; SG-388: wal); alembic revision:
+`20261205_sg385_asset_kind` (before and after).
+table_count=30, view_count=1, total_names=31
+
+Enumerated `SELECT type, name FROM sqlite_master WHERE type IN ('table','view')
+ORDER BY type, name`:
+table alembic_version, table assertion, table asset, table asset_evidence,
+table asset_fts, table asset_fts_config, table asset_fts_data,
+table asset_fts_docsize, table asset_fts_idx, table asset_kind,
+table asset_location, table asset_relation, table audit_event,
+table candidate, table enrich_snapshot, table evidence, table guardrail_event,
+table household, table idempotency_key, table job, table job_step,
+table location, table observation, table planning_suggestion,
+table provider_call, table reminder, table review_task, table saved_search,
+table source_attribution, table user, view asset_fts_content.
+
+Counts (every table, G0 = G3 identical):
+alembic_version=1, assertion=41, asset=7, asset_evidence=20, asset_fts=7,
+asset_fts_config=1, asset_fts_data_blocks=9, asset_fts_docsize=7, asset_fts_idx=7,
+asset_kind=7, asset_location=1, asset_relation=1, audit_event=106,
+candidate=10, enrich_snapshot=4, evidence=27, guardrail_event=2, household=1,
+idempotency_key=11, job=11, job_step=72, location=1, observation=20,
+planning_suggestion=0, provider_call=39, reminder=4, review_task=9,
+saved_search=0, source_attribution=0, user=2, asset_fts_content=7 (view).
+
+G3 inventory (app running, container `2d8450967a6aaacb5ebcc5f14de4880fc2c047401167ef50bcd483b68eabf675`, image `sha256:141a46a630c38626f3b66f100f548fda15ff7250e78d50224410404affe48efa`):
+same enumerated list, same 31 names, every count identical
+(`reminder` 4 → 4, accounted by `reminders_created=0` in the startup log).
+
+## Name diff vs `docs/worklogs/SG-391_census.txt`
+
+SG-391 enumerated 31 names (30 tables + 1 view, with `table asset_kind`).
+Live enumerated names (31): the same 31.
+
+Differences:
+(none).
+
+Reason: no migration in SG-392 or SG-393 (head `20261205_sg385_asset_kind`
+unchanged, `git diff release-2026-12-07-sg391..HEAD -- backend/alembic` empty);
+SG-392 changed only ordering lines plus one test file; this slice wrote nothing.
+Expected (none) held.
