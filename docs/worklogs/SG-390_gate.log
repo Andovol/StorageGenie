@@ -1,0 +1,12 @@
+=== GATE full suite ===
+857 passed, 2 deselected, 59 warnings in 118.24s (0:01:58)
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+857 passed, 2 deselected, 59 warnings in 118.24s (0:01:58)
+=== changed file run 1 ===
+RUN1_EXIT:0
+12 passed, 2 warnings in 5.03s
+=== changed file run 2 ===
+RUN2_EXIT:0
+12 passed, 2 warnings in 4.56s
+All checks passed!

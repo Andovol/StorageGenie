@@ -1,0 +1,110 @@
+......FF....                                                             [100%]
+=================================== FAILURES ===================================
+_________________________ test_g_tie_breaker_higher_id _________________________
+
+sg369_db = (<sqlalchemy.orm.session.Session object at 0x7ff2bb2a0a70>, '01a250b4-fd2b-7090-ac87-a7223098005f', '01a250b4-fd2b-7090-ac87-a7398b1ec279')
+
+    def test_g_tie_breaker_higher_id(sg369_db) -> None:  # type: ignore[no-untyped-def]
+        # Hand-made: the route cannot force two rows to share created_at.
+        from app.models.assertion import Assertion
+    
+        session, hh, _ = sg369_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Tie", asset_type="unknown")
+            t0 = datetime.datetime(2026, 2, 2, 12, 0, 0)
+            session.add(
+                Assertion(
+                    id="00000000-0000-0000-0000-000000000001",
+                    asset_id=aid,
+                    field_path=CLASS_FIELD,
+                    value_json=json.dumps({"category": "food_beverages", "label": "a", "profile": {}}),
+                    source_type="user",
+                    review_state="accepted",
+                    created_at=t0,
+                )
+            )
+            session.add(
+                Assertion(
+                    id="ffffffff-ffff-ffff-ffff-ffffffffffff",
+                    asset_id=aid,
+                    field_path=CLASS_FIELD,
+                    value_json=json.dumps({"category": "medicine_pharma", "label": "b", "profile": {}}),
+                    source_type="user",
+                    review_state="accepted",
+                    created_at=t0,
+                )
+            )
+            session.commit()
+>           _assert_agree(client, aid, hh, "medicine_pharma")
+
+tests/test_sg369_effective_kind.py:214: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = <starlette.testclient.TestClient object at 0x7ff2bc8bdcd0>
+asset_id = '01a250b4-fd33-7c40-8d7a-cf96213c5e7b'
+household_id = '01a250b4-fd2b-7090-ac87-a7223098005f'
+expected_kind = 'medicine_pharma'
+
+    def _assert_agree(client: TestClient, asset_id: str, household_id: str, expected_kind: str) -> None:
+>       assert _item_kind(client, asset_id, household_id) == expected_kind
+E       AssertionError: assert 'unknown' == 'medicine_pharma'
+E         
+E         - medicine_pharma
+E         + unknown
+
+tests/test_sg369_effective_kind.py:109: AssertionError
+_______________________ test_h_retired_slug_still_counts _______________________
+
+sg369_db = (<sqlalchemy.orm.session.Session object at 0x7ff2bb13b320>, '01a250b4-fe3f-7d90-924a-63de00d47bc5', '01a250b4-fe3f-7d90-924a-63e3405a5fc2')
+
+    def test_h_retired_slug_still_counts(sg369_db) -> None:  # type: ignore[no-untyped-def]
+        # Hand-made: canonical_category rejects slugs outside CATEGORIES.
+        from app.models.assertion import Assertion
+    
+        session, hh, _ = sg369_db
+        with TestClient(app) as client:
+            aid = _create(client, hh, "Legacy", asset_type="unknown")
+            session.add(
+                Assertion(
+                    asset_id=aid,
+                    field_path=CLASS_FIELD,
+                    value_json=json.dumps(
+                        {"category": "pantry_legacy", "label": "Legacy", "profile": {}}
+                    ),
+                    source_type="user",
+                    review_state="accepted",
+                )
+            )
+            session.commit()
+>           _assert_agree(client, aid, hh, "pantry_legacy")
+
+tests/test_sg369_effective_kind.py:236: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+client = <starlette.testclient.TestClient object at 0x7ff2bb2a25a0>
+asset_id = '01a250b4-fea9-7a42-828d-35bdb880ae29'
+household_id = '01a250b4-fe3f-7d90-924a-63de00d47bc5'
+expected_kind = 'pantry_legacy'
+
+    def _assert_agree(client: TestClient, asset_id: str, household_id: str, expected_kind: str) -> None:
+>       assert _item_kind(client, asset_id, household_id) == expected_kind
+E       AssertionError: assert 'unknown' == 'pantry_legacy'
+E         
+E         - pantry_legacy
+E         + unknown
+
+tests/test_sg369_effective_kind.py:109: AssertionError
+=============================== warnings summary ===============================
+venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/andrei/StorageGenie/backend/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+venv/lib/python3.12/site-packages/starlette/testclient.py:53
+  /home/andrei/StorageGenie/backend/venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED tests/test_sg369_effective_kind.py::test_g_tie_breaker_higher_id - Ass...
+FAILED tests/test_sg369_effective_kind.py::test_h_retired_slug_still_counts
+2 failed, 10 passed, 2 warnings in 5.22s
