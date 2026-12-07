@@ -104,7 +104,7 @@ Commit `SG-394 G4: …`. Log `docs/worklogs/SG-394_repair_pass.log` (both test f
 - **A3** — FAIL log: T1 and T2 fail on an assertion before G3; T3–T7's pre-change state named.
 - **A4** — `git diff -U0 backend/app` quoted: only the helper and its calls at the G1(a) writes in `candidates.py`; nothing else under `backend/app`.
 - **A5** — G2 and G4 tests PASS twice; gate exact counts, 0 failed; lint clean.
-- **A6** — The script was run only on scratch databases; its dry-run output quoted for R1; no live database, stored file or container touched; no key or `.env`; scratch removed by exact path (`rm -rf output/SG-394-scratch`), the removal shown.
+- **A6** — The script was run only on scratch databases; its dry-run output quoted for R1; no live database, stored file or container touched; no key or `.env`; scratch removed by exact path (`rm -rf output/SG-394-scratch`) **after** G5's gate (pytest would recreate it), the removal shown.
 - **A7** — `PB-3` vacuity: a failure would look like an unclassified hit, T1 passing before G3, a non-food item rewritten, the sub-kind missing from `ai_items`, a repaired row with `source_type="user"`, a changed non-target row, a second run repairing more than 0, an old test's expectation changed outside the G1(d) shape. Say which you checked.
 - **A8** — `HEAD` equals `origin/automation` after your push, both hashes quoted. The last line is `Verification: PASS`, or `Verification: STOPPED — <check> = <value>`, or `FAIL`.
 
