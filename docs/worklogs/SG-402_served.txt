@@ -1,0 +1,12 @@
+# SG-402 served files — served container vs HEAD
+
+Served container `d5fac01176a2df6a7d47e38ad5b095f867a148ecbfc7e240c1a901d0ac3d03e5` (`docker exec ... sha256sum /app/<path>`), HEAD worktree (`sha256sum backend/<path>`). Each pair quoted.
+
+FILE app/services/analytics/service.py
+served 5be9a14a01770022ec48cfd13d8ab65d938e784caf733f67220573224cf15598
+head   5be9a14a01770022ec48cfd13d8ab65d938e784caf733f67220573224cf15598
+equal yes
+
+`grep -c 'exclude_module'` (quoted):
+served /app/app/services/analytics/service.py 3 (packet expected 2: one import, one call; measured 3 = one import at line 49, one use at line 267, one comment mention at line 264 — the comment names the helper)
+HEAD backend/app/services/analytics/service.py 3 (same three lines; served equals HEAD)

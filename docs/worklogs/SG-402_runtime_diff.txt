@@ -1,0 +1,19 @@
+# SG-402 runtime diff — running image vs new image, whole served /app tree
+
+Method: `docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +'` on both images (no mounts, no env file, no port); full dumps in `output/SG-402-scratch/tree-old.txt` (4088 lines) and `tree-new.txt` (4089 lines). Only changed paths with both hashes below — not full-tree dumps.
+
+Old image: `storagegenie-backend:release-sg400` = `sha256:2a686ed34891078cf037f0f8f45abb1cc5317ca40dc312c5e9dc457fdbc6cb0a` (the running image before the recreate).
+New image: `storagegenie-backend:latest` = `sha256:95c3475370368236e23a409fe605ddf0acb6cd07f88b7eda453d198fa6675a18` (after one `docker compose build backend`, rc 0).
+
+Derived expected set myself with `git diff --name-only release-2026-12-07-sg400..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'` (my expectation, labelled as such):
+`backend/app/services/analytics/service.py`.
+Plus `backend/tests/test_sg401_analytics_module.py` added and `backend/tests/test_sg397_module_filter.py` changed (the packet's expectation; SG-400 measured the image ships `tests/` — yes: ADDED + CHANGED).
+
+Measured:
+C ./app/services/analytics/service.py old=7ab7c453808472b8eb055890544161be5ab13cad3e86defb70ed4d9d04634c9c new=5be9a14a01770022ec48cfd13d8ab65d938e784caf733f67220573224cf15598
+C ./tests/test_sg397_module_filter.py old=4349c596a5cd5c53805e8294637cafac05cc5ed1b3be73c9fc9ecdf549b140b4 new=7d3c8443ddcc2684bbfa11b0fb6041e0c61a9762a1e26d0a9d2c4155c361264f
+A ./tests/test_sg401_analytics_module.py new=bccff0b4770b9fb667f7edfa5a8fec4f5d7445c108db9e573176da908cc16f24
+
+Added=1, removed=0, changed=2. Zero other CHANGED. Any measured backend file outside the derived set would have been a STOP in S0 — none.
+`static/` identical: 5 files under `./static/` in both images, hashes equal.
+`backend/alembic` identical: 122 alembic-related paths equal; `git diff release-2026-12-07-sg400..HEAD -- backend/alembic` empty; no dependency (`backend/requirements.lock`, `backend/pyproject.toml` unchanged vs the release tag).
