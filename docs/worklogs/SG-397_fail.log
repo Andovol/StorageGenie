@@ -1,0 +1,132 @@
+F.FFF.                                                                   [100%]
+=================================== FAILURES ===================================
+_____________________ test_m1_expiry_status_hides_clothing _____________________
+
+sg397_db = (<sqlalchemy.orm.session.Session object at 0x710ecd473200>, '01a251fa-6b75-7dc2-ab3b-0d337dbaa8f8', sessionmaker(class...eGenie/output/SG-397-scratch/pytest/test_m1_expiry_status_hides_cl0/sg397.db), autoflush=True, expire_on_commit=False))
+
+    def test_m1_expiry_status_hides_clothing(sg397_db) -> None:
+        session, household_id, _factory = sg397_db
+        fx = _build(session, household_id)
+        client = TestClient(app)
+        r = client.get("/v1/plugins/expiry-tracker/status", params={"household_id": household_id})
+        assert r.status_code == 200, r.text
+        got = _ids(r.json()["rows"])
+        assert fx["food"].id in got
+        assert fx["medicine"].id in got
+        assert fx["norow"].id in got
+        # g1 is unclassified so it is absent even today; g2 is the assertion
+        # that fails before G3 (accepted food classification, module clothing).
+        assert fx["g1"].id not in got
+>       assert fx["g2"].id not in got, "SG-397: clothing never shows on expiry status (W-a3)"
+E       AssertionError: SG-397: clothing never shows on expiry status (W-a3)
+E       assert '01a251fa-6bb7-74e3-ad54-c0cf72dad709' not in {'01a251fa-6b7b-7eb1-9754-690ac3de4bbd', '01a251fa-6b9a-7131-8316-d681c844aada', '01a251fa-6bb7-74e3-ad54-c0cf72dad709', '01a251fa-6bca-7133-8bdc-ba9b8d7ae541'}
+E        +  where '01a251fa-6bb7-74e3-ad54-c0cf72dad709' = <app.models.asset.Asset object at 0x710ed1186750>.id
+
+backend/tests/test_sg397_module_filter.py:183: AssertionError
+_______________ test_m2_record_due_creates_nothing_for_clothing ________________
+
+sg397_db = (<sqlalchemy.orm.session.Session object at 0x710ecd25b290>, '01a251fa-6dc8-74b2-8550-749051b9dcbf', sessionmaker(class...eGenie/output/SG-397-scratch/pytest/test_m2_record_due_creates_not0/sg397.db), autoflush=True, expire_on_commit=False))
+
+    def test_m2_record_due_creates_nothing_for_clothing(sg397_db) -> None:
+        from app.services.reminders.service import record_due
+    
+        session, household_id, factory = sg397_db
+        fx = _build(session, household_id)
+        s2: Session = factory()
+        try:
+            created = record_due(s2, household_id, _today() + timedelta(days=3))
+        finally:
+            s2.close()
+        created_ids = {c.asset_id for c in created}
+        assert fx["food"].id in created_ids
+        assert fx["medicine"].id in created_ids
+        assert fx["g1"].id not in created_ids
+>       assert fx["g2"].id not in created_ids, "SG-397: clothing never shows on expiry status (W-a3)"
+E       AssertionError: SG-397: clothing never shows on expiry status (W-a3)
+E       assert '01a251fa-6df7-7612-8c9f-e1006a75cd0b' not in {'01a251fa-6dcb-7813-9e46-dbc85817861d', '01a251fa-6de2-7bc1-8d01-6948d9868e3b', '01a251fa-6df7-7612-8c9f-e1006a75cd0b', '01a251fa-6e07-7532-b2d3-f5f6a079b7c3'}
+E        +  where '01a251fa-6df7-7612-8c9f-e1006a75cd0b' = <app.models.asset.Asset object at 0x710ecc9e4b30>.id
+
+backend/tests/test_sg397_module_filter.py:225: AssertionError
+_____________________ test_m2_reminder_list_hides_clothing _____________________
+
+sg397_db = (<sqlalchemy.orm.session.Session object at 0x710ecd4d7a40>, '01a251fa-6e95-7262-9693-8276e75f31c0', sessionmaker(class...eGenie/output/SG-397-scratch/pytest/test_m2_reminder_list_hides_cl0/sg397.db), autoflush=True, expire_on_commit=False))
+
+    def test_m2_reminder_list_hides_clothing(sg397_db) -> None:
+        session, household_id, _factory = sg397_db
+        fx = _build(session, household_id)
+        day_key = (_today() + timedelta(days=3)).isoformat()
+        # One reminder for food (control) and one hand-inserted for g2; the g2
+        # row is the assertion that fails before G3 (list admits every ACTIVE
+        # asset today).
+        session.add_all(
+            [
+                Reminder(
+                    household_id=household_id,
+                    asset_id=fx["food"].id,
+                    as_of_day=day_key,
+                    tier="urgent",
+                    bucket="this-week",
+                    days_remaining=3,
+                    status="unread",
+                ),
+                Reminder(
+                    household_id=household_id,
+                    asset_id=fx["g2"].id,
+                    as_of_day=day_key,
+                    tier="urgent",
+                    bucket="this-week",
+                    days_remaining=3,
+                    status="unread",
+                ),
+            ]
+        )
+        session.commit()
+        client = TestClient(app)
+        r = client.get("/v1/reminders", params={"household_id": household_id})
+        assert r.status_code == 200, r.text
+        got = {item["asset_id"] for item in r.json()["items"]}
+        assert fx["food"].id in got
+>       assert fx["g2"].id not in got, "SG-397: clothing never shows on expiry status (W-a3)"
+E       AssertionError: SG-397: clothing never shows on expiry status (W-a3)
+E       assert '01a251fa-6ec3-7553-9e62-b037622c56d3' not in {'01a251fa-6e98-7222-b924-c881a92cf5ea', '01a251fa-6ec3-7553-9e62-b037622c56d3'}
+E        +  where '01a251fa-6ec3-7553-9e62-b037622c56d3' = <app.models.asset.Asset object at 0x710ecc9e4440>.id
+
+backend/tests/test_sg397_module_filter.py:263: AssertionError
+___________________ test_m3_planning_catalog_hides_clothing ____________________
+
+sg397_db = (<sqlalchemy.orm.session.Session object at 0x710ecc9b98e0>, '01a251fa-6f6f-7c51-81cb-8a6d0466013d', sessionmaker(class...eGenie/output/SG-397-scratch/pytest/test_m3_planning_catalog_hides0/sg397.db), autoflush=True, expire_on_commit=False))
+
+    def test_m3_planning_catalog_hides_clothing(sg397_db) -> None:
+        from app.services.planning.service import build_catalog
+    
+        session, household_id, _factory = sg397_db
+        fx = _build(session, household_id)
+        catalog = build_catalog(session, household_id)
+        got = {entry["id"] for entry in catalog}
+        assert fx["food"].id in got
+        assert fx["medicine"].id in got
+        assert fx["norow"].id in got
+        # Both garments fail before G3 here (g1 is unclassified but planning
+        # lists every ACTIVE asset today).
+>       assert fx["g1"].id not in got, "SG-397: clothing never shows on expiry status (W-a3)"
+E       AssertionError: SG-397: clothing never shows on expiry status (W-a3)
+E       assert '01a251fa-6f99-70b3-9269-c7d85e9ee60d' not in {'01a251fa-6f72-7411-82b8-8eadf71d5a7d', '01a251fa-6f88-75b0-93d4-f0005011245b', '01a251fa-6f99-70b3-9269-c7d85e9ee60d', '01a251fa-6fa0-7161-a868-b216a9a803e2', '01a251fa-6fb4-7302-9916-9294dd9c35ea'}
+E        +  where '01a251fa-6f99-70b3-9269-c7d85e9ee60d' = <app.models.asset.Asset object at 0x710ecc09d640>.id
+
+backend/tests/test_sg397_module_filter.py:278: AssertionError
+=============================== warnings summary ===============================
+backend/venv/lib/python3.12/site-packages/fastapi/testclient.py:1
+  /home/andrei/StorageGenie/backend/venv/lib/python3.12/site-packages/fastapi/testclient.py:1: StarletteDeprecationWarning: Using `httpx` with `starlette.testclient` is deprecated; install `httpx2` instead.
+    from starlette.testclient import TestClient as TestClient  # noqa
+
+backend/venv/lib/python3.12/site-packages/starlette/testclient.py:53
+  /home/andrei/StorageGenie/backend/venv/lib/python3.12/site-packages/starlette/testclient.py:53: DeprecationWarning: The anyio.abc.BlockingPortal alias is deprecated, use anyio.from_thread.BlockingPortal instead.
+    _PortalFactoryType = Callable[[], AbstractContextManager[anyio.abc.BlockingPortal]]
+
+-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html
+=========================== short test summary info ============================
+FAILED backend/tests/test_sg397_module_filter.py::test_m1_expiry_status_hides_clothing
+FAILED backend/tests/test_sg397_module_filter.py::test_m2_record_due_creates_nothing_for_clothing
+FAILED backend/tests/test_sg397_module_filter.py::test_m2_reminder_list_hides_clothing
+FAILED backend/tests/test_sg397_module_filter.py::test_m3_planning_catalog_hides_clothing
+4 failed, 2 passed, 2 warnings in 2.68s
