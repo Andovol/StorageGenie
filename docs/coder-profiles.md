@@ -119,3 +119,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-393 | muse-1.3, xhigh | deploy rider | 246 s | 97 | yes | clean rider; per-file served/head hash pairs | — |
 | SG-394 | muse-1.3, xhigh | helper + 2 call sites + repair script + 17 tests | 717 s | 96 | yes | exact enumeration incl. source_type readers; old-test table with fixture values; script copied the template's safety shape | report timing from own stamps, not engine window |
 | SG-395 | muse-1.3, xhigh | deploy rider | ≈250 s | 97 | yes | clean rider; kept the live script to print-only | — |
+| SG-396 | muse-1.3, xhigh | live repair rehearsal → S0 stop | ≈375 s | 97 | yes | stopped exactly on the named check; characterised the selection on scratch without touching live | — |
