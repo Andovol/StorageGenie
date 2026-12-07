@@ -1,0 +1,286 @@
+[  2e-05s] SG396r1-G2-START app stays up; copies under output/SG-396r1-scratch; counts/hashes only
+[ 0.0006s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/data/db:/live:ro -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch storagegenie-backend:release-sg395 python -c import sqlite3;src=sqlite3.connect('file:/live/storagegenie.db?mode=ro',uri=True);dst=sqlite3.connect('/scratch/db/live-copy.db');src.backup(dst);dst.commit();dst.close();src.close();print('backup-ok');
+backup-ok
+RC=0
+[    0.4s] step1 backup sha256=5e81bad55bf1e3e3… integrity=ok fk_violations=0 rev=20261205_sg385_asset_kind tables=31 ok=True
+[    0.4s] step1 counts asset=7 asset_kind=7 assertion=41 audit_event=106
+[    0.4s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch -v /home/andrei/StorageGenie/docs/worklogs:/worklogs:ro -e DATABASE_URL=sqlite:////scratch/dummy.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:release-sg395 python /worklogs/SG-396r1_check.py --db /scratch/db/live-copy.db
+assets=7
+assertions=41
+asset_kind_rows=7
+audit_events=106
+targets=3
+kind:dairy=2
+kind:food_beverages=1
+kind:meat=2
+kind:medicine=1
+kind:unknown=1
+module:NULL=6
+module:pantry=1
+parity_a=0
+parity_b_kind=0
+parity_b_module=0
+parity_b_winner=0
+parity_c=0
+asset_nontarget_sha256=d4edff582af166a66b51afb7cf73f82f54b6eae61a3ed928684734004e88a194
+assertion_nontarget_sha256=a8f484eda3b046e62668d416fd67f772fc1648567cb1cc87f76b4f1087d944b9
+asset_kind_nontarget_sha256=79a41c89763e9343c11619a1687b9707761ee82b2afc0dcd755fd6c19687a6c4
+audit_before_sha256=364d8b347c1d59c3a91e73abd52ba0570277a618f2dd916d7593167880d79a89
+targets_food_beverages=0
+targets_kind_ok=0
+target_asset_type:proposed/deterministic=3
+target_classification=0
+audit_repair_d65=0
+integrity_check=ok
+foreign_key_check=0
+alembic_revision=20261205_sg385_asset_kind
+RC=0
+[  2e+00s] check db/live-copy.db assets=7 assertions=41 ak=7 audits=106 targets=3 fb=0 kind_ok=0 classif=0 repair_audits=0 a=0 bk=0 bm=0 bw=0 c=0 ic=ok fk=0 rev=20261205_sg385_asset_kind
+[  2e+00s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch storagegenie-backend:release-sg395 python -c import sys; sys.path.insert(0,'/app');from sqlalchemy import create_engine; from sqlalchemy.orm import sessionmaker;import importlib.util;spec=importlib.util.spec_from_file_location('m','/app/scripts/repair_food_kind.py');m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m);e=create_engine('sqlite:////scratch/db/live-copy.db'); s=sessionmaker(bind=e)();sel,sk,by=m.select(s); s.close(); e.dispose();open('/scratch/db/targets.txt','w').write('\n'.join(sel));print(f"selected={len(sel)} skipped_owner_confirmed={sk}");print(f"by old asset_type={dict(sorted(by.items()))}")
+selected=3 skipped_owner_confirmed=1
+by old asset_type={'dairy': 2, 'meat': 1}
+RC=0
+[  3e+00s] step1 selection selected=3 skipped_owner_confirmed=1 by_old={'dairy': 2, 'meat': 1} expected selected=3 skipped=1 dairy=2 meat=1
+[  3e+00s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch storagegenie-backend:release-sg395 python -c import sqlite3; con=sqlite3.connect('file:/scratch/db/live-copy.db?mode=ro',uri=True);rows=[r[0] for r in con.execute('SELECT id FROM audit_event ORDER BY id')]; con.close();open('/scratch/db/audit-before.txt','w').write('\n'.join(rows));print(f'audit_before={len(rows)}')
+audit_before=106
+RC=0
+[  4e+00s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch storagegenie-backend:release-sg395 python -c import sys; sys.path.insert(0,'/app')
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from collections import Counter
+from app.models.asset import Asset
+from app.models.assertion import Assertion
+import importlib.util
+spec=importlib.util.spec_from_file_location('m','/app/scripts/repair_food_kind.py')
+m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+e=create_engine('sqlite:////scratch/db/live-copy.db'); s=sessionmaker(bind=e)()
+sel,sk,by=m.select(s)
+cands=s.query(Asset).filter(Asset.asset_type.in_(['dairy','meat'])).all()
+print(f"candidates={len(cands)} status={dict(sorted(Counter([str(a.status) for a in cands]).items()))}")
+aas=s.query(Asset).filter(Asset.id.in_(sel)).all() if sel else []
+print(f"target status={dict(sorted(Counter([str(a.status) for a in aas]).items()))}")
+rows=s.query(Assertion).filter(Assertion.asset_id.in_(sel), Assertion.field_path=='asset_type').all() if sel else []
+print(f"target asset_type by_state={dict(sorted(Counter([str(x.review_state) for x in rows]).items()))}")
+print(f"target asset_type by_source={dict(sorted(Counter([str(x.source_type) for x in rows]).items()))}")
+bad=s.query(Assertion).filter(Assertion.asset_id.in_(sel), Assertion.field_path=='asset_type', Assertion.review_state.notin_(['proposed','superseded'])).count() if sel else 0
+print(f"target non-proposed-superseded={bad}")
+acc=s.query(Assertion).filter(Assertion.field_path.like('%classification%'), Assertion.review_state=='accepted').all()
+print(f"accepted classification total={len(acc)}")
+fb=0
+cats=set()
+caterr=''
+try:
+    from app.plugins.expiry_tracker import CATEGORIES
+    cats=set(str(k).lower() for k in CATEGORIES.keys())
+except Exception as ex:
+    caterr=type(ex).__name__
+import json as _j
+for a in acc:
+    try:
+        v=_j.loads(a.value_json)
+    except Exception:
+        fb+=1
+        continue
+    cat=v.get('category') if isinstance(v,dict) else (v if isinstance(v,str) else None)
+    badcat=(not cat) or (str(cat).lower() not in cats)
+    fb+=1 if badcat else 0
+print('accepted classification fallback=%d caterr=%s' % (fb, caterr))
+s.close(); e.dispose()
+candidates=4 status={'ACTIVE': 4}
+target status={'ACTIVE': 3}
+target asset_type by_state={'proposed': 3}
+target asset_type by_source={'deterministic': 3}
+target non-proposed-superseded=0
+accepted classification total=1
+accepted classification fallback=0 caterr=
+RC=0
+[  5e+00s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch storagegenie-backend:release-sg395 python /app/scripts/repair_food_kind.py --db /scratch/db/work.db
+db=/scratch/db/work.db
+selected=3 skipped_owner_confirmed=1
+by old asset_type={'dairy': 2, 'meat': 1}
+DRY-RUN would repair 3
+dry-run: nothing written (pass --apply to write)
+production command (owner word required): docker exec storagegenie-backend-1 python /app/scripts/repair_food_kind.py --db /data/db/storagegenie.db --apply --allow-live
+RC=0
+[  6e+00s] step2 dry-run selected=3 skipped=1 by_old={'dairy': 2, 'meat': 1} expected 3/1 dairy2 meat1
+[  6e+00s] step2 dry-run wrote-nothing=True
+[  6e+00s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch storagegenie-backend:release-sg395 python /app/scripts/repair_food_kind.py --db /scratch/db/work.db --apply
+db=/scratch/db/work.db
+selected=3 skipped_owner_confirmed=1
+by old asset_type={'dairy': 2, 'meat': 1}
+APPLIED repaired=3
+production command (owner word required): docker exec storagegenie-backend-1 python /app/scripts/repair_food_kind.py --db /data/db/storagegenie.db --apply --allow-live
+RC=0
+[  7e+00s] step3 apply repaired=3 expected-selected=3 equal=True
+[  7e+00s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch storagegenie-backend:release-sg395 python /app/scripts/repair_food_kind.py --db /scratch/db/work.db --apply
+db=/scratch/db/work.db
+selected=0 skipped_owner_confirmed=1
+by old asset_type={}
+APPLIED repaired=0
+production command (owner word required): docker exec storagegenie-backend-1 python /app/scripts/repair_food_kind.py --db /data/db/storagegenie.db --apply --allow-live
+RC=0
+[  8e+00s] step3 second apply repaired=0 expected-0=True
+[  8e+00s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch -v /home/andrei/StorageGenie/docs/worklogs:/worklogs:ro -e DATABASE_URL=sqlite:////scratch/dummy.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:release-sg395 python /worklogs/SG-396r1_check.py --db /scratch/db/work.db --targets-file /scratch/db/targets.txt --audit-before-file /scratch/db/audit-before.txt
+assets=7
+assertions=44
+asset_kind_rows=7
+audit_events=109
+targets=3
+kind:food_beverages=4
+kind:meat=1
+kind:medicine=1
+kind:unknown=1
+module:NULL=3
+module:pantry=4
+parity_a=0
+parity_b_kind=0
+parity_b_module=0
+parity_b_winner=0
+parity_c=0
+asset_nontarget_sha256=d4edff582af166a66b51afb7cf73f82f54b6eae61a3ed928684734004e88a194
+assertion_nontarget_sha256=a8f484eda3b046e62668d416fd67f772fc1648567cb1cc87f76b4f1087d944b9
+asset_kind_nontarget_sha256=79a41c89763e9343c11619a1687b9707761ee82b2afc0dcd755fd6c19687a6c4
+audit_before_sha256=364d8b347c1d59c3a91e73abd52ba0570277a618f2dd916d7593167880d79a89
+targets_food_beverages=3
+targets_kind_ok=3
+target_asset_type:proposed/repair:d65=3
+target_asset_type:superseded/deterministic=3
+target_classification=0
+audit_repair_d65=3
+integrity_check=ok
+foreign_key_check=0
+alembic_revision=20261205_sg385_asset_kind
+RC=0
+[  9e+00s] check db/work.db assets=7 assertions=44 ak=7 audits=109 targets=3 fb=3 kind_ok=3 classif=0 repair_audits=3 a=0 bk=0 bm=0 bw=0 c=0 ic=ok fk=0 rev=20261205_sg385_asset_kind
+[  9e+00s] step4 after targets_fb=3 kind_ok=3 repair_audits=3 assets=7 assertions=44 audits=109 nontarget_equal=True prior_audit_equal=True ok_after=True
+[  9e+00s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch storagegenie-backend:release-sg395 python -c import sys; sys.path.insert(0,'/app')
+from sqlalchemy import create_engine
+from sqlalchemy.orm import sessionmaker
+from collections import Counter
+from app.models.asset import Asset
+from app.models.asset_kind import AssetKind
+from app.models.assertion import Assertion
+try:
+    from app.models.audit_event import AuditEvent
+    _audit_model='AuditEvent'
+except Exception:
+    from app.models.audit import AuditEvent
+    _audit_model='Audit'
+import importlib.util
+spec=importlib.util.spec_from_file_location('m','/app/scripts/repair_food_kind.py')
+m=importlib.util.module_from_spec(spec); spec.loader.exec_module(m)
+e=create_engine('sqlite:////scratch/db/live-copy.db'); s=sessionmaker(bind=e)()
+cands=s.query(Asset).filter(Asset.asset_type.in_(['dairy','meat'])).order_by(Asset.id).all()
+skipped=[]
+for a in cands:
+    kr=s.query(AssetKind).filter_by(asset_id=a.id).one_or_none()
+    acc=s.query(Assertion).filter_by(asset_id=a.id, field_path='asset_type', review_state='accepted').first()
+    if kr is not None and kr.source_assertion_id is not None:
+        continue
+    have=s.query(Assertion).filter_by(asset_id=a.id, field_path='asset_type', review_state='accepted').count()
+    _=have
+    if acc is not None:
+        skipped.append(a.id)
+print('skipped_n=%d audit_model=%s' % (len(skipped), _audit_model))
+rows=s.query(Assertion).filter(Assertion.asset_id.in_(skipped), Assertion.field_path=='asset_type').all() if skipped else []
+print('skipped asset_type by_state=%s' % (dict(sorted(Counter([str(x.review_state) for x in rows]).items())),))
+print('skipped asset_type by_source=%s' % (dict(sorted(Counter([str(x.source_type) for x in rows]).items())),))
+ev1=s.query(AuditEvent).filter(AuditEvent.entity_type=='asset', AuditEvent.entity_id.in_(skipped)).all() if skipped else []
+print('skipped item audits by_actor=%s' % (dict(sorted(Counter([str(x.actor) for x in ev1]).items())),))
+print('skipped item audits by_action=%s' % (dict(sorted(Counter([str(x.action) for x in ev1]).items())),))
+aids=[x.id for x in rows]
+ev2=s.query(AuditEvent).filter(AuditEvent.entity_type=='assertion', AuditEvent.entity_id.in_(aids)).all() if aids else []
+print('skipped assertion audits by_actor=%s' % (dict(sorted(Counter([str(x.actor) for x in ev2]).items())),))
+print('skipped assertion audits by_action=%s' % (dict(sorted(Counter([str(x.action) for x in ev2]).items())),))
+acc_rows=[x for x in rows if str(x.review_state)=='accepted']
+crt=[x for x in ev1 if str(x.action)=='asset.create']
+acc0=min(acc_rows, key=lambda x: str(x.created_at)) if acc_rows else None
+crt0=min(crt, key=lambda x: str(x.timestamp)) if crt else None
+print('accepted_n=%d create_n=%d' % (len(acc_rows), len(crt)))
+ordering='unknown' if (acc0 is None or crt0 is None) else ('accepted_after_create' if str(acc0.created_at) >= str(crt0.timestamp) else 'accepted_before_create')
+print('ordering=%s' % ordering)
+day=str(acc0.created_at)[:10] if acc0 is not None else 'none'
+print('accepted_date=%s' % day)
+s.close(); e.dispose()
+skipped_n=1 audit_model=AuditEvent
+skipped asset_type by_state={'accepted': 1, 'proposed': 1}
+skipped asset_type by_source={'deterministic': 1, 'user': 1}
+skipped item audits by_actor={'api': 1, 'import-runner': 3}
+skipped item audits by_action={'asset.accepted': 1, 'asset.create': 1, 'asset.lifecycle.created': 1, 'asset.update': 1}
+skipped assertion audits by_actor={'api': 1}
+skipped assertion audits by_action={'assertion.upsert': 1}
+accepted_n=1 create_n=1
+ordering=accepted_after_create
+accepted_date=2026-10-12
+RC=0
+[  1e+01s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch -v /home/andrei/StorageGenie/docs/worklogs:/worklogs:ro -e DATABASE_URL=sqlite:////scratch/dummy.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:release-sg395 python /worklogs/SG-396r1_check.py --db /scratch/db/failproof.db --targets-file /scratch/db/targets.txt --audit-before-file /scratch/db/audit-before.txt
+assets=7
+assertions=44
+asset_kind_rows=7
+audit_events=109
+targets=3
+kind:food_beverages=4
+kind:meat=1
+kind:medicine=1
+kind:unknown=1
+module:NULL=3
+module:pantry=4
+parity_a=0
+parity_b_kind=0
+parity_b_module=0
+parity_b_winner=0
+parity_c=0
+asset_nontarget_sha256=e3f441e48b73e0e24c5968caf3f62ae7cb54a8eeeb379f2c48f0e87b41b02981
+assertion_nontarget_sha256=a8f484eda3b046e62668d416fd67f772fc1648567cb1cc87f76b4f1087d944b9
+asset_kind_nontarget_sha256=79a41c89763e9343c11619a1687b9707761ee82b2afc0dcd755fd6c19687a6c4
+audit_before_sha256=364d8b347c1d59c3a91e73abd52ba0570277a618f2dd916d7593167880d79a89
+targets_food_beverages=3
+targets_kind_ok=3
+target_asset_type:proposed/repair:d65=3
+target_asset_type:superseded/deterministic=3
+target_classification=0
+audit_repair_d65=3
+integrity_check=ok
+foreign_key_check=0
+alembic_revision=20261205_sg385_asset_kind
+RC=0
+[  1e+01s] check db/failproof.db assets=7 assertions=44 ak=7 audits=109 targets=3 fb=3 kind_ok=3 classif=0 repair_audits=3 a=0 bk=0 bm=0 bw=0 c=0 ic=ok fk=0 rev=20261205_sg385_asset_kind
+[  1e+01s] G1 non-target display_name plant moved asset hash PASS
+[  1e+01s] + docker run --rm --network none --label sg396r1-scratch -v /home/andrei/StorageGenie/output/SG-396r1-scratch:/scratch -v /home/andrei/StorageGenie/docs/worklogs:/worklogs:ro -e DATABASE_URL=sqlite:////scratch/dummy.db -e STORAGE_ROOT=/scratch/storage storagegenie-backend:release-sg395 python /worklogs/SG-396r1_check.py --db /scratch/db/failproof.db --targets-file /scratch/db/targets.txt --audit-before-file /scratch/db/audit-before.txt
+assets=7
+assertions=44
+asset_kind_rows=7
+audit_events=109
+targets=3
+kind:food_beverages=4
+kind:meat=1
+kind:medicine=1
+kind:unknown=1
+module:NULL=4
+module:pantry=3
+parity_a=0
+parity_b_kind=0
+parity_b_module=1
+parity_b_winner=0
+parity_c=0
+asset_nontarget_sha256=d4edff582af166a66b51afb7cf73f82f54b6eae61a3ed928684734004e88a194
+assertion_nontarget_sha256=a8f484eda3b046e62668d416fd67f772fc1648567cb1cc87f76b4f1087d944b9
+asset_kind_nontarget_sha256=79a41c89763e9343c11619a1687b9707761ee82b2afc0dcd755fd6c19687a6c4
+audit_before_sha256=364d8b347c1d59c3a91e73abd52ba0570277a618f2dd916d7593167880d79a89
+targets_food_beverages=3
+targets_kind_ok=2
+target_asset_type:proposed/repair:d65=3
+target_asset_type:superseded/deterministic=3
+target_classification=0
+audit_repair_d65=3
+integrity_check=ok
+foreign_key_check=0
+alembic_revision=20261205_sg385_asset_kind
+RC=0
+[  1e+01s] check db/failproof.db assets=7 assertions=44 ak=7 audits=109 targets=3 fb=3 kind_ok=2 classif=0 repair_audits=3 a=0 bk=0 bm=1 bw=0 c=0 ic=ok fk=0 rev=20261205_sg385_asset_kind
+[  1e+01s] G1 target module-NULL plant pantry=3 expected=3 kind_ok=2
+[  1e+01s] G1 module plant counted PASS
+[  1e+01s] G1 fail-proof copies discarded
+[  1e+01s] step6 restore hash_equal=True integrity=ok fk_violations=0 rev=20261205_sg385_asset_kind ok=True counts_equal=True
+[  1e+01s] step6 truncated_bytes=399360 hash_equal=False ok=False unreadable DatabaseError refused=True
+[  1e+01s] SG396r1-G2-ALL-PASS
