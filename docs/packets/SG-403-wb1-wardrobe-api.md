@@ -45,8 +45,8 @@ Add `backend/tests/test_sg403_wardrobe_api.py`, `get_db` override, flag on unles
 - **R1** flag off (default): `GET /v1/wardrobe/palette`, `POST /v1/wardrobe/garments`, `GET /v1/wardrobe/garments`, `GET /v1/wardrobe/garments/<any>` → 404 each.
 - **R2** `GET /v1/wardrobe/palette` → 200, exactly the 16 slugs in § Why, in that order.
 - **R3** `POST /v1/wardrobe/garments?household_id=<h>` body `{"part":"top","colour":"navy","colour2":"white","size":"M","wearer_id":<user of h>,"display_name":"Shirt"}` → 201; the response carries `id`, `display_name`, `part`, `colour`, `colour2`, `size`, `wearer_id`, and `sources` mapping each set field to its `source_type` (`user`). The item's `asset_kind` row is `kind="top", module="clothing"`; four accepted assertions with the four field paths; `display_name` optional (omitted → 201, `display_name` null).
-- **R4** validation → 422, nothing written (assert the asset count is unchanged): part `hat`; colour not in the palette; `colour2` not in the palette; `size` of 13 characters; `wearer_id` of a user of the **other** household; `wearer_id` unknown; missing `colour`.
-- **R5** `GET /v1/wardrobe/garments?household_id=<h>` lists only garments of `h` (a food item of `h` and a garment of the other household absent), newest first; filters `part=`, `colour=` (main or second colour), `wearer=<user id>`, `wearer=unassigned` each return the exact expected ids.
+- **R4** validation → 422, nothing written (assert the asset count is unchanged): part `hat`; colour not in the palette; `colour2` not in the palette; `size` of 13 characters; `wearer_id` of a user of the **other** household; `wearer_id` unknown; missing `colour`. An unknown `household_id` → 404 on create and list (`create_asset` does not check it; `users.py` does — SG403-B).
+- **R5** `GET /v1/wardrobe/garments?household_id=<h>` lists only garments of `h` (a food item of `h` and a garment of the other household absent), newest first by `(created_at, id)` descending — the catalog's order (`assets.py` `list_assets`), so same-second rows have a stable order; filters `part=`, `colour=` (main or second colour), `wearer=<user id>`, `wearer=unassigned` each return the exact expected ids.
 - **R6** `GET /v1/wardrobe/garments/{id}` → the R3 shape; a food item's id → 404; another household's garment id with this household's id → 404.
 - **R7** the garment never reaches Pantry or expiry: after R3, `GET /v1/plugins/expiry-tracker/status?household_id=<h>` and `GET /v1/assets?household_id=<h>&module=pantry` do not list it; `GET /v1/assets?household_id=<h>&module=clothing` does.
 
@@ -71,7 +71,7 @@ Commits `SG-403 G2: …`, `SG-403 G3: …`. G2 tests PASS twice; log `docs/workl
 - **A1** — Preflight literal; health 200 start and end; phase seconds from the stamps.
 - **A2** — G1 notes, five answers, differences named.
 - **A3** — FAIL log: R2–R7 fail on an assertion before G3; R1's pre-change state named.
-- **A4** — `git diff -U0 backend/app` quoted: only the flag, the new service, the new router and its one include line.
+- **A4** — `git diff -U0 backend/app` quoted: only the flag, the new service, the new router (and its schemas file if you made one) and its one include line.
 - **A5** — PASS twice; gate exact counts, 0 failed; lint clean.
 - **A6** — No live database or stored file touched; no key or `.env`; scratch removed by exact path (`rm -rf output/SG-403-scratch`) after the gate, the removal shown.
 - **A7** — `PB-3` vacuity: a failure would look like a route answering with the flag off, a garment whose module is not `clothing`, a second hard-coded part list, a cross-household wearer accepted, a partial write on a 422, a per-garment query, a garment on a Pantry or expiry read. **Name the assertion that catches each, by test and line; a check with no catching assertion is reported as unproven.**

@@ -14,6 +14,6 @@ Authority: D49 (P2 approved: *"Both approved."*, 2026-11-27), D54 (P2 design), D
 | Slice | What |
 |---|---|
 | **W-b1 (SG-403)** | Flag; router `/v1/wardrobe` gated; `GET /palette`; `POST /garments`; `GET /garments` (filters part, colour, wearer incl. `unassigned`); `GET /garments/{id}` (a non-garment id → 404). Rider SG-404. |
-| **W-b2** | `PATCH /garments/{id}` (any field; a part change moves the kind through the real writer); with the flag off the general catalog list and facets leave `clothing` out (design § Leakage rules: "the general catalog leaves garments out until the switch flips"). Rider after it. |
+| **W-b2** | `PATCH /garments/{id}` (any field; a part change moves the kind through the real writer); with the flag off the general catalog list and facets leave `clothing` out (design § Leakage rules: "the general catalog leaves garments out until the switch flips"). Rider after it. **W-b2 lands before the flag ever flips** (SG403-B: with the flag off no garment can be created, so the catalog cannot show one before W-b2). |
 
 Then W-c (add flow, hidden route; the Pantry `module=pantry` switch per D70), W-d (gallery), W-e (shots), the walk.
