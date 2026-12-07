@@ -124,3 +124,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-397 | muse-1.3, xhigh | query filter at 4 sites + tests | 482 s | 94 | yes | correct NOT EXISTS shape; found the countdown file the packet mis-cited | a test with only absence asserts; report overclaimed coverage and omitted publish hashes |
 | SG-398 | muse-1.3, xhigh | deploy rider | 325 s | 97 | yes | clean rider; measured every UNVERIFIED value | — (A9 ask was impossible; packet) |
 | SG-399 | muse-1.3, xhigh | shared filter param + export keys + tests | 1072 s | 93 | yes | classified every export reader; named that a file cannot hold its own hash | ran the gate from the repo root first (13 failed), ≈440 s lost |
+| SG-400 | muse-1.3, xhigh | deploy rider | 407 s | 97 | yes | before-reads as a control for the new parameter; export never written | — |
