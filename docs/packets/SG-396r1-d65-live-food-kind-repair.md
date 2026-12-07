@@ -11,7 +11,7 @@
 
 **Contract:** recorded `0.74.0` (`AGENTS.md`). **This lane denies reading the contract folder; do not try.** Your **own** contract's version line, as you received it, is the host evidence: echo it — **never the project file's line; if you received none, say exactly that.** A denial on that folder is expected and is not a STOP.
 
-**Authority, verbatim:** owner D65: *"D65 - O3"*; owner's word for this slice: D67 (*"D67 - ok"*) and D68 (*(filled in from the owner's reply before dispatch)*). SG-396 stopped in S0 on the selection (`docs/worklogs/SG-396_report.md`, audit `SG-396_audit.md`); this re-run takes its measured selection. Plan `docs/plans/2026-12-07-d65-food-kind-at-source.md` § SG-396r1.
+**Authority, verbatim:** owner D65: *"D65 - O3"*; owner's word for this slice: D67 (*"D67 - ok"*) and D68 (*"D68 - O1"*). SG-396 stopped in S0 on the selection (`docs/worklogs/SG-396_report.md`, audit `SG-396_audit.md`); this re-run takes its measured selection. Plan `docs/plans/2026-12-07-d65-food-kind-at-source.md` § SG-396r1.
 
 ## Why this exists
 

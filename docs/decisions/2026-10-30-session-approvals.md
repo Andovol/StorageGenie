@@ -315,3 +315,7 @@ Read as: **D65** — I88 is fixed at the source: the food photo import writes th
 **2026-12-07, verbatim:** *"D67 - ok"*
 
 Read as: **D67** — SG-396 runs as packeted (`docs/packets/SG-396-d65-live-food-kind-repair.md`, reviewed D67-A/B): rehearsal on a copy (selection 4/0, dairy 2 / meat 2, else stop), backend stopped, retained backup, one apply, after-checks before the start, restore if a check fails; the 4 items take kind `food_beverages`; nothing on the Pantry screen changes until W-a3.
+
+**2026-12-07, verbatim:** *"D68 - O1. Why are you wasting time? All the items right now are test items, I don'tcare about them"*
+
+Read as: **D68** — SG-396r1 repairs the 3 items whose kind is only proposed; the 4th (`meat`, accepted kind) stays. **Directive:** every item in the live database today is a test item; the owner does not want deliberation over them — keep the mechanical safeguards (backup, rehearsal, app stopped) but do not escalate per-item questions about this data.
