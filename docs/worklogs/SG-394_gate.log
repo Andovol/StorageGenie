@@ -1,0 +1,16 @@
+# SG-394 G5 — full gate log (failure list + summary lines only)
+
+Command (from `backend/`): `python -m pytest -q -m "not requires_native_libs"`
+Preflight env routed temp DB/storage under `output/SG-394-scratch/` (see G0).
+
+## Failure list
+
+(none — no FAILED or ERROR lines)
+
+## Summary
+
+896 passed, 2 deselected, 59 warnings in 127.50s (0:02:07)
+
+Expected (UNVERIFIED — SG-392's gate): 879 passed + the new tests, 0 failed,
+2 deselected. Observed: 879 + 17 new (12 `test_sg394_food_kind` + 5
+`test_sg394_repair_food_kind`) = 896 passed, 0 failed, 2 deselected. Exact.
