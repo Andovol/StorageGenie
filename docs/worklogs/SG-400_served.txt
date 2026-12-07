@@ -1,0 +1,24 @@
+# SG-400 served files — served container vs HEAD
+
+Served container `30756040ac29517bea4d4eaae5c97c82fec10fe6e57433c079c02d8f4549d4f0` (`docker exec ... sha256sum /app/<path>`), HEAD (`git show HEAD:backend/<path> | sha256sum`). Each pair quoted.
+
+FILE app/api/v1/assets.py
+served b86ab0b4f290174a1e35f6e4736925ed7e43d81137075516945bc83e43242bbd
+head   b86ab0b4f290174a1e35f6e4736925ed7e43d81137075516945bc83e43242bbd
+equal yes
+
+FILE app/api/v1/exports.py
+served 5eae2efa617d84c5fa763de20009407719fb27867fb3d16261f67c0c36f31add
+head   5eae2efa617d84c5fa763de20009407719fb27867fb3d16261f67c0c36f31add
+equal yes
+
+FILE app/services/asset_kind.py
+served 4d22bf12f26a5726f00859cd3cc71b9adf2340e77a9b0425a1a8f6f477bbdc6c
+head   4d22bf12f26a5726f00859cd3cc71b9adf2340e77a9b0425a1a8f6f477bbdc6c
+equal yes
+
+`grep -c 'only_module'` on the served files (quoted):
+served /app/app/services/asset_kind.py 1 (expected 1: definition)
+served /app/app/api/v1/assets.py 2 (expected 2: one import, one call)
+HEAD backend/app/services/asset_kind.py 1
+HEAD backend/app/api/v1/assets.py 2

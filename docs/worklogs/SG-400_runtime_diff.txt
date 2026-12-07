@@ -1,0 +1,20 @@
+# SG-400 runtime diff — running image vs new image, whole served /app tree
+
+Method: `docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +'` on both images (no mounts, no env file, no port); full dumps in `output/SG-400-scratch/tree-old.txt` (4087 lines) and `tree-new.txt` (4088 lines). Only changed paths with both hashes below — not full-tree dumps.
+
+Old image: `storagegenie-backend:release-sg398` = `sha256:a1437a32cc1bc59ee2b038f8ed9bf67938fd0a75e42386d7d1193299190a7ebe` (the running image before the recreate).
+New image: `storagegenie-backend:latest` = `sha256:2a686ed34891078cf037f0f8f45abb1cc5317ca40dc312c5e9dc457fdbc6cb0a` (after one `docker compose build backend`, rc 0).
+
+Derived expected set myself with `git diff --name-only release-2026-12-07-sg398..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'` (my expectation, labelled as such):
+`backend/app/api/v1/assets.py`, `backend/app/api/v1/exports.py`, `backend/app/services/asset_kind.py`.
+Plus `backend/tests/test_sg399_module_param.py` added (SG-398 measured the image ships `tests/` — yes: ADDED).
+
+Measured:
+C ./app/api/v1/assets.py old=3e1b2c79d701283284951bec213f180a7f85912bfa7029174a9741756f7a9e29 new=b86ab0b4f290174a1e35f6e4736925ed7e43d81137075516945bc83e43242bbd
+C ./app/api/v1/exports.py old=346dc612341c102736ce828c42b4d7a298fb1a82456f29f66c6268b65256fd35 new=5eae2efa617d84c5fa763de20009407719fb27867fb3d16261f67c0c36f31add
+C ./app/services/asset_kind.py old=7cb26e1e69940a6eb252dcca962b8f9bc7a96c855dc98f76eb78976bb0bdfa69 new=4d22bf12f26a5726f00859cd3cc71b9adf2340e77a9b0425a1a8f6f477bbdc6c
+A ./tests/test_sg399_module_param.py new=e7db29af956649ddef921d671e5d2fa9c5a563d81edf166231ca1c812806f6c1
+
+Added=1, removed=0, changed=3. Zero other CHANGED. Any measured backend file outside the derived set would have been a STOP in S0 — none.
+`static/` identical: 5 files under `./static/` in both images, hashes equal.
+`backend/alembic` identical: 122 alembic-related paths equal; `git diff release-2026-12-07-sg398..HEAD -- backend/alembic` empty; no dependency (`static/` identical, no dep file changed).
