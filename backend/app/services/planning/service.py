@@ -96,7 +96,7 @@ def _active_assertion(db: Session, asset_id: str, field_path: str) -> Assertion 
             Assertion.field_path == field_path,
             Assertion.review_state.not_in(("superseded", "rejected")),
         )
-        .order_by(Assertion.created_at.desc())
+        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
         .first()
     )
 
@@ -128,7 +128,7 @@ def build_catalog(db: Session, household_id: str) -> list[dict[str, Any]]:  # no
             Assertion.field_path.in_((CLASSIFICATION_FIELD, EXPIRY_FIELD, OPENED_DATE_FIELD)),
             Assertion.review_state.not_in(("superseded", "rejected")),
         )
-        .order_by(Assertion.created_at.desc())
+        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
         .all()
     )
 

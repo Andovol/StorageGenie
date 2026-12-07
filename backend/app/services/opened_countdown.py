@@ -54,7 +54,7 @@ def _accepted_opened_date(db: Session, asset_id: str) -> date | None:
             Assertion.field_path == OPENED_DATE_FIELD,
             Assertion.review_state == "accepted",
         )
-        .order_by(Assertion.created_at.desc())
+        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
         .first()
     )
     if assertion is None:

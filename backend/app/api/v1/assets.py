@@ -364,7 +364,7 @@ def _gone_reasons(db: Session, asset_ids: list[str]) -> dict[str, str | None]:
             _Assertion.field_path == GONE_REASON_FIELD,
             _Assertion.review_state == "accepted",
         )
-        .order_by(_Assertion.created_at.desc())
+        .order_by(_Assertion.created_at.desc(), _Assertion.id.desc())
         .all()
     ):
         if row.asset_id in gone_reason_by_asset:

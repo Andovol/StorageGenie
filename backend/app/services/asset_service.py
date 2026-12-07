@@ -218,7 +218,7 @@ def get_gone_reason(db: Session, asset_id: str) -> str | None:
     row = (
         db.query(Assertion)
         .filter_by(asset_id=asset_id, field_path=GONE_REASON_FIELD, review_state="accepted")
-        .order_by(Assertion.created_at.desc())
+        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
         .first()
     )
     if row is None:

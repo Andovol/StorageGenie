@@ -88,7 +88,7 @@ def _accepted_classification_slug(db: Session, asset_id: str) -> str | None:
             Assertion.field_path == CLASSIFICATION_FIELD,
             Assertion.review_state == "accepted",
         )
-        .order_by(Assertion.created_at.desc())
+        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
         .first()
     )
     if assertion is None:
@@ -111,7 +111,7 @@ def _accepted_expiry(db: Session, asset_id: str) -> Assertion | None:
             Assertion.field_path == EXPIRY_FIELD,
             Assertion.review_state == "accepted",
         )
-        .order_by(Assertion.created_at.desc())
+        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
         .first()
     )
 
@@ -124,7 +124,7 @@ def _latest_active_expiry(db: Session, asset_id: str) -> Assertion | None:
             Assertion.field_path == EXPIRY_FIELD,
             Assertion.review_state.not_in(("superseded", "rejected")),
         )
-        .order_by(Assertion.created_at.desc())
+        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
         .first()
     )
 
@@ -222,7 +222,7 @@ def _fetch_expiry_assertion_maps(
             Assertion.field_path.in_([CLASSIFICATION_FIELD, EXPIRY_FIELD]),
             Assertion.review_state.not_in(("superseded", "rejected")),
         )
-        .order_by(Assertion.created_at.desc())
+        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
         .all()
     )
 

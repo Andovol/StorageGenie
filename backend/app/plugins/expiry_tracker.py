@@ -355,7 +355,7 @@ def _active_assertion(db: Session, asset_id: str, field_path: str) -> Assertion 
             Assertion.field_path == field_path,
             Assertion.review_state.not_in(("superseded", "rejected")),
         )
-        .order_by(Assertion.created_at.desc())
+        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
         .first()
     )
 
@@ -498,7 +498,7 @@ def _candidate_committed_date(db: Session, asset: Asset) -> tuple[str, list[str]
             Assertion.field_path == "expiry_date",
             Assertion.review_state.not_in(("superseded", "rejected")),
         )
-        .order_by(Assertion.created_at.desc())
+        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
         .first()
     )
     if row is None or row.review_state != "proposed":
@@ -675,7 +675,7 @@ def _accepted_classification_category(db: Session, asset_id: str) -> Category | 
             Assertion.field_path == CLASSIFICATION_FIELD,
             Assertion.review_state == "accepted",
         )
-        .order_by(Assertion.created_at.desc())
+        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
         .first()
     )
     if assertion is None:
