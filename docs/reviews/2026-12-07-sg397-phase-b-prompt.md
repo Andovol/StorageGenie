@@ -1,0 +1,7 @@
+Second opinion, Phase B (critique), for StorageGenie. after: SG397-A sha256=3d44f7ca740b10d134c61bcb5d3307180fb0e614f291e10a2de4ddebf5e62ac8
+
+Read `AGENTS.md` (first section only), the plan `docs/plans/2026-12-07-w-a3-slicing.md`, Phase A's report `docs/reviews/2026-12-07-sg397-phase-a-report.md`, the packet `docs/packets/SG-397-wa3a-module-filter.md`, `backend/app/services/asset_kind.py`, `backend/app/services/expiry_engine.py:230-300`, `backend/app/api/v1/reminders.py`, `backend/app/services/opened_countdown.py`, `backend/app/services/reminders/service.py`. List every file you read beyond those.
+
+The Architect's pick, verbatim: "Rule P1 by module (exclude clothing; NULL and no row kept) via NOT EXISTS, at expiry status, opened countdown, reminders list and creation, planning catalog; garment fixtures unclassified because a classification changes the kind; a site that does not leak today is reported, not changed. Catalog list/facets, saved searches, exports and analytics go to W-a3b; Clothing registration moves to W-b."
+
+Answer: (1) the strongest case against the pick, with evidence; (2) unverified premises, challenged; (3) walk the SG-397 packet as the builder would and name every STOP it would hit — goal against scope ceiling, permissions, scratch, the receipt, any goal one part forbids and another requires; (4) the observation that would settle any disagreement. Label anything without evidence `opinion`. Under 350 words. Do not ask questions back.
