@@ -211,6 +211,12 @@ def test_g_tie_breaker_higher_id(sg369_db) -> None:  # type: ignore[no-untyped-d
             )
         )
         session.commit()
+        # SG-389: the catalog reads asset_kind; hand-made rows bypass the writer, so the test runs it
+        from app.models.asset import Asset
+        from app.services.asset_kind import refresh_asset_kind
+
+        refresh_asset_kind(session, session.query(Asset).filter_by(id=aid).one())
+        session.commit()
         _assert_agree(client, aid, hh, "medicine_pharma")
 
 
@@ -232,6 +238,12 @@ def test_h_retired_slug_still_counts(sg369_db) -> None:  # type: ignore[no-untyp
                 review_state="accepted",
             )
         )
+        session.commit()
+        # SG-389: the catalog reads asset_kind; hand-made rows bypass the writer, so the test runs it
+        from app.models.asset import Asset
+        from app.services.asset_kind import refresh_asset_kind
+
+        refresh_asset_kind(session, session.query(Asset).filter_by(id=aid).one())
         session.commit()
         _assert_agree(client, aid, hh, "pantry_legacy")
 
