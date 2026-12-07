@@ -311,3 +311,7 @@ Read as: **D64** — W-a2 narrowed to the catalog (`docs/plans/2026-12-06-w-a2-s
 **2026-12-07, verbatim:** *"D65 - O3"*
 
 Read as: **D65** — I88 is fixed at the source: the food photo import writes the food kind (`food_beverages`) so new imported food items carry module Pantry, and the 4 live `dairy`/`meat` items are repaired once (`docs/reviews/2026-12-07-i88-d65-final.md`, O3; recommendation was O1). Known cost from the decision text: the Pantry screen still lists only accepted categories, so the screen itself does not change until each kind is accepted; the sub-kind is kept only if it moves to its own field. The live repair touches the app database, a sensitive area: its plan goes to the owner before it runs.
+
+**2026-12-07, verbatim:** *"D67 - ok"*
+
+Read as: **D67** — SG-396 runs as packeted (`docs/packets/SG-396-d65-live-food-kind-repair.md`, reviewed D67-A/B): rehearsal on a copy (selection 4/0, dairy 2 / meat 2, else stop), backend stopped, retained backup, one apply, after-checks before the start, restore if a check fails; the 4 items take kind `food_beverages`; nothing on the Pantry screen changes until W-a3.

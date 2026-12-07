@@ -11,7 +11,7 @@
 
 **Contract:** recorded `0.74.0` (`AGENTS.md`). **This lane denies reading the contract folder; do not try.** Your **own** contract's version line, as you received it, is the host evidence: echo it — **never the project file's line; if you received none, say exactly that.** A denial on that folder is expected and is not a STOP.
 
-**Authority, verbatim:** owner D65: *"D65 - O3"*; owner's word for this slice: *(filled in from the owner's approval of D67 before dispatch)*. Plan `docs/plans/2026-12-07-d65-food-kind-at-source.md` § SG-396.
+**Authority, verbatim:** owner D65: *"D65 - O3"*; owner's word for this slice, D67 (2026-12-07): *"D67 - ok"*. Plan `docs/plans/2026-12-07-d65-food-kind-at-source.md` § SG-396.
 
 ## Why this exists
 
