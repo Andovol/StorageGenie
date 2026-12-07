@@ -307,3 +307,7 @@ Read as: **D63** — W-a2 runs in a fresh session; this session first prepares i
 **2026-12-06, verbatim:** *"D64 - ok. Do not give me decisions during the close, it doesn't make sense."*
 
 Read as: **D64** — W-a2 narrowed to the catalog (`docs/plans/2026-12-06-w-a2-slicing.md`): catalog reads `asset_kind`; analytics, chat, planning and the expiry domain stay on assertions with one tie order; module isolation from `asset_kind.module` in W-a3. **Directive:** a closing turn brings no decision items; open questions go to the next session's first report.
+
+**2026-12-07, verbatim:** *"D65 - O3"*
+
+Read as: **D65** — I88 is fixed at the source: the food photo import writes the food kind (`food_beverages`) so new imported food items carry module Pantry, and the 4 live `dairy`/`meat` items are repaired once (`docs/reviews/2026-12-07-i88-d65-final.md`, O3; recommendation was O1). Known cost from the decision text: the Pantry screen still lists only accepted categories, so the screen itself does not change until each kind is accepted; the sub-kind is kept only if it moves to its own field. The live repair touches the app database, a sensitive area: its plan goes to the owner before it runs.
