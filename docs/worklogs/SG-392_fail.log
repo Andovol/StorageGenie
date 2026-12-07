@@ -1,0 +1,308 @@
+F.F.F.F.F.F.F.F.F.F.F.                                                   [100%]
+=================================== FAILURES ===================================
+______________________ test_tracker_active_tie[low-first] ______________________
+
+sg392_db = (<sqlalchemy.orm.session.Session object at 0x7c0579580d10>, '01a250c6-f5f6-7e42-9d83-9c667e52a06e')
+order = 'low-first'
+
+    @pytest.mark.parametrize("order", ORDERS)
+    def test_tracker_active_tie(sg392_db, order: str) -> None:  # type: ignore[no-untyped-def]
+        # Reaches plugins/expiry_tracker.py:358 (_active_assertion).
+        session, hh = sg392_db
+        asset = _make_asset(session, hh)
+        low, high = _rows(
+            asset.id,
+            tracker_mod.EXPIRY_FIELD,
+            {"expiry_date": "2030-01-01"},
+            {"expiry_date": "2031-06-15"},
+            "accepted",
+        )
+        _insert(session, low, high, order)
+        row = tracker_mod._active_assertion(session, asset.id, tracker_mod.EXPIRY_FIELD)
+        assert row is not None
+>       assert json.loads(row.value_json)["expiry_date"] == "2031-06-15", row.id
+E       AssertionError: 00000000-0000-0000-0000-000000000001
+E       assert '2030-01-01' == '2031-06-15'
+E         
+E         - 2031-06-15
+E         + 2030-01-01
+
+backend/tests/test_sg392_tie_order.py:134: AssertionError
+____________________ test_tracker_candidate_tie[low-first] _____________________
+
+sg392_db = (<sqlalchemy.orm.session.Session object at 0x7c0578dcdc70>, '01a250c6-f778-72b0-a713-f750880a3ac2')
+order = 'low-first'
+
+    @pytest.mark.parametrize("order", ORDERS)
+    def test_tracker_candidate_tie(sg392_db, order: str) -> None:  # type: ignore[no-untyped-def]
+        # Reaches plugins/expiry_tracker.py:501 (_candidate_committed_date).
+        session, hh = sg392_db
+        asset = _make_asset(session, hh)
+        low, high = _rows(asset.id, "expiry_date", "2030-01-01", "2031-06-15", "proposed")
+        _insert(session, low, high, order)
+        session.refresh(asset)
+        found = tracker_mod._candidate_committed_date(session, asset)
+        assert found is not None
+>       assert found[0] == "2031-06-15", found
+E       AssertionError: ('2030-01-01', None)
+E       assert '2030-01-01' == '2031-06-15'
+E         
+E         - 2031-06-15
+E         + 2030-01-01
+
+backend/tests/test_sg392_tie_order.py:148: AssertionError
+________________ test_tracker_accepted_category_tie[low-first] _________________
+
+sg392_db = (<sqlalchemy.orm.session.Session object at 0x7c0578dcc950>, '01a250c6-f899-7d71-9d44-d7bc585e2cf2')
+order = 'low-first'
+
+    @pytest.mark.parametrize("order", ORDERS)
+    def test_tracker_accepted_category_tie(sg392_db, order: str) -> None:  # type: ignore[no-untyped-def]
+        # Reaches plugins/expiry_tracker.py:678 (_accepted_classification_category).
+        session, hh = sg392_db
+        asset = _make_asset(session, hh)
+        low, high = _rows(
+            asset.id,
+            tracker_mod.CLASSIFICATION_FIELD,
+            {"category": LOW_CAT},
+            {"category": HIGH_CAT},
+            "accepted",
+        )
+        _insert(session, low, high, order)
+        cat = tracker_mod._accepted_classification_category(session, asset.id)
+        assert cat is not None
+>       assert cat.slug == HIGH_CAT, cat
+E       AssertionError: Category(slug='food_beverages', label='Food & beverages', active=True, has_expiry=True, tier_defaults={'critical': 1, 'urgent': 7, 'upcoming': 30}, default_tier='upcoming', phase=None, opened_date_tracking=False, opened_window_months=None)
+E       assert 'food_beverages' == 'medicine_pharma'
+E         
+E         - medicine_pharma
+E         + food_beverages
+
+backend/tests/test_sg392_tie_order.py:166: AssertionError
+__________________ test_engine_classification_tie[low-first] ___________________
+
+sg392_db = (<sqlalchemy.orm.session.Session object at 0x7c0578b45f10>, '01a250c6-f9a4-7e23-a8d7-1c62e57571f2')
+order = 'low-first'
+
+    @pytest.mark.parametrize("order", ORDERS)
+    def test_engine_classification_tie(sg392_db, order: str) -> None:  # type: ignore[no-untyped-def]
+        # Reaches services/expiry_engine.py:91 (_accepted_classification_slug)
+        # and :225 (_fetch_expiry_assertion_maps classification branch).
+        session, hh = sg392_db
+        asset = _make_asset(session, hh)
+        low, high = _rows(
+            asset.id,
+            tracker_mod.CLASSIFICATION_FIELD,
+            {"category": LOW_CAT},
+            {"category": HIGH_CAT},
+            "accepted",
+        )
+        _insert(session, low, high, order)
+>       assert engine_mod._accepted_classification_slug(session, asset.id) == HIGH_CAT
+E       AssertionError: assert 'food_beverages' == 'medicine_pharma'
+E         
+E         - medicine_pharma
+E         + food_beverages
+
+backend/tests/test_sg392_tie_order.py:183: AssertionError
+______________________ test_engine_expiry_tie[low-first] _______________________
+
+sg392_db = (<sqlalchemy.orm.session.Session object at 0x7c0578cb8d40>, '01a250c6-fa9d-7803-9a7d-3df42dd3f410')
+order = 'low-first'
+
+    @pytest.mark.parametrize("order", ORDERS)
+    def test_engine_expiry_tie(sg392_db, order: str) -> None:  # type: ignore[no-untyped-def]
+        # Reaches services/expiry_engine.py:114 (_accepted_expiry), :127
+        # (_latest_active_expiry) and :225 (_fetch_expiry_assertion_maps expiry branch).
+        session, hh = sg392_db
+        asset = _make_asset(session, hh)
+        low, high = _rows(
+            asset.id,
+            tracker_mod.EXPIRY_FIELD,
+            {"expiry_date": "2030-01-01"},
+            {"expiry_date": "2031-06-15"},
+            "accepted",
+        )
+        _insert(session, low, high, order)
+        got = engine_mod._accepted_expiry(session, asset.id)
+>       assert got is not None and got.id == HIGH_ID, getattr(got, "id", None)
+E       AssertionError: 00000000-0000-0000-0000-000000000001
+E       assert (<app.models.assertion.Assertion object at 0x7c0578cf4b30> is not None and '00000000-000...-000000000001' == 'ffffffff-fff...-ffffffffffff'
+E         
+E         - ffffffff-ffff-ffff-ffff-ffffffffffff
+E         + 00000000-0000-0000-0000-000000000001)
+
+backend/tests/test_sg392_tie_order.py:203: AssertionError
+________________________ test_analytics_tie[low-first] _________________________
+
+sg392_db = (<sqlalchemy.orm.session.Session object at 0x7c0578b54770>, '01a250c6-fba8-7e53-86fe-9b47844dae2e')
+order = 'low-first'
+
+    @pytest.mark.parametrize("order", ORDERS)
+    def test_analytics_tie(sg392_db, order: str) -> None:  # type: ignore[no-untyped-def]
+        # Reaches services/analytics/service.py:110 (_active_assertion)
+        # and :197 (_fetch_active_assertion_maps batch).
+        session, hh = sg392_db
+        asset = _make_asset(session, hh)
+        low, high = _rows(
+            asset.id,
+            analytics_mod.CLASSIFICATION_FIELD,
+            {"category": LOW_CAT},
+            {"category": HIGH_CAT},
+            "accepted",
+        )
+        _insert(session, low, high, order)
+        row = analytics_mod._active_assertion(session, asset.id, analytics_mod.CLASSIFICATION_FIELD)
+>       assert row is not None and row.id == HIGH_ID, getattr(row, "id", None)
+E       AssertionError: 00000000-0000-0000-0000-000000000001
+E       assert (<app.models.assertion.Assertion object at 0x7c0578b598e0> is not None and '00000000-000...-000000000001' == 'ffffffff-fff...-ffffffffffff'
+E         
+E         - ffffffff-ffff-ffff-ffff-ffffffffffff
+E         + 00000000-0000-0000-0000-000000000001)
+
+backend/tests/test_sg392_tie_order.py:226: AssertionError
+___________________________ test_chat_tie[low-first] ___________________________
+
+sg392_db = (<sqlalchemy.orm.session.Session object at 0x7c0578b58c80>, '01a250c6-fcbf-7581-9066-8baef5b43a5a')
+order = 'low-first'
+
+    @pytest.mark.parametrize("order", ORDERS)
+    def test_chat_tie(sg392_db, order: str) -> None:  # type: ignore[no-untyped-def]
+        # Reaches services/chat/service.py:113 (_active_assertion)
+        # and :208 (build_catalog batch, first per asset+field).
+        session, hh = sg392_db
+        asset = _make_asset(session, hh)
+        low, high = _rows(
+            asset.id,
+            chat_mod.CLASSIFICATION_FIELD,
+            {"category": LOW_CAT},
+            {"category": HIGH_CAT},
+            "accepted",
+        )
+        _insert(session, low, high, order)
+        row = chat_mod._active_assertion(session, asset.id, chat_mod.CLASSIFICATION_FIELD)
+>       assert row is not None and row.id == HIGH_ID, getattr(row, "id", None)
+E       AssertionError: 00000000-0000-0000-0000-000000000001
+E       assert (<app.models.assertion.Assertion object at 0x7c0578b5b8f0> is not None and '00000000-000...-000000000001' == 'ffffffff-fff...-ffffffffffff'
+E         
+E         - ffffffff-ffff-ffff-ffff-ffffffffffff
+E         + 00000000-0000-0000-0000-000000000001)
+
+backend/tests/test_sg392_tie_order.py:246: AssertionError
+_________________________ test_planning_tie[low-first] _________________________
+
+sg392_db = (<sqlalchemy.orm.session.Session object at 0x7c0578bf2e70>, '01a250c6-fde4-7c70-b7ba-2c4a582e64eb')
+order = 'low-first'
+
+    @pytest.mark.parametrize("order", ORDERS)
+    def test_planning_tie(sg392_db, order: str) -> None:  # type: ignore[no-untyped-def]
+        # Reaches services/planning/service.py:99 (_active_assertion)
+        # and :131 (build_catalog batch, first per asset+field).
+        session, hh = sg392_db
+        asset = _make_asset(session, hh)
+        low, high = _rows(
+            asset.id,
+            planning_mod.CLASSIFICATION_FIELD,
+            {"category": LOW_CAT},
+            {"category": HIGH_CAT},
+            "accepted",
+        )
+        _insert(session, low, high, order)
+        row = planning_mod._active_assertion(session, asset.id, planning_mod.CLASSIFICATION_FIELD)
+>       assert row is not None and row.id == HIGH_ID, getattr(row, "id", None)
+E       AssertionError: 00000000-0000-0000-0000-000000000001
+E       assert (<app.models.assertion.Assertion object at 0x7c0578aa2f60> is not None and '00000000-000...-000000000001' == 'ffffffff-fff...-ffffffffffff'
+E         
+E         - ffffffff-ffff-ffff-ffff-ffffffffffff
+E         + 00000000-0000-0000-0000-000000000001)
+
+backend/tests/test_sg392_tie_order.py:266: AssertionError
+_____________________ test_opened_countdown_tie[low-first] _____________________
+
+sg392_db = (<sqlalchemy.orm.session.Session object at 0x7c0578aa0080>, '01a250c6-fee0-7011-8773-6d6e8e19e82a')
+order = 'low-first'
+
+    @pytest.mark.parametrize("order", ORDERS)
+    def test_opened_countdown_tie(sg392_db, order: str) -> None:  # type: ignore[no-untyped-def]
+        # Reaches services/opened_countdown.py:57 (_accepted_opened_date).
+        from datetime import date as _date
+    
+        session, hh = sg392_db
+        asset = _make_asset(session, hh)
+        low, high = _rows(
+            asset.id, tracker_mod.OPENED_DATE_FIELD, "2026-01-10", "2026-02-20", "accepted"
+        )
+        _insert(session, low, high, order)
+>       assert opened_mod._accepted_opened_date(session, asset.id) == _date(2026, 2, 20)
+E       AssertionError: assert datetime.date(2026, 1, 10) == datetime.date(2026, 2, 20)
+E        +  where datetime.date(2026, 1, 10) = <function _accepted_opened_date at 0x7c0578f0dc60>(<sqlalchemy.orm.session.Session object at 0x7c0578aa0080>, '01a250c6-fee3-75f1-87d1-12aa990c9231')
+E        +    where <function _accepted_opened_date at 0x7c0578f0dc60> = opened_mod._accepted_opened_date
+E        +    and   '01a250c6-fee3-75f1-87d1-12aa990c9231' = <app.models.asset.Asset object at 0x7c0578aa15e0>.id
+E        +  and   datetime.date(2026, 2, 20) = <class 'datetime.date'>(2026, 2, 20)
+
+backend/tests/test_sg392_tie_order.py:283: AssertionError
+____________________ test_asset_service_gone_tie[low-first] ____________________
+
+sg392_db = (<sqlalchemy.orm.session.Session object at 0x7c0578b5af90>, '01a250c6-ffc4-7e03-a8ee-df0d4c43b05a')
+order = 'low-first'
+
+    @pytest.mark.parametrize("order", ORDERS)
+    def test_asset_service_gone_tie(sg392_db, order: str) -> None:  # type: ignore[no-untyped-def]
+        # Reaches services/asset_service.py:221 (get_gone_reason).
+        session, hh = sg392_db
+        asset = _make_asset(session, hh)
+        low, high = _rows(
+            asset.id,
+            asset_svc.GONE_REASON_FIELD,
+            {"reason": "used_up"},
+            {"reason": "thrown_away"},
+            "accepted",
+        )
+        _insert(session, low, high, order)
+>       assert asset_svc.get_gone_reason(session, asset.id) == "thrown_away"
+E       AssertionError: assert 'used_up' == 'thrown_away'
+E         
+E         - thrown_away
+E         + used_up
+
+backend/tests/test_sg392_tie_order.py:299: AssertionError
+_____________________ test_api_assets_gone_tie[low-first] ______________________
+
+sg392_db = (<sqlalchemy.orm.session.Session object at 0x7c0578a5d2b0>, '01a250c7-00b6-75b2-81c0-454104c6027d')
+order = 'low-first'
+
+    @pytest.mark.parametrize("order", ORDERS)
+    def test_api_assets_gone_tie(sg392_db, order: str) -> None:  # type: ignore[no-untyped-def]
+        # Reaches api/v1/assets.py:367 (_gone_reasons batch, first per asset).
+        session, hh = sg392_db
+        asset = _make_asset(session, hh)
+        low, high = _rows(
+            asset.id,
+            asset_svc.GONE_REASON_FIELD,
+            {"reason": "used_up"},
+            {"reason": "thrown_away"},
+            "accepted",
+        )
+        _insert(session, low, high, order)
+        got = assets_api._gone_reasons(session, [asset.id])
+>       assert got[asset.id] == "thrown_away", got
+E       AssertionError: {'01a250c7-00b9-7400-b5cd-0123c541fe0b': 'used_up'}
+E       assert 'used_up' == 'thrown_away'
+E         
+E         - thrown_away
+E         + used_up
+
+backend/tests/test_sg392_tie_order.py:316: AssertionError
+=========================== short test summary info ============================
+FAILED backend/tests/test_sg392_tie_order.py::test_tracker_active_tie[low-first]
+FAILED backend/tests/test_sg392_tie_order.py::test_tracker_candidate_tie[low-first]
+FAILED backend/tests/test_sg392_tie_order.py::test_tracker_accepted_category_tie[low-first]
+FAILED backend/tests/test_sg392_tie_order.py::test_engine_classification_tie[low-first]
+FAILED backend/tests/test_sg392_tie_order.py::test_engine_expiry_tie[low-first]
+FAILED backend/tests/test_sg392_tie_order.py::test_analytics_tie[low-first]
+FAILED backend/tests/test_sg392_tie_order.py::test_chat_tie[low-first] - Asse...
+FAILED backend/tests/test_sg392_tie_order.py::test_planning_tie[low-first] - ...
+FAILED backend/tests/test_sg392_tie_order.py::test_opened_countdown_tie[low-first]
+FAILED backend/tests/test_sg392_tie_order.py::test_asset_service_gone_tie[low-first]
+FAILED backend/tests/test_sg392_tie_order.py::test_api_assets_gone_tie[low-first]
+11 failed, 11 passed in 4.45s
