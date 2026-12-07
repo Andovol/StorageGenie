@@ -46,6 +46,7 @@ from app.models.provider_call import ProviderCall
 from app.models.review_task import ReviewTask
 from app.plugins.registry import iter_plugins
 from app.services import lifecycle
+from app.services.asset_kind import exclude_module
 from app.services.providers import reader as reader_mod
 from app.services.providers.router import (
     ProviderError,
@@ -247,15 +248,31 @@ def _aggregate_assets(
 
 
 def compute_stats(db: Session, household_id: str, as_of: date | None = None) -> dict[str, Any]:
-    """Deterministic household stats; zero-maps for an empty household (200)."""
+    """Deterministic household stats; zero-maps for an empty household (200).
+
+    SG-401 (W-a3): the expiry-tracker stats (per-category counts,
+    uncategorized, the expiry buckets, expired untouched) leave out clothing
+    items; the catalog-wide stats (total, active, by status) count everything.
+    """
     as_of = as_of or datetime.now(timezone.utc).date()
     assets = db.query(Asset).filter(Asset.household_id == household_id).all()
     active = [asset for asset in assets if lifecycle.is_active(asset)]
     by_status = dict(sorted(Counter(asset.status for asset in assets).items()))
 
+    # SG-401: the expiry-tracker stats read the non-clothing ACTIVE items
+    # only (`lifecycle.is_active` stays the one activity rule; the table read
+    # is SG-397's `exclude_module`, unchanged — no row / module NULL is kept).
+    kept_ids = {
+        row[0]
+        for row in exclude_module(
+            db.query(Asset.id).filter(Asset.household_id == household_id), Asset.id
+        ).all()
+    }
+    tracked = [asset for asset in active if asset.id in kept_ids]
+
     taxonomy = taxonomy_categories()
     category_counts, uncategorized, expiry, expired_untouched = _aggregate_assets(
-        db, active, [entry["id"] for entry in taxonomy], as_of
+        db, tracked, [entry["id"] for entry in taxonomy], as_of
     )
 
     suggestions = {"pending": 0, "confirmed": 0, "dismissed": 0}
@@ -300,13 +317,15 @@ def compute_stats(db: Session, household_id: str, as_of: date | None = None) -> 
             category_counts[entry["id"]],
             "asset JOIN active assertion field_path = "
             f"'{CLASSIFICATION_FIELD}' WHERE value_json.category = '{entry['id']}' "
-            "AND asset.status = 'ACTIVE'",
+            "AND asset.status = 'ACTIVE'; "
+            "clothing items (asset_kind.module = 'clothing') are left out",
         )
     add(
         "category.uncategorized",
         "Active assets with no served category",
         uncategorized,
-        "ACTIVE asset with no active classification assertion carrying a served category id",
+        "ACTIVE asset with no active classification assertion carrying a served "
+        "category id; clothing items (asset_kind.module = 'clothing') are left out",
     )
     expiry_labels = {
         "expired": "Expired",
@@ -321,13 +340,15 @@ def compute_stats(db: Session, household_id: str, as_of: date | None = None) -> 
             expiry_labels[bucket],
             expiry[bucket],
             "ACTIVE asset JOIN active assertion field_path = "
-            f"'{EXPIRY_FIELD}' WHERE expiry_date {_bucket_predicate(bucket)}",
+            f"'{EXPIRY_FIELD}' WHERE expiry_date {_bucket_predicate(bucket)}; "
+            "clothing items (asset_kind.module = 'clothing') are left out",
         )
     add(
         "waste.expired_untouched",
         "Expired assets still active",
         expired_untouched,
-        "ACTIVE asset whose active expiry_date < as_of",
+        "ACTIVE asset whose active expiry_date < as_of; "
+        "clothing items (asset_kind.module = 'clothing') are left out",
     )
     for status in ("pending", "confirmed", "dismissed"):
         add(

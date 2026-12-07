@@ -1,0 +1,15 @@
+# SG-401 G3 PASS log (after the change) — two consecutive runs
+
+First run:
+
+```
+9 passed, 2 warnings in 3.16s
+```
+
+Second run:
+
+```
+9 passed, 2 warnings in 3.15s
+```
+
+Files: `tests/test_sg401_analytics_module.py` (3 new) + `tests/test_sg397_module_filter.py` (6 incl. reworked countdown test).
