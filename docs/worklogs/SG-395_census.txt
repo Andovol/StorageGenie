@@ -1,0 +1,62 @@
+# SG-395 census — read-only live inventory, then name diff vs SG-393
+
+G0 inventory (app running, container `2d8450967a6aaacb5ebcc5f14de4880fc2c047401167ef50bcd483b68eabf675`, image `sha256:141a46a630c38626f3b66f100f548fda15ff7250e78d50224410404affe48efa`):
+opened `data/db/storagegenie.db` with `sqlite3 "file:data/db/storagegenie.db?mode=ro"` directly (same shape
+as SG-393: `-wal` present 0 B, `-shm` present 32768 B, host bind mount writable,
+so no byte copy per SG-295 I1). No write, no migration, no data repair.
+
+journal_mode: not re-printed (SG-393: wal; SG-388: wal); alembic revision:
+`20261205_sg385_asset_kind` (before).
+table_count=30, view_count=1, total_names=31
+
+Enumerated `SELECT type || ' ' || name FROM sqlite_master WHERE type IN ('table','view')
+ORDER BY type, name`:
+table alembic_version, table assertion, table asset, table asset_evidence,
+table asset_fts, table asset_fts_config, table asset_fts_data,
+table asset_fts_docsize, table asset_fts_idx, table asset_kind,
+table asset_location, table asset_relation, table audit_event,
+table candidate, table enrich_snapshot, table evidence, table guardrail_event,
+table household, table idempotency_key, table job, table job_step,
+table location, table observation, table planning_suggestion,
+table provider_call, table reminder, table review_task, table saved_search,
+table source_attribution, table user, view asset_fts_content.
+
+Counts (G0):
+alembic_version=1, assertion=41, asset=7, asset_evidence=20, asset_fts=7,
+asset_fts_config=1, asset_fts_data_blocks=9, asset_fts_docsize=7, asset_fts_idx=7,
+asset_kind=7, asset_location=1, asset_relation=1, audit_event=106,
+candidate=10, enrich_snapshot=4, evidence=27, guardrail_event=2, household=1,
+idempotency_key=11, job=11, job_step=72, location=1, observation=20,
+planning_suggestion=0, provider_call=39, reminder=4, review_task=9,
+saved_search=0, source_attribution=0, user=2, asset_fts_content=7 (view).
+
+## Name diff vs `docs/worklogs/SG-393_census.txt`
+
+SG-393 enumerated 31 names (30 tables + 1 view, with `table asset_kind`).
+Live enumerated names (31): the same 31.
+
+Differences:
+(none).
+
+Reason: no migration in SG-394 or SG-395 (head `20261205_sg385_asset_kind`
+unchanged, `git diff release-2026-12-07-sg393..HEAD -- backend/alembic` empty);
+SG-394 added only runtime `candidates.py` + `scripts/repair_food_kind.py` and two
+test files; this slice writes no product byte.
+Expected (none) held.
+
+(G3 section appended after the recreate.)
+
+G3 inventory (app running, container `9d3db10f7503393d64ca8db6883d4f807afdaa6597c7acff5233f2167bbeeef1`, image `sha256:de005222a03d897a932f04a9d27f39217994add0c85a84f06e2a06d5459516e8`):
+same enumerated list, same 31 names, every count identical
+(`reminder` 4 → 4, accounted by `reminders_created=0` in the startup log):
+
+alembic_version=1, assertion=41, asset=7, asset_evidence=20, asset_fts=7,
+asset_fts_config=1, asset_fts_data_blocks=9, asset_fts_docsize=7, asset_fts_idx=7,
+asset_kind=7, asset_location=1, asset_relation=1, audit_event=106,
+candidate=10, enrich_snapshot=4, evidence=27, guardrail_event=2, household=1,
+idempotency_key=11, job=11, job_step=72, location=1, observation=20,
+planning_suggestion=0, provider_call=39, reminder=4, review_task=9,
+saved_search=0, source_attribution=0, user=2, asset_fts_content=7 (view).
+
+`asset`, `assertion`, `asset_kind` and `audit_event` did not move; no other
+table moved. Head `20261205_sg385_asset_kind` unchanged before and after.

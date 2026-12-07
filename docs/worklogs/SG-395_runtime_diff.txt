@@ -1,0 +1,25 @@
+# SG-395 runtime diff — served /app tree: release-sg393 image vs new image (changed paths with both hashes only)
+
+Old image `sha256:141a46a630c38626f3b66f100f548fda15ff7250e78d50224410404affe48efa` (4083 files),
+new image `sha256:de005222a03d897a932f04a9d27f39217994add0c85a84f06e2a06d5459516e8` (4086 files),
+via the authorised `docker run --rm --network none --entrypoint sh <tag> -c 'cd /app && find . -type f -exec sha256sum {} +'` (no mounts, no env file, no port). Full dumps stayed in scratch.
+
+CHANGED (1 backend file — the derived set):
+./app/services/candidates.py
+  old f3d31fd6819dac42c94432ae7e4bdae5a4c835be8605d3b67374667e3b19af43
+  new 08fdf9deed5c5dbdd99865138659f4c4b263a2bedb2f768740d06036508ff46c (== worktree HEAD, see report G2)
+
+ADDED (1 script — the derived set; the image ships `scripts/`):
+./scripts/repair_food_kind.py
+  new 07d759a0adcb58ab553f2fc13ae2d0fffed062ae2af68d568e74797db2244b99 (== worktree HEAD)
+
+ADDED (2 tests — expected: SG-393 measured that the image ships `tests/`):
+./tests/test_sg394_food_kind.py
+  new fecf6fdd80ea7cbcc5fa52df94082407cbfb5f84dd7323723c800f022f19d584 (== worktree HEAD)
+./tests/test_sg394_repair_food_kind.py
+  new bd977ab02fcde7a2c4fd3824bdaef80525dae1416e7208cc20cd5e8bd5a120f5 (== worktree HEAD)
+
+REMOVED: none.
+`static/`: 5 files, byte-identical (diff empty).
+Derived expected set (`git diff --name-only release-2026-12-07-sg393..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'`):
+`backend/app/services/candidates.py`, `backend/scripts/repair_food_kind.py` — exactly the measured backend change. No other backend file.
