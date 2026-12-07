@@ -36,7 +36,6 @@ from app.services.asset_service import (
 from app.services.effective_kind import (
     effective_kind_expression,
     effective_kinds_for_ids,
-    kind_from_assertions,
 )
 from app.services.fts import ensure_asset_fts, sanitize_fts_query
 
@@ -198,12 +197,18 @@ def _asset_to_dict(asset: Asset, db: Session) -> dict:  # type: ignore[no-untype
                 "timestamp": ae.timestamp.isoformat() if ae.timestamp else None,
             }
         )
+    # SG-389: the catalog reads the stored `asset_kind` row (one query per
+    # call is acceptable on this single-item route), else the raw type.
+    from app.models.asset_kind import AssetKind as _DetailKind
+
+    _kind_row = db.query(_DetailKind).filter_by(asset_id=asset.id).one_or_none()
+    _kind = _kind_row.kind if _kind_row is not None else asset.asset_type
     out: dict[str, Any] = {
         "id": asset.id,
         "household_id": asset.household_id,
         "display_name": asset.display_name,
         "asset_type": asset.asset_type,
-        "kind": kind_from_assertions(asset.assertions, asset.asset_type),
+        "kind": _kind,
         "status": asset.status,
         "quantity": asset.quantity,
         "unit": asset.unit,
@@ -312,7 +317,7 @@ def _facet_queries(
     default exclusion of ARCHIVED when `status` is absent. Kept separate from
     execution so the SQL compiles under a PostgreSQL dialect in the test
     (dialect-neutral `count(*)` + `group_by` / subquery; the `kind` dimension
-    alone uses SQLite-only `json_extract`, named in `effective_kind`).
+    reads the `asset_kind` table through `effective_kind_expression`).
     """
     from app.services.lifecycle import ARCHIVED as _ARCHIVED
 
@@ -376,35 +381,28 @@ def _gone_reasons(db: Session, asset_ids: list[str]) -> dict[str, str | None]:
 def _category_asset_ids(db: Session, household_id: str, category: str) -> list[str] | None:  # type: ignore[no-untyped-def]
     """SG-273 G1: asset ids with accepted classification `category`, None when unknown.
 
+    SG-389: the table's newest accepted classification only
+    (`asset_kind.kind == category AND source_assertion_id IS NOT NULL`).
     Split out of `list_assets` so that handler stays in budget. Unknown slug
     yields `None` (the caller answers an empty 200 page, never a fallback).
     """
-    from app.models.assertion import Assertion as _CatAssertion
+    from app.models.asset_kind import AssetKind as _CatKind
 
     from app.plugins.expiry_tracker import CATEGORIES as _CATEGORIES
-    from app.plugins.expiry_tracker import CLASSIFICATION_FIELD as _CLASS_FIELD
 
     if category not in _CATEGORIES:
         return None
     rows = (
-        db.query(_CatAssertion)
-        .join(Asset, Asset.id == _CatAssertion.asset_id)
+        db.query(_CatKind)
+        .join(Asset, Asset.id == _CatKind.asset_id)
         .filter(
             Asset.household_id == household_id,
-            _CatAssertion.field_path == _CLASS_FIELD,
-            _CatAssertion.review_state == "accepted",
+            _CatKind.kind == category,
+            _CatKind.source_assertion_id.is_not(None),
         )
         .all()
     )
-    matched: list[str] = []
-    for row in rows:
-        try:
-            val = json.loads(row.value_json)
-        except ValueError:
-            continue
-        if isinstance(val, dict) and val.get("category") == category:
-            matched.append(row.asset_id)
-    return matched
+    return [row.asset_id for row in rows]
 
 
 @router.get("/assets")

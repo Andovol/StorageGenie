@@ -1,25 +1,16 @@
 """SG-369 G1: the ONE effective-kind rule for every catalog read.
 
-The effective kind of an asset is the `category` of its newest ACCEPTED
-`plugin:expiry-tracker/classification` assertion (`review_state == "accepted"`
-only — proposed, superseded and rejected rows never count; ties on
-`created_at` broken by `id` DESC), else `asset.asset_type`. A slug no longer
-in CATEGORIES still counts (it is the stored answer).
+SG-389: the catalog reads the stored `asset_kind.kind` row
+(`COALESCE((SELECT kind FROM asset_kind WHERE asset_id = asset.id),
+asset.asset_type)`); the writer's rule that keeps the row equal lives in
+`kind_and_winner` / `kind_from_assertions` below (newest ACCEPTED
+`plugin:expiry-tracker/classification` `category`, else `asset.asset_type`).
 
-This module owns the rule. `backend/app/plugins/expiry_tracker.py` is
-read-only for this slice: the rule is a catalog-read concern (filter + count
-+ serialise), not an expiry-domain write, so it lives here rather than in
-the plugin. The plugin's `CLASSIFICATION_FIELD` string is imported, never
-duplicated, so the field identity stays single-sourced.
-
-SQL: `effective_kind_expression()` is a correlated scalar subquery with
-`func.json_extract(value_json, '$.category')` + `COALESCE(..., asset_type)`.
-`json_extract` is SQLite-only: it is named here because the store column is
-`Text` holding JSON (not a JSONB column), so dialect-neutral JSON operators
-(`->>` etc.) have no column to work on, and a Python-side extraction cannot
-run inside SQL before the cursor/`LIMIT` or inside a `GROUP BY` count. A
-malformed `value_json` cannot occur — every writer uses `json.dumps` — so no
-`json_valid` guard is added.
+This module owns the catalog read. `backend/app/plugins/expiry_tracker.py`
+is read-only for this slice: the kind is a catalog-read concern (filter +
+count + serialise), not an expiry-domain write, so the read lives here
+rather than in the plugin. The plugin's `CLASSIFICATION_FIELD` string is
+imported, never duplicated, so the field identity stays single-sourced.
 """
 
 from __future__ import annotations
@@ -33,19 +24,18 @@ from app.plugins.expiry_tracker import CLASSIFICATION_FIELD
 
 
 def effective_kind_expression() -> ColumnElement[str]:
-    """The effective kind as SQL, usable in filters, ordering and GROUP BY."""
-    from app.models.assertion import Assertion
+    """The catalog kind as SQL, usable in filters, ordering and GROUP BY.
+
+    SG-389: `COALESCE((SELECT asset_kind.kind ...), asset.asset_type)` — the
+    table holds the writer's rule at every write, so readers never compute
+    from assertions here.
+    """
     from app.models.asset import Asset
+    from app.models.asset_kind import AssetKind
 
     subq = (
-        select(func.json_extract(Assertion.value_json, "$.category"))
-        .where(
-            Assertion.asset_id == Asset.id,
-            Assertion.field_path == CLASSIFICATION_FIELD,
-            Assertion.review_state == "accepted",
-        )
-        .order_by(Assertion.created_at.desc(), Assertion.id.desc())
-        .limit(1)
+        select(AssetKind.kind)
+        .where(AssetKind.asset_id == Asset.id)
         .correlate(Asset)
         .scalar_subquery()
     )
