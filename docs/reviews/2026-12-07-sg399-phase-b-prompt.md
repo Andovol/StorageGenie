@@ -1,0 +1,7 @@
+Second opinion, Phase B (critique), for StorageGenie. after: SG399-A sha256=d76bc70f0e7ecf79f113173e4cb1358e9650f2d42a492a8b66b814afd1ec122a
+
+Read `AGENTS.md` (first section only), the plan `docs/plans/2026-12-07-w-a3-slicing.md`, Phase A's report `docs/reviews/2026-12-07-sg399-phase-a-report.md`, the packet `docs/packets/SG-399-wa3b1-catalog-module-param.md`, `backend/app/services/asset_kind.py`, `backend/app/api/v1/assets.py:240-560`, `backend/app/api/v1/exports.py`, `backend/tests/test_export.py`. List every file you read beyond those.
+
+The Architect's pick, verbatim: "W-a3b1 adds module= to the catalog list and facets through the shared filter (correlated EXISTS on asset_kind.module; absent → unchanged; unknown → empty 200) and adds kind and module keys to each exported asset from one batched asset_kind read (missing row → null, nothing filtered, manifest version unchanged). No screen uses module= yet; the Pantry screen switch, analytics (after W15) and SG-397's countdown test gap go to W-a3b2."
+
+Answer: (1) the strongest case against the pick, with evidence; (2) unverified premises, challenged; (3) walk the SG-399 packet as the builder would and name every STOP it would hit — goal against scope ceiling, test expectations that cannot hold (check C1–C4 and E1 against the code), scratch, the receipt, any goal one part forbids and another requires; (4) the observation that would settle any disagreement. Label anything without evidence `opinion`. Under 350 words. Do not ask questions back.
