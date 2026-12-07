@@ -54,7 +54,7 @@ Run before the change; log `docs/worklogs/SG-392_fail.log`. Each test FAILs on a
 
 ## G3 — The change
 
-At every G1 picker, add `<same Assertion alias>.id.desc()` as the second key: `.order_by(Assertion.created_at.desc(), Assertion.id.desc())`. Nothing else in those lines or functions. **Do not change:** any filter (`review_state`, `field_path`), `effective_kind.py`, `asset_kind.py`, any API response shape, the frontend, any migration. One commit per goal: `SG-392 G2: …`, `SG-392 G3: …`. Then G2's tests PASS, twice; log `docs/worklogs/SG-392_pass.log`.
+At every G1 picker, add `<same Assertion alias>.id.desc()` as the second key: `.order_by(Assertion.created_at.desc(), Assertion.id.desc())`. Nothing else in those lines or functions. **Do not change:** any filter (`review_state`, `field_path`), `effective_kind.py`, `asset_kind.py`, any API response shape, the frontend, any migration. One commit per goal: `SG-392 G2: …`, `SG-392 G3: …`; G1's and G4's logs go in the report commit. Then G2's tests PASS, twice; log `docs/worklogs/SG-392_pass.log`.
 
 ## G4 — The full gate
 

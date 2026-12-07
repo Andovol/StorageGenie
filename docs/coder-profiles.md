@@ -114,3 +114,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-388 | muse-1.3, xhigh | live backfill (sensitive, D61) | 310 s | 94 | yes | precise parity work; retried one read-only probe on its own judgment, disclosed | coder |
 | SG-389 | muse-1.3, xhigh | catalog read switch + drift tests | 506 s | 93 | yes | exact scope; found a dynamic `setattr` writer grep missed; obeyed the no-old-test-edit rule and reported the red gate honestly | packet |
 | SG-390 | muse-1.3, xhigh | two-test fixture repair + gate | 626 s | 94 | yes | exact two-test change, honest can-fail; ran a 118 s suite under its own 120 s tool timeout twice | coder |
+| SG-391 | muse-1.3, xhigh | deploy rider | 218 s | 97 | yes | clean rider; quoted json_extract before/after by line | — |
