@@ -1,0 +1,7 @@
+FAILED tests/test_sg407_garment_photo.py::test_c1_create_with_photo_and_crop
+FAILED tests/test_sg407_garment_photo.py::test_c2_photo_without_crop_and_neither
+FAILED tests/test_sg407_garment_photo.py::test_c3_validation_422_nothing_written
+FAILED tests/test_sg407_garment_photo.py::test_c4_patch_photo_and_crop - Asse...
+FAILED tests/test_sg407_garment_photo.py::test_c5_list_and_get_carry_photo_one_query
+FAILED tests/test_sg407_garment_photo.py::test_c6_no_bare_asserts - Assertion...
+6 failed, 1 passed in 2.83s
