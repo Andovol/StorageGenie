@@ -1,0 +1,34 @@
+# SG-406 runtime diff — served /app tree old (release-sg404) vs new (latest/cab162)
+
+Derived expected set (git diff --name-only release-2026-12-07-sg404..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'):
+backend/app/api/v1/assets.py
+backend/app/api/v1/wardrobe.py
+backend/app/services/asset_service.py
+backend/app/services/wardrobe.py
+Packet expectation (UNVERIFIED): the four files above.
+Derived measured: same four (quoted from command output).
+
+Measured changed paths over whole served /app tree (6 total):
+DIFF ./app/api/v1/assets.py
+  old=b86ab0b4f290174a1e35f6e4736925ed7e43d81137075516945bc83e43242bbd
+  new=955990c58c4e3d5d23b5c733128722725f031deaf971fa89c9dc081e23d4d7a5
+DIFF ./app/api/v1/wardrobe.py
+  old=46628d5db3119346297a55721910f76ff2bafc9e48848af907401715afa31c8d
+  new=4d2a871c0abd59c88df2414ddfaf8ebe682e7c161ca1388194cbe6eb1b692b2d
+DIFF ./app/services/asset_service.py
+  old=dfcef908f31e9db5f3e49391d89d11e1f87073a7d59552e6727ed2a5d7368f26
+  new=f6b28e254ad1833526909d60f574c16387f05315c63b2466228629c77dc18843
+DIFF ./app/services/wardrobe.py
+  old=d530e6365020fdf2140d8e992de0eb4f971e2daa7cac3bf016fe40c2c159ad3d
+  new=0785c4b48192ded530fdf3584f1b811d593cfc81b7958b3b5495235cb23c7bf8
+DIFF ./tests/test_sg399_module_param.py
+  old=e7db29af956649ddef921d671e5d2fa9c5a563d81edf166231ca1c812806f6c1
+  new=d06d44cc90c948d2b294b31be3808ff6d5ada020c0
+DIFF ./tests/test_sg405_wardrobe_patch.py
+  old=MISSING
+  new=d59762da74916bc24df1df8b30d35397d0519ffb4af4ee625af76022643afacf
+
+static/: 5 files total, 0 changed — byte-identical.
+backend runtime outside derived set: none (app changed = 4, all in derived set).
+alembic: no change (git diff backend/alembic empty; head 20261205_sg385_asset_kind before and after).
+dependencies: no change (requirements.lock/pyproject/Dockerfile diff empty).
