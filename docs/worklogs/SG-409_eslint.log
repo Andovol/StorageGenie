@@ -1,0 +1,6 @@
+# SG-409 eslint log
+- Changed/new files (App.tsx, client.ts, WardrobeAddPage.tsx,
+  sg409-wardrobe-add.sg409.test.tsx, CropBox.tsx, CropBox.sg409.test.tsx):
+  exit 0, no output.
+- Whole tree: 1 error, the known App.household-nav.test.tsx
+  'fireEvent' unused error; nothing else.

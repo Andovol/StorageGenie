@@ -1,0 +1,4 @@
+# SG-409 frontend suite log (make frontend-test)
+- Test Files 93 passed (93), Tests 659 passed (659), 0 failed.
+- New files in this slice: 2 (20 tests). Measured base: 91 files / 639 tests.
+- Old failures: none.

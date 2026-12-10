@@ -1,0 +1,3 @@
+# SG-409 build log
+- `npm --prefix frontend run build -- --outDir "$PWD/output/SG-409-scratch/build"`
+  from the repository root: exit 0 (tsc clean, vite built).

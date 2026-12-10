@@ -129,9 +129,10 @@ describe("SG-409 T1 probe 404 shows a plain not-found page", () => {
 describe("SG-409 T2 probe failure shows an alert and retries", () => {
   test("500 -> alert plus Try again; clicking re-requests and OK shows Add clothing", async () => {
     let calls = 0;
-    const fetchMock = vi.fn(async () => {
+    const fetchMock = vi.fn(async (url: string) => {
       calls += 1;
       if (calls === 1) return errJson(500, { detail: "boom" });
+      expect(url).toContain("/v1/wardrobe/palette");
       return okJson(PALETTE);
     });
     vi.stubGlobal("fetch", fetchMock);
@@ -187,10 +188,12 @@ describe("SG-409 T4 picking a photo uploads once and shows the server thumbnail"
     const pending = new Promise<Response>((res) => {
       resolveUpload = res;
     });
-    const fetchMock = vi.fn(async (url: unknown) => {
-      const u = String(url);
-      if (u.includes("/v1/wardrobe/palette")) return okJson(PALETTE);
-      if (u.includes("/v1/evidence")) return pending;
+    const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (url.includes("/v1/wardrobe/palette")) return okJson(PALETTE);
+      if (url.includes("/v1/evidence")) {
+        expect(init?.method).toBe("POST");
+        return pending;
+      }
       return errJson(404, { detail: "Not Found" });
     });
     vi.stubGlobal("fetch", fetchMock);
@@ -207,13 +210,13 @@ describe("SG-409 T4 picking a photo uploads once and shows the server thumbnail"
       true
     );
     const evidencePosts = fetchMock.mock.calls.filter(
-      ([u, init]) =>
-        String(u).includes("/v1/evidence") && (init as RequestInit)?.method === "POST"
+      ([u, init]) => u.includes("/v1/evidence") && init?.method === "POST"
     );
     expect(evidencePosts.length).toBe(1);
-    expect(String(evidencePosts[0][0])).toContain("household_id=h1");
-    const body = (evidencePosts[0][1] as RequestInit).body as FormData;
-    expect(body.get("file")).toBeInstanceOf(File);
+    expect(evidencePosts[0][0]).toContain("household_id=h1");
+    const rawBody: unknown = evidencePosts[0][1]?.body;
+    expect(rawBody).toBeInstanceOf(FormData);
+    expect((rawBody as FormData).get("file")).toBeInstanceOf(File);
     const sources = Array.from(document.querySelectorAll("img")).map(
       (el) => el.getAttribute("src") ?? ""
     );

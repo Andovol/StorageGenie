@@ -1,0 +1,4 @@
+# SG-409 backend log (cd backend && python -m pytest -q tests/test_sg409_exif_thumbnail.py tests/test_evidence_upload.py)
+- 31 passed, 0 failed (1 new EXIF frame proof + 30 evidence upload).
+- ruff check backend/tests/test_sg409_exif_thumbnail.py: All checks passed.
+- No backend product byte changed.
