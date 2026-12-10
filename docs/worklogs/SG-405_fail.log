@@ -1,0 +1,11 @@
+FAILED tests/test_sg405_wardrobe_patch.py::test_p1_flag_off_404 - AssertionError: assert 405 == 404
+FAILED tests/test_sg405_wardrobe_patch.py::test_p2_patch_facts_version - AssertionError: POST returns version
+FAILED tests/test_sg405_wardrobe_patch.py::test_p3_patch_part_moves_kind - AssertionError: assert 405 == 200
+FAILED tests/test_sg405_wardrobe_patch.py::test_p4_clearing - AssertionError: assert 405 == 200
+FAILED tests/test_sg405_wardrobe_patch.py::test_p5_validation_422_nothing_written - AssertionError: assert 405 == 422
+FAILED tests/test_sg405_wardrobe_patch.py::test_p6_404s - AssertionError: assert 405 == 404
+FAILED tests/test_sg405_wardrobe_patch.py::test_p7_one_commit_on_create - AssertionError: one commit: no new asset
+FAILED tests/test_sg405_wardrobe_patch.py::test_p8_one_commit_on_patch - AttributeError: module 'app.services.wardrobe' has no attribute 'update_garment'
+FAILED tests/test_sg405_wardrobe_patch.py::test_p9_catalog_hidden - AssertionError: garment listed while hidden
+FAILED tests/test_sg405_wardrobe_patch.py::test_p11_concurrency - KeyError: 'version'
+10 failed, 1 passed, 2 warnings in 3.91s
