@@ -343,3 +343,7 @@ Read as: **D73** — close this session now (context 268k/500k); the next sessio
 **2026-12-11, verbatim:** *"D74 - ok"*
 
 Read as: **D74** — I104 is fixed by **O1, per-household evidence uniqueness**, as recommended: one migration replaces the unique index `ix_evidence_sha256` with a plain index plus a unique `(household_id, sha256)` index (no table rebuild); every unqualified `sha256` lookup (`evidence.py:78`, `evidence_service.py:196`, `:263`, `:308`, `scene/openrouter.py:652`) filters by household. Built as its own slice **after W-c4 and before the Wardrobe switch can flip**, then a rider that backs up the live database, dry-runs the migration on a copy, counts households read-only, and stops the app for the change. Reviews I104-A/B (`docs/reviews/review-ledger.md`); Gemini's "before W-c" timing was put to the owner and not chosen.
+
+**2026-12-11, verbatim:** *"Close the session now"*
+
+Read as: close at once (owner-asked). **D75** (*Approve: start W-c3 once the 5-hour plan window allows a full cycle*; recommended: start W-c3 at the next session's start) was **not answered** — it stays OPEN in `STATE.md` and is the first item the next session puts to the owner.
