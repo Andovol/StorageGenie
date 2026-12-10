@@ -14,10 +14,12 @@ from __future__ import annotations
 import json
 
 from fastapi import HTTPException
+from sqlalchemy import select
 from sqlalchemy.orm import Session
 
 from app.models.asset import Asset
 from app.models.assertion import Assertion
+from app.models.evidence import Evidence, asset_evidence
 from app.models.household import Household
 from app.models.user import User
 from app.services import audit_service
@@ -35,8 +37,13 @@ FIELD_COLOUR = "plugin:wardrobe/colour"
 FIELD_COLOUR2 = "plugin:wardrobe/colour2"
 FIELD_SIZE = "plugin:wardrobe/size"
 FIELD_WEARER = "plugin:wardrobe/wearer"
+FIELD_PHOTO = "plugin:wardrobe/photo"
+FIELD_CROP = "plugin:wardrobe/crop"
 
-WARDROBE_FIELDS = (FIELD_COLOUR, FIELD_COLOUR2, FIELD_SIZE, FIELD_WEARER)
+WARDROBE_FIELDS = (FIELD_COLOUR, FIELD_COLOUR2, FIELD_SIZE, FIELD_WEARER,
+                   FIELD_PHOTO, FIELD_CROP)
+
+CROP_KEYS = ("x", "y", "w", "h")
 
 MAX_SIZE_CHARS = 12
 
@@ -44,6 +51,78 @@ MAX_SIZE_CHARS = 12
 def garment_parts() -> set[str]:
     """Parts whose module is `clothing` — the single source is `MODULE_FOR_KIND`."""
     return {kind for kind, module in MODULE_FOR_KIND.items() if module == "clothing"}
+
+
+def _validate_crop(crop: object) -> dict[str, float]:
+    """Crop fractions of the original image: exactly {x,y,w,h}, each a number
+    (bool is not a number), 0 <= x, 0 <= y, 0 < w, 0 < h, x+w <= 1, y+h <= 1."""
+    if not isinstance(crop, dict) or set(crop.keys()) != set(CROP_KEYS):
+        raise HTTPException(status_code=422, detail="invalid crop")
+    vals: dict[str, float] = {}
+    for key in CROP_KEYS:
+        value = crop[key]
+        if isinstance(value, bool) or not isinstance(value, (int, float)):
+            raise HTTPException(status_code=422, detail="invalid crop")
+        vals[key] = float(value)
+    if not (0 <= vals["x"] and 0 <= vals["y"] and 0 < vals["w"]
+            and 0 < vals["h"] and vals["x"] + vals["w"] <= 1
+            and vals["y"] + vals["h"] <= 1):
+        raise HTTPException(status_code=422, detail="invalid crop")
+    return vals
+
+
+def _validate_photo_evidence(db: Session, household_id: str, evidence_id: object) -> str:
+    """The garment's photo: an existing image evidence row of this household."""
+    if not isinstance(evidence_id, str):
+        raise HTTPException(status_code=422, detail="unknown evidence")
+    row = db.query(Evidence).filter_by(id=evidence_id).first()
+    if row is None or row.household_id != household_id:
+        raise HTTPException(status_code=422, detail="unknown evidence")
+    if not row.media_type.startswith("image/"):
+        raise HTTPException(status_code=422, detail="evidence is not an image")
+    return row.id
+
+
+def _link_photo(db: Session, asset_id: str, evidence_id: str) -> None:
+    """Link the photo in the same transaction; an existing pair is kept as-is."""
+    existing = db.scalars(
+        select(asset_evidence.c.evidence_id).where(
+            asset_evidence.c.asset_id == asset_id,
+            asset_evidence.c.evidence_id == evidence_id,
+        )
+    ).first()
+    if existing is None:
+        db.execute(
+            asset_evidence.insert(),
+            [{"asset_id": asset_id, "evidence_id": evidence_id}],
+        )
+
+
+def _validate_new_photo(
+    db: Session, household_id: str, evidence_id: str | None, crop: object,
+) -> tuple[str | None, dict[str, float] | None]:
+    """Photo + crop for a create: the crop needs a photo; all 422s, no writes."""
+    if evidence_id is None:
+        if crop is not None:
+            raise HTTPException(status_code=422, detail="crop without a photo")
+        return None, None
+    ok_photo = _validate_photo_evidence(db, household_id, evidence_id)
+    if crop is None:
+        return ok_photo, None
+    return ok_photo, _validate_crop(crop)
+
+
+def _write_new_photo_facts(
+    db: Session, asset_id: str, household_id: str,
+    ok_photo: str | None, ok_crop: dict[str, float] | None,
+) -> None:
+    """Link row + photo/crop facts, inside the caller's transaction."""
+    if ok_photo is None:
+        return
+    _link_photo(db, asset_id, ok_photo)
+    upsert_assertion(db, asset_id, FIELD_PHOTO, ok_photo, household_id=household_id)
+    if ok_crop is not None:
+        upsert_assertion(db, asset_id, FIELD_CROP, ok_crop, household_id=household_id)
 
 
 def _colour_or_422(name: str, value: object) -> str:
@@ -86,6 +165,8 @@ def _garment_to_dict(
     colour2 = values.get(FIELD_COLOUR2)
     size = values.get(FIELD_SIZE)
     wearer = values.get(FIELD_WEARER)
+    photo = values.get(FIELD_PHOTO)
+    crop = values.get(FIELD_CROP)
     sources: dict[str, str] = {}
     if colour is not None:
         sources["colour"] = colour[1]
@@ -95,6 +176,13 @@ def _garment_to_dict(
         sources["size"] = size[1]
     if wearer is not None:
         sources["wearer_id"] = wearer[1]
+    photo_out: dict[str, object] | None = None
+    if photo is not None:
+        sources["photo"] = photo[1]
+        crop_out: object = crop[0] if crop is not None else None
+        if crop is not None:
+            sources["crop"] = crop[1]
+        photo_out = {"evidence_id": photo[0], "crop": crop_out}
     return {
         "id": asset.id,
         "display_name": asset.display_name,
@@ -103,6 +191,7 @@ def _garment_to_dict(
         "colour2": colour2[0] if colour2 is not None else None,
         "size": size[0] if size is not None else None,
         "wearer_id": wearer[0] if wearer is not None else None,
+        "photo": photo_out,
         "sources": sources,
         "version": asset.version,
     }
@@ -139,6 +228,7 @@ def create_garment(
     db: Session, household_id: str, part: str, colour: str,
     colour2: str | None, size: str | None, wearer_id: str | None,
     display_name: str | None,
+    evidence_id: str | None = None, crop: object = None,
 ) -> dict[str, object]:
     """Validate, then create the asset and its assertion facts.
 
@@ -147,12 +237,20 @@ def create_garment(
     `kind=<part>, module="clothing"`); the facts go through `upsert_assertion`
     with `source_type="user"`. An absent `wearer_id` writes no assertion
     (`Unassigned` reads back as null).
+
+    The photo is NOT passed through `create_asset`'s `evidence_ids`: with no
+    name, `resolve_display_name` would name the garment after the photo's file
+    name. Instead the Wardrobe service inserts the `asset_evidence` link row
+    itself, in the same transaction before the one commit. Which photo is the
+    garment's is the accepted `plugin:wardrobe/photo` assertion (the evidence
+    id); the crop is `plugin:wardrobe/crop` (`{"x","y","w","h"}` fractions).
     """
     if db.query(Household).filter_by(id=household_id).first() is None:
         raise HTTPException(status_code=404, detail="Household not found")
     ok_part, ok_colour, ok_colour2, ok_size, ok_wearer = validate_new_garment(
         db, household_id, part, colour, colour2, size, wearer_id
     )
+    ok_photo, ok_crop = _validate_new_photo(db, household_id, evidence_id, crop)
     payload: dict[str, object] = {"asset_type": ok_part}
     if display_name is not None:
         payload["display_name"] = display_name
@@ -164,6 +262,7 @@ def create_garment(
         upsert_assertion(db, asset.id, FIELD_SIZE, ok_size, household_id=household_id)
     if ok_wearer is not None:
         upsert_assertion(db, asset.id, FIELD_WEARER, ok_wearer, household_id=household_id)
+    _write_new_photo_facts(db, asset.id, household_id, ok_photo, ok_crop)
     db.commit()
     db.refresh(asset)
     values = _batched_wardrobe_values(db, [asset.id])[asset.id]
@@ -245,32 +344,104 @@ def _validate_patch_wearer(db: Session, household_id: str, changes: dict) -> tup
     return user.id, False
 
 
+def _validate_patch_photo(
+    db: Session, household_id: str, changes: dict,
+) -> tuple[str | None, bool]:
+    """New photo id + whether the photo changes. An explicit null is refused:
+    a garment keeps its photo once it has one."""
+    if "evidence_id" not in changes:
+        return None, False
+    raw = changes["evidence_id"]
+    if raw is None:
+        raise HTTPException(status_code=422, detail="a garment keeps its photo")
+    return _validate_photo_evidence(db, household_id, raw), True
+
+
+def _validate_patch_crop(
+    changes: dict, has_photo: bool,
+) -> tuple[dict[str, float] | None, bool, bool]:
+    """Crop value + clears + present. A crop needs a photo (current or new)."""
+    if "crop" not in changes:
+        return None, False, False
+    raw = changes["crop"]
+    if raw is None:
+        return None, True, True
+    if not has_photo:
+        raise HTTPException(status_code=422, detail="crop without a photo")
+    return _validate_crop(raw), False, True
+
+
+def _write_patch_optional_fact(
+    db: Session, asset_id: str, household_id: str, changes: dict,
+    key: str, field_path: str, value: str | None, clears: bool,
+) -> None:
+    """One nullable patch field: absent stays, null clears, else upsert."""
+    if key not in changes:
+        return
+    if clears:
+        _clear_wardrobe_fact(db, asset_id, field_path, household_id)
+    else:
+        if value is None:
+            raise AssertionError(f"{key} validated but missing")
+        upsert_assertion(db, asset_id, field_path, value, household_id=household_id)
+
+
+def _write_patch_photo_facts(
+    db: Session, asset_id: str, household_id: str,
+    ok_photo: str | None, photo_changed: bool,
+    ok_crop: dict[str, float] | None, crop_clears: bool, crop_present: bool,
+) -> None:
+    """Photo/crop half of a patch write. A new photo clears the old crop
+    unless the same body sends one; a crop alone needs a current photo."""
+    if photo_changed:
+        if ok_photo is None:
+            raise AssertionError("photo validated but missing")
+        _link_photo(db, asset_id, ok_photo)
+        upsert_assertion(db, asset_id, FIELD_PHOTO, ok_photo, household_id=household_id)
+        if not crop_present:
+            _clear_wardrobe_fact(db, asset_id, FIELD_CROP, household_id)
+            return
+        if crop_clears:
+            _clear_wardrobe_fact(db, asset_id, FIELD_CROP, household_id)
+        else:
+            if ok_crop is None:
+                raise AssertionError("crop validated but missing")
+            upsert_assertion(db, asset_id, FIELD_CROP, ok_crop, household_id=household_id)
+    elif crop_present:
+        if crop_clears:
+            _clear_wardrobe_fact(db, asset_id, FIELD_CROP, household_id)
+        else:
+            if ok_crop is None:
+                raise AssertionError("crop validated but missing")
+            upsert_assertion(db, asset_id, FIELD_CROP, ok_crop, household_id=household_id)
+
+
 def _write_patch_facts(
     db: Session, asset_id: str, household_id: str, changes: dict,
     ok_colour: str | None, ok_colour2: str | None, colour2_clears: bool,
     ok_size: str | None, size_clears: bool,
     ok_wearer: str | None, wearer_clears: bool,
+    ok_photo: str | None, photo_changed: bool,
+    ok_crop: dict[str, float] | None, crop_clears: bool, crop_present: bool,
 ) -> None:
     if ok_colour is not None:
         upsert_assertion(db, asset_id, FIELD_COLOUR, ok_colour, household_id=household_id)
-    if "colour2" in changes:
-        if colour2_clears:
-            _clear_wardrobe_fact(db, asset_id, FIELD_COLOUR2, household_id)
-        else:
-            assert ok_colour2 is not None
-            upsert_assertion(db, asset_id, FIELD_COLOUR2, ok_colour2, household_id=household_id)
-    if "size" in changes:
-        if size_clears:
-            _clear_wardrobe_fact(db, asset_id, FIELD_SIZE, household_id)
-        else:
-            assert ok_size is not None
-            upsert_assertion(db, asset_id, FIELD_SIZE, ok_size, household_id=household_id)
-    if "wearer_id" in changes:
-        if wearer_clears:
-            _clear_wardrobe_fact(db, asset_id, FIELD_WEARER, household_id)
-        else:
-            assert ok_wearer is not None
-            upsert_assertion(db, asset_id, FIELD_WEARER, ok_wearer, household_id=household_id)
+    _write_patch_optional_fact(
+        db, asset_id, household_id, changes,
+        "colour2", FIELD_COLOUR2, ok_colour2, colour2_clears,
+    )
+    _write_patch_optional_fact(
+        db, asset_id, household_id, changes,
+        "size", FIELD_SIZE, ok_size, size_clears,
+    )
+    _write_patch_optional_fact(
+        db, asset_id, household_id, changes,
+        "wearer_id", FIELD_WEARER, ok_wearer, wearer_clears,
+    )
+    _write_patch_photo_facts(
+        db, asset_id, household_id,
+        ok_photo, photo_changed, ok_crop, crop_clears, crop_present,
+    )
 
 
 def update_garment(
@@ -295,6 +466,14 @@ def update_garment(
     ok_colour2, colour2_clears = _validate_patch_colour2(changes)
     ok_size, size_clears = _validate_patch_size(changes)
     ok_wearer, wearer_clears = _validate_patch_wearer(db, household_id, changes)
+    ok_photo, photo_changed = _validate_patch_photo(db, household_id, changes)
+    has_photo = photo_changed or (
+        db.query(Assertion)
+        .filter_by(asset_id=asset.id, field_path=FIELD_PHOTO, review_state="accepted")
+        .first()
+        is not None
+    )
+    ok_crop, crop_clears, crop_present = _validate_patch_crop(changes, has_photo)
     # One update_asset call (part/display_name if sent, else empty) so version +1.
     asset_payload: dict[str, object] = {}
     if ok_part is not None:
@@ -306,6 +485,7 @@ def update_garment(
         db, asset.id, household_id, changes,
         ok_colour, ok_colour2, colour2_clears,
         ok_size, size_clears, ok_wearer, wearer_clears,
+        ok_photo, photo_changed, ok_crop, crop_clears, crop_present,
     )
     db.commit()
     db.refresh(asset)

@@ -202,7 +202,13 @@ def test_c3_validation_422_nothing_written(sg407_db) -> None:
     bad({**base, "evidence_id": foreign})  # C3 other household's photo refused
     bad({**base, "evidence_id": "no-such-evidence"})  # C3 unknown evidence id
     bad({**base, "evidence_id": pdf})  # C3 non-image media refused
-    bad({**base, "evidence_id": shared_a})  # C3 I104: A's row via B's upload refused
+    # C3 I104: B's garment create with A's row (handed to B by global-sha
+    # reuse) is refused — posted as B, the non-owning household.
+    n0 = _counts(factory)
+    rr = c.post(f"/v1/wardrobe/garments?household_id={h2}",
+                json={**base, "evidence_id": shared_a})
+    assert rr.status_code == 422, rr.text
+    assert _counts(factory) == n0, "partial write on 422"
     bad({**base, "crop": dict(CROP)})  # C3 crop without a photo
     bad({**base, "evidence_id": own,
          "crop": {"x": -0.1, "y": 0.2, "w": 0.5, "h": 0.6}})  # C3 x<0
@@ -301,8 +307,8 @@ def test_c5_list_and_get_carry_photo_one_query(sg407_db) -> None:
 
     seen: list[str] = []
 
-    def _watch(conn, clauseelement, multiparams, params, context, executemany=None) -> None:
-        seen.append(str(clauseelement))
+    def _watch(conn, cursor, statement, parameters, context, executemany=None) -> None:
+        seen.append(str(statement))
 
     event.listen(engine, "before_cursor_execute", _watch)
     try:

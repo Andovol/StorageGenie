@@ -32,6 +32,8 @@ class GarmentCreate(BaseModel):
     size: str | None = None
     wearer_id: str | None = None
     display_name: str | None = None
+    evidence_id: str | None = None
+    crop: dict[str, object] | None = None
 
 
 class GarmentPatch(BaseModel):
@@ -41,6 +43,8 @@ class GarmentPatch(BaseModel):
     size: str | None = None
     wearer_id: str | None = None
     display_name: str | None = None
+    evidence_id: str | None = None
+    crop: dict[str, object] | None = None
 
 
 @router.get("/wardrobe/palette")
@@ -63,6 +67,8 @@ def post_garment(
         payload.size,
         payload.wearer_id,
         payload.display_name,
+        payload.evidence_id,
+        payload.crop,
     )
 
 
