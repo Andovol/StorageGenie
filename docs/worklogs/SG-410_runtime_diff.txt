@@ -1,0 +1,20 @@
+# SG-410 runtime diff — served /app tree old (release-sg408 8e1bef37) vs new (latest fd1dc235 pre-tag, now release-sg410)
+# Derived expected backend set (git diff --name-only release-2026-12-10-sg408..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'): (empty) — packet expectation, labelled as such: empty.
+# Measured via: docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} + | sort' (no mounts, no env file, no port). Old unique 4094, new unique 4095.
+# Backend: only ./tests/test_sg409_exif_thumbnail.py added — image ships tests/ (proven ls /app/tests on running container), so this file appears; saying which as required. No other backend file changed/added/removed. No backend file outside derived set (+ expected test file) — S0 clear.
+# Static: JS bundle, index.html, CSS changed as expected; Instrument Sans .woff2 byte-identical (same names, same hashes).
+
+BACKEND-ADDED ./tests/test_sg409_exif_thumbnail.py new=10faa7a9c7a96a12aa31c0d1e5104dba833f4d347e592b11eb67c7052190de1e (old=-; git shows backend/tests/test_sg409_exif_thumbnail.py added in SG-409 G7; image ships tests)
+
+STATIC-REMOVED ./static/assets/index-C_ybEPFw.js old=7df2fe92d33808129725b9bbb810944dd0bef209a50a2cbc2bbbd2f21755fb51
+STATIC-ADDED ./static/assets/index-BxQJYGyF.js new=a7357acb6b38db146cfbc1f91d112baaffea9fa1d8160b88458297dc591fbb39
+STATIC-REMOVED ./static/assets/index-DaaZ0BbO.css old=879e0774c167020eb5ac216e43a6f9f85c8da793726e70178a731947a6bf827a
+STATIC-ADDED ./static/assets/index-CJkieXGB.css new=a3046c0ab2aa418094290e6549adf57e76a4cd968fbeee9d188bf31a15aca439
+STATIC-CHANGED ./static/index.html old=0d447831943547d7d1039ed4966fab44a348233a3af81eda531f3761c4c725b9 new=3a7d67408b137ec334bf2d0892d0f1f6d26424fc78b76a4c3d5d57a6361530f9
+
+STATIC-IDENTICAL (byte-identical, same names, same hashes; listed with size):
+./static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 hash=2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971 size=30092
+./static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 hash=c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2 size=11144
+
+No dependency change. No migration. Alembic head 20261205_sg385_asset_kind unchanged before and after.
+Served tree equals worktree: backend runtime empty (plus expected test file matching git), static built from worktree frontend (vite build 1977 modules, dist names above match served names).
