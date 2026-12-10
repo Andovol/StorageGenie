@@ -1,0 +1,33 @@
+# SG-408 served — hashes, switch, surfaces
+
+Served hashes (docker exec sha256sum /app/… on container `f427b2665553`):
+96d027d2a2a700f967ae7070c1f5cb534c4374f07082bf38cab178e574ad7401  /app/app/api/v1/wardrobe.py
+2f44817265c73e9d589d6b4ccca1454564d7e7b1509240dccdf671fcf9ef6152  /app/app/services/wardrobe.py
+HEAD hashes (sha256sum backend/… at HEAD `427f7ccb`):
+96d027d2a2a700f967ae7070c1f5cb534c4374f07082bf38cab178e574ad7401  backend/app/api/v1/wardrobe.py
+2f44817265c73e9d589d6b4ccca1454564d7e7b1509240dccdf671fcf9ef6152  backend/app/services/wardrobe.py
+Pairs equal (each served equals HEAD).
+
+grep -c sg_wardrobe_enabled (served, docker exec):
+/app/app/api/v1/wardrobe.py:2
+/app/app/api/v1/assets.py:1
+/app/app/config.py:1
+worktree same: backend/app/api/v1/wardrobe.py:2 backend/app/api/v1/assets.py:1 backend/app/config.py:1.
+Packet expectation quoted as (1, 2, 1) for wardrobe/assets/config; measured served and worktree are (2, 1, 1), matching SG-406 reality (SG-406: 2,1,1); served equals worktree.
+
+Switch (docker exec python -c "from app.config import settings; print(settings.sg_wardrobe_enabled)"):
+False
+(one boolean, nothing else printed).
+
+Surfaces before (G0) vs after (G2):
+- GET /v1/analytics/summary → 200 both; 21 stats; every id+value equal (assets.total=7 assets.active=7 assets.by_status={'ACTIVE':7} category.food_beverages=1 category.medicine_pharma=0 category.cosmetics_personal_care=0 category.household_chemicals=0 category.documents_other=0 category.non_perishable=0 category.uncategorized=6 expiry.expired=1 expiry.within_7_days=0 expiry.within_30_days=0 expiry.safe=0 expiry.unknown=6 waste.expired_untouched=1 adherence.suggestions.pending=0 adherence.suggestions.confirmed=0 adherence.suggestions.dismissed=0 adherence.review_tasks.open=0 adherence.review_tasks.resolved=9). Raw JSON differs only in generated_at.
+- GET /v1/assets/facets → 200 both; kind={food_beverages:4 meat:1 medicine:1 unknown:1} asset_type={food_beverages:3 meat:1 medicine:1 soup:1 unknown:1} status={ACTIVE:7} identical.
+- GET /v1/assets → 200 both; count 7 both.
+- GET /v1/wardrobe/palette → 404 both; GET /v1/wardrobe/garments → 404 both.
+- GET /v1/taxonomy → 200 both; category count 6 both.
+
+G3:
+- /v1/health x6 all `{"status":"ok","db":"ok","storage":"ok"}`.
+- Shell routes / /pantry /expiry /inbox /planning /capture all 200.
+- GET /v1/plugins/expiry-tracker/status?household_id=<redacted>&category=food_beverages → 200.
+- Startup log (named lines only): `Application startup complete.` + `Daily reminder pass completed ... reminders_created=0`; no Traceback.

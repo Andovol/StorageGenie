@@ -1,0 +1,28 @@
+# SG-408 runtime diff — served /app tree old (release-sg406) vs new (latest/8e1bef)
+
+Derived expected set (git diff --name-only release-2026-12-10-sg406..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'):
+backend/app/api/v1/wardrobe.py
+backend/app/services/wardrobe.py
+Packet expectation (UNVERIFIED): the two files named there.
+Derived measured: same two (quoted from command output).
+
+Measured changed paths over whole served /app tree (3 total, via authorised
+`docker run --rm --network none --entrypoint sh <tag> -c 'cd /app && find . -type f -exec sha256sum {} +'`; no mounts/env/port):
+DIFF ./app/api/v1/wardrobe.py
+  old=4d2a871c0abd59c88df2414ddfaf8ebe682e7c161ca1388194cbe6eb1b692b2d
+  new=96d027d2a2a700f967ae7070c1f5cb534c4374f07082bf38cab178e574ad7401
+DIFF ./app/services/wardrobe.py
+  old=0785c4b48192ded530fdf3584f1b811d593cfc81b7958b3b5495235cb23c7bf8
+  new=2f44817265c73e9d589d6b4ccca1454564d7e7b1509240dccdf671fcf9ef6152
+DIFF ./tests/test_sg407_garment_photo.py
+  old=MISSING
+  new=27a24476a2155debd71c57dd9de58caad30b1cd51e1be2b881bbffd3e98bc3d1
+
+(Note: old/new hashes above are from the served-image trees; G2 served-vs-HEAD
+hashes below are the new-side hashes and match HEAD.)
+
+static/: 0 changed — byte-identical (no `static/` line in the diff).
+backend runtime outside derived set: none (app changed = 2, both in derived set).
+alembic: no change (git diff backend/alembic empty; head 20261205_sg385_asset_kind before and after).
+dependencies: no change (requirements/pyproject/frontend package diff empty).
+tests: only the one added file above.
