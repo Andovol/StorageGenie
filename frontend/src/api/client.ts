@@ -178,6 +178,16 @@ export function updateAiModel(modelId: string) {
   return apiPut<AiSettings>("/v1/settings/ai", { model_id: modelId });
 }
 
+export class UploadEvidenceError extends Error {
+  status: number;
+
+  constructor(message: string, status: number) {
+    super(message);
+    this.name = "UploadEvidenceError";
+    this.status = status;
+  }
+}
+
 export async function uploadEvidence(
   householdId: string,
   file: File
@@ -190,9 +200,24 @@ export async function uploadEvidence(
   });
   if (!r.ok) {
     const b = await r.json().catch(() => ({ detail: r.statusText }));
-    throw new Error(parseRfc9457(b, `Upload failed: ${r.status}`));
+    throw new UploadEvidenceError(parseRfc9457(b, `Upload failed: ${r.status}`), r.status);
   }
   return r.json();
+}
+
+// SG-409 W-c2: the Wardrobe palette probe. 404 means the hidden section is
+// off (the switch `sg_wardrobe_enabled`); any other failure throws.
+export type WardrobePaletteResult = { notFound: true } | { notFound: false; items: string[] };
+
+export async function fetchWardrobePalette(): Promise<WardrobePaletteResult> {
+  const r = await fetch(buildUrl("/v1/wardrobe/palette"));
+  if (r.status === 404) return { notFound: true };
+  if (!r.ok) {
+    const body = await r.json().catch(() => ({ detail: r.statusText }));
+    throw new Error(parseRfc9457(body, `GET /v1/wardrobe/palette failed: ${r.status}`));
+  }
+  const data = (await r.json()) as { items?: string[] };
+  return { notFound: false, items: data.items ?? [] };
 }
 
 // SG-272 G1/G2: one all-or-nothing Gone action with a reason, and its Put-back undo.

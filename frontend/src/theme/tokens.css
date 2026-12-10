@@ -472,6 +472,27 @@ input[type="file"] {
   outline-offset: 2px;
 }
 
+/* SG-409 W-c2: the hand-built crop box needs corner handles with a real hit
+   area (24x24 CSS px, 44x44 on coarse pointers per lang/frontend.md § Targets)
+   in token colours with square corners. This is the crop box's only CSS: the
+   file input reuses the input[type="file"] rule above and focus reuses
+   .focus-ring, so no other addition was needed. */
+.sg409-crop-handle {
+  width: 24px;
+  height: 24px;
+  min-width: 24px;
+  min-height: 24px;
+}
+
+@media (pointer: coarse) {
+  .sg409-crop-handle {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    min-height: 44px;
+  }
+}
+
 /* SG-190 detail sections: history/evidence/assertions read as distinct
    blocks, and the assertions table fits the viewport at every width. */
 .detail-heading {

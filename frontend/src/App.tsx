@@ -4,6 +4,7 @@ import { Upload } from "lucide-react";
 import { CatalogPage } from "./routes/CatalogPage";
 import { PantryPage } from "./routes/PantryPage";
 import { CapturePage } from "./routes/CapturePage";
+import { WardrobeAddPage } from "./routes/WardrobeAddPage";
 import { AssetDetailPage } from "./routes/AssetDetailPage";
 import { SettingsPage } from "./routes/SettingsPage";
 import { InboxPage } from "./routes/InboxPage";
@@ -187,6 +188,8 @@ export default function App() {
           <Route path="/" element={<CatalogPage />} />
           <Route path="/pantry" element={<PantryPage />} />
           <Route path="/capture" element={<CapturePage />} />
+          {/* SG-409 W-c2: hidden Wardrobe add flow — no menu, nav or link points here. */}
+          <Route path="/wardrobe/add" element={<WardrobeAddPage />} />
           <Route path="/assets/:id" element={<AssetDetailPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/inbox" element={<InboxPage />} />
