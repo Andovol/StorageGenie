@@ -270,6 +270,11 @@ def _apply_asset_filters(
     `module=` (SG-399 W-a3b1) keeps only items with an `asset_kind` row with
     `module = <value>` (`EXISTS`, never the kind word nor `asset_type`).
     """
+    # D49 § Leakage rules: the general catalog leaves garments out until the switch flips.
+    if not settings.sg_wardrobe_enabled:
+        from app.services.asset_kind import exclude_module
+
+        query = exclude_module(query, Asset.id, "clothing")
     if q:
         # MATCH is deliberately narrowed before the other filters are applied.
         ensure_asset_fts(db.connection())

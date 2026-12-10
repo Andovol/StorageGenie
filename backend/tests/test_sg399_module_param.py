@@ -25,13 +25,20 @@ from fastapi.testclient import TestClient
 from sqlalchemy import create_engine
 from sqlalchemy.orm import Session, sessionmaker
 
+from app.config import settings
 from app.db import Base, get_db
 from app.main import app
 from app.models import Household
 
 
+def _set_flag(monkeypatch: pytest.MonkeyPatch, value: bool) -> None:
+    if hasattr(settings, "sg_wardrobe_enabled"):
+        monkeypatch.setattr(settings, "sg_wardrobe_enabled", value)
+
+
 @pytest.fixture
 def sg399_db(tmp_path, monkeypatch: pytest.MonkeyPatch):  # type: ignore[no-untyped-def]
+    _set_flag(monkeypatch, True)
     engine = create_engine(
         f"sqlite:///{tmp_path / 'sg399.db'}", connect_args={"check_same_thread": False}
     )

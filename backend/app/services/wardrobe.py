@@ -20,8 +20,9 @@ from app.models.asset import Asset
 from app.models.assertion import Assertion
 from app.models.household import Household
 from app.models.user import User
+from app.services import audit_service
 from app.services.asset_kind import MODULE_FOR_KIND, only_module
-from app.services.asset_service import create_asset
+from app.services.asset_service import create_asset, update_asset
 from app.services.assertion_service import upsert_assertion
 
 PALETTE: list[str] = [
@@ -103,6 +104,7 @@ def _garment_to_dict(
         "size": size[0] if size is not None else None,
         "wearer_id": wearer[0] if wearer is not None else None,
         "sources": sources,
+        "version": asset.version,
     }
 
 
@@ -154,7 +156,7 @@ def create_garment(
     payload: dict[str, object] = {"asset_type": ok_part}
     if display_name is not None:
         payload["display_name"] = display_name
-    asset = create_asset(db, household_id, payload)
+    asset = create_asset(db, household_id, payload, commit=False)
     upsert_assertion(db, asset.id, FIELD_COLOUR, ok_colour, household_id=household_id)
     if ok_colour2 is not None:
         upsert_assertion(db, asset.id, FIELD_COLOUR2, ok_colour2, household_id=household_id)
@@ -162,6 +164,149 @@ def create_garment(
         upsert_assertion(db, asset.id, FIELD_SIZE, ok_size, household_id=household_id)
     if ok_wearer is not None:
         upsert_assertion(db, asset.id, FIELD_WEARER, ok_wearer, household_id=household_id)
+    db.commit()
+    db.refresh(asset)
+    values = _batched_wardrobe_values(db, [asset.id])[asset.id]
+    return _garment_to_dict(asset, values)
+
+
+def _clear_wardrobe_fact(db: Session, asset_id: str, field_path: str, household_id: str) -> None:
+    """Clear one wardrobe fact: supersede the accepted row, audit like `upsert_assertion`."""
+    prev = (
+        db.query(Assertion)
+        .filter_by(asset_id=asset_id, field_path=field_path, review_state="accepted")
+        .first()
+    )
+    if prev is None:
+        return
+    prev.review_state = "superseded"
+    db.flush()
+    audit_service.record(
+        db,
+        actor="api",
+        action="assertion.upsert",
+        entity_type="assertion",
+        entity_id=prev.id,
+        before={"field_path": field_path, "previous_review_state": "accepted"},
+        after={"field_path": field_path, "value": None},
+        household_id=household_id,
+    )
+
+
+def _validate_patch_part(changes: dict) -> str | None:
+    if "part" not in changes:
+        return None
+    raw_part = changes["part"]
+    if not isinstance(raw_part, str) or raw_part not in garment_parts():
+        raise HTTPException(status_code=422, detail="unknown garment part")
+    return raw_part
+
+
+def _validate_patch_colour(changes: dict) -> str | None:
+    if "colour" not in changes:
+        return None
+    raw_colour = changes["colour"]
+    if raw_colour is None:
+        raise HTTPException(status_code=422, detail="unknown colour colour")
+    return _colour_or_422("colour", raw_colour)
+
+
+def _validate_patch_colour2(changes: dict) -> tuple[str | None, bool]:
+    if "colour2" not in changes:
+        return None, False
+    raw_c2 = changes["colour2"]
+    if raw_c2 is None:
+        return None, True
+    return _colour_or_422("colour2", raw_c2), False
+
+
+def _validate_patch_size(changes: dict) -> tuple[str | None, bool]:
+    if "size" not in changes:
+        return None, False
+    raw_size = changes["size"]
+    if raw_size is None:
+        return None, True
+    if not isinstance(raw_size, str) or len(raw_size) > MAX_SIZE_CHARS:
+        raise HTTPException(status_code=422, detail="size too long")
+    return raw_size, False
+
+
+def _validate_patch_wearer(db: Session, household_id: str, changes: dict) -> tuple[str | None, bool]:
+    if "wearer_id" not in changes:
+        return None, False
+    raw_w = changes["wearer_id"]
+    if raw_w is None:
+        return None, True
+    if not isinstance(raw_w, str):
+        raise HTTPException(status_code=422, detail="unknown wearer")
+    user = db.query(User).filter_by(id=raw_w).first()
+    if user is None or user.household_id != household_id:
+        raise HTTPException(status_code=422, detail="unknown wearer")
+    return user.id, False
+
+
+def _write_patch_facts(
+    db: Session, asset_id: str, household_id: str, changes: dict,
+    ok_colour: str | None, ok_colour2: str | None, colour2_clears: bool,
+    ok_size: str | None, size_clears: bool,
+    ok_wearer: str | None, wearer_clears: bool,
+) -> None:
+    if ok_colour is not None:
+        upsert_assertion(db, asset_id, FIELD_COLOUR, ok_colour, household_id=household_id)
+    if "colour2" in changes:
+        if colour2_clears:
+            _clear_wardrobe_fact(db, asset_id, FIELD_COLOUR2, household_id)
+        else:
+            assert ok_colour2 is not None
+            upsert_assertion(db, asset_id, FIELD_COLOUR2, ok_colour2, household_id=household_id)
+    if "size" in changes:
+        if size_clears:
+            _clear_wardrobe_fact(db, asset_id, FIELD_SIZE, household_id)
+        else:
+            assert ok_size is not None
+            upsert_assertion(db, asset_id, FIELD_SIZE, ok_size, household_id=household_id)
+    if "wearer_id" in changes:
+        if wearer_clears:
+            _clear_wardrobe_fact(db, asset_id, FIELD_WEARER, household_id)
+        else:
+            assert ok_wearer is not None
+            upsert_assertion(db, asset_id, FIELD_WEARER, ok_wearer, household_id=household_id)
+
+
+def update_garment(
+    db: Session, household_id: str, garment_id: str, changes: dict,
+) -> dict[str, object] | None:
+    """Edit any garment field; absent differs from null; one commit."""
+    if db.query(Household).filter_by(id=household_id).first() is None:
+        raise HTTPException(status_code=404, detail="Household not found")
+    if not changes:
+        raise HTTPException(status_code=422, detail="No fields to update")
+    asset = db.query(Asset).filter_by(id=garment_id).first()
+    if asset is None or asset.household_id != household_id:
+        return None
+    check = only_module(
+        db.query(Asset).filter(Asset.id == asset.id), Asset.id, "clothing"
+    ).first()
+    if check is None:
+        return None
+    # Validate everything first (reuse create rules; part/colour may not be null).
+    ok_part = _validate_patch_part(changes)
+    ok_colour = _validate_patch_colour(changes)
+    ok_colour2, colour2_clears = _validate_patch_colour2(changes)
+    ok_size, size_clears = _validate_patch_size(changes)
+    ok_wearer, wearer_clears = _validate_patch_wearer(db, household_id, changes)
+    # One update_asset call (part/display_name if sent, else empty) so version +1.
+    asset_payload: dict[str, object] = {}
+    if ok_part is not None:
+        asset_payload["asset_type"] = ok_part
+    if "display_name" in changes:
+        asset_payload["display_name"] = changes["display_name"]
+    update_asset(db, asset, asset_payload, commit=False)
+    _write_patch_facts(
+        db, asset.id, household_id, changes,
+        ok_colour, ok_colour2, colour2_clears,
+        ok_size, size_clears, ok_wearer, wearer_clears,
+    )
     db.commit()
     db.refresh(asset)
     values = _batched_wardrobe_values(db, [asset.id])[asset.id]

@@ -41,6 +41,7 @@ def create_asset(
     household_id: str,
     payload: dict,
     actor: str = "api",
+    commit: bool = True,
 ) -> Asset:
     evidence_ids = list(dict.fromkeys(payload.get("evidence_ids") or []))
     display_name, name_source = resolve_display_name(db, payload, evidence_ids)
@@ -104,7 +105,10 @@ def create_asset(
         after={"review_state": "accepted"},
         household_id=household_id,
     )
-    db.commit()
+    if commit:
+        db.commit()
+    else:
+        db.flush()
     db.refresh(asset)
     return asset
 
@@ -114,6 +118,7 @@ def update_asset(
     asset: Asset,
     payload: dict,
     actor: str = "api",
+    commit: bool = True,
 ) -> Asset:
     before = {"display_name": asset.display_name, "version": asset.version}
     # Optimistic concurrency handled at API layer; bump version
@@ -137,7 +142,10 @@ def update_asset(
         after=payload,
         household_id=asset.household_id,
     )
-    db.commit()
+    if commit:
+        db.commit()
+    else:
+        db.flush()
     db.refresh(asset)
     return asset
 

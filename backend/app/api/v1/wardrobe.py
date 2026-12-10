@@ -8,7 +8,7 @@ changes. Request/response models live in this file (no new schemas module).
 
 from __future__ import annotations
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Header, HTTPException, Query
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
@@ -28,6 +28,15 @@ router = APIRouter(dependencies=[Depends(_require_wardrobe_enabled)])
 class GarmentCreate(BaseModel):
     part: str
     colour: str
+    colour2: str | None = None
+    size: str | None = None
+    wearer_id: str | None = None
+    display_name: str | None = None
+
+
+class GarmentPatch(BaseModel):
+    part: str | None = None
+    colour: str | None = None
     colour2: str | None = None
     size: str | None = None
     wearer_id: str | None = None
@@ -79,6 +88,36 @@ def read_garment(
     db: Session = Depends(get_db),
 ) -> dict[str, object]:
     item = wardrobe_service.get_garment(db, household_id, garment_id)
+    if item is None:
+        raise HTTPException(status_code=404, detail="Garment not found")
+    return item
+
+
+@router.patch("/wardrobe/garments/{garment_id}")
+def patch_garment(
+    garment_id: str,
+    payload: GarmentPatch,
+    household_id: str = Query(...),
+    db: Session = Depends(get_db),
+    if_match: str | None = Header(default=None, alias="If-Match"),
+) -> dict[str, object]:
+    current = wardrobe_service.get_garment(db, household_id, garment_id)
+    if current is None:
+        raise HTTPException(status_code=404, detail="Garment not found")
+    if if_match is not None:
+        try:
+            expected = int(if_match)
+        except ValueError:
+            raise HTTPException(status_code=422, detail="Invalid If-Match header")
+        if current["version"] != expected:
+            raise HTTPException(
+                status_code=409,
+                detail=f"Version mismatch: expected {expected}, got {current['version']}",
+            )
+    data = payload.model_dump(exclude_unset=True)
+    if not data:
+        raise HTTPException(status_code=422, detail="No fields to update")
+    item = wardrobe_service.update_garment(db, household_id, garment_id, data)
     if item is None:
         raise HTTPException(status_code=404, detail="Garment not found")
     return item
