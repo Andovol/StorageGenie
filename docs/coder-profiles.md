@@ -129,3 +129,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-402 | muse-1.3, xhigh | deploy rider | 271 s | 97 | yes | never printed source text in G0; counted it | — |
 | SG-403 | muse-1.3, xhigh | new service + router + flag + 9 tests | 497 s | 93 | yes | followed the locations gate exactly; single source for parts | create spans two commits (create_asset commits); terse report |
 | SG-404 | muse-1.3, xhigh | deploy rider | 277 s | 97 | yes | proved the switch off from inside the container | — |
+| SG-405 | muse-1.3, xhigh | 4 product files + 11 tests + 1 fixture | 565 s | 95 | yes | exact packet fidelity; every vacuity check tied to a test line | bare `assert` for type narrowing in product code |
