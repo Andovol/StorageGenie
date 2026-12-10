@@ -131,3 +131,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-404 | muse-1.3, xhigh | deploy rider | 277 s | 97 | yes | proved the switch off from inside the container | — |
 | SG-405 | muse-1.3, xhigh | 4 product files + 11 tests + 1 fixture | 565 s | 95 | yes | exact packet fidelity; every vacuity check tied to a test line | bare `assert` for type narrowing in product code |
 | SG-406 | muse-1.3, xhigh | deploy rider | 293 s | 97 | yes | measured the module pairs before the recreate | approximate late stamps |
+| SG-407 | muse-1.3, xhigh | 2 product files + 7 tests | 749 s | 94 | yes | caught every vacuity case with a line; counted queries with an engine hook | duplicated a write branch; approximate phase stamps |
