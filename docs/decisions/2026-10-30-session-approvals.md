@@ -331,3 +331,7 @@ Read as: **D70** — the Pantry screen keeps asking by classification (`category
 **2026-12-07, verbatim:** *"D71 - ok"*
 
 Read as: **D71** — close this session now (context 65%, 5-hour plan 84%); the next session starts W-b2 (`docs/plans/2026-12-07-w-b-slicing.md`).
+
+**2026-12-10, verbatim:** *"D72 - ok. How long until the Wardrobe is complete?"*
+
+Read as: **D72** — start W-c (Wardrobe add flow on a hidden route; the Pantry screen moves to `module=pantry` per D70): slice plan first, then packets with a Gemini second opinion, Muse xhigh, audit, rate, deploy switched off. The switch stays off until the owner's word.
