@@ -19,6 +19,10 @@ Authority: D49 (P2 approved), D54 (P2 design `docs/plans/2026-12-05-p2-wardrobe-
 | **W-c3** | Screen, part 2: the fields (part chips, palette swatches for both colours, size, wearer from `GET /v1/households/{id}/users` with *Unassigned*, name) → save → *Saved* state with *Add another*; error states for 413/422. Rider after it. | form + save |
 | **W-c4** | D70: the Pantry screen reads `module=pantry` instead of `category=`, with before/after shots at 375 and 1440 proving no Pantry item moved. Rider after it. | one page's query + shots |
 
+**Crop frame (for W-c2):** the crop's fractions are of the image **as displayed upright** — browsers apply EXIF orientation, and the server's thumbnails do too (`ImageOps.exif_transpose`, `backend/app/services/evidence_service.py:122`); W-c2's packet must check a rotated-EXIF photo.
+
+**I104 (pre-existing, found by SG407-A, 2026-12-10):** `POST /v1/evidence` reuses any stored row with the same bytes regardless of household (`evidence.py:76-78`, `evidence_service.py:196`; `evidence.sha256` is globally unique, `models/evidence.py:24`), so household B can be handed household A's row. One household is live, so nothing is exposed today; the fix needs a schema change on the live database → the owner's decision (reviewed first). The garment API refuses another household's photo either way (SG-407 C3).
+
 Then W-d (gallery, viewer, editor, filters), W-e (shots of every Wardrobe screen against the approved mockup), **I101** (with the switch off, `GET /v1/assets/{id}`, exports and `POST /v1/assets` still see clothing — fix or accept before the flip), the walk.
 
 **Every packet:** Gemini second opinion A/B (D51/D702); the I72 line on live paths; screen packets name `frontend/src/theme/tokens.css` and the D40/D41 look (Instrument Sans, square corners, Midnight palette), prove text pairs from the DOM in light and dark (13 px floor), give the build command literally from the repository root, set `VITE_API_BASE` for any scratch app, start servers in the background.
