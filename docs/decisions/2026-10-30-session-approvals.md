@@ -335,3 +335,7 @@ Read as: **D71** — close this session now (context 65%, 5-hour plan 84%); the 
 **2026-12-10, verbatim:** *"D72 - ok. How long until the Wardrobe is complete?"*
 
 Read as: **D72** — start W-c (Wardrobe add flow on a hidden route; the Pantry screen moves to `module=pantry` per D70): slice plan first, then packets with a Gemini second opinion, Muse xhigh, audit, rate, deploy switched off. The switch stays off until the owner's word.
+
+**2026-12-10, verbatim:** *"D73 - ok. Continue reporting the progress for Wardbrobe after each slice."*
+
+Read as: **D73** — close this session now (context 268k/500k); the next session starts W-c2 (`docs/plans/2026-12-10-w-c-slicing.md`) and brings I104 to the owner as a reviewed decision. **Standing directive (owner):** every rated slice's report states the Wardrobe's progress — slices done and left toward the walk and the switch-on.
