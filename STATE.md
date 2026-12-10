@@ -1,6 +1,6 @@
 # StorageGenie — State
 
-## RESUME — updated 2026-12-07 (rules 0.74.0, adopted D53; `AGENTS.md:4`)
+## RESUME — updated 2026-12-10 (rules 0.75.1, `auto`, adopted 2026-12-10; `AGENTS.md:4`)
 
 **The product goals are reset and the plan is `docs/ROADMAP.md`:** a beautiful catalog of everything owned, in modules, Pantry first, Wardrobe second. Owner words: `docs/decisions/2026-10-30-session-approvals.md`. **Stage A is live.** **Stage C, the first real Pantry, is closed** (2026-12-05; *"d14 ok"*, L3). **P1, the restore drill, passed on synthetic data** (SG-374–SG-376). **Design quality is a first-class requirement of every screen slice (owner).** **The look is now the owner-approved redesign** (D40 mockup https://claude.ai/artifact/BswTM1Tj1LHdgcibTPeLTh, private; D41 *Midnight* palette replaces D18's maroon on paper; Instrument Sans and square corners stay). **Every builder slice runs on Muse xhigh, sensitive ones too; Terra 6.1 medium is the backup** (owner 2026-11-16: *"Stop using Haiku."*; D61 2026-12-06; `AGENTS.md` model policy).
 
