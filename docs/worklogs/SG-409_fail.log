@@ -1,0 +1,10 @@
+# SG-409 G7 FAIL log (tests first, before the change)
+
+- src/routes/sg409-wardrobe-add.sg409.test.tsx: FAIL (0 tests) — import error:
+  Failed to resolve import "../routes/WardrobeAddPage"; file does not exist yet.
+- src/components/wardrobe/CropBox.sg409.test.tsx: FAIL (0 tests) — import error:
+  Failed to resolve import "./CropBox"; file does not exist yet.
+- backend/tests/test_sg409_exif_thumbnail.py: PASS (1 passed) — proves an
+  existing behaviour, reported as a finding per the packet, no product change.
+
+Summary: Test Files 2 failed (2), Tests no tests.

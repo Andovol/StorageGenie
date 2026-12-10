@@ -1,0 +1,8 @@
+# SG-409 PASS log (after the change, twice)
+
+- src/routes/sg409-wardrobe-add.sg409.test.tsx: PASS (12 passed)
+- src/components/wardrobe/CropBox.sg409.test.tsx: PASS (8 passed)
+- Run 1: Test Files 2 passed (2), Tests 20 passed (20)
+- Run 2: Test Files 2 passed (2), Tests 20 passed (20)
+- backend/tests/test_sg409_exif_thumbnail.py: PASS (1 passed) — proves an
+  existing behaviour, before and after; no product change.
