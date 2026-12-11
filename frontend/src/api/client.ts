@@ -220,6 +220,69 @@ export async function fetchWardrobePalette(): Promise<WardrobePaletteResult> {
   return { notFound: false, items: data.items ?? [] };
 }
 
+// SG-411 W-c3 additions only: household people, garment save, save error.
+// The household's people come from GET /v1/households/{id}/users
+// (backend/app/api/v1/users.py:12-17, UserOut backend/app/schemas/user.py:11-17);
+// a body that is not an array counts as a failure.
+export type HouseholdUser = {
+  id: string;
+  household_id: string;
+  display_name: string;
+  email?: string | null;
+};
+
+export async function fetchHouseholdUsers(householdId: string): Promise<HouseholdUser[]> {
+  const data = await apiGet<unknown>(`/v1/households/${householdId}/users`);
+  if (!Array.isArray(data)) throw new Error(`GET /v1/households/${householdId}/users failed: not an array`);
+  return data as HouseholdUser[];
+}
+
+export class WardrobeSaveError extends Error {
+  status: number;
+  detail: string | null;
+
+  constructor(message: string, status: number, detail: string | null) {
+    super(message);
+    this.name = "WardrobeSaveError";
+    this.status = status;
+    this.detail = detail;
+  }
+}
+
+export type GarmentCreateBody = {
+  part: string;
+  colour: string;
+  colour2?: string;
+  size?: string;
+  wearer_id?: string;
+  display_name?: string;
+  evidence_id: string;
+  crop?: { x: number; y: number; w: number; h: number };
+};
+
+export async function createGarment(
+  householdId: string,
+  body: GarmentCreateBody
+): Promise<Record<string, unknown>> {
+  const r = await fetch(buildUrl("/v1/wardrobe/garments", { household_id: householdId }), {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) {
+    const parsed = (await r.json().catch(() => ({ detail: r.statusText }))) as {
+      detail?: unknown;
+    };
+    const detail = typeof parsed.detail === "string" ? parsed.detail : null;
+    throw new WardrobeSaveError(
+      detail ?? `POST /v1/wardrobe/garments failed: ${r.status}`,
+      r.status,
+      detail
+    );
+  }
+  return (await r.json()) as Record<string, unknown>;
+}
+
 // SG-272 G1/G2: one all-or-nothing Gone action with a reason, and its Put-back undo.
 export function markGone(assetId: string, householdId: string, reason: string) {
   return apiPost<import("./types").Asset>(

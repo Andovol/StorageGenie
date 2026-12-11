@@ -130,6 +130,7 @@ describe("SG-409 T2 probe failure shows an alert and retries", () => {
   test("500 -> alert plus Try again; clicking re-requests and OK shows Add clothing", async () => {
     let calls = 0;
     const fetchMock = vi.fn(async (url: string) => {
+      if (String(url).includes("/users")) return okJson([]);
       calls += 1;
       if (calls === 1) return errJson(500, { detail: "boom" });
       expect(url).toContain("/v1/wardrobe/palette");
@@ -153,6 +154,7 @@ describe("SG-409 T3 probe OK and the hidden route", () => {
       "fetch",
       vi.fn(async (url: unknown) => {
         const u = String(url);
+        if (u.includes("/users")) return okJson([]);
         if (u.includes("/v1/wardrobe/palette")) return okJson(PALETTE);
         if (u.includes("/v1/plugins/expiry-tracker/status")) return okJson({ rows: [], summary: {} });
         return okJson({ items: [], next_cursor: null, total: 0 });
@@ -189,6 +191,7 @@ describe("SG-409 T4 picking a photo uploads once and shows the server thumbnail"
       resolveUpload = res;
     });
     const fetchMock = vi.fn(async (url: string, init?: RequestInit) => {
+      if (String(url).includes("/users")) return okJson([]);
       if (url.includes("/v1/wardrobe/palette")) return okJson(PALETTE);
       if (url.includes("/v1/evidence")) {
         expect(init?.method).toBe("POST");
@@ -235,6 +238,7 @@ describe("SG-409 T5 upload failures keep their exact sentences", () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: unknown) => {
+        if (String(url).includes("/users")) return okJson([]);
         if (String(url).includes("/v1/wardrobe/palette")) return okJson(PALETTE);
         return errJson(status, { detail: "server detail text" });
       })
@@ -255,6 +259,7 @@ describe("SG-409 T6 a thumbnail that fails to load shows the photo error", () =>
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: unknown) => {
+        if (String(url).includes("/users")) return okJson([]);
         if (String(url).includes("/v1/wardrobe/palette")) return okJson(PALETTE);
         return okJson(UPLOAD, 201);
       })
@@ -279,6 +284,7 @@ describe("SG-409 T14 a new photo resets the crop", () => {
       "fetch",
       vi.fn(async (url: unknown) => {
         const u = String(url);
+        if (u.includes("/users")) return okJson([]);
         if (u.includes("/v1/wardrobe/palette")) return okJson(PALETTE);
         uploads += 1;
         return okJson({ ...UPLOAD, id: uploads === 1 ? "ev-1" : "ev-2" }, 201);

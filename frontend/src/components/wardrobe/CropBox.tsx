@@ -37,14 +37,30 @@ function normalizeRect(ox: number, oy: number, fx: number, fy: number): Crop {
   // G4 order: x/y rounded to nearest at 4 decimals first, then w/h from the
   // rounded origin (rounded down at 4 decimals, capped at 1 - x / 1 - y), so a
   // rectangle at the edge ends with x + w equal to 1 within 1e-9.
-  const nx = Math.min(1, Math.max(0, roundNear(clamp01(ox))));
-  const ny = Math.min(1, Math.max(0, roundNear(clamp01(oy))));
+  // SG-411 G6 (I105): when the 0.05 minimum would push past the edge, move
+  // the origin back (x = 1 - 0.05), never shrink below 0.05.
+  let nx = Math.min(1, Math.max(0, roundNear(clamp01(ox))));
+  let ny = Math.min(1, Math.max(0, roundNear(clamp01(oy))));
   const capW = roundNear(1 - nx);
   const capH = roundNear(1 - ny);
   let nw = Math.min(roundDown(Math.abs(clamp01(fx) - nx)), capW);
   let nh = Math.min(roundDown(Math.abs(clamp01(fy) - ny)), capH);
-  if (nw < MIN) nw = Math.min(MIN, capW);
-  if (nh < MIN) nh = Math.min(MIN, capH);
+  if (nw < MIN) {
+    if (capW < MIN) {
+      nx = roundNear(1 - MIN);
+      nw = MIN;
+    } else {
+      nw = MIN;
+    }
+  }
+  if (nh < MIN) {
+    if (capH < MIN) {
+      ny = roundNear(1 - MIN);
+      nh = MIN;
+    } else {
+      nh = MIN;
+    }
+  }
   return { x: nx, y: ny, w: Math.max(0, nw), h: Math.max(0, nh) };
 }
 
