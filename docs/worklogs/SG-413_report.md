@@ -1,0 +1,26 @@
+SG-413 | model: opencode-go/muse-spark-1.3-contributor | effort: xhigh (both from DISPATCH_MODEL/EFFORT) | workdir: /home/andrei/StorageGenie | remote: git@github.com:Andovol/StorageGenie.git | BASE ref: origin/automation | BASE commit: b702c460154e3bb230ba2493a7040c3cf9d1435e | WORK-HEAD before report: b702c460154e3bb230ba2493a7040c3cf9d1435e (no product commit; STOP before G7; this report follows as its own commit)
+Elapsed 56 s vs ~400 s. Stamps: S0 1797008487 start; S1 1797008491 preflight done (4 s); premise rg 1797008501/1797008504; G0 proof 1797008515 start/end (0 s run, 11 s after rg for script write); end health 1797008526 (11 s after proof); scratch removal 1797008543 (17 s after; 56 s engine). Budget RUN_BUDGET_S 2100 respected; 1100 s stop-line never reached.
+No product change (STOP). No test written, no suite run. No backend command. No server started. No install/docker/browser. No POST/PATCH/PUT/DELETE. No /tmp. No deploy; a rider follows. DATABASE: none opened/read/written; G0 only three GET kinds on 127.0.0.1:8003 (households + per-household category + module), counts/hashes only.
+Contract recorded 0.75.1. This lane denies reading the contract folder; no attempt made (expected denial, not a STOP). Own contract version line as received: I received none.
+lang/frontend.md binds (rendered UI, PG-SC-16); this repo has no DESIGN.md — the values are frontend/src/theme/tokens.css (Midnight), Instrument Sans, square corners. No visual change intended; screenshots are W-c4b.
+Premises (all read before proof): CONFIRMED PantryPage.tsx:254 odd ternary, :256-265 assets category + limit 100 + key pantry-assets, :266-270 expiry PANTRY_CATEGORY, :20-23 header; temporaryCategoryModuleMap.ts:14-19 PANTRY_CATEGORY + pantryModuleForCategory gives pantry; assets.py:302-305 only_module EXISTS + :423-446 category kind==category AND source NOT NULL; asset_kind.py:18 food_beverages->pantry sole pantry map; invalidateAssetViews.ts:27 pantry-assets invalidation; expiry_tracker.py:243-255 canonical_category. FALSIFIED equal-sets premise (see G0).
+G0 live proof (before any edit; script output/SG-413-scratch/proof.py, stdlib urllib, removed after):
+households status=200 count=1
+h1: category status=200 count=1 cursor_null=True sha256=497c1cd0095c714585246847577898ab5419a62e0c95262d04729bd4a4458273
+h1: module status=200 count=4 cursor_null=True sha256=641f4c442fe935b1e5444927c71525555d8ee85166cfd3c8bcc7a3c2887cb9f6
+h1: equal=False only_category=0 only_module=3
+Decision per packet Different-branch: STOP before G7. No T1-T4, no G1, no gate. Non-vacuous (status 200, 1 household, non-zero counts, both cursors null) so not SG413-B vacuous STOP.
+Gate counts: eslint/tsc/build/make frontend-test/named twice NOT RUN (0 files / 0 tests) — STOP before G7 forbids product/test work. Expected suite 95 files / 684 tests + 1/4 therefore not measured here.
+Old failures: none (gate not run; no old Pantry file edited — rg shows sg273/sg300/sg302/sg308 route apiGet by path only, response category only).
+Changed files: docs/worklogs/SG-413_report.md only. git diff --stat origin/automation..HEAD at write: empty (HEAD==origin); after report commit: 1 file changed (report only). No dependency/lockfile/backend/migration/Dockerfile/compose/.env/database/stored/host/container/deploy bytes. git status --short clean after rm -rf output/SG-413-scratch (removal shown in tool log 1797008543; output/ itself and output/dispatch never touched; no frontend/output/; frontend/dist untouched).
+G0 pair: git rev-parse HEAD origin/automation -> b702c460154e3bb230ba2493a7040c3cf9d1435e + b702c460154e3bb230ba2493a7040c3cf9d1435e (equal; Work-HEAD is the report commit in the receipt note).
+PB-3 vacuity (assertion/output catching each): category key still sent -> T1 deep-equal {household_id,module,limit} no category (not run, STOP); module other than pantry -> same T1 expects pantry; expiry off food_beverages -> T2 fetchExpiryStatus (hh,food_beverages); null module unfiltered -> T4 expects category fallback no module; error-body/empty-household as equal -> STOP rule + quoted status=200/count=1/counts 1 vs 4; proof printed ids/names -> quoted output shows only status/count/cursor_null/sha256; proof after code change -> proof stamp 1797008515 precedes zero edits (diff empty); old test edited -> diff names report only.
+UNCLEAR: none. REMAINING: W-c4a build blocked by unequal sets; needs owner/desk decision on the 3 module-only items before any module switch; W-c4b shots follow only after that.
+A1 — Preflight literal, health 200 at 1797008491 and 1797008526, phase seconds from stamps: PASS.
+A2 — G0 quoted per-household status/count/cursor/hash, no ids/names, premise equal falsified, Different-STOP taken: PASS (as STOP).
+A3 — G1 not done per STOP; file/line premises named with confirm/falsify above: PASS (as STOP).
+A4 — FAIL/PASS/gate not run per STOP; zero old failures by zero edits: PASS (as STOP).
+A5 — diff-stat report-only, no forbidden bytes, no old test edited, no /tmp, no write request, scratch removed by exact path, status clean: PASS.
+A6 — PB-3 list above names assertion/quoted output for each: PASS.
+A7 — G0 pair quoted, last line is STOPPED: PASS.
+Verification: STOPPED — pantry sets differ = only_category=0 only_module=3
