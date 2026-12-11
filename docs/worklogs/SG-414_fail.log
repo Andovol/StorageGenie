@@ -1,0 +1,13 @@
+SG-414 FAIL (before change) — 1797010404
+FAIL src/components/wardrobe/cropFrame.sg414.test.ts — Failed to resolve import "./cropFrame" (T1-T2 import error; module does not exist yet)
+FAIL src/routes/sg414-wardrobe-gallery.sg414.test.tsx > T3 probe 404 — Failed to load url ./WardrobeGalleryPage (import error; module does not exist yet)
+FAIL T4 probe failure retries — Failed to load url ./WardrobeGalleryPage (import error; module does not exist yet)
+FAIL T5 three garments — Failed to load url ./WardrobeGalleryPage (import error; module does not exist yet)
+FAIL T6 image error — Failed to load url ./WardrobeGalleryPage (import error; module does not exist yet)
+FAIL T7 empty list — Failed to load url ./WardrobeGalleryPage (import error; module does not exist yet)
+FAIL T8 garments 500 — Failed to load url ./WardrobeGalleryPage (import error; module does not exist yet)
+FAIL T8 users 500 — Failed to load url ./WardrobeGalleryPage (import error; module does not exist yet)
+FAIL T10 add page Saved See your clothes — Unable to find link "See your clothes" (assertion; add page has no such link yet)
+PASS T9 no link to /wardrobe in App at / — 1 passed (guard passes before; no /wardrobe link exists yet)
+Test Files 2 failed (2)
+Tests 8 failed | 1 passed (9) — plus cropFrame suite 0 tests (import error)
