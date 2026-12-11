@@ -347,3 +347,7 @@ Read as: **D74** — I104 is fixed by **O1, per-household evidence uniqueness**,
 **2026-12-11, verbatim:** *"Close the session now"*
 
 Read as: close at once (owner-asked). **D75** (*Approve: start W-c3 once the 5-hour plan window allows a full cycle*; recommended: start W-c3 at the next session's start) was **not answered** — it stays OPEN in `STATE.md` and is the first item the next session puts to the owner.
+
+**2026-12-11, verbatim:** *"D75 - ok. Continue in L3 mode, stop only is really necessary."*
+
+Read as: **D75** — start W-c3 now (inside D72's approved stage; timing only). Standing for this session: L3, stop only when really necessary.
