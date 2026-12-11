@@ -1,0 +1,20 @@
+SG-411 G7 FAIL (tests-first, before product change) — 1797006444
+frontend/src/routes/sg411-wardrobe-add-fields.sg411.test.tsx: 20 failed (T1-T10 all fail: no Part/Main colour/Second colour radiogroups, no Save gating, createGarment/WardrobeSaveError not a function)
+  FAIL T1 parts, colours, size, wearer order; unknown slug renders
+  FAIL T2 hint before photo; needs part+colour; thumb error disables again
+  FAIL T3 one POST with trimmed minimal-absent keys
+  FAIL T4 only part, colour and evidence; spaces omitted, no nulls
+  FAIL T5 two clicks send one POST; Saving shown; Save disabled
+  FAIL T6 summary, focus, reset without refetch, second save
+  FAIL T7 x6 + list detail (all 422 sentences missing)
+  FAIL T8 x3 + network + switch-off 404 (sentences / Page not found missing)
+  FAIL T9 select keeps Unassigned only; muted line; save omits wearer
+  FAIL T10 string detail kept; list detail becomes null (createGarment is not a function)
+frontend/src/components/wardrobe/CropBox.sg411.test.tsx: 2 failed | 3 passed (5)
+  FAIL T11 tiny drag from x=0.98 gives x=0.95 w=0.05 (w=0.02 < 0.05 — I105)
+  FAIL T12 x+w and y+h equal 1 (w=0.02 < 0.05 — I105)
+  PASS T13 top-left past far corner + bottom-right to origin (fixed edges win, already clamped)
+  PASS T13 bottom-right to origin (same)
+  PASS T14 keyboard at edges (already clamped)
+Summary: Test Files 2 failed (2); Tests 22 failed | 3 passed (25)
+T13/T14 regression guards PASS before as expected (SG-409 already clamps those paths).
