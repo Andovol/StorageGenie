@@ -139,3 +139,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-412 | muse-1.3, xhigh | deploy rider | 231 s | 96 | yes | derived the CSS expectation and confirmed it unchanged | report restates the packet |
 | SG-413 | muse-1.3, xhigh | live read-only proof (STOP taken) | 136 s | 97 | yes | stopped exactly where told, counts-only output | PB-3 lines describe unwritten tests |
 | SG-414 | muse-1.3, xhigh | new page + 2 modules + 13 tests | 485 s | 96 | yes | inside the stop line again; property test on the raw numbers | phase times as stamp offsets |
+| SG-415 | muse-1.3, xhigh | deploy rider | 222 s | 94 | yes | greps the new strings in the served bundle and CSS | garbled pre-state container id |
