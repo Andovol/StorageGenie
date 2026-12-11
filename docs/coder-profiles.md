@@ -137,3 +137,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-410 | muse-1.3, xhigh | deploy rider | 318 s | 96 | yes | measured the household count D74 rests on | report restates the packet |
 | SG-411 | muse-1.3, xhigh | page form + client + component fix + 25 tests | 545 s | 96 | yes | inside the stop line with the pointer stub handed over; every vacuity case tied to a test | approximate line ranges and phase times |
 | SG-412 | muse-1.3, xhigh | deploy rider | 231 s | 96 | yes | derived the CSS expectation and confirmed it unchanged | report restates the packet |
+| SG-413 | muse-1.3, xhigh | live read-only proof (STOP taken) | 136 s | 97 | yes | stopped exactly where told, counts-only output | PB-3 lines describe unwritten tests |
