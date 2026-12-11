@@ -351,3 +351,7 @@ Read as: close at once (owner-asked). **D75** (*Approve: start W-c3 once the 5-h
 **2026-12-11, verbatim:** *"D75 - ok. Continue in L3 mode, stop only is really necessary."*
 
 Read as: **D75** — start W-c3 now (inside D72's approved stage; timing only). Standing for this session: L3, stop only when really necessary.
+
+**2026-12-11, verbatim:** *"Continue here, stop suggesting to close the session below 200k context size"*
+
+Read as: **D76** (close now, W-c4 next session) — **not chosen**; W-c4 continues in this session. **Standing directive (owner):** never suggest a close while the context reading is below 200k tokens. Reading at the answer: 239,336 / 500,000. `UNVERIFIED — my inference`: above 200k, a close is suggested only by the measured triggers (`G-L2`: 330k suggest, 400k close), not by a projection of the work ahead, as D76 was.
