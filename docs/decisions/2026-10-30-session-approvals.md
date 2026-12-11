@@ -355,3 +355,7 @@ Read as: **D75** — start W-c3 now (inside D72's approved stage; timing only). 
 **2026-12-11, verbatim:** *"Continue here, stop suggesting to close the session below 200k context size"*
 
 Read as: **D76** (close now, W-c4 next session) — **not chosen**; W-c4 continues in this session. **Standing directive (owner):** never suggest a close while the context reading is below 200k tokens. Reading at the answer: 239,336 / 500,000. `UNVERIFIED — my inference`: above 200k, a close is suggested only by the measured triggers (`G-L2`: 330k suggest, 400k close), not by a projection of the work ahead, as D76 was.
+
+**2026-12-11, verbatim:** *"D77 - O1. The AI model should decide what is food or not."*
+
+Read as: **D77 O1** — the Pantry stays on `category=food_beverages` (accepted classification); W-c4 is dropped and W-c ends at three slices (SG-407–SG-412). **Owner direction for the food rule:** what is food is decided by the AI model's classification, not by the raw type or a repair. `UNVERIFIED — my inference`: that is today's category rule (an accepted `plugin:expiry-tracker/classification`, proposed by the AI and accepted), so the Pantry already follows it; the three D65-repaired items stay off the Pantry until the AI classifies them; any later unification of Pantry, expiry and stats should take the classification as the source, not `asset_kind.module`.
