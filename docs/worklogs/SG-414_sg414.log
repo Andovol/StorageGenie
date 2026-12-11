@@ -1,0 +1,5 @@
+SG-414 targeted sg414/sg411/sg409 — 1797010575 and 1797010583
+Test Files 6 passed (6) twice
+Tests 58 passed (58) twice
+Files: cropFrame.sg414 (4), sg414-wardrobe-gallery (9), sg411-wardrobe-add-fields (20), sg409-wardrobe-add (12), CropBox.sg409 + CropBox.sg411 (13 total)
+Old failures: none.

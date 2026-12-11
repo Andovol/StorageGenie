@@ -1,0 +1,4 @@
+SG-414 build into scratch — 1797010514
+npm --prefix frontend run build -- --outDir "$PWD/output/SG-414-scratch/build"
+tsc clean; vite 1981 modules transformed; built in 3.07s
+PASS

@@ -1,0 +1,4 @@
+SG-414 PASS (after change) — 1797010497 and 1797010502
+Test Files 2 passed (2)
+Tests 13 passed (13) — cropFrame 4 tests + gallery 9 tests
+T1-T10 all pass; T9 guard still passes (now one /wardrobe route exists but no nav/menu link).

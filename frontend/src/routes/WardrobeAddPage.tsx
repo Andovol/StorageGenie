@@ -14,17 +14,7 @@ import {
 } from "../api/client";
 import { CropBox, type Crop } from "../components/wardrobe/CropBox";
 import { paletteFill, paletteLabel } from "../components/wardrobe/palette";
-
-// SG-411 W-c3: the six parts are written in the frontend (no parts endpoint
-// exists); the single source is backend/app/services/asset_kind.py:19-24.
-const PARTS = [
-  { slug: "top", label: "Top" },
-  { slug: "jacket", label: "Jacket" },
-  { slug: "bottom", label: "Bottom" },
-  { slug: "one-piece", label: "One-piece" },
-  { slug: "shoes", label: "Shoes" },
-  { slug: "accessory", label: "Accessory" },
-];
+import { PARTS } from "../components/wardrobe/parts";
 
 function saveSentence(e: unknown): string {
   if (e instanceof WardrobeSaveError) {
@@ -237,6 +227,11 @@ export function WardrobeAddPage() {
           >
             Add another
           </button>
+          <div style={{ marginTop: 12 }}>
+            <Link to="/wardrobe" className="text-link focus-ring">
+              See your clothes
+            </Link>
+          </div>
         </div>
       </PageContainer>
     );

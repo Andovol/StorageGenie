@@ -1,0 +1,5 @@
+SG-414 eslint changed files — 1797010510
+./node_modules/.bin/eslint src/components/wardrobe/cropFrame.ts src/components/wardrobe/parts.ts src/routes/WardrobeGalleryPage.tsx src/routes/WardrobeAddPage.tsx src/App.tsx src/api/client.ts src/components/wardrobe/cropFrame.sg414.test.ts src/routes/sg414-wardrobe-gallery.sg414.test.tsx
+0 errors (clean)
+Whole-tree lint — 1797010591-1797010595
+1 problem: frontend/src/App.household-nav.test.tsx 2:10 'fireEvent' unused (known SG-409 error, allowed)

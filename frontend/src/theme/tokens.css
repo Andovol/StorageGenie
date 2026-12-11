@@ -510,3 +510,19 @@ input[type="file"] {
 .detail-table td {
   overflow-wrap: anywhere;
 }
+
+/* SG-414 W-d1: the gallery grid — 2 columns at 375 px wide,
+   repeat(auto-fill, minmax(160px, 1fr)) from 600 px up (judgement; one rule).
+   Tile box/caption colours, 13px+ text, square corners and focus live inline
+   from tokens.css roles; this class only carries the grid. */
+.sg414-gallery-grid {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: repeat(2, 1fr);
+}
+
+@media (min-width: 600px) {
+  .sg414-gallery-grid {
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+  }
+}

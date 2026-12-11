@@ -283,6 +283,27 @@ export async function createGarment(
   return (await r.json()) as Record<string, unknown>;
 }
 
+// SG-414 W-d1 additions only: the household's garments, newest first
+// (backend/app/services/wardrobe.py:520-537; each item as :186-198 returns,
+// with photo {evidence_id, crop} or null).
+export type WardrobeGarment = {
+  id: string;
+  display_name: string | null;
+  part: string;
+  colour: string | null;
+  colour2?: string | null;
+  size?: string | null;
+  wearer_id: string | null;
+  photo: { evidence_id: string; crop: { x: number; y: number; w: number; h: number } | null } | null;
+};
+
+export async function fetchGarments(householdId: string): Promise<WardrobeGarment[]> {
+  const data = await apiGet<{ items?: WardrobeGarment[] }>("/v1/wardrobe/garments", {
+    household_id: householdId,
+  });
+  return data.items ?? [];
+}
+
 // SG-272 G1/G2: one all-or-nothing Gone action with a reason, and its Put-back undo.
 export function markGone(assetId: string, householdId: string, reason: string) {
   return apiPost<import("./types").Asset>(
