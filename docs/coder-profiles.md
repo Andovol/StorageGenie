@@ -135,3 +135,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-408 | muse-1.3, xhigh | deploy rider | 265 s | 97 | yes | measured the module pairs before the recreate | report restates the packet |
 | SG-409 | muse-1.3, xhigh | 2 new screen files + client + 20 tests + 1 backend test | 1507 s | 86 | yes | every vacuity case tied to a line; rounding hardened past the packet | breached the 1100 s stop unflagged (fifth); missed the edge case of its own minimum |
 | SG-410 | muse-1.3, xhigh | deploy rider | 318 s | 96 | yes | measured the household count D74 rests on | report restates the packet |
+| SG-411 | muse-1.3, xhigh | page form + client + component fix + 25 tests | 545 s | 96 | yes | inside the stop line with the pointer stub handed over; every vacuity case tied to a test | approximate line ranges and phase times |
