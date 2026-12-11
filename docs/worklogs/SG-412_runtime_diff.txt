@@ -1,0 +1,17 @@
+# SG-412 runtime diff — served /app tree old (release-sg410 fd1dc235) vs new (latest 7a1071ae pre-tag, now release-sg412)
+# Derived expected backend set (git diff --name-only release-2026-12-11-sg410..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'): (empty) — packet expectation, labelled as such: empty. Tokens diff (frontend/src/theme/tokens.css): (empty) — unchanged.
+# Measured via: docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +' (no mounts, no env file, no port), sorted by path. Old 4095 files, new 4095 files.
+# Backend: no non-static diff — S0 clear. No dependency change. No migration (backend/alembic and backend/tests diffs empty; head 20261205_sg385_asset_kind unchanged before and after).
+# Static: JS bundle replaced + index.html changed; CSS unchanged; Instrument Sans .woff2 byte-identical (same names, same hashes).
+
+STATIC-REMOVED ./static/assets/index-BxQJYGyF.js old=a7357acb6b38db146cfbc1f91d112baaffea9fa1d8160b88458297dc591fbb39
+STATIC-ADDED ./static/assets/index-CEF1YQbO.js new=f3847bbc53f6998ae49af7b75593ac872d1b3e31eb8a177d4ab152fecc21d60c
+STATIC-CHANGED ./static/index.html old=3a7d67408b137ec334bf2d0892d0f1f6d26424fc78b76a4c3d5d57a6361530f9 new=e48c8d646488d2d67289153a0a1620893ee22c858a9644ab2963e9ac30e76918
+STATIC-UNCHANGED ./static/assets/index-CJkieXGB.css hash=a3046c0ab2aa418094290e6549adf57e76a4cd968fbeee9d188bf31a15aca439 (both images)
+
+STATIC-IDENTICAL (byte-identical, same names, same hashes; listed with size):
+./static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 hash=2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971 size=30092
+./static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 hash=c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2 size=11144
+
+Served tree equals worktree: backend runtime empty matches git (no backend runtime file in worktree diff), static is the fresh frontend build (new bundle name served by the new index.html, verified on the served container).
+latest before=fd1dc235510d (release-sg410); latest after=7a1071ae9465 (now also release-sg412).
