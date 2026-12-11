@@ -1,0 +1,64 @@
+# SG-415 report — deploy rider: serve W-d1 (SG-414, the hidden `/wardrobe` gallery, switched off), prove the served bytes, keep the way back
+
+SG-415 | model opencode-go/muse-spark-1.3-contributor effort xhigh (from DISPATCH_MODEL/DISPATCH_EFFORT) | workdir /home/andrei/StorageGenie | remote origin git@github.com:Andovol/StorageGenie | BASE ref origin/automation resolved 10df82bd7de8a7394f1e57cf861dd9cff99b09df | WORK_HEAD in receipt note (a report cannot hold its own commit hash).
+
+Contract: recorded 0.75.1. This lane denies reading the contract folder; I did not try. My own contract's version line, as I received it: I received none.
+Authority: D49, D54, D76, D77; W-d plan docs/plans/2026-12-11-w-d-slicing.md (W-d1: rider after it); standing deploy rule (AGENTS.md: every app-changing slice deployed right after it is rated). SG-414 rating 96 in docs/ratings.md. PB-1–PB-6 bind. Provider: none. No provider called, no key read or printed, no .env opened, no spend. DATABASE read-only only (schema head + census + module/household counts); no write, no migration, no data repair.
+
+Engine elapsed ≈112 s vs ≈300 s estimate (UNVERIFIED estimate in packet; SG-412 took 119 s by the wrapper). RUN_BUDGET_S 2100 s; published before the 1200 s bound. Phases from date +%s stamps: G0 1797010816→1797010848 = 32 s; G1 1797010848→1797010907 = 59 s (build 1797010850→1797010873 = 23 s including new-tree hash; recreate 1797010887→1797010891 = 4 s, healthy confirmed by 1797010903); G2 1797010907→1797010925 = 18 s; G3 1797010925→1797010928 = 3 s.
+State reached: S1 (S0 passed; one recreate, healthy within 120 s, restart count 0, rollback override written but never used; S2 never entered).
+
+## G0 — socket first and pre-state
+- Literal block run verbatim. DOCKER_HOST=unix:///run/dispatch-storagegenie-SG-415/docker.sock; socket srw-rw---T present; docker version prints Client + Server (29.10.1, API 1.57). Scratch in output/SG-415-scratch/ only; no /tmp for any command including curl -o.
+- git rev-parse HEAD origin/automation (G0, quoted): 10df82bd7de8a7394f1e57cf861dd9cff99b09df / 10df82bd7de8a7394f1e57cf861dd9cff99b09df (equal).
+- /v1/health (quoted): {"status":"ok","db":"ok","storage":"ok"}.
+- Pre-state (hypotheses from docs/releases/2026-12-11-sg412.md): container 66c08fb754b28fcead06b8eed2239c9b5f43b672f5ba05c27c0d06dce84695def4105d5a0c6780569 (short 66c08fb75…) running 0 restarts; image sha256:7a1071ae94651616855f8a325e66052e5c35e78182aa59a73d5edbfab3d97613 (short 7a1071ae…); Cmd [uvicorn app.server:app --host 0.0.0.0 --port 8000]; Status running; Health healthy; StartedAt 2026-12-11T16:36:17.133160075Z — all match. docker inspect used only with --format and named fields.
+- Rollback override output/SG-415-scratch/rollback.override.yml sets only services.backend.image: storagegenie-backend:release-sg412; storagegenie-backend:release-sg412 resolves to the running image id 7a1071ae9465; docker compose -f docker-compose.yml -f output/SG-415-scratch/rollback.override.yml config --images names storagegenie-backend:release-sg412 for backend. No rights probe on any real object.
+- Derived expectations (quoted): git diff --name-only release-2026-12-11-sg412..HEAD -- backend/ ':!backend/alembic' ':!backend/tests' → (empty); frontend/src/theme/tokens.css → frontend/src/theme/tokens.css (changed — SG-414 added .sg414-gallery-grid). Full worktree diff since release tag: docs/STATE/ratings/packets/plans/reviews/worklogs + frontend src/App.tsx, api/client.ts, wardrobe cropFrame/parts, WardrobeAddPage, WardrobeGalleryPage + two SG-414 test files + tokens.css; no backend runtime file, no .env/compose change, no alembic change — S0 clear.
+- Census: live DB opened read-only directly (wal 0 B, shm 32768 B, same shape as SG-412, no byte copy per SG-295 I1). Table/view list enumerated from sqlite_master (31 names: 30 tables + 1 view); name diff vs docs/worklogs/SG-412_census.txt written to docs/worklogs/SG-415_census.txt with reason per difference: (none) — no migration in SG-414, head unchanged. Module pairs quoted: NULL=3, pantry=4, no clothing pair. Household COUNT(*) quoted: 1.
+- Surfaces before (household id from DB, never printed): analytics stats ids+values (21): assets.total=7, assets.active=7, assets.by_status={'ACTIVE': 7}, category.food_beverages=1, category.medicine_pharma=0, category.cosmetics_personal_care=0, category.household_chemicals=0, category.documents_other=0, category.non_perishable=0, category.uncategorized=6, expiry.expired=1, expiry.within_7_days=0, expiry.within_30_days=0, expiry.safe=0, expiry.unknown=6, waste.expired_untouched=1, adherence.suggestions.pending=0, adherence.suggestions.confirmed=0, adherence.suggestions.dismissed=0, adherence.review_tasks.open=0, adherence.review_tasks.resolved=9 (source text never read out); facets kind={'food_beverages': 4, 'meat': 1, 'medicine': 1, 'unknown': 1}, asset_type={'food_beverages': 3, 'meat': 1, 'medicine': 1, 'soup': 1, 'unknown': 1}, status={'ACTIVE': 7}, has_evidence={'with': 7, 'without': 0}; catalog items count=7; /v1/wardrobe/palette 404; /v1/wardrobe/garments 404; /v1/taxonomy 200 with 6 categories. Never POST/PATCH/DELETE; never insights; never evidence. No item or file changed.
+
+## G1 — one build, one recreate
+- latest before (quoted): storagegenie-backend:latest 7a1071ae9465. One docker compose build backend, RC=0 (backend steps CACHED, frontend-build DONE, vite 1981 modules, dist index-vt6d8HmX.js 414.61 kB + index-r9CAbGsf.css 7.64 kB). latest after (quoted): storagegenie-backend:latest cf42d9257179.
+- Runtime diff over whole served /app tree (old release-sg412 vs new latest, authorised no-mount no-env no-port command, sorted): 4095 vs 4095 files, SAME 4092; ADDED ./static/assets/index-vt6d8HmX.js 2d1fb7ae0e9bfb3688e2c27f05143a07d8810686e1eb230a8ae20ad36ec386fa; ADDED ./static/assets/index-r9CAbGsf.css c267c7fc8ba8df1a0ae0c59f5083ee54ae1e4ac8da80483150e23bfbbfa35ef7; REMOVED ./static/assets/index-CEF1YQbO.js f3847bbc53f6998ae49af7b75593ac872d1b3e31eb8a177d4ab152fecc21d60c; REMOVED ./static/assets/index-CJkieXGB.css a3046c0ab2aa418094290e6549adf57e76a4cd968fbeee9d188bf31a15aca439; CHANGED ./static/index.html e48c8d646488d2d67289153a0a1620893ee22c858a9644ab2963e9ac30e76918 → d44b6290a9e6bcb81f8f18779dfecc31070e9f885d2731d357515b75fbcb60f0; no non-static diff — equals the derived set (empty backend + static bundle/index/CSS). Full changed-path list with both hashes in docs/worklogs/SG-415_runtime_diff.txt.
+- .woff2 byte-identical (quoted, with size): instrument-sans-latin-wght-normal-BbzFLZTg.woff2 2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971 size=30092; instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2 size=11144.
+- Served tree equals worktree: backend runtime empty matches git (derived set empty); static is the fresh frontend build (new bundle served by the new index.html, verified on the served container). No dependency change. No migration (backend/alembic and backend/tests diffs empty); alembic head 20261205_sg385_asset_kind before and after.
+- One docker compose up -d --no-deps --force-recreate backend, RC=0. Now S1. New container ac131421f72779b5f43b672f5ba05c27c0d06dce84695def4105d5a0c6780569 (short ac131421…), image sha256:cf42d92571798136fef6d5a6e2fc3c0d2e343f4e87dd3c1f7e69d9a4edb4e6f1 (short cf42d925…), Cmd [uvicorn app.server:app --host 0.0.0.0 --port 8000], RestartCount 0, Status running, Health healthy; StartedAt 17:41:30, first healthy poll 1797010903 → recreate-to-healthy ≈12 s (within 120 s).
+- Tag: storagegenie-backend:release-sg415 created on cf42d9257179 (was absent); resolves to the same id; no tag removed or moved; every existing release-sg* tag and recovery-sg270 stay. Never docker rmi/image prune/system prune; never compose config without --images.
+
+## G2 — the new page is served, switched off, nothing else moved
+- Served container's own files (quoted): grep -c 'Your clothes' → 1; grep -c 'See your clothes' → 1; grep -c 'Nothing here yet' → 1 (each ≥ 1 on /app/static/assets/index-vt6d8HmX.js); grep -c 'sg414-gallery-grid' → 1 (on /app/static/assets/index-r9CAbGsf.css); served index.html names assets/index-vt6d8HmX.js (the served bundle).
+- Switch in the running app (quoted, one boolean): False.
+- Hidden page (quoted): /wardrobe → 200; /wardrobe/add → 200 (the app shell; the page itself then shows Page not found because the palette answers 404); palette → 404 again after recreate; garments → 404.
+- Surfaces after equal G0: all 21 stat values equal (mismatch (none)); facet pairs identical; catalog count 7 = 7; taxonomy 6 = 6 with /v1/taxonomy 200. A difference would have been reported with both sets, not repaired — none found. Never changed an item; no garment created.
+- Honest limit: no screen is viewed in a browser here; the gallery's tiles, crop frame and states are proved only by SG-414's tests; no garment exists or is created on the live app, and the switch is never turned on here; no item or file on the live app is changed.
+
+## G3 — the app answers, nothing moved
+- /v1/health six times (quoted): all {"status":"ok","db":"ok","storage":"ok"}. Routes (quoted): / 200, /pantry 200, /expiry 200, /inbox 200, /planning 200, /capture 200. GET /v1/plugins/expiry-tracker/status → 200 (status code only; household id from DB, never printed).
+- Startup log read only by named lines (quoted): Application startup complete.; Daily reminder pass completed … reminders_created=0; no Traceback. Access-log household ids never enter output (W10).
+- Census after (same enumerated list): every count identical to G0 (reminder 4→4, as the pass line accounts for: households_visited=1 reminders_created=0); asset, assertion, asset_kind, evidence, audit_event did not move; no other table moved.
+
+## Acceptance
+- A1 socket-first proven with the literal block; pre-state quoted; the rollback override names release-sg412; no rights probe; the table and view list enumerated from sqlite_master and its name diff against SG-412 written with a reason per difference; the asset_kind module pairs quoted, no clothing pair; the household count quoted.
+- A2 one build, one recreate, RC 0/0; no migration (head unchanged); container and image ids before and after stated.
+- A3 runtime diff equals the derived set (derived empty + tokens changed, both quoted); static/ changes named, .woff2 identical; served tree equals worktree.
+- A4 bundle greps, served False, /wardrobe and /wardrobe/add 200 and palette 404 quoted; every stat id and value, the facet pairs and the catalog count before and after compared; taxonomy count equal; honest-limit sentence stated.
+- A5 health and routes 200; census compared; startup log clean.
+- A6 release-sg415 on cf42d9257179 (image tag, not a git branch — no branch created or moved); no tag removed or moved; state S1 named (S1 without rollback; S2 never entered).
+- A7 no owner name/id/field value in any log or report (kind slugs and counts are allowed); no key or .env read or printed; no provider; no browser; no DB write; scratch removed by exact path output/SG-415-scratch (removal shown; output/ itself and output/dispatch untouched); no /tmp used.
+- A8 PB-3 vacuity — I checked and none occurred: no backend file outside the derived set; no .woff2 that changed; bundle carries the page; no Wardrobe route answered 200; the switch reads False; no .env or compose change; no POST/PATCH/DELETE; no stat/facet/catalog/taxonomy move; no insight call; module/household counts measured read-only (not copied); table/view list enumerated from sqlite_master (not copied); no census count moved; every route 200; no restart loop; no traceback.
+- A9 G0 git rev-parse HEAD origin/automation pair quoted above; receipt note carries the Work-HEAD; phase seconds from exact stamps above.
+- A10 below.
+
+## Constraints (one line per constraint)
+- Product bytes: none changed by this slice (frontend SG-414 work served as-is, switch off).
+- Written in git: docs/worklogs/SG-415* only (census, runtime diff, report).
+- Scratch: output/SG-415-scratch/ only, removed by exact path, output/ itself and output/dispatch untouched; no /tmp used.
+- Image tag: one release-sg415 tag created; no tag removed or moved.
+- Services: backend container recreated once (twice only via S1 rollback — not needed); no other service touched.
+- Reads: authorised docker/compose/curl/grep/SQLite-read-only/date/git commands only; no docker rmi/prune; no compose config without --images.
+- Stops: any backend runtime file outside the derived set would have stopped in S0 — none found; denial would have stopped — none occurred.
+
+Next steps: W-d2 per the W-d plan; I107 rides with W-d3; the switch stays off until the Architect's end-to-end walk on mock clothes passes and D74's I104 fix + drill land.
+
+Verification: PASS

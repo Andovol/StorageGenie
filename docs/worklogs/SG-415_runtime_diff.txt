@@ -1,0 +1,20 @@
+# SG-415 runtime diff — served /app tree old (release-sg412) vs new (latest/cf42d925)
+
+Old image: sha256:7a1071ae94651616855f8a325e66052e5c35e78182aa59a73d5edbfab3d97613 (storagegenie-backend:release-sg412)
+New image: sha256:cf42d92571798136fef6d5a6e2fc3c0d2e343f4e87dd3c1f7e69d9a4edb4e6f1 (storagegenie-backend:latest → release-sg415)
+Both trees: 4095 files; SAME 4092.
+
+ADDED ./static/assets/index-r9CAbGsf.css c267c7fc8ba8df1a0ae0c59f5083ee54ae1e4ac8da80483150e23bfbbfa35ef7
+ADDED ./static/assets/index-vt6d8HmX.js 2d1fb7ae0e9bfb3688e2c27f05143a07d8810686e1eb230a8ae20ad36ec386fa
+REMOVED ./static/assets/index-CEF1YQbO.js f3847bbc53f6998ae49af7b75593ac872d1b3e31eb8a177d4ab152fecc21d60c
+REMOVED ./static/assets/index-CJkieXGB.css a3046c0ab2aa418094290e6549adf57e76a4cd968fbeee9d188bf31a15aca439
+CHANGED ./static/index.html e48c8d646488d2d67289153a0a1620893ee22c858a9644ab2963e9ac30e76918 -> d44b6290a9e6bcb81f8f18779dfecc31070e9f885d2731d357515b75fbcb60f0
+
+No backend runtime file changed (derived set empty — git diff --name-only release-2026-12-11-sg412..HEAD -- backend/ ':!backend/alembic' ':!backend/tests' → empty).
+CSS changed because SG-414 added .sg414-gallery-grid to frontend/src/theme/tokens.css (git diff names that file).
+
+.woff2 byte-identical (same names, same hashes):
+./static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2 size=11144
+./static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971 size=30092
+
+Method: authorised no-mount no-env no-port command docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +' sorted; full sorted outputs in scratch (removed at close), this file holds only changed paths with both hashes.

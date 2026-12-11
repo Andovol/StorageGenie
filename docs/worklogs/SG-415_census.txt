@@ -1,0 +1,63 @@
+# SG-415 census G0 — read-only live inventory, name diff vs SG-412
+
+Opened data/db/storagegenie.db with file:data/db/storagegenie.db?mode=ro directly (-wal 0 B, -shm 32768 B, same shape as SG-412, no byte copy per SG-295 I1). No write, no migration, no data repair.
+
+alembic_version table: 20261205_sg385_asset_kind
+table_count=30, view_count=1, total_names=31
+
+Enumerated SELECT type || ' ' || name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type, name:
+table alembic_version
+table assertion
+table asset
+table asset_evidence
+table asset_fts
+table asset_fts_config
+table asset_fts_data
+table asset_fts_docsize
+table asset_fts_idx
+table asset_kind
+table asset_location
+table asset_relation
+table audit_event
+table candidate
+table enrich_snapshot
+table evidence
+table guardrail_event
+table household
+table idempotency_key
+table job
+table job_step
+table location
+table observation
+table planning_suggestion
+table provider_call
+table reminder
+table review_task
+table saved_search
+table source_attribution
+table user
+view asset_fts_content
+
+Counts (G0):
+alembic_version=1, assertion=44, asset=7, asset_evidence=20, asset_fts=7, asset_fts_config=1, asset_fts_data=9, asset_fts_docsize=7, asset_fts_idx=7, asset_kind=7, asset_location=1, asset_relation=1, audit_event=109, candidate=10, enrich_snapshot=4, evidence=27, guardrail_event=2, household=1, idempotency_key=11, job=11, job_step=72, location=1, observation=20, planning_suggestion=0, provider_call=39, reminder=4, review_task=9, saved_search=0, source_attribution=0, user=2, view asset_fts_content=7
+
+Counts (G3, read-only same connection method):
+alembic_version=1, assertion=44, asset=7, asset_evidence=20, asset_fts=7, asset_fts_config=1, asset_fts_data=9, asset_fts_docsize=7, asset_fts_idx=7, asset_kind=7, asset_location=1, asset_relation=1, audit_event=109, candidate=10, enrich_snapshot=4, evidence=27, guardrail_event=2, household=1, idempotency_key=11, job=11, job_step=72, location=1, observation=20, planning_suggestion=0, provider_call=39, reminder=4, review_task=9, saved_search=0, source_attribution=0, user=2, view asset_fts_content=7
+
+Module pairs (SELECT module, COUNT(*) FROM asset_kind GROUP BY module):
+NULL=3
+pantry=4
+(no clothing row)
+
+household COUNT(*)=1
+
+## Name diff vs docs/worklogs/SG-412_census.txt
+SG-412 enumerated 31 names (30 tables + 1 view, with table asset_kind).
+Live enumerated names (G0): the same 31.
+
+Differences:
+(none).
+
+Reason: no migration in SG-414 (head 20261205_sg385_asset_kind unchanged; SG-414 changed only frontend routes/components/tests plus docs, no alembic change); this slice writes no product byte.
+Counts vs SG-412 G0/G3: every table identical (reminder 4→4; G3 daily pass logged reminders_created=0).
+G0 vs G3 (this slice): every table identical; asset, assertion, asset_kind, evidence, audit_event did not move.
