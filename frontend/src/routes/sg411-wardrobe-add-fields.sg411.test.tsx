@@ -276,7 +276,7 @@ describe("SG-411 T6 saved and add another", () => {
   test("summary, focus, reset without refetch, second save", async () => {
     let paletteCalls = 0;
     let usersCalls = 0;
-    let garmentPosts: { body: unknown }[] = [];
+    const garmentPosts: { body: unknown }[] = [];
     let uploadN = 0;
     vi.stubGlobal(
       "fetch",

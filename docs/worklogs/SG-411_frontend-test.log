@@ -1,0 +1,4 @@
+SG-411 G8 make frontend-test (whole suite) — 1797006633-1797006677
+failure list: none
+summary: Test Files 95 passed (95); Tests 684 passed (684)
+expected: 93 files / 659 before (SG-409 gate) + 2 new files / 25 new tests = 95 / 684, 0 failed — exact

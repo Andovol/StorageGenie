@@ -1,0 +1,5 @@
+SG-411 G8 eslint — 1797006589
+changed+new files: WardrobeAddPage.tsx, sg411-wardrobe-add-fields.sg411.test.tsx, palette.ts, CropBox.tsx, CropBox.sg411.test.tsx, client.ts, sg409-wardrobe-add.sg409.test.tsx
+first run: 1 error (sg411 test prefer-const garmentPosts) — fixed to const, re-run clean
+second run: 0 errors, 0 warnings
+whole-tree `npm run lint`: 1 error only in src/App.household-nav.test.tsx (fireEvent unused — the known allowed error)

@@ -1,0 +1,3 @@
+SG-411 G8 build (tsc via build into scratch) — 1797006596
+cmd from root: npm --prefix frontend run build -- --outDir "$PWD/output/SG-411-scratch/build"
+result: 1978 modules transformed, built in 3.93s, OK (tsc clean)

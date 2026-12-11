@@ -1,6 +1,6 @@
-SG-411 G7 PASS (after G1-G6 + users mock branches) — 1797006533
+SG-411 G7 PASS (after G1-G6 + users mock branches) — 1797006533, twice 1797006611/1797006619
 frontend/src/routes/sg411-wardrobe-add-fields.sg411.test.tsx: 20 passed (T1-T10 incl. T7x7, T8x5)
 frontend/src/components/wardrobe/CropBox.sg411.test.tsx: 5 passed (T11, T12 fixed by G6; T13x2, T14 regression guards still pass)
-frontend/src/routes/sg409-wardrobe-add.sg409.test.tsx + CropBox.sg409.test.tsx: 20 passed (old suite, users branches added)
-Summary new: Test Files 2 passed (2); Tests 25 passed (25)
-Summary old: Test Files 2 passed (2); Tests 20 passed (20)
+frontend/src/routes/sg409-wardrobe-add.sg409.test.tsx + CropBox.sg409.test.tsx: 20 passed twice (users branches added)
+Summary new: Test Files 2 passed (2); Tests 25 passed (25), twice
+Summary old: Test Files 2 passed (2); Tests 20 passed (20), twice
