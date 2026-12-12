@@ -359,3 +359,7 @@ Read as: **D76** (close now, W-c4 next session) — **not chosen**; W-c4 continu
 **2026-12-11, verbatim:** *"D77 - O1. The AI model should decide what is food or not."*
 
 Read as: **D77 O1** — the Pantry stays on `category=food_beverages` (accepted classification); W-c4 is dropped and W-c ends at three slices (SG-407–SG-412). **Owner direction for the food rule:** what is food is decided by the AI model's classification, not by the raw type or a repair. `UNVERIFIED — my inference`: that is today's category rule (an accepted `plugin:expiry-tracker/classification`, proposed by the AI and accepted), so the Pantry already follows it; the three D65-repaired items stay off the Pantry until the AI classifies them; any later unification of Pantry, expiry and stats should take the classification as the source, not `asset_kind.module`.
+
+**2026-12-12, verbatim:** *"Start using Muse Ember."*
+
+Read as: **D78** — every builder slice from SG-418 on runs on `opencode-go/muse-ember-1.1-free` effort `xhigh` (the desk's 0.76.0 roster model); this ends the D61 roster exception (Muse 1.3 Contributor). Terra 6.1 medium stays named as backup only where `coder_models.tsv` still lists it for coding — 0.76.0 says Terra and Sol no longer code, so in practice none. SG-417 (already running at the time) stays on Muse 1.3 Contributor.
