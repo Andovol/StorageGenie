@@ -1,0 +1,14 @@
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T1 filter row > Part and Colour radiogroups plus Who wears it select
+ FAIL  src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T2 part filter in URL and request, replace navigation > first request unfiltered; Jacket sends part=jacket and REPLACE; All parts clears
+ FAIL  src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T3 filters from URL, exactly one request > at ?part=shoes&colour=white&wearer=u2 one request carries all three
+ FAIL  src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T4 wearer memory choices > Sam stores u2; Unassigned stores unassigned; Everyone removes key
+ FAIL  src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T5 stored wearer applied on load, one request > stored u2 at /wardrobe: first request carries wearer=u2, one total, URL gains it
+ FAIL  src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T6 stale stored wearer dropped when people load OK > stored u9, users OK: request without wearer, key removed, URL without wearer
+ FAIL  src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T7 stored wearer kept when people fail > stored u9, users 500: key kept, request with wearer=u9 stands, no request without
+ FAIL  src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T7b no flash while people pending > stored u9, users deferred: no garments request and no filtered-empty while pending; then one without wearer
+ FAIL  src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T7c no clobber by late people answer > stored u2, users deferred; user picks Unassigned; late users without u2 changes nothing
+ FAIL  src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T8 URL wearer kept and filtered-empty with Clear filters > at ?wearer=u9 garments [] shows filtered-empty; Clear filters removes all
+ FAIL  src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T10 keyboard in Colour group > exactly one tabIndex 0; ArrowRight checks Black and requests colour=black
+ Test Files  1 failed (1)
+      Tests  11 failed | 1 passed (12)
