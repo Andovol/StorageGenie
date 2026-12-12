@@ -6,8 +6,8 @@
  * lists GET /v1/wardrobe/garments (newest first) with wearer names from
  * fetchHouseholdUsers; people failing hides names but never alerts.
  */
-import { useEffect, useState, type CSSProperties } from "react";
-import { Link } from "react-router-dom";
+import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { Link, useSearchParams } from "react-router-dom";
 import { useHouseholdContext } from "../hooks/HouseholdContext";
 import { PageContainer } from "../components/shell/PageContainer";
 import {
@@ -21,6 +21,10 @@ import {
 import { PARTS } from "../components/wardrobe/parts";
 import { cropFrame } from "../components/wardrobe/cropFrame";
 import { garmentCaption } from "../components/wardrobe/caption";
+import { ChoiceGroup } from "../components/wardrobe/ChoiceGroup";
+import { paletteLabel } from "../components/wardrobe/palette";
+
+const WEARER_KEY = "sg.wardrobe.wearer";
 
 function GarmentTile({
   garment,
@@ -136,6 +140,85 @@ export function WardrobeGalleryPage() {
   const [listTick, setListTick] = useState(0);
   const [garments, setGarments] = useState<WardrobeGarment[] | null>(null);
   const [users, setUsers] = useState<HouseholdUser[]>([]);
+  const [paletteItems, setPaletteItems] = useState<string[]>([]);
+  const [peopleStatus, setPeopleStatus] = useState<"pending" | "ok" | "failed">("pending");
+
+  const [searchParams, setSearchParams] = useSearchParams();
+  const initialRef = useRef<{ urlWearer: string | null; stored: string | null } | null>(null);
+  if (initialRef.current === null) {
+    let stored: string | null = null;
+    try {
+      stored = window.localStorage.getItem(WEARER_KEY);
+    } catch {
+      stored = null;
+    }
+    initialRef.current = { urlWearer: searchParams.get("wearer"), stored };
+  }
+  const userChoseWearerRef = useRef(false);
+  const dismissedRef = useRef(false);
+
+  const urlPart = searchParams.get("part") ?? "";
+  const urlColour = searchParams.get("colour") ?? "";
+  const urlWearerRaw = searchParams.get("wearer");
+  const storedInitial = initialRef.current.stored ?? "";
+  const fromStorageCandidate =
+    initialRef.current.urlWearer === null &&
+    !!storedInitial &&
+    !userChoseWearerRef.current &&
+    !dismissedRef.current;
+  const rawWearer = urlWearerRaw || (fromStorageCandidate ? storedInitial : "");
+  const staleStored =
+    fromStorageCandidate &&
+    rawWearer === storedInitial &&
+    storedInitial !== "unassigned" &&
+    peopleStatus === "ok" &&
+    !users.some((u) => u.id === storedInitial);
+  const droppedStored =
+    dismissedRef.current &&
+    initialRef.current.urlWearer === null &&
+    !!storedInitial &&
+    rawWearer === storedInitial;
+  const fetchWearer = staleStored || droppedStored ? "" : rawWearer;
+  const waitForPeople =
+    fromStorageCandidate &&
+    rawWearer === storedInitial &&
+    rawWearer !== "" &&
+    rawWearer !== "unassigned" &&
+    peopleStatus === "pending";
+  const hasFilter = !!(urlPart || urlColour || fetchWearer);
+
+  const setParam = (key: string, value: string | null) => {
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (value === null || value === "") next.delete(key);
+        else next.set(key, value);
+        return next;
+      },
+      { replace: true }
+    );
+  };
+  const onWearerChange = (value: string) => {
+    userChoseWearerRef.current = true;
+    dismissedRef.current = value === "";
+    try {
+      if (value === "") window.localStorage.removeItem(WEARER_KEY);
+      else window.localStorage.setItem(WEARER_KEY, value);
+    } catch {
+      // storage unavailable: the URL still carries the choice
+    }
+    setParam("wearer", value === "" ? null : value);
+  };
+  const clearFilters = () => {
+    userChoseWearerRef.current = true;
+    dismissedRef.current = true;
+    try {
+      window.localStorage.removeItem(WEARER_KEY);
+    } catch {
+      // storage unavailable: the URL still clears
+    }
+    setSearchParams({}, { replace: true });
+  };
 
   useEffect(() => {
     if (!effective) return;
@@ -144,7 +227,10 @@ export function WardrobeGalleryPage() {
       (result) => {
         if (!live) return;
         if (result.notFound) setProbe("notFound");
-        else setProbe("ok");
+        else {
+          setPaletteItems(result.items);
+          setProbe("ok");
+        }
       },
       () => {
         if (!live) return;
@@ -159,8 +245,66 @@ export function WardrobeGalleryPage() {
   useEffect(() => {
     if (!effective || probe !== "ok") return;
     let live = true;
+    setPeopleStatus("pending");
+    fetchHouseholdUsers(effective).then(
+      (list) => {
+        if (!live) return;
+        setUsers(list);
+        setPeopleStatus("ok");
+      },
+      () => {
+        if (!live) return;
+        setUsers([]);
+        setPeopleStatus("failed");
+      }
+    );
+    return () => {
+      live = false;
+    };
+  }, [effective, probe]);
+
+  useEffect(() => {
+    if (!fromStorageCandidate) return;
+    if (urlWearerRaw !== null) return;
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        if (next.get("wearer") !== null) return next;
+        next.set("wearer", storedInitial);
+        return next;
+      },
+      { replace: true }
+    );
+  }, [fromStorageCandidate, urlWearerRaw, storedInitial, setSearchParams]);
+
+  useEffect(() => {
+    if (!staleStored) return;
+    dismissedRef.current = true;
+    try {
+      window.localStorage.removeItem(WEARER_KEY);
+    } catch {
+      // storage unavailable: the URL still drops the stale wearer
+    }
+    setSearchParams(
+      (prev) => {
+        const next = new URLSearchParams(prev);
+        next.delete("wearer");
+        return next;
+      },
+      { replace: true }
+    );
+  }, [staleStored, setSearchParams]);
+
+  useEffect(() => {
+    if (!effective || probe !== "ok") return;
+    if (waitForPeople) return;
+    let live = true;
     setListState("loading");
-    fetchGarments(effective).then(
+    fetchGarments(effective, {
+      part: urlPart || undefined,
+      colour: urlColour || undefined,
+      wearer: fetchWearer || undefined,
+    }).then(
       (items) => {
         if (!live) return;
         setGarments(items);
@@ -171,20 +315,10 @@ export function WardrobeGalleryPage() {
         setListState("error");
       }
     );
-    fetchHouseholdUsers(effective).then(
-      (list) => {
-        if (!live) return;
-        setUsers(list);
-      },
-      () => {
-        if (!live) return;
-        setUsers([]);
-      }
-    );
     return () => {
       live = false;
     };
-  }, [effective, probe, listTick]);
+  }, [effective, probe, listTick, urlPart, urlColour, fetchWearer, waitForPeople]);
 
   if (householdsIsError) {
     return (
@@ -250,6 +384,50 @@ export function WardrobeGalleryPage() {
       <Link to="/wardrobe/add" className="text-link focus-ring">
         Add clothing
       </Link>
+      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 12 }}>
+        <ChoiceGroup
+          label="Part"
+          options={[
+            { value: null, label: "All parts" },
+            ...PARTS.map((p) => ({ value: p.slug as string | null, label: p.label })),
+          ]}
+          value={urlPart || null}
+          onChange={(v) => setParam("part", v)}
+        />
+        <ChoiceGroup
+          label="Colour"
+          options={[
+            { value: null, label: "All colours" },
+            ...paletteItems.map((slug) => ({
+              value: slug as string | null,
+              label: paletteLabel(slug),
+              swatch: slug,
+            })),
+          ]}
+          value={urlColour || null}
+          onChange={(v) => setParam("colour", v)}
+        />
+        <div>
+          <label htmlFor="sg420-wearer-filter" style={{ display: "block", marginBottom: 8, fontSize: 13 }}>
+            Who wears it
+          </label>
+          <select
+            id="sg420-wearer-filter"
+            className="sg-paper-control focus-ring"
+            style={{ minHeight: 44, height: 44, width: "100%", fontSize: 13, borderRadius: 0 }}
+            value={fetchWearer}
+            onChange={(e) => onWearerChange(e.target.value)}
+          >
+            <option value="">Everyone</option>
+            <option value="unassigned">Unassigned</option>
+            {users.map((u) => (
+              <option key={u.id} value={u.id}>
+                {u.display_name}
+              </option>
+            ))}
+          </select>
+        </div>
+      </div>
       {listState === "loading" ? <div style={{ marginTop: 12 }}>Loading clothes…</div> : null}
       {listState === "error" ? (
         <div style={{ marginTop: 12 }}>
@@ -267,8 +445,21 @@ export function WardrobeGalleryPage() {
           </button>
         </div>
       ) : null}
-      {listState === "ok" && garments && garments.length === 0 ? (
+      {listState === "ok" && garments && garments.length === 0 && !hasFilter ? (
         <div style={{ marginTop: 12 }}>Nothing here yet.</div>
+      ) : null}
+      {listState === "ok" && garments && garments.length === 0 && hasFilter ? (
+        <div style={{ marginTop: 12 }}>
+          <div>No clothes match these filters.</div>
+          <button
+            type="button"
+            onClick={clearFilters}
+            className="sg-paper-control focus-ring"
+            style={{ marginTop: 12, padding: "6px 12px", minHeight: 44, cursor: "pointer", fontSize: 13, borderRadius: 0 }}
+          >
+            Clear filters
+          </button>
+        </div>
       ) : null}
       {listState === "ok" && garments && garments.length > 0 ? (
         <ul className="sg414-gallery-grid" style={{ listStyle: "none", margin: "12px 0 0", padding: 0 }}>

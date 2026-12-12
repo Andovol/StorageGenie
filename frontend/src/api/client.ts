@@ -301,9 +301,15 @@ export type WardrobeGarment = {
   version?: number;
 };
 
-export async function fetchGarments(householdId: string): Promise<WardrobeGarment[]> {
+export async function fetchGarments(
+  householdId: string,
+  filters?: { part?: string; colour?: string; wearer?: string }
+): Promise<WardrobeGarment[]> {
   const data = await apiGet<{ items?: WardrobeGarment[] }>("/v1/wardrobe/garments", {
     household_id: householdId,
+    ...(filters?.part ? { part: filters.part } : {}),
+    ...(filters?.colour ? { colour: filters.colour } : {}),
+    ...(filters?.wearer ? { wearer: filters.wearer } : {}),
   });
   return data.items ?? [];
 }

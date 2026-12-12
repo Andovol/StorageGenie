@@ -186,10 +186,11 @@ describe("SG-414 T5 three garments render in API order with crops", () => {
     const names = ["Rain coat", "Jacket · Light blue", "Shoes · White"];
     for (const n of names) expect(screen.getByText(n, { exact: false })).toBeInTheDocument();
     // API order: Rain coat first, then Jacket, then Shoes
-    const bodyText = document.body.textContent ?? "";
-    expect(bodyText.indexOf("Rain coat")).toBeLessThan(bodyText.indexOf("Jacket"));
-    expect(bodyText.indexOf("Jacket")).toBeLessThan(bodyText.indexOf("Shoes"));
-    expect(screen.getByText("Bob")).toBeInTheDocument();
+    const list = screen.getByRole("list");
+    const listText = list.textContent ?? "";
+    expect(listText.indexOf("Rain coat")).toBeLessThan(listText.indexOf("Jacket"));
+    expect(listText.indexOf("Jacket")).toBeLessThan(listText.indexOf("Shoes"));
+    expect(within(list).getByText("Bob")).toBeInTheDocument();
     const linkA = screen.getByRole("link", { name: "Rain coat" });
     const linkB = screen.getByRole("link", { name: "Jacket · Light blue" });
     const linkC = screen.getByRole("link", { name: "Shoes · White" });

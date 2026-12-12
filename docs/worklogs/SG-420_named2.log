@@ -1,0 +1,44 @@
+
+ RUN  v1.6.1 /home/andrei/StorageGenie/frontend
+
+stderr | src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T1 filter row > Part and Colour radiogroups plus Who wears it select
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/routes/sg411-wardrobe-add-fields.sg411.test.tsx > SG-411 T1 fields from the API > parts, colours, size, wearer order; unknown slug renders
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/routes/sg414-wardrobe-gallery.sg414.test.tsx > SG-414 T3 probe 404 is a plain not-found page > heading plus Back to catalog; none of the six words; no garments request
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/routes/sg409-wardrobe-add.sg409.test.tsx > SG-409 T1 probe 404 shows a plain not-found page > heading plus Back to catalog; no Wardrobe/garment/photo/crop words; no file input
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/routes/sg416-wardrobe-viewer.sg416.test.tsx > SG-416 T4 probe 404 is the plain not-found page > heading, Back to catalog, none of the six words, no garment request
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/routes/sg420-wardrobe-filters.sg420.test.tsx  (12 tests) 1345ms
+ ✓ src/routes/sg416-wardrobe-viewer.sg416.test.tsx  (10 tests) 558ms
+ ✓ src/routes/sg414-wardrobe-gallery.sg414.test.tsx  (9 tests) 694ms
+ ✓ src/routes/sg409-wardrobe-add.sg409.test.tsx  (12 tests) 717ms
+ ✓ src/routes/sg411-wardrobe-add-fields.sg411.test.tsx  (20 tests) 2081ms
+ ✓ src/components/wardrobe/CropBox.sg409.test.tsx  (8 tests) 359ms
+ ✓ src/components/wardrobe/CropBox.sg411.test.tsx  (5 tests) 276ms
+ ✓ src/components/wardrobe/ChoiceGroup.sg418.test.tsx  (5 tests) 452ms
+stderr | src/routes/sg418-wardrobe-add-groups.sg418.test.tsx > SG-418 T6 one Tab stop per group on add page > each radiogroup has exactly one radio with tabIndex 0
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/routes/sg418-wardrobe-add-groups.sg418.test.tsx  (3 tests) 666ms
+ ✓ src/components/wardrobe/cropView.sg416.test.ts  (3 tests) 47ms
+ ✓ src/components/wardrobe/cropFrame.sg414.test.ts  (4 tests) 19ms
+
+ Test Files  11 passed (11)
+      Tests  91 passed (91)
+   Start at  12:48:52
+   Duration  5.68s (transform 1.50s, setup 1.11s, collect 5.67s, tests 7.21s, environment 7.21s, prepare 1.68s)
+
