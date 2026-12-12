@@ -1,0 +1,85 @@
+# SG-419 census G0 — read-only live inventory, name diff vs SG-417
+
+Enumerated SELECT type, name FROM sqlite_master WHERE type IN ('table','view') ORDER BY type,name: table_count=30, view_count=1, total_names=31
+table alembic_version
+table assertion
+table asset
+table asset_evidence
+table asset_fts
+table asset_fts_config
+table asset_fts_data
+table asset_fts_docsize
+table asset_fts_idx
+table asset_kind
+table asset_location
+table asset_relation
+table audit_event
+table candidate
+table enrich_snapshot
+table evidence
+table guardrail_event
+table household
+table idempotency_key
+table job
+table job_step
+table location
+table observation
+table planning_suggestion
+table provider_call
+table reminder
+table review_task
+table saved_search
+table source_attribution
+table user
+view asset_fts_content
+alembic_version: [('20261205_sg385_asset_kind',)]
+
+Counts (G0):
+alembic_version=1, assertion=44, asset=7, asset_evidence=20, asset_fts=7, asset_fts_config=1, asset_fts_data=9, asset_fts_docsize=7, asset_fts_idx=7, asset_kind=7, asset_location=1, asset_relation=1, audit_event=109, candidate=10, enrich_snapshot=4, evidence=27, guardrail_event=2, household=1, idempotency_key=11, job=11, job_step=72, location=1, observation=20, planning_suggestion=0, provider_call=39, reminder=4, review_task=9, saved_search=0, source_attribution=0, user=2, asset_fts_content=7
+
+Module pairs (SELECT module, COUNT(*) FROM asset_kind GROUP BY module):
+NULL=3
+pantry=4
+household COUNT(*)= 1
+
+## Name diff vs docs/worklogs/SG-417_census.txt
+SG-417 enumerated 31 names; live 31 names.
+Differences: (none). Reason: no migration since SG-417 (expected empty); SG-418 frontend only.
+
+Counts vs SG-417 G0:
+alembic_version: identical 1
+assertion: identical 44
+asset: identical 7
+asset_evidence: identical 20
+asset_fts: identical 7
+asset_fts_config: identical 1
+asset_fts_data: identical 9
+asset_fts_docsize: identical 7
+asset_fts_idx: identical 7
+asset_kind: identical 7
+asset_location: identical 1
+asset_relation: identical 1
+audit_event: identical 109
+candidate: identical 10
+enrich_snapshot: identical 4
+evidence: identical 27
+guardrail_event: identical 2
+household: identical 1
+idempotency_key: identical 11
+job: identical 11
+job_step: identical 72
+location: identical 1
+observation: identical 20
+planning_suggestion: identical 0
+provider_call: identical 39
+reminder: identical 4
+review_task: identical 9
+saved_search: identical 0
+source_attribution: identical 0
+user: identical 2
+asset_fts_content: identical 7
+
+Counts (G3):
+alembic_version=1, assertion=44, asset=7, asset_evidence=20, asset_fts=7, asset_fts_config=1, asset_fts_data=9, asset_fts_docsize=7, asset_fts_idx=7, asset_kind=7, asset_location=1, asset_relation=1, audit_event=109, candidate=10, enrich_snapshot=4, evidence=27, guardrail_event=2, household=1, idempotency_key=11, job=11, job_step=72, location=1, observation=20, planning_suggestion=0, provider_call=39, reminder=4, review_task=9, saved_search=0, source_attribution=0, user=2, asset_fts_content=7
+alembic_version head G3: 20261205_sg385_asset_kind
+G0 vs G3: every table identical; asset, assertion, asset_kind, evidence, audit_event did not move; reminder unchanged as daily pass line accounts (households_visited=1 reminders_created=0).
