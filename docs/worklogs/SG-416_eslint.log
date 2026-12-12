@@ -1,0 +1,5 @@
+SG-416 G8 eslint
+CMD (frontend/): ./node_modules/.bin/eslint <8 changed/new files>
+FAILURES: none (exit 0).
+WHOLE TREE: ./node_modules/.bin/eslint src -> 1 problem (1 error, 0 warnings):
+  src/App.household-nav.test.tsx 2:10 'fireEvent' defined but never used (the known allowed error).

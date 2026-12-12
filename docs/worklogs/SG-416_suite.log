@@ -1,0 +1,6 @@
+SG-416 G8 whole frontend suite
+CMD (root): make frontend-test
+FAILURES: none.
+SUMMARY: Test Files 99 passed (99); Tests 710 passed (710).
+EXPECTED: 97 files / 697 tests before + 2 new files / 13 new tests = 99 / 710 exact.
+OLD FAILURES: none (SG-409/SG-411/SG-414 suites untouched and green).

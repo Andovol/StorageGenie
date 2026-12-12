@@ -1,0 +1,14 @@
+SG-416 G8 named Wardrobe files, twice
+FILES (rg --files frontend/src | rg 'sg41[46]|sg409|sg411'):
+  frontend/src/routes/sg416-wardrobe-viewer.sg416.test.tsx
+  frontend/src/routes/sg409-wardrobe-add.sg409.test.tsx
+  frontend/src/routes/sg411-wardrobe-add-fields.sg411.test.tsx
+  frontend/src/routes/sg414-wardrobe-gallery.sg414.test.tsx
+  frontend/src/components/wardrobe/CropBox.sg409.test.tsx
+  frontend/src/components/wardrobe/cropView.sg416.test.ts
+  frontend/src/components/wardrobe/cropFrame.sg414.test.ts
+  frontend/src/components/wardrobe/CropBox.sg411.test.tsx
+CMD (frontend/): ./node_modules/.bin/vitest run <those 8 files>
+FAILURES: none.
+SUMMARY run 1: Test Files 8 passed (8); Tests 71 passed (71).
+SUMMARY run 2: Test Files 8 passed (8); Tests 71 passed (71).

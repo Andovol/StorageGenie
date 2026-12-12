@@ -1,0 +1,3 @@
+SG-416 G8 build (tsc via the literal root command)
+CMD (root): npm --prefix frontend run build -- --outDir "$PWD/output/SG-416-scratch/build"
+RESULT: built in 3.05s (vite build OK; tsc clean). No frontend/output/; frontend/dist untouched.
