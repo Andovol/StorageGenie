@@ -286,6 +286,8 @@ export async function createGarment(
 // SG-414 W-d1 additions only: the household's garments, newest first
 // (backend/app/services/wardrobe.py:520-537; each item as :186-198 returns,
 // with photo {evidence_id, crop} or null).
+// SG-416 W-d2 additions only: `sources`/`version` ride along as optional
+// fields (wardrobe.py:186-198 builds them); every older reader ignores them.
 export type WardrobeGarment = {
   id: string;
   display_name: string | null;
@@ -295,6 +297,8 @@ export type WardrobeGarment = {
   size?: string | null;
   wearer_id: string | null;
   photo: { evidence_id: string; crop: { x: number; y: number; w: number; h: number } | null } | null;
+  sources?: Record<string, string>;
+  version?: number;
 };
 
 export async function fetchGarments(householdId: string): Promise<WardrobeGarment[]> {
@@ -302,6 +306,36 @@ export async function fetchGarments(householdId: string): Promise<WardrobeGarmen
     household_id: householdId,
   });
   return data.items ?? [];
+}
+
+// SG-416 W-d2 additions only: one garment, status-carrying. Any 404 answers
+// `{notFound: true, detail}` (`detail` the body's string or null); 200
+// answers `{notFound: false, garment}`; anything else throws.
+export type FetchGarmentResult =
+  | { notFound: true; detail: string | null }
+  | { notFound: false; garment: WardrobeGarment };
+
+export async function fetchGarment(
+  householdId: string,
+  garmentId: string
+): Promise<FetchGarmentResult> {
+  const r = await fetch(
+    buildUrl(`/v1/wardrobe/garments/${garmentId}`, { household_id: householdId })
+  );
+  if (r.status === 404) {
+    const parsed = (await r.json().catch(() => null)) as { detail?: unknown } | null;
+    const detail =
+      parsed && typeof parsed.detail === "string" ? parsed.detail : null;
+    return { notFound: true, detail };
+  }
+  if (!r.ok) {
+    const body = await r.json().catch(() => ({ detail: r.statusText }));
+    throw new Error(
+      parseRfc9457(body, `GET /v1/wardrobe/garments/${garmentId} failed: ${r.status}`)
+    );
+  }
+  const garment = (await r.json()) as WardrobeGarment;
+  return { notFound: false, garment };
 }
 
 // SG-272 G1/G2: one all-or-nothing Gone action with a reason, and its Put-back undo.

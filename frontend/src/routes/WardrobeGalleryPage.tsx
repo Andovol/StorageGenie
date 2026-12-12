@@ -19,15 +19,8 @@ import {
   type WardrobeGarment,
 } from "../api/client";
 import { PARTS } from "../components/wardrobe/parts";
-import { paletteLabel } from "../components/wardrobe/palette";
 import { cropFrame } from "../components/wardrobe/cropFrame";
-
-function garmentCaption(g: WardrobeGarment): string {
-  if (g.display_name && g.display_name.trim() !== "") return g.display_name;
-  const part = PARTS.find((p) => p.slug === g.part)?.label ?? g.part;
-  if (g.colour) return `${part} · ${paletteLabel(g.colour)}`;
-  return part;
-}
+import { garmentCaption } from "../components/wardrobe/caption";
 
 function GarmentTile({
   garment,
@@ -196,7 +189,7 @@ export function WardrobeGalleryPage() {
   if (householdsIsError) {
     return (
       <PageContainer variant="form" className="text-foreground">
-        <h1 className="page-header text-foreground">Add clothing</h1>
+        <h1 className="page-header text-foreground">Your clothes</h1>
         <div role="alert">Could not load households: {String(householdsError)}</div>
       </PageContainer>
     );
@@ -205,7 +198,7 @@ export function WardrobeGalleryPage() {
   if (!effective) {
     return (
       <PageContainer variant="form" className="text-foreground">
-        <h1 className="page-header text-foreground">Add clothing</h1>
+        <h1 className="page-header text-foreground">Your clothes</h1>
         <div className="text-muted-foreground">No household available — seed the database first.</div>
       </PageContainer>
     );

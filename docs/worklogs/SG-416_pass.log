@@ -1,0 +1,6 @@
+SG-416 PASS runs (after the change; tests + code committed separately)
+CMD x2: ./node_modules/.bin/vitest run src/components/wardrobe/cropView.sg416.test.ts src/routes/sg416-wardrobe-viewer.sg416.test.tsx (frontend/)
+FAILURES: none.
+SUMMARY run 1: Test Files 2 passed (2); Tests 13 passed (13).
+SUMMARY run 2: Test Files 2 passed (2); Tests 13 passed (13).
+NOTE: jsdom kept style.aspectRatio ("0.75") and style.maxWidth (contains "480px") — both asserted strictly in T7 alongside data-aspect.
