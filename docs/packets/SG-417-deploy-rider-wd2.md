@@ -1,0 +1,126 @@
+# SG-417 — Deploy rider: serve W-d2 (SG-416, the hidden `/wardrobe/:id` viewer, switched off), prove the served bytes, keep the way back
+
+`PB-1`–`PB-6` bind (`CODER.md` §14).
+
+**This slice changes no product byte.** It serves the gated SG-416 work and writes only `docs/worklogs/SG-417*`, the scratch path and one image tag.
+
+**BASE REF: `origin/automation`.** The ref is what the packet requests; the commit it resolved to is what the report states back — two fields, never one.
+**DATABASE: read-only only** — the schema head and a table census, no write, no migration, no data repair.
+**Restart: one recreate of the backend container**, as the standing rider does.
+**Provider: none.** No provider is called, no key is read or printed, no `.env` is opened by you, **no spend**.
+
+**Contract:** recorded `0.76.0` (`AGENTS.md`). **This lane denies reading the contract folder; do not try.** Your **own** contract's version line, as you received it, is the host evidence: echo it — **never the project file's line (`AGENTS.md`); if you received none, say exactly that.** A denial on that folder is expected and is not a STOP.
+
+**Authority:** D49, D54, D76, D77; W-d plan `docs/plans/2026-12-11-w-d-slicing.md` (W-d2: rider after it); the standing deploy rule (`AGENTS.md`: every app-changing slice deployed right after it is rated). SG-416 rating (97) in `docs/ratings.md`.
+
+## Why this exists
+
+The live app serves `release-sg415` (`docs/releases/2026-12-11-sg415.md`), built at the commit tagged `release-2026-12-11-sg415`. Since then (SG-416) only the frontend changed, plus tests: a hidden viewer page `/wardrobe/:id` (it probes `GET /v1/wardrobe/palette` and reads `GET /v1/wardrobe/garments/{id}`, both 404 while `sg_wardrobe_enabled` is off, so it shows *Page not found*), a shared caption module, and the gallery's two error-state headings now read *Your clothes* (I110). `tokens.css` did not change (SG-416 report), so the CSS is expected byte-identical — derive it. **This rider ships the switch off and never turns it on**; no `.env` or compose file is touched. Expected (`UNVERIFIED` — derive it): **backend runtime** empty (`git diff --name-only release-2026-12-11-sg415..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'`); `static/` — the JS bundle and `index.html` change; the CSS unchanged (derive: `git diff --name-only release-2026-12-11-sg415..HEAD -- 'frontend/src/*.css' 'frontend/src/**/*.css'`); both Instrument Sans `.woff2` byte-identical; **no dependency**; **no migration**. Any backend runtime file outside the derived set is a STOP in S0.
+
+**Census:** enumerate from `sqlite_master` with `type IN ('table','view')`; diff the name list against `docs/worklogs/SG-415_census.txt` with a reason per difference (expected: none). Counts against SG-415's: expected identical, `reminder` as the daily pass accounts for; any other difference reported with its reason, not a STOP.
+
+## The way back — binds every goal, wins over any other instruction here (`PG-IC-03`)
+
+| State | When | On failure |
+|---|---|---|
+| **S0** | Before the recreate | Stop. The app was never touched |
+| **S1** | New container started | If it is not healthy within **120 s**, or restarts, serve the previous image **once** by the override below, prove health, report. No other retry |
+| **S2** | A recovery step itself failed or was denied | Leave things as they are, report outcome `UNKNOWN`, no further attempt |
+
+**Serving the previous image (S1):** write `output/SG-417-scratch/rollback.override.yml` setting only `services.backend.image: storagegenie-backend:release-sg415`, then `docker compose -f docker-compose.yml -f output/SG-417-scratch/rollback.override.yml up -d --no-build --no-deps --force-recreate backend`. With no migration, the old image reads the database unchanged. **Never run `docker compose config` without `--images`:** it prints the resolved `.env` values.
+
+**A denial is a STOP (`PB-2`, `PG-PR-03`), never a reason to try another route.**
+
+## G0 — Socket first, and the pre-state
+
+Copy these lines exactly:
+
+```
+mkdir -p output/SG-417-scratch/docker-config
+export DOCKER_CONFIG="$PWD/output/SG-417-scratch/docker-config"
+export TMPDIR="$PWD/output/SG-417-scratch"
+export DOCKER_HOST="unix:///run/dispatch-storagegenie-SG-417/docker.sock"
+echo "$DOCKER_HOST"; ls -l /run/dispatch-storagegenie-SG-417/
+docker version
+git rev-parse HEAD origin/automation
+```
+
+`docker version` prints a **Server** section; otherwise STOP as BLOCKED with the verbatim error. Scratch stays in `output/SG-417-scratch/`; **no `/tmp`, for any command, including `curl -o`** (the lane denies it), removed by exact path at the end; never touch `output/` itself or `output/dispatch`. **Never `find /data -newer`, or any listing of live data, as proof of absence** (I72). **Run `date +%s` at the start of every goal and quote the stamps**; the report computes each phase's seconds from them — **exact integers, never `≈`** (SG-416 lost a point for it).
+
+- `curl -s http://127.0.0.1:8003/v1/health` quoted.
+- **Pre-state, hypotheses from `docs/releases/2026-12-11-sg415.md`:** container `ac131421…`, image `cf42d925…`, head `20261205_sg385_asset_kind`, restart count 0. `docker inspect` only with `--format` and named fields; **quote ids as printed, first 12 characters** (SG-415 garbled one). A different running image you cannot account for is a STOP in S0.
+- `storagegenie-backend:release-sg415` resolves to the running image id, and `docker compose -f docker-compose.yml -f output/SG-417-scratch/rollback.override.yml config --images` names it for `backend`; otherwise STOP in S0.
+- A **read-only census** of every table, the table and view list **enumerated from `sqlite_master`** (Census above): open the live database read-only, on a byte copy if WAL files sit in a read-only mount (SG-295 I1). Counts only. Then the name diff, written to `docs/worklogs/SG-417_census.txt`.
+- **Module count (read-only, same census connection):** `SELECT module, COUNT(*) FROM asset_kind GROUP BY module` — quote the pairs (expected NULL=3, pantry=4, as SG-415 measured; `UNVERIFIED`). **A `clothing` pair is a STOP in S0.**
+- **Household count (read-only, same connection):** `SELECT COUNT(*) FROM household` — the number only (expected 1; `UNVERIFIED`). Any number is reported, not a STOP.
+- **Surfaces before (read-only, household id from the database, never printed):** `GET /v1/analytics/summary?household_id=<id>` — the status code and every stat's id and value only (never `source` text); `GET /v1/assets/facets?household_id=<id>` — the `kind`, `asset_type` and `status` pairs; `GET /v1/assets?household_id=<id>` — the status code and the **count** of items only; `GET /v1/wardrobe/palette`, `GET /v1/wardrobe/garments?household_id=<id>` and `GET /v1/wardrobe/garments/x?household_id=<id>` — the status code only (expected 404 each). **Never `POST`, `PATCH` or `DELETE` anything; never `POST /v1/analytics/insights`; never `POST /v1/evidence`.** Never an item name or id.
+- **No rights probe on any real object** (`PG-PR-01`): never tag, untag, stop or restart anything of the app's to test rights.
+
+## G1 — ONE build, ONE recreate
+
+- One `docker compose build backend`, rc 0. If cache-satisfied, compare the image's runtime tree against the worktree; do not assume. Report where `storagegenie-backend:latest` points before and after.
+- **The runtime diff** between the running image and the new one, over the whole served `/app` tree. **Derive the expected backend set yourself** with the command in § Why — my expectation, labelled as such: empty. In `static/`: the JS bundle and `index.html` are expected to change, the CSS not (derive it); **the Instrument Sans `.woff2` files are expected byte-identical** (same names, same hashes) — list each with size. Any measured backend file outside the derived set is a STOP in S0. **To hash the new image's tree before the recreate, this command is authorised:** `docker run --rm --network none --entrypoint sh storagegenie-backend:latest -c 'cd /app && find . -type f -exec sha256sum {} +'` — no mounts, no env file, no port.
+- Alembic head unchanged before and after; **no migration command**.
+- One `docker compose up -d --no-deps --force-recreate backend`, rc 0. **Now S1.** New container id, image id, `Cmd`, restart count, health; the measured recreate-to-healthy seconds.
+- **Tag what now serves:** `storagegenie-backend:release-sg417` on the new image id. Absent → create; resolves to the same id → nothing; resolves elsewhere → do not touch it, report it. Never remove or move any tag; every existing `release-sg*` tag and `recovery-sg270` stay.
+
+## G2 — The new page is served, switched off, and nothing else moved
+
+- From the **served container's own files**: the served JS bundle contains the page — `grep -c 'Show whole photo'`, `grep -c 'This item is not in your clothes'` and `grep -c 'Back to clothes'` on the served bundle file(s), each ≥ 1, and `grep -c 'Your clothes'` ≥ 1, quoted; the served `index.html` names the same bundle file.
+- **The switch is off in the running app:** `docker exec <backend container> python -c "from app.config import settings; print(settings.sg_wardrobe_enabled)"` → `False`, quoted (one boolean, no other setting printed).
+- **The hidden pages:** `curl -s -o /dev/null -w '%{http_code}' http://127.0.0.1:8003/wardrobe`, `…/wardrobe/add` and `…/wardrobe/x` → 200 each (the app shell; the page itself then shows *Page not found* because the palette answers 404) — quote them; the palette 404 quoted again after the recreate.
+- **Surfaces after**, the same reads as G0: the three Wardrobe GETs → **404**; every analytics stat value, the facet pairs and the catalog item count **equal G0's**. A difference is a finding reported with both sets, not a STOP and never repaired.
+- **Never change an item on the live app.** `GET /v1/taxonomy` → 200 and the count of categories **equal G0's**.
+
+**Honest limit:** no screen is viewed in a browser here; the viewer's crop box, toggle, fields and states are proved only by SG-416's tests; **no garment exists or is created on the live app, and the switch is never turned on here**; no item or file on the live app is changed. State that.
+
+## G3 — The app answers, and nothing moved
+
+`/v1/health` six times, each quoted; shell routes `/`, `/pantry`, `/expiry`, `/inbox`, `/planning`, `/capture` return 200; `GET /v1/plugins/expiry-tracker/status?household_id=<id>&category=food_beverages` returns 200 — the status code only; take the household id from the database and **never print it**. Startup log: **read only by named lines** — `grep -E 'Traceback|Application startup complete|Daily reminder pass'` on `docker logs --since 10m`, never a wider filter; the access log carries household ids in query strings (backlog W10), and none may reach your output. Census after compared with G0, every table of the enumerated list; **`reminder` may rise only as that line accounts for**; `asset`, `assertion`, `asset_kind`, `evidence` and `audit_event` must not move between G0 and G3; any other table moving is reported at once.
+
+## Acceptance criteria
+
+- **A1** — Socket-first proven with the literal block; pre-state quoted; the rollback override names `release-sg415`; no rights probe; the table and view list enumerated from `sqlite_master` and its name diff against SG-415 written with a reason per difference; the `asset_kind` module pairs quoted, no `clothing` pair; the household count quoted.
+- **A2** — One build, one recreate, rc 0; no migration (head unchanged); container and image ids before and after.
+- **A3** — Runtime diff equals the derived set (derived list and my expectation both quoted); `static/` changes named, CSS and `.woff2` as derived; served tree equals worktree.
+- **A4** — G2's bundle greps, the served `False`, the three page routes 200 and the palette 404 quoted; every stat id and value, the facet pairs and the catalog count before and after compared; taxonomy count equal; the honest-limit sentence.
+- **A5** — Health and routes 200; census compared; startup log clean.
+- **A6** — `release-sg417` tag's branch stated; no tag removed or moved; the state reached (S0, S1, S1 with rollback, S2) named.
+- **A7** — No name, id or field value of the owner's in any log or report (kind slugs and counts are allowed); no key or `.env` read or printed; no provider; no browser; no database write; scratch removed by exact path, the removal shown.
+- **A8** — `PB-3` vacuity: a failure would look like a backend file outside the derived set, a `.woff2` that changed, a bundle without the page, a Wardrobe route answering 200, the switch read as `True`, a `.env` or compose change, a POST/PATCH/DELETE, a stat value, facet pair, catalog count or taxonomy count that moved, an insight call, a module pair or household count copied rather than measured, a table or view list copied rather than enumerated, a moved census count, a route not 200, a restart loop, a traceback. Say which you checked.
+- **A9** — the G0 `git rev-parse HEAD origin/automation` pair quoted in the report (a report cannot hold its own commit's hash; the receipt note carries the Work-HEAD and the last publish command prints the post-push pair); phase seconds from the stamps, exact.
+- **A10** — The last line is `Verification: PASS`, `Verification: STOPPED in S<n> — <reason>`, or `FAIL`.
+
+## Scope ceiling
+
+- **Written:** `docs/worklogs/SG-417*` only in git; `output/SG-417-scratch/`; the one `release-sg417` tag; the backend container, recreated once (twice only through S1's rollback).
+- **No product, config, schema, migration, dependency or test byte.** No other service touched. No data repair; no script under `/app/scripts/` run. Stored photos and files untouched.
+- **Stage only by the exact path `docs/worklogs/SG-417*`**, never `git add -A` or `git add .`; `git status --short` clean and `git show --stat HEAD` holding only those paths.
+- **Authorised runtimes:** the docker and compose commands named here, `curl` to `127.0.0.1`, `grep` on the served files, a read-only SQLite census, `date`, and git as in § Report. Never `docker rmi`, `image prune`, `system prune`, or `docker compose config` without `--images`.
+
+## Hang bounds
+
+`docker version` **120 s**; build **900 s**; recreate **300 s**; health wait **120 s**; health and routes **120 s**; census **300 s**; ordinary commands **120 s**. No interactive command.
+
+## Budget
+
+The lane's `RUN_BUDGET_S` (2100 s) is the ceiling. **Publish before the bound at 1200 s.** Expected ≈250 s engine (`UNVERIFIED — my estimate`: SG-415 222 s by the wrapper, the same shape). Runtime against budget in the report (`PG-PR-06`).
+
+## Report
+
+Destination: `docs/worklogs/SG-417_report.md`, evidence beside it (`docs/worklogs/SG-417_*`), each evidence file small: the runtime diff as changed paths with both hashes, not full-tree dumps. The first line states the slice ID, model and effort read from `DISPATCH_MODEL` and `DISPATCH_EFFORT` (`PB-4`), working directory, remote, BASE ref and resolved commit, and WORK_HEAD. It compares engine elapsed with ≈250 s, gives every phase's seconds, the state reached, the ids before and after, the census before and after, and one line per constraint. The report feeds the release record; **do not create a git tag**.
+
+**Publish, literally, in this order, after your report commit (trailer `Dispatch-ID: SG-417`):**
+
+```
+git push origin automation
+git fetch origin refs/notes/storagegenie-coder-reports:refs/notes/storagegenie-coder-reports
+git notes --ref=refs/notes/storagegenie-coder-reports add -m "Dispatch-ID: SG-417 | Report: docs/worklogs/SG-417_report.md | Work-HEAD: <report commit>" HEAD
+git push origin refs/notes/storagegenie-coder-reports
+git fetch origin automation
+git rev-parse HEAD origin/automation
+```
+
+The two hashes must be equal; the command prints them after your report commit, so they live in the receipt, not the report. A refused push is a STOP, quoted verbatim. **Publish even after a stop or a failure.**
+
+The report's last line is `Verification: PASS`, or the honest stop or failure reason.
