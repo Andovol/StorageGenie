@@ -67,7 +67,7 @@ describe("SG-418 ChoiceGroup T1 roving tabIndex", () => {
 
 describe("SG-418 ChoiceGroup T2 arrow/Home/End keys", () => {
   test("arrows move focus and select with wrap; Home/End jump", () => {
-    const spy = vi.fn<(v: string | null) => void>();
+    const spy = vi.fn();
     render(<Harness options={ABC} initial={null} onChangeSpy={spy} />);
     fireEvent.click(byLabel("B"));
     spy.mockClear();
@@ -108,7 +108,7 @@ describe("SG-418 ChoiceGroup T2 arrow/Home/End keys", () => {
 
 describe("SG-418 ChoiceGroup T3 Space/Enter select focused", () => {
   test("Space selects focused when none checked; Enter selects programmatically focused", () => {
-    const spy = vi.fn<(v: string | null) => void>();
+    const spy = vi.fn();
     render(<Harness options={ABC} initial={null} onChangeSpy={spy} />);
     byLabel("A").focus();
     fireEvent.keyDown(byLabel("A"), { key: " " });
@@ -125,7 +125,7 @@ describe("SG-418 ChoiceGroup T3 Space/Enter select focused", () => {
 
 describe("SG-418 ChoiceGroup T4 null option", () => {
   test("None first is checked when value is null; choosing it by key fires onChange(null)", () => {
-    const spy = vi.fn<(v: string | null) => void>();
+    const spy = vi.fn();
     const opts: Opt[] = [
       { value: null, label: "None" },
       { value: "a", label: "A" },

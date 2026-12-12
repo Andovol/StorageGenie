@@ -1,0 +1,17 @@
+     → expected [ <button …(5)></button>, …(5) ] to have a length of 1 but got 6
+     → expected 'rgb(17, 17, 17)' not to be 'rgb(17, 17, 17)' // Object.is equality
+ FAIL  src/components/wardrobe/ChoiceGroup.sg418.test.tsx [ src/components/wardrobe/ChoiceGroup.sg418.test.tsx ]
+Error: Failed to resolve import "./ChoiceGroup" from "src/components/wardrobe/ChoiceGroup.sg418.test.tsx". Does the file exist?
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/routes/sg418-wardrobe-add-groups.sg418.test.tsx > SG-418 T6 one Tab stop per group on add page > each radiogroup has exactly one radio with tabIndex 0
+AssertionError: expected [ <button …(5)></button>, …(5) ] to have a length of 1 but got 6
+ FAIL  src/routes/sg418-wardrobe-add-groups.sg418.test.tsx > SG-418 T7 keyboard save > ArrowRight twice from Main colour Tab stop selects third colour; POST body colour is that slug
+Error: expect(element).toHaveAttribute("aria-checked", "true") // element.getAttribute("aria-checked") === "true"
+ FAIL  src/routes/sg418-wardrobe-add-groups.sg418.test.tsx > SG-418 T8 swatch beside label on page (I109) > main radios: own background differs from paletteFill control; swatch span present with fill
+AssertionError: expected 'rgb(17, 17, 17)' not to be 'rgb(17, 17, 17)' // Object.is equality
+    148|       const expected = control.style.backgroundColor;
+    149|       expect(expected).not.toBe("");
+    150|       expect(radio.style.backgroundColor).not.toBe(expected);
+ Test Files  2 failed (2)
+      Tests  3 failed (3)
+   Duration  1.67s (transform 202ms, setup 190ms, collect 432ms, tests 234ms, environment 1.10s, prepare 196ms)

@@ -13,8 +13,9 @@ import {
   type HouseholdUser,
 } from "../api/client";
 import { CropBox, type Crop } from "../components/wardrobe/CropBox";
-import { paletteFill, paletteLabel } from "../components/wardrobe/palette";
+import { paletteLabel } from "../components/wardrobe/palette";
 import { PARTS } from "../components/wardrobe/parts";
+import { ChoiceGroup } from "../components/wardrobe/ChoiceGroup";
 
 function saveSentence(e: unknown): string {
   if (e instanceof WardrobeSaveError) {
@@ -270,33 +271,6 @@ export function WardrobeAddPage() {
     }
   };
 
-  const chipStyle = (selected: boolean): React.CSSProperties => ({
-    padding: "6px 12px",
-    minWidth: 44,
-    minHeight: 44,
-    cursor: "pointer",
-    fontSize: 13,
-    borderRadius: 0,
-    fontWeight: selected ? 700 : 400,
-    outline: selected ? "2px solid hsl(var(--link))" : undefined,
-    outlineOffset: selected ? 1 : undefined,
-  });
-
-  const swatchStyle = (slug: string, selected: boolean): React.CSSProperties => ({
-    backgroundColor: paletteFill(slug),
-    color: "hsl(var(--ink))",
-    border: "1px solid hsl(var(--border))",
-    borderRadius: 0,
-    padding: "6px 12px",
-    minWidth: 44,
-    minHeight: 44,
-    cursor: "pointer",
-    fontSize: 13,
-    fontWeight: selected ? 700 : 400,
-    outline: selected ? "2px solid hsl(var(--link))" : undefined,
-    outlineOffset: selected ? 1 : undefined,
-  });
-
   return (
     <PageContainer variant="form" className="text-foreground">
       <h1 className="page-header text-foreground">Add clothing</h1>
@@ -362,72 +336,39 @@ export function WardrobeAddPage() {
       ) : null}
 
       <div style={{ marginTop: 20 }}>
-        <div role="radiogroup" aria-label="Part">
-          <div style={{ marginBottom: 8, fontSize: 13 }}>Part</div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            {PARTS.map((p) => (
-              <button
-                key={p.slug}
-                type="button"
-                role="radio"
-                aria-checked={part === p.slug ? "true" : "false"}
-                onClick={() => setPart(p.slug)}
-                className="sg-paper-control focus-ring"
-                style={chipStyle(part === p.slug)}
-              >
-                {p.label}
-              </button>
-            ))}
-          </div>
-        </div>
+        <ChoiceGroup
+          label="Part"
+          options={PARTS.map((p) => ({ value: p.slug, label: p.label }))}
+          value={part}
+          onChange={(v) => setPart(v)}
+        />
 
-        <div role="radiogroup" aria-label="Main colour" style={{ marginTop: 16 }}>
-          <div style={{ marginBottom: 8, fontSize: 13 }}>Main colour</div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            {(paletteItems ?? []).map((slug) => (
-              <button
-                key={slug}
-                type="button"
-                role="radio"
-                aria-checked={colour === slug ? "true" : "false"}
-                onClick={() => setColour(slug)}
-                className="focus-ring"
-                style={swatchStyle(slug, colour === slug)}
-              >
-                {paletteLabel(slug)}
-              </button>
-            ))}
-          </div>
-        </div>
+        <ChoiceGroup
+          label="Main colour"
+          style={{ marginTop: 16 }}
+          options={(paletteItems ?? []).map((slug) => ({
+            value: slug,
+            label: paletteLabel(slug),
+            swatch: slug,
+          }))}
+          value={colour}
+          onChange={(v) => setColour(v)}
+        />
 
-        <div role="radiogroup" aria-label="Second colour" style={{ marginTop: 16 }}>
-          <div style={{ marginBottom: 8, fontSize: 13 }}>Second colour</div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
-            <button
-              type="button"
-              role="radio"
-              aria-checked={colour2 === null ? "true" : "false"}
-              onClick={() => setColour2(null)}
-              className="sg-paper-control focus-ring"
-              style={chipStyle(colour2 === null)}
-            >
-              None
-            </button>
-            {(paletteItems ?? []).map((slug) => (
-              <button
-                key={slug}
-                type="button"
-                role="radio"
-                aria-checked={colour2 === slug ? "true" : "false"}
-                onClick={() => setColour2(slug)}
-                className="focus-ring"
-                style={swatchStyle(slug, colour2 === slug)}
-              >
-                {paletteLabel(slug)}
-              </button>
-            ))}
-          </div>
-        </div>
+        <ChoiceGroup
+          label="Second colour"
+          style={{ marginTop: 16 }}
+          options={[
+            { value: null, label: "None" },
+            ...(paletteItems ?? []).map((slug) => ({
+              value: slug,
+              label: paletteLabel(slug),
+              swatch: slug,
+            })),
+          ]}
+          value={colour2}
+          onChange={(v) => setColour2(v)}
+        />
 
         <div style={{ marginTop: 16 }}>
           <label htmlFor="sg411-size" style={{ display: "block", fontSize: 13, marginBottom: 4 }}>
