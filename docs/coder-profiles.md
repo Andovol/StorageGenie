@@ -145,3 +145,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-418 | ember-1.1, xhigh | component + page move + 8 tests | 477 s | 97 | yes | every FAIL on a real assertion; exact integer phases | bold not asserted; amended a commit |
 | SG-419 | ember-1.1, xhigh | deploy rider | 152 s | 98 | yes | 12-char ids as asked; named the wrapper/stamp gap | grep proves one string only |
 | SG-420 | ember-1.1, xhigh | page state + client + 12 tests + 1 permitted old-test edit | 835 s | 95 | yes | T7b/T7c deferred-promise race tests; edited only the permitted lines | ran vitest from repo root first; refs read in render |
+| SG-421 | ember-1.1, xhigh | deploy rider | 142 s | 97 | yes | four bundle greps incl. the prior slice's string | full ids beside the 12-char forms |
