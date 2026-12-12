@@ -1,3 +1,5 @@
 Dispatch-ID: SG-418 | Report: docs/worklogs/SG-418_report.md | Work-HEAD: d8d1ce67f26c686986c0b8881f962a49501210e1
 
 Timing: started_at=2026-12-12T12:18:38Z ended_at=2026-12-12T12:26:35Z
+
+Settings: coder=opencode coder_source=command model=opencode-go/muse-ember-1.1-free model_source=command effort=xhigh effort_source=command
