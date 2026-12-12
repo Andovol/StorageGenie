@@ -1,0 +1,18 @@
+# SG-417 runtime diff — old release-sg415 vs new latest, whole /app tree
+Method: authorised no-mount no-env no-port command on each image:
+docker run --rm --network none --entrypoint sh <image> -c 'cd /app && find . -type f -exec sha256sum {} +'
+4095 vs 4095 files. Sorted comparison.
+
+REMOVED ./static/assets/index-vt6d8HmX.js 2d1fb7ae0e9bfb3688e2c27f05143a07d8810686e1eb230a8ae20ad36ec386fa
+ADDED ./static/assets/index-D_Xpj7M8.js 3d58aa4bfd09bfbbe21798f735273565e7bf8188e1ff61a565a7674e847ff141
+CHANGED ./static/index.html d44b6290a9e6bcb81f8f18779dfecc31070e9f885d2731d357515b75fbcb60f0 -> b8f19a17a98147d472ddd09d1d0ede358c4d32f6b23bdd1c2e17d9383ebbe3e7
+
+Unchanged static (quoted):
+./static/assets/index-r9CAbGsf.css c267c7fc8ba8df1a0ae0c59f5083ee54ae1e4ac8da80483150e23bfbbfa35ef7 size=7642
+./static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971 size=30092
+./static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2 size=11144
+
+No non-static diff: backend runtime empty. Equals the derived set
+(derived: git diff --name-only release-2026-12-11-sg415..HEAD -- backend/ ':!backend/alembic' ':!backend/tests' -> empty;
+frontend css derive: git diff --name-only release-2026-12-11-sg415..HEAD -- 'frontend/src/*.css' 'frontend/src/**/*.css' -> empty).
+Packet expectation quoted: backend runtime empty; static/ JS bundle + index.html change, CSS unchanged (derived); .woff2 byte-identical.
