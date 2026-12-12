@@ -1,0 +1,7 @@
+SG-416 G7 FAIL run (tests first, before the change)
+CMD: ./node_modules/.bin/vitest run src/components/wardrobe/cropView.sg416.test.ts src/routes/sg416-wardrobe-viewer.sg416.test.tsx (frontend/)
+FAILURES:
+- src/components/wardrobe/cropView.sg416.test.ts: Failed to resolve import "./cropView" (module does not exist yet) — FAIL by import error, covers T1/T2/T3.
+- src/routes/sg416-wardrobe-viewer.sg416.test.tsx: Failed to resolve import "../components/wardrobe/cropView" (module does not exist yet; WardrobeViewerPage/caption also missing) — FAIL by import error, covers T4–T13.
+  NOTE T13: fails here only via the file-level import error; its assertion (no /wardrobe/ hrefs in App at /) already holds on this tree per SG-414 T9 — guard passes before, verified after.
+SUMMARY: Test Files 2 failed (2); Tests: no tests (collection failed).
