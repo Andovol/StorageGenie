@@ -1,0 +1,10 @@
+Negative-Receipt-ID: SG-422
+utc=2026-12-18T21:10:43Z
+Timing: started_at=2026-12-18T21:10:35Z ended_at=2026-12-18T21:10:42Z
+invocation=9d4c581f75744409836fce61a0b21b10
+DISPATCH_RESULT id=SG-422 coder=opencode exit=1 head=7e19f4641444b44e09e37890b0b90cd9156aa577 note=no moved=no rewrite=no dirty=no elapsed=7s budget=2100s stragglers=0 published_head=yes sweep=0/0 started_at=2026-12-18T21:10:35Z ended_at=2026-12-18T21:10:42Z
+P1_moved=FAIL count=0
+P2_rewrite=PASS behind=0
+P3_note=FAIL note=no
+P5_receipt=FAIL
+P6_dirty=PASS dirty=no
