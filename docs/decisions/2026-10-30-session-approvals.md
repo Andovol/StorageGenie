@@ -363,3 +363,7 @@ Read as: **D77 O1** — the Pantry stays on `category=food_beverages` (accepted 
 **2026-12-12, verbatim:** *"Start using Muse Ember."*
 
 Read as: **D78** — every builder slice from SG-418 on runs on `opencode-go/muse-ember-1.1-free` effort `xhigh` (the desk's 0.76.0 roster model); this ends the D61 roster exception (Muse 1.3 Contributor). Terra 6.1 medium stays named as backup only where `coder_models.tsv` still lists it for coding — 0.76.0 says Terra and Sol no longer code, so in practice none. SG-417 (already running at the time) stays on Muse 1.3 Contributor.
+
+**2026-12-18, verbatim:** *"D80 - use the Muse Ember 1.1 (not free) name now"*
+
+Read as: **D80** — every builder slice from SG-422 on runs on `opencode-go/muse-ember-1.1` effort `xhigh` (effort unchanged from D78), now, without first using the free sibling. It draws on the owner's OpenCode Go allowance. Replaces D78's model name, which the provider withdrew. Desk told on Launcher #125 (`D636`).
