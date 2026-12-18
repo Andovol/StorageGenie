@@ -3,3 +3,5 @@ Debug-Refused: debug_report_missing
 report_file=/home/andrei/StorageGenie/output/dispatch/SG-422.dbg.debug-report.md (absent or empty)
 
 Timing: started_at=2026-12-18T21:11:37Z ended_at=2026-12-18T21:11:43Z
+
+Settings: coder=opencode coder_source=conf model=opencode-go/muse-ember-1.1-free model_source=default effort=xhigh effort_source=default
