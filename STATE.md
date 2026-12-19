@@ -4,7 +4,8 @@
 
 **Live: `release-sg423`** (`docs/releases/2026-12-19-sg423.md`, 2026-12-19): hidden Wardrobe add page, gallery with filters, viewer, editor; `sg_wardrobe_enabled` OFF. Container `3c6737dd`, image `d3b96439`, schema head `20261205_sg385_asset_kind`. Builder: `opencode-go/muse-ember-1.1` xhigh (D80; Launcher #125 answered, D81 moot).
 
-**Next step — W-e**, the Wardrobe screenshots: write its packet (SG-424), review, dispatch.
+**Next step — W-e**, the Wardrobe screenshots, in two slices: SG-424 gallery and viewer (`docs/packets/SG-424-we1-shots-gallery-viewer.md`, review SG424-B, dispatched 2026-12-19: check `--status` first), then the add page and editor.
+- **I117 open:** the built gallery and viewer differ from the approved mockup (D57): narrow column at 1440, no grouping by part, no counts, text links for *Add* and *Edit*; the build packets did not carry those parts (Architect miss). SG-424 measures it as M1–M9; then a plan for the owner.
 
 **Then, to the mock-clothes walk** (≈9 runs, estimate `UNVERIFIED`: W-e 2, I101 2, I104 2, drill ≈3). W-d: all 5 build-and-deploy pairs done (`docs/plans/2026-12-11-w-d-slicing.md`).
 - **W-e:** shots of every Wardrobe screen, 375 and 1440, light and dark, against the approved mockup https://claude.ai/artifact/2nc68gAkBkkYNLmJfmDEnx (D57).

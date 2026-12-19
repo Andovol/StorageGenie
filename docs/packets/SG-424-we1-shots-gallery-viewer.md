@@ -25,7 +25,7 @@ The Wardrobe pages were built without being looked at: each build slice was prov
 | **M4** | Whose clothes: a row of joined buttons (*Everyone*, each person, *Unassigned*) | a select *Who wears it* |
 | **M5** | Part filter buttons each carrying a count (*Tops 3*); no colour filter | part buttons without counts; a *Colour* group of 17 buttons as well |
 | **M6** | Garments grouped by part, each group with a heading and its count | one ungrouped grid, newest first |
-| **M7** | Tiles at least 150 px, 16 px apart, bordered cards: square photo, name at weight 600, then a small colour square with *colour · wearer* at 13 px | 2 columns (from 600 px wide: at least 160 px each), 8 px apart, no border; caption and wearer at 13 px, no colour square |
+| **M7** | Tiles at least 150 px, 16 px apart, bordered cards: square photo, name at weight 600, then a small colour square with *colour · wearer* at 13 px | 2 columns at both widths (at 1440 the column's 472 px of content holds only two tiles of at least 160 px), 8 px apart, no border; caption and wearer at 13 px, no colour square |
 | **M8** | The garment: square photo, name at 32 px, the facts as a two-column table with a line above each row and its source under each value | photo shaped like its crop up to 480 px; name as page heading; facts in a list |
 | **M9** | *Edit* a filled button, *Show original photo* an outlined one, side by side | *Edit* a text link at the bottom; *Show whole photo* a button under the photo |
 
@@ -39,12 +39,13 @@ export DOCKER_CONFIG="$PWD/output/SG-424-scratch/docker-config"
 export DOCKER_HOST="unix:///run/dispatch-storagegenie-SG-424/docker.sock"
 export PATH="$PWD/backend/venv/bin:$PATH"
 export TMPDIR="$PWD/output/SG-424-scratch"
+export S="$PWD/output/SG-424-scratch"
 echo "$DOCKER_HOST"; ls -l /run/dispatch-storagegenie-SG-424/
 curl -s -o /dev/null -w '%{http_code}\n' http://127.0.0.1:8003/v1/health
 git rev-parse HEAD origin/automation
 ```
 
-Health 200 at start and end (the only use of port 8003). **`date +%s` at the start of every step, quoted.** **Every file you write outside `docs/worklogs` goes under `output/SG-424-scratch/`** — logs, the seed script, the Node script, Chrome's `--user-data-dir`, npm's cache, every redirect and probe. **Never `/tmp`, for anything.** `output/` itself and `output/dispatch` are never touched. Commands run from the repository root, with one exception: `alembic` and the backend server run with working directory `backend/`.
+Health 200 at start and end (the only use of port 8003). **`date +%s` at the start of every step, quoted.** **Every file you write outside `docs/worklogs` goes under `output/SG-424-scratch/`** — logs, the seed script, the Node script, Chrome's `--user-data-dir`, npm's cache, every redirect and probe. **Never `/tmp`, for anything.** `output/` itself and `output/dispatch` are never touched. Commands run from the repository root, with two exceptions: `alembic` and the backend server run with working directory `backend/`, and `vite preview` runs from `frontend/`. **From those folders every scratch path is the absolute `$S/…`** (set above; set it again in a new shell) — a relative `output/…` there would write inside `backend/` or `frontend/`.
 
 ## G1 — The scratch app, servers in the background
 
@@ -59,15 +60,15 @@ grep -o '127\.0\.0\.1:18424' output/SG-424-scratch/build/assets/index-*.js | wc 
 grep -o '8003' output/SG-424-scratch/build/assets/index-*.js | wc -l                 # must be 0, else STOP
 ```
 
-**Start every server in the background** (frontend: `vite preview --host 127.0.0.1 --port 14424 --strictPort --outDir "$PWD/output/SG-424-scratch/build"` run from `frontend/`, as SG-383 did):
+**Start every server in the background** (frontend: `vite preview --host 127.0.0.1 --port 14424 --strictPort --outDir "$S/build"` run from `frontend/`, as SG-383 did):
 
 ```
-nohup <server command> > output/SG-424-scratch/logs/<name>.log 2>&1 &
-echo $! > output/SG-424-scratch/<name>.pid
+nohup <server command> > "$S/logs/<name>.log" 2>&1 &
+echo $! > "$S/<name>.pid"
 for i in $(seq 1 30); do curl -s -o /dev/null -w '%{http_code}' <url> | grep -q 200 && break; sleep 2; done
 ```
 
-**The clothes, through the scratch API only** (status codes quoted): one household; people *Ana* and *Mihai* (`POST /v1/households/{id}/users`); then these garments (`POST /v1/wardrobe/garments?household_id=`), **created from the last row to the first** so the first row is the newest:
+**The clothes, through the scratch API only** (status codes quoted): one household (`POST /v1/households`, as SG-383 did); people *Ana* and *Mihai* (`POST /v1/households/{id}/users`); then these garments (`POST /v1/wardrobe/garments?household_id=`), **created from the last row to the first** so the first row is the newest:
 
 | Name | Part | Colour | Second | Size | Wearer | Photo |
 |---|---|---|---|---|---|---|
@@ -106,7 +107,7 @@ Theme by `localStorage["sg-theme"]` (`light` or `dark`) and `localStorage["house
 | 09 | gallery, *Shoes* and *Green* chosen: *No clothes match these filters.* | light | 375 |
 | 10 | the same empty state | light | 1440 |
 
-09 and 10 are reached by pressing the two filter buttons, not by typing the address. Clear `localStorage["sg.wardrobe.wearer"]` before every gallery shot. **Navigate first, then act, then shoot.**
+09 and 10 are reached by pressing the two filter buttons, not by typing the address. Clear `localStorage["sg.wardrobe.wearer"]` **before** navigating to the gallery (the page reads it once, when it opens). **Navigate first, then act, then shoot.**
 
 **Read from the DOM for every shot, written by the driver itself** to `docs/worklogs/SG-424_shots/proofs.json` and, from that JSON, `INDEX.md` (one section per shot, **under 40 lines each**):
 
@@ -145,7 +146,7 @@ Stop Chrome, the driver and both servers by the PIDs in the `.pid` files, never 
 
 - **Written:** `docs/worklogs/SG-424*` and `docs/worklogs/SG-424_shots/` only; `output/SG-424-scratch/`. **Any product or test file change is a STOP.**
 - **Stage only by exact paths**, never `git add -A` or `git add .`; never `git stash`.
-- **Authorised runtimes:** the preflight; the migrations on the scratch file; one seeding script; the frontend build into scratch; the two scratch servers and headless Chrome on the ports named, in the background; the Node driver; `curl` to `127.0.0.1`; `kill <pid>` from the `.pid` files; `rm -rf output/SG-424-scratch` (exactly that path); git as in § Report. No install, no other port, no image build, no Docker command.
+- **Authorised runtimes:** the preflight; the migrations on the scratch file; one seeding script; the frontend build into scratch; the two scratch servers and headless Chrome on the ports named, in the background; the Node driver; `curl` to `127.0.0.1`; `kill <pid>` from the `.pid` files; plain read and text tools (`date`, `ls`, `test`, `grep`, `rg`, `wc`, `tail`, `sha256sum`) and your file tools on the paths above; `rm -rf output/SG-424-scratch` (exactly that path); git as in § Report. No install, no other port, no image build, no Docker command.
 - **A denied privileged operation is a STOP** (`PB-2`, `PG-PR-03`).
 
 ## Hang bounds
