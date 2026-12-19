@@ -1,0 +1,10 @@
+# SG-433 runtime diff running sg431 image -> new latest image, whole /app tree (excl __pycache__)
+Derived set (packet Why): backend runtime empty; CSS derived empty; fonts identical; no dependency; no migration.
+Expectation (Architect, labelled): backend empty; one JS bundle and index.html; CSS and fonts byte-identical.
+Measured changed paths (old hash -> new hash):
+./static/assets/index-2xVRZwx_.js old=c762d0be482d76864ceb26a781dddd33ac8ab8746a7e15449f86f9cf29c76005 new=ABSENT
+./static/assets/index-D6CPwsnt.js old=ABSENT new=21b256b02b092669d4ae39c392ffd3a3898930edb14c72ee4c09f47dc8f521ad
+./static/index.html old=8c41b668ef84446207a130590b44b58d6310bf1293da912900772a95781eff0d new=e02036aa4c97bf2403cacece5f851114df169a3d707c1632e75574b6925c42ec
+Unchanged static: index-CzyKQYVA.css=3f892e3e6472c030d63e90de47fe94d2b88cc9d8f54a39cd910ad2f9d2a9d699 (same in both)
+Fonts byte-identical: latin-ext c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2; latin 2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971 (same in both, per diff absence)
+Backend files changed: (none)

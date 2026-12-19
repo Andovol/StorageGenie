@@ -1,0 +1,5 @@
+# SG-433 G0a PASS run (after product change), vitest sg432 sg430 sg426 sg422 sg420 sg416 sg414, summary only
+stderr | src/routes/sg432-side-panel.sg432.test.tsx > SG-432 P1 wide gallery hint > hint line, no garment aside, three cards
+ ✓ src/routes/sg432-side-panel.sg432.test.tsx  (18 tests) 3571ms
+ Test Files  11 passed (11)
+      Tests  127 passed (127)

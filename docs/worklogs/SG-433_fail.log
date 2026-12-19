@@ -1,0 +1,12 @@
+# SG-433 G0a FAIL run (before product change), sg432 file only, summary+failures only
+   ❯ src/routes/sg432-side-panel.sg432.test.tsx > SG-433 P13 wide panel sticks > panel sticky, grid has no align-items start
+     → expected 'start' not to be 'start' // Object.is equality
+   ❯ src/routes/sg432-side-panel.sg432.test.tsx > SG-433 P14 chosen card outline > chosen card last child is outline span, no box-shadow, others none
+     → expected '' to be 'relative' // Object.is equality
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-433 P13 wide panel sticks > panel sticky, grid has no align-items start
+AssertionError: expected 'start' not to be 'start' // Object.is equality
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-433 P14 chosen card outline > chosen card last child is outline span, no box-shadow, others none
+AssertionError: expected '' to be 'relative' // Object.is equality
+ Test Files  1 failed (1)
+      Tests  2 failed | 16 passed (18)
