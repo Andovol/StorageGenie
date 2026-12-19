@@ -2,7 +2,7 @@
 
 `PB-1`–`PB-6` bind (`CODER.md` §14).
 
-**This slice changes no product byte.** It corrects one line of one test (G1), serves the gated SG-428 work, and writes only that test, `docs/worklogs/SG-429*`, the scratch path and one image tag.
+**This slice changes no product byte.** It corrects one line in each of two tests (G1), serves the gated SG-428 work, and writes only those tests, `docs/worklogs/SG-429*`, the scratch path and one image tag.
 
 **BASE REF: `origin/automation`.** The ref is what the packet requests; the commit it resolved to is what the report states back — two fields, never one.
 **DATABASE: read-only only** — the schema head and a table census, no write, no migration, no data repair. The test in G1 runs on scratch files.
@@ -59,7 +59,11 @@ ls -ld output/*
 
 ## G1 — The stale test line
 
-`backend/tests/test_sg098_enrich_endpoint.py:167` pins the text of `main.py`'s include line, which SG-428 changed on purpose. Replace that one assertion with `assert "app.include_router(enrich_router, prefix=\"/v1\"" in source` (the same text without its closing bracket), nothing else. Then from `backend/`, with `PATH` carrying `$PWD/venv/bin`, `PYTEST_ADDOPTS="--basetemp=<root>/output/SG-429-scratch/pytest"`, `DATABASE_URL` and `STORAGE_ROOT` on absolute scratch paths: `python -m pytest -q tests/test_sg098_enrich_endpoint.py tests/test_sg428_hidden_garments.py` → 0 failed, counts quoted. Commit it alone. The full suite is **not** rerun: SG-428's gate passed 945 tests on this same product code with this as the only failure. **If it still fails: STOP in S0, no deploy.**
+`backend/tests/test_sg098_enrich_endpoint.py:167` pins the text of `main.py`'s include line, which SG-428 changed on purpose. Replace that one assertion with `assert "app.include_router(enrich_router, prefix=\"/v1\"" in source` (the same text without its closing bracket), nothing else.
+
+**And the test that leaves files behind:** `backend/tests/test_sg409_exif_thumbnail.py:16-17` writes into the repository's `output/SG-409-scratch/` on every full run; SG-428's gate left it there and the lane refused this rider (`dirty_unattributable`, 2026-12-19). Change only its root: `TEST_ROOT = Path(tempfile.mkdtemp(prefix="storagegenie-sg409-exif-"))` with `import tempfile`, as `backend/tests/test_assertions.py:10` does, and drop `REPO_ROOT` (and its use) if nothing else needs it. Its assertions do not change. Prove it: no `output/SG-409-scratch` exists after the run below (if one exists before it, list it and say so; do not delete it).
+
+Then from `backend/`, with `TMPDIR` on the scratch path and with `PATH` carrying `$PWD/venv/bin`, `PYTEST_ADDOPTS="--basetemp=<root>/output/SG-429-scratch/pytest"`, `DATABASE_URL` and `STORAGE_ROOT` on absolute scratch paths: `python -m pytest -q tests/test_sg098_enrich_endpoint.py tests/test_sg428_hidden_garments.py tests/test_sg409_exif_thumbnail.py` → 0 failed, counts quoted. Commit it alone. The full suite is **not** rerun: SG-428's gate passed 945 tests on this same product code with this as the only failure. **If it still fails: STOP in S0, no deploy.**
 
 ## G2 — ONE build, ONE recreate
 
@@ -86,7 +90,7 @@ ls -ld output/*
 ## Acceptance criteria
 
 - **A1** — Socket-first proven with the literal block; pre-state quoted; the rollback override names `release-sg427`; no rights probe; the table and view list enumerated from `sqlite_master` and its name diff against SG-427 written; the module pairs, no `clothing` pair, the colour-fact count and the household count quoted.
-- **A2** — G1's one line changed, its two test files passing with counts, its own commit; then one build, one recreate, rc 0; no migration; container and image ids before and after, 12 characters each.
+- **A2** — G1's two test corrections, the three test files passing with counts, `ruff check` on both edited files clean, their own commit, and no new `output/SG-409-scratch`; then one build, one recreate, rc 0; no migration; container and image ids before and after, 12 characters each.
 - **A3** — Runtime diff equals the derived set (derived list and my expectation both quoted); `static/` as derived; served tree equals worktree.
 - **A4** — G3's greps with their control, the served `False`, the attached count, the page routes and the palette 404 quoted; every G0 surface compared after; the honest-limit sentence.
 - **A5** — Health and routes 200; census compared; startup log clean.
@@ -98,10 +102,10 @@ ls -ld output/*
 
 ## Scope ceiling
 
-- **Written:** `backend/tests/test_sg098_enrich_endpoint.py` (the one assertion) and `docs/worklogs/SG-429*` in git; `output/SG-429-scratch/`; the one `release-sg429` tag; the backend container, recreated once (twice only through S1's rollback).
+- **Written:** `backend/tests/test_sg098_enrich_endpoint.py` (the one assertion), `backend/tests/test_sg409_exif_thumbnail.py` (its root folder only) and `docs/worklogs/SG-429*` in git; `output/SG-429-scratch/`; the one `release-sg429` tag; the backend container, recreated once (twice only through S1's rollback).
 - **No product, config, schema, migration or dependency byte.** No other service touched. No data repair; no script under `/app/scripts/` run. Stored photos and files untouched.
 - **Stage only by exact paths**, never `git add -A` or `git add .`; `git status --short` clean but for the untracked `output/` that was there before.
-- **Authorised runtimes:** the docker and compose commands named here, `curl` to `127.0.0.1`, `grep` on the served files, a read-only SQLite census, the G1 pytest command, `date`, and git as in § Report (`git add` by exact path, `git commit`). Never `docker rmi`, `image prune`, `system prune`, or `docker compose config` without `--images`.
+- **Authorised runtimes:** the docker and compose commands named here, `curl` to `127.0.0.1`, `grep` on the served files, a read-only SQLite census, the G1 pytest command, `ruff`, `date`, and git as in § Report (`git add` by exact path, `git commit`). Never `docker rmi`, `image prune`, `system prune`, or `docker compose config` without `--images`.
 
 ## Hang bounds
 
