@@ -150,3 +150,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-423 | ember-1.1 (paid), xhigh | deploy rider | 121 s | 98 | yes | 12-char ids throughout; exact integer phases; wrapper gap explained | grep proves strings only |
 | SG-424 | ember-1.1 (paid), xhigh | 10 shots + measured mockup table | 613 s | 91 | yes | every row with a number; corrected three of the packet's expectations | missed tall garments cut in four tiles and a soft photo; server died with its launching call |
 | SG-425 | ember-1.1 (paid), xhigh | 12 shots + measured mockup table | 304 s | 95 | yes | measured the crop outline 25.87 px off the photo; caught and retook its own two bad shots | missed the misplaced corner handles; overlong report paragraphs |
+| SG-426 | ember-1.1 (paid), xhigh | small frontend fix, 10 tests | 199 s | 97 | yes | exact to the packet; named what jsdom cannot prove | wall-of-text report; JSX left unindented |
