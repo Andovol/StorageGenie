@@ -1,0 +1,3650 @@
+[
+  {
+    "shot": "01",
+    "file": "01-gallery-all-light-1440.png",
+    "screen": "gallery",
+    "theme": "light",
+    "width": 1440,
+    "sha256_12": "e4a076e30c15",
+    "sha256": "e4a076e30c15979a16fdf47091e6e333c238bb88e4e42fd7fb18a23f50d944ef",
+    "bytes": 206312,
+    "contentSize": {
+      "width": 1425,
+      "height": 2270
+    },
+    "cropPosted": null,
+    "pathname": "/wardrobe",
+    "search": "",
+    "href": "http://127.0.0.1:14424/wardrobe",
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "bodyBg": "rgb(243, 242, 239)",
+    "h1Text": "Your clothes",
+    "h1Font": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "700"
+    },
+    "sampleText": {
+      "text": "StorageGenie",
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "20px"
+    },
+    "buttonFont": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "13px"
+    },
+    "fontsInstrumentSansVariable": true,
+    "smallestFontSize": 13,
+    "under13": [],
+    "contrastPairs": [
+      {
+        "fg": "rgb(25, 27, 34)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 15.36,
+        "example": "StorageGenie"
+      },
+      {
+        "fg": "rgb(243, 242, 239)",
+        "bg": "rgb(31, 42, 68)",
+        "ratio": 12.74,
+        "example": "Add item"
+      },
+      {
+        "fg": "rgb(31, 42, 68)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 12.74,
+        "example": "Add clothing"
+      },
+      {
+        "fg": "rgb(95, 98, 107)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 5.44,
+        "example": "Ana"
+      },
+      {
+        "fg": "rgb(25, 27, 34)",
+        "bg": "rgb(227, 228, 232)",
+        "ratio": 13.53,
+        "example": "Shoes"
+      }
+    ],
+    "under45": [],
+    "controlsInContainer": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      },
+      {
+        "tag": "button",
+        "label": "All parts",
+        "width": 77.9,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Top",
+        "width": 48.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Jacket",
+        "width": 64.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Bottom",
+        "width": 71.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "One-piece",
+        "width": 90.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Shoes",
+        "width": 62.8,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Accessory",
+        "width": 88.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "All colours",
+        "width": 91.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Black",
+        "width": 80.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "White",
+        "width": 85.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Grey",
+        "width": 76.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Navy",
+        "width": 78,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Blue",
+        "width": 74.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Light blue",
+        "width": 107.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Green",
+        "width": 85,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Olive",
+        "width": 78.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Yellow",
+        "width": 86.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Orange",
+        "width": 92.8,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Red",
+        "width": 71.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Pink",
+        "width": 74.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Purple",
+        "width": 87.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Brown",
+        "width": 86.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Beige",
+        "width": 81.9,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Cream",
+        "width": 88.5,
+        "height": 44
+      },
+      {
+        "tag": "select",
+        "label": "Everyone Unassigned Ana Mihai",
+        "width": 472,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Oxford shirt",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Breton tee",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Merino crew",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Navy cardigan",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Rain shell",
+        "width": 232,
+        "height": 252
+      },
+      {
+        "tag": "a",
+        "label": "Straight jeans",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Bottom · Beige",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Wrap dress",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "White sneakers",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Chelsea boots",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Canvas tote",
+        "width": 232,
+        "height": 252
+      }
+    ],
+    "controlsTopBar": [
+      {
+        "tag": "a",
+        "label": "StorageGenie",
+        "width": 131.8,
+        "height": 24
+      },
+      {
+        "tag": "a",
+        "label": "Catalog",
+        "width": 68.6,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Pantry",
+        "width": 61.3,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Capture",
+        "width": 70.7,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Inbox, 0 open review tasks",
+        "width": 83.9,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Planning",
+        "width": 74.9,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Chat",
+        "width": 51,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Analytics",
+        "width": 77.4,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Expiry",
+        "width": 59.8,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Settings",
+        "width": 72.1,
+        "height": 30
+      },
+      {
+        "tag": "button",
+        "label": "Switch to dark theme",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "label": "Add item",
+        "width": 101.9,
+        "height": 44
+      }
+    ],
+    "under44Height375": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      }
+    ],
+    "radiusTileOrPhoto": "0px",
+    "radiusButton": "0px",
+    "radiusSelect": "0px",
+    "tileBorder": "0px none",
+    "containerRect": {
+      "x": 453,
+      "y": 69,
+      "width": 520,
+      "height": 2201
+    },
+    "containerTestId": "form-container",
+    "containerClass": "page-container page-container--form text-foreground",
+    "gallery": {
+      "columns": 2,
+      "tileWidth": 232,
+      "gap": "8px",
+      "columnGap": "8px",
+      "gridRect": {
+        "x": 477,
+        "y": 614,
+        "width": 472,
+        "height": 1632
+      },
+      "firstTileDocTop": 614,
+      "tileCount": 11
+    },
+    "viewer": {
+      "photoBoxRect": {
+        "x": 477,
+        "y": 614,
+        "width": 232,
+        "height": 232
+      },
+      "photoBoxRadius": "0px",
+      "img": {
+        "computedWidth": "533.328px",
+        "computedHeight": "400px",
+        "computedLeft": "-49.3281px",
+        "computedTop": "-139.984px",
+        "rect": {
+          "x": 427,
+          "y": 474,
+          "width": 533,
+          "height": 400
+        },
+        "naturalWidth": 512,
+        "naturalHeight": 384,
+        "complete": true
+      },
+      "factsRect": null,
+      "factsText": null,
+      "dtCount": 0,
+      "ddCount": 0
+    },
+    "bodyTextFirstLines": [
+      "StorageGenie",
+      "Catalog",
+      "Pantry",
+      "Capture",
+      "Inbox0",
+      "Planning",
+      "Chat",
+      "Analytics",
+      "Expiry",
+      "Settings",
+      "Add item",
+      "Your clothes",
+      "Add clothing",
+      "Part",
+      "All parts",
+      "Top",
+      "Jacket",
+      "Bottom",
+      "One-piece",
+      "Shoes",
+      "Accessory",
+      "Colour",
+      "All colours",
+      "Black",
+      "White",
+      "Grey",
+      "Navy",
+      "Blue",
+      "Light blue",
+      "Green"
+    ],
+    "forbiddenHits": [],
+    "isoDates": [],
+    "imgs": [
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-c057-7573-b76b-2ca51fc1bab5/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-c005-7e41-83c3-0a9444aed034/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bfba-7d73-bd02-926bfd558a37/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf6d-7a33-bcd8-4a39232a6b62/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf2c-7761-8672-c0c926a20c43/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-beea-73e1-a21e-1f4cf276d32a/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bead-7961-8cd6-0b2f6a571d71/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-be6b-7a90-87c0-ca6b6d65b6ce/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-be30-71c1-ab2f-a6a2ed81584c/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bd79-7e90-9591-ef753304d376/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      }
+    ],
+    "garmentNamesPresent": [
+      "Oxford shirt",
+      "Breton tee",
+      "Merino crew",
+      "Navy cardigan",
+      "Rain shell",
+      "Straight jeans",
+      "Wrap dress",
+      "White sneakers",
+      "Chelsea boots",
+      "Canvas tote"
+    ],
+    "selectOptions": [
+      "Everyone",
+      "Unassigned",
+      "Ana",
+      "Mihai"
+    ]
+  },
+  {
+    "shot": "02",
+    "file": "02-gallery-all-dark-1440.png",
+    "screen": "gallery",
+    "theme": "dark",
+    "width": 1440,
+    "sha256_12": "9b93f680eee1",
+    "sha256": "9b93f680eee1f14f9fe7d65872981fc07373c15c5ad0463c9f5b6530be14e96d",
+    "bytes": 205734,
+    "contentSize": {
+      "width": 1425,
+      "height": 2270
+    },
+    "cropPosted": null,
+    "pathname": "/wardrobe",
+    "search": "",
+    "href": "http://127.0.0.1:14424/wardrobe",
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "bodyBg": "rgb(18, 20, 25)",
+    "h1Text": "Your clothes",
+    "h1Font": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "700"
+    },
+    "sampleText": {
+      "text": "StorageGenie",
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "20px"
+    },
+    "buttonFont": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "13px"
+    },
+    "fontsInstrumentSansVariable": true,
+    "smallestFontSize": 13,
+    "under13": [],
+    "contrastPairs": [
+      {
+        "fg": "rgb(232, 234, 240)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 15.32,
+        "example": "StorageGenie"
+      },
+      {
+        "fg": "rgb(18, 20, 25)",
+        "bg": "rgb(185, 199, 232)",
+        "ratio": 10.88,
+        "example": "Add item"
+      },
+      {
+        "fg": "rgb(185, 199, 232)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 10.88,
+        "example": "Add clothing"
+      },
+      {
+        "fg": "rgb(162, 166, 177)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 7.57,
+        "example": "Ana"
+      },
+      {
+        "fg": "rgb(232, 234, 240)",
+        "bg": "rgb(31, 35, 43)",
+        "ratio": 13.09,
+        "example": "Shoes"
+      }
+    ],
+    "under45": [],
+    "controlsInContainer": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      },
+      {
+        "tag": "button",
+        "label": "All parts",
+        "width": 77.9,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Top",
+        "width": 48.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Jacket",
+        "width": 64.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Bottom",
+        "width": 71.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "One-piece",
+        "width": 90.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Shoes",
+        "width": 62.8,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Accessory",
+        "width": 88.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "All colours",
+        "width": 91.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Black",
+        "width": 80.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "White",
+        "width": 85.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Grey",
+        "width": 76.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Navy",
+        "width": 78,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Blue",
+        "width": 74.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Light blue",
+        "width": 107.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Green",
+        "width": 85,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Olive",
+        "width": 78.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Yellow",
+        "width": 86.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Orange",
+        "width": 92.8,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Red",
+        "width": 71.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Pink",
+        "width": 74.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Purple",
+        "width": 87.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Brown",
+        "width": 86.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Beige",
+        "width": 81.9,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Cream",
+        "width": 88.5,
+        "height": 44
+      },
+      {
+        "tag": "select",
+        "label": "Everyone Unassigned Ana Mihai",
+        "width": 472,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Oxford shirt",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Breton tee",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Merino crew",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Navy cardigan",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Rain shell",
+        "width": 232,
+        "height": 252
+      },
+      {
+        "tag": "a",
+        "label": "Straight jeans",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Bottom · Beige",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Wrap dress",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "White sneakers",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Chelsea boots",
+        "width": 232,
+        "height": 268
+      },
+      {
+        "tag": "a",
+        "label": "Canvas tote",
+        "width": 232,
+        "height": 252
+      }
+    ],
+    "controlsTopBar": [
+      {
+        "tag": "a",
+        "label": "StorageGenie",
+        "width": 131.8,
+        "height": 24
+      },
+      {
+        "tag": "a",
+        "label": "Catalog",
+        "width": 68.6,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Pantry",
+        "width": 61.3,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Capture",
+        "width": 70.7,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Inbox, 0 open review tasks",
+        "width": 83.9,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Planning",
+        "width": 74.9,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Chat",
+        "width": 51,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Analytics",
+        "width": 77.4,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Expiry",
+        "width": 59.8,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Settings",
+        "width": 72.1,
+        "height": 30
+      },
+      {
+        "tag": "button",
+        "label": "Switch to light theme",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "label": "Add item",
+        "width": 101.9,
+        "height": 44
+      }
+    ],
+    "under44Height375": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      }
+    ],
+    "radiusTileOrPhoto": "0px",
+    "radiusButton": "0px",
+    "radiusSelect": "0px",
+    "tileBorder": "0px none",
+    "containerRect": {
+      "x": 453,
+      "y": 69,
+      "width": 520,
+      "height": 2201
+    },
+    "containerTestId": "form-container",
+    "containerClass": "page-container page-container--form text-foreground",
+    "gallery": {
+      "columns": 2,
+      "tileWidth": 232,
+      "gap": "8px",
+      "columnGap": "8px",
+      "gridRect": {
+        "x": 477,
+        "y": 614,
+        "width": 472,
+        "height": 1632
+      },
+      "firstTileDocTop": 614,
+      "tileCount": 11
+    },
+    "viewer": {
+      "photoBoxRect": {
+        "x": 477,
+        "y": 614,
+        "width": 232,
+        "height": 232
+      },
+      "photoBoxRadius": "0px",
+      "img": {
+        "computedWidth": "533.328px",
+        "computedHeight": "400px",
+        "computedLeft": "-49.3281px",
+        "computedTop": "-139.984px",
+        "rect": {
+          "x": 427,
+          "y": 474,
+          "width": 533,
+          "height": 400
+        },
+        "naturalWidth": 512,
+        "naturalHeight": 384,
+        "complete": true
+      },
+      "factsRect": null,
+      "factsText": null,
+      "dtCount": 0,
+      "ddCount": 0
+    },
+    "bodyTextFirstLines": [
+      "StorageGenie",
+      "Catalog",
+      "Pantry",
+      "Capture",
+      "Inbox0",
+      "Planning",
+      "Chat",
+      "Analytics",
+      "Expiry",
+      "Settings",
+      "Add item",
+      "Your clothes",
+      "Add clothing",
+      "Part",
+      "All parts",
+      "Top",
+      "Jacket",
+      "Bottom",
+      "One-piece",
+      "Shoes",
+      "Accessory",
+      "Colour",
+      "All colours",
+      "Black",
+      "White",
+      "Grey",
+      "Navy",
+      "Blue",
+      "Light blue",
+      "Green"
+    ],
+    "forbiddenHits": [],
+    "isoDates": [],
+    "imgs": [
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-c057-7573-b76b-2ca51fc1bab5/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-c005-7e41-83c3-0a9444aed034/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bfba-7d73-bd02-926bfd558a37/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf6d-7a33-bcd8-4a39232a6b62/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf2c-7761-8672-c0c926a20c43/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-beea-73e1-a21e-1f4cf276d32a/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bead-7961-8cd6-0b2f6a571d71/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-be6b-7a90-87c0-ca6b6d65b6ce/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-be30-71c1-ab2f-a6a2ed81584c/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bd79-7e90-9591-ef753304d376/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      }
+    ],
+    "garmentNamesPresent": [
+      "Oxford shirt",
+      "Breton tee",
+      "Merino crew",
+      "Navy cardigan",
+      "Rain shell",
+      "Straight jeans",
+      "Wrap dress",
+      "White sneakers",
+      "Chelsea boots",
+      "Canvas tote"
+    ],
+    "selectOptions": [
+      "Everyone",
+      "Unassigned",
+      "Ana",
+      "Mihai"
+    ]
+  },
+  {
+    "shot": "03",
+    "file": "03-gallery-all-light-375.png",
+    "screen": "gallery",
+    "theme": "light",
+    "width": 375,
+    "sha256_12": "aa5800b46dc8",
+    "sha256": "aa5800b46dc85414865d40ca9926a27e9640a2aa426f76d28c0234b2d9d14ab9",
+    "bytes": 126231,
+    "contentSize": {
+      "width": 375,
+      "height": 1939
+    },
+    "cropPosted": null,
+    "pathname": "/wardrobe",
+    "search": "",
+    "href": "http://127.0.0.1:14424/wardrobe",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "bodyBg": "rgb(243, 242, 239)",
+    "h1Text": "Your clothes",
+    "h1Font": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "700"
+    },
+    "sampleText": {
+      "text": "StorageGenie",
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "20px"
+    },
+    "buttonFont": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "13px"
+    },
+    "fontsInstrumentSansVariable": true,
+    "smallestFontSize": 13,
+    "under13": [],
+    "contrastPairs": [
+      {
+        "fg": "rgb(25, 27, 34)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 15.36,
+        "example": "StorageGenie"
+      },
+      {
+        "fg": "rgb(243, 242, 239)",
+        "bg": "rgb(31, 42, 68)",
+        "ratio": 12.74,
+        "example": "Add item"
+      },
+      {
+        "fg": "rgb(31, 42, 68)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 12.74,
+        "example": "Add clothing"
+      },
+      {
+        "fg": "rgb(95, 98, 107)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 5.44,
+        "example": "Ana"
+      },
+      {
+        "fg": "rgb(25, 27, 34)",
+        "bg": "rgb(227, 228, 232)",
+        "ratio": 13.53,
+        "example": "Shoes"
+      }
+    ],
+    "under45": [],
+    "controlsInContainer": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      },
+      {
+        "tag": "button",
+        "label": "All parts",
+        "width": 77.9,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Top",
+        "width": 48.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Jacket",
+        "width": 64.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Bottom",
+        "width": 71.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "One-piece",
+        "width": 90.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Shoes",
+        "width": 62.8,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Accessory",
+        "width": 88.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "All colours",
+        "width": 91.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Black",
+        "width": 80.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "White",
+        "width": 85.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Grey",
+        "width": 76.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Navy",
+        "width": 78,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Blue",
+        "width": 74.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Light blue",
+        "width": 107.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Green",
+        "width": 85,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Olive",
+        "width": 78.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Yellow",
+        "width": 86.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Orange",
+        "width": 92.8,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Red",
+        "width": 71.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Pink",
+        "width": 74.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Purple",
+        "width": 87.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Brown",
+        "width": 86.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Beige",
+        "width": 81.9,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Cream",
+        "width": 88.5,
+        "height": 44
+      },
+      {
+        "tag": "select",
+        "label": "Everyone Unassigned Ana Mihai",
+        "width": 327,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Oxford shirt",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Breton tee",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Merino crew",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Navy cardigan",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Rain shell",
+        "width": 159.5,
+        "height": 179.5
+      },
+      {
+        "tag": "a",
+        "label": "Straight jeans",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Bottom · Beige",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Wrap dress",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "White sneakers",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Chelsea boots",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Canvas tote",
+        "width": 159.5,
+        "height": 179.5
+      }
+    ],
+    "controlsTopBar": [
+      {
+        "tag": "a",
+        "label": "StorageGenie",
+        "width": 131.8,
+        "height": 24
+      },
+      {
+        "tag": "button",
+        "label": "Menu",
+        "width": 56.6,
+        "height": 30
+      },
+      {
+        "tag": "button",
+        "label": "Switch to dark theme",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "label": "Add item",
+        "width": 101.9,
+        "height": 44
+      }
+    ],
+    "under44Height375": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      }
+    ],
+    "radiusTileOrPhoto": "0px",
+    "radiusButton": "0px",
+    "radiusSelect": "0px",
+    "tileBorder": "0px none",
+    "containerRect": {
+      "x": 0,
+      "y": 69,
+      "width": 375,
+      "height": 1870
+    },
+    "containerTestId": "form-container",
+    "containerClass": "page-container page-container--form text-foreground",
+    "gallery": {
+      "columns": 2,
+      "tileWidth": 159.5,
+      "gap": "8px",
+      "columnGap": "8px",
+      "gridRect": {
+        "x": 24,
+        "y": 718,
+        "width": 327,
+        "height": 1197
+      },
+      "firstTileDocTop": 718,
+      "tileCount": 11
+    },
+    "viewer": {
+      "photoBoxRect": {
+        "x": 24,
+        "y": 718,
+        "width": 160,
+        "height": 160
+      },
+      "photoBoxRadius": "0px",
+      "img": {
+        "computedWidth": "366.656px",
+        "computedHeight": "275px",
+        "computedLeft": "-33.9062px",
+        "computedTop": "-96.2344px",
+        "rect": {
+          "x": -10,
+          "y": 622,
+          "width": 367,
+          "height": 275
+        },
+        "naturalWidth": 512,
+        "naturalHeight": 384,
+        "complete": true
+      },
+      "factsRect": null,
+      "factsText": null,
+      "dtCount": 0,
+      "ddCount": 0
+    },
+    "bodyTextFirstLines": [
+      "StorageGenie",
+      "Menu",
+      "Add item",
+      "Your clothes",
+      "Add clothing",
+      "Part",
+      "All parts",
+      "Top",
+      "Jacket",
+      "Bottom",
+      "One-piece",
+      "Shoes",
+      "Accessory",
+      "Colour",
+      "All colours",
+      "Black",
+      "White",
+      "Grey",
+      "Navy",
+      "Blue",
+      "Light blue",
+      "Green",
+      "Olive",
+      "Yellow",
+      "Orange",
+      "Red",
+      "Pink",
+      "Purple",
+      "Brown",
+      "Beige"
+    ],
+    "forbiddenHits": [],
+    "isoDates": [],
+    "imgs": [
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-c057-7573-b76b-2ca51fc1bab5/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-c005-7e41-83c3-0a9444aed034/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bfba-7d73-bd02-926bfd558a37/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf6d-7a33-bcd8-4a39232a6b62/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf2c-7761-8672-c0c926a20c43/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-beea-73e1-a21e-1f4cf276d32a/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bead-7961-8cd6-0b2f6a571d71/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-be6b-7a90-87c0-ca6b6d65b6ce/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-be30-71c1-ab2f-a6a2ed81584c/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bd79-7e90-9591-ef753304d376/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      }
+    ],
+    "garmentNamesPresent": [
+      "Oxford shirt",
+      "Breton tee",
+      "Merino crew",
+      "Navy cardigan",
+      "Rain shell",
+      "Straight jeans",
+      "Wrap dress",
+      "White sneakers",
+      "Chelsea boots",
+      "Canvas tote"
+    ],
+    "selectOptions": [
+      "Everyone",
+      "Unassigned",
+      "Ana",
+      "Mihai"
+    ]
+  },
+  {
+    "shot": "04",
+    "file": "04-gallery-all-dark-375.png",
+    "screen": "gallery",
+    "theme": "dark",
+    "width": 375,
+    "sha256_12": "db08160eb327",
+    "sha256": "db08160eb32732ae8dfa67bf1f23f7aa365fd8a13e55df597168d7809774079f",
+    "bytes": 125748,
+    "contentSize": {
+      "width": 375,
+      "height": 1939
+    },
+    "cropPosted": null,
+    "pathname": "/wardrobe",
+    "search": "",
+    "href": "http://127.0.0.1:14424/wardrobe",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "bodyBg": "rgb(18, 20, 25)",
+    "h1Text": "Your clothes",
+    "h1Font": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "700"
+    },
+    "sampleText": {
+      "text": "StorageGenie",
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "20px"
+    },
+    "buttonFont": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "13px"
+    },
+    "fontsInstrumentSansVariable": true,
+    "smallestFontSize": 13,
+    "under13": [],
+    "contrastPairs": [
+      {
+        "fg": "rgb(232, 234, 240)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 15.32,
+        "example": "StorageGenie"
+      },
+      {
+        "fg": "rgb(18, 20, 25)",
+        "bg": "rgb(185, 199, 232)",
+        "ratio": 10.88,
+        "example": "Add item"
+      },
+      {
+        "fg": "rgb(185, 199, 232)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 10.88,
+        "example": "Add clothing"
+      },
+      {
+        "fg": "rgb(162, 166, 177)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 7.57,
+        "example": "Ana"
+      },
+      {
+        "fg": "rgb(232, 234, 240)",
+        "bg": "rgb(31, 35, 43)",
+        "ratio": 13.09,
+        "example": "Shoes"
+      }
+    ],
+    "under45": [],
+    "controlsInContainer": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      },
+      {
+        "tag": "button",
+        "label": "All parts",
+        "width": 77.9,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Top",
+        "width": 48.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Jacket",
+        "width": 64.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Bottom",
+        "width": 71.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "One-piece",
+        "width": 90.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Shoes",
+        "width": 62.8,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Accessory",
+        "width": 88.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "All colours",
+        "width": 91.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Black",
+        "width": 80.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "White",
+        "width": 85.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Grey",
+        "width": 76.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Navy",
+        "width": 78,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Blue",
+        "width": 74.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Light blue",
+        "width": 107.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Green",
+        "width": 85,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Olive",
+        "width": 78.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Yellow",
+        "width": 86.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Orange",
+        "width": 92.8,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Red",
+        "width": 71.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Pink",
+        "width": 74.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Purple",
+        "width": 87.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Brown",
+        "width": 86.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Beige",
+        "width": 81.9,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Cream",
+        "width": 88.5,
+        "height": 44
+      },
+      {
+        "tag": "select",
+        "label": "Everyone Unassigned Ana Mihai",
+        "width": 327,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Oxford shirt",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Breton tee",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Merino crew",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Navy cardigan",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Rain shell",
+        "width": 159.5,
+        "height": 179.5
+      },
+      {
+        "tag": "a",
+        "label": "Straight jeans",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Bottom · Beige",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Wrap dress",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "White sneakers",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Chelsea boots",
+        "width": 159.5,
+        "height": 195.5
+      },
+      {
+        "tag": "a",
+        "label": "Canvas tote",
+        "width": 159.5,
+        "height": 179.5
+      }
+    ],
+    "controlsTopBar": [
+      {
+        "tag": "a",
+        "label": "StorageGenie",
+        "width": 131.8,
+        "height": 24
+      },
+      {
+        "tag": "button",
+        "label": "Menu",
+        "width": 56.6,
+        "height": 30
+      },
+      {
+        "tag": "button",
+        "label": "Switch to light theme",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "label": "Add item",
+        "width": 101.9,
+        "height": 44
+      }
+    ],
+    "under44Height375": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      }
+    ],
+    "radiusTileOrPhoto": "0px",
+    "radiusButton": "0px",
+    "radiusSelect": "0px",
+    "tileBorder": "0px none",
+    "containerRect": {
+      "x": 0,
+      "y": 69,
+      "width": 375,
+      "height": 1870
+    },
+    "containerTestId": "form-container",
+    "containerClass": "page-container page-container--form text-foreground",
+    "gallery": {
+      "columns": 2,
+      "tileWidth": 159.5,
+      "gap": "8px",
+      "columnGap": "8px",
+      "gridRect": {
+        "x": 24,
+        "y": 718,
+        "width": 327,
+        "height": 1197
+      },
+      "firstTileDocTop": 718,
+      "tileCount": 11
+    },
+    "viewer": {
+      "photoBoxRect": {
+        "x": 24,
+        "y": 718,
+        "width": 160,
+        "height": 160
+      },
+      "photoBoxRadius": "0px",
+      "img": {
+        "computedWidth": "366.656px",
+        "computedHeight": "275px",
+        "computedLeft": "-33.9062px",
+        "computedTop": "-96.2344px",
+        "rect": {
+          "x": -10,
+          "y": 622,
+          "width": 367,
+          "height": 275
+        },
+        "naturalWidth": 512,
+        "naturalHeight": 384,
+        "complete": true
+      },
+      "factsRect": null,
+      "factsText": null,
+      "dtCount": 0,
+      "ddCount": 0
+    },
+    "bodyTextFirstLines": [
+      "StorageGenie",
+      "Menu",
+      "Add item",
+      "Your clothes",
+      "Add clothing",
+      "Part",
+      "All parts",
+      "Top",
+      "Jacket",
+      "Bottom",
+      "One-piece",
+      "Shoes",
+      "Accessory",
+      "Colour",
+      "All colours",
+      "Black",
+      "White",
+      "Grey",
+      "Navy",
+      "Blue",
+      "Light blue",
+      "Green",
+      "Olive",
+      "Yellow",
+      "Orange",
+      "Red",
+      "Pink",
+      "Purple",
+      "Brown",
+      "Beige"
+    ],
+    "forbiddenHits": [],
+    "isoDates": [],
+    "imgs": [
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-c057-7573-b76b-2ca51fc1bab5/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-c005-7e41-83c3-0a9444aed034/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bfba-7d73-bd02-926bfd558a37/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf6d-7a33-bcd8-4a39232a6b62/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf2c-7761-8672-c0c926a20c43/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-beea-73e1-a21e-1f4cf276d32a/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bead-7961-8cd6-0b2f6a571d71/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-be6b-7a90-87c0-ca6b6d65b6ce/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-be30-71c1-ab2f-a6a2ed81584c/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      },
+      {
+        "complete": true,
+        "naturalWidth": 384,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bd79-7e90-9591-ef753304d376/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      }
+    ],
+    "garmentNamesPresent": [
+      "Oxford shirt",
+      "Breton tee",
+      "Merino crew",
+      "Navy cardigan",
+      "Rain shell",
+      "Straight jeans",
+      "Wrap dress",
+      "White sneakers",
+      "Chelsea boots",
+      "Canvas tote"
+    ],
+    "selectOptions": [
+      "Everyone",
+      "Unassigned",
+      "Ana",
+      "Mihai"
+    ]
+  },
+  {
+    "shot": "05",
+    "file": "05-viewer-navy-cardigan-light-1440.png",
+    "screen": "viewer",
+    "theme": "light",
+    "width": 1440,
+    "sha256_12": "a0948b69a6ae",
+    "sha256": "a0948b69a6aea46587b9f1d5d26cc4bcec341714f7f2bc143f7d90257d998484",
+    "bytes": 99370,
+    "contentSize": {
+      "width": 1425,
+      "height": 1117
+    },
+    "cropPosted": {
+      "x": 0.07,
+      "y": 0.35,
+      "w": 0.48,
+      "h": 0.58
+    },
+    "pathname": "/wardrobe/01a28dbb-bf77-7572-906d-b532a118accf",
+    "search": "",
+    "href": "http://127.0.0.1:14424/wardrobe/01a28dbb-bf77-7572-906d-b532a118accf",
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "bodyBg": "rgb(243, 242, 239)",
+    "h1Text": "Navy cardigan",
+    "h1Font": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "700"
+    },
+    "sampleText": {
+      "text": "StorageGenie",
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "20px"
+    },
+    "buttonFont": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "13px"
+    },
+    "fontsInstrumentSansVariable": true,
+    "smallestFontSize": 13,
+    "under13": [],
+    "contrastPairs": [
+      {
+        "fg": "rgb(25, 27, 34)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 15.36,
+        "example": "StorageGenie"
+      },
+      {
+        "fg": "rgb(243, 242, 239)",
+        "bg": "rgb(31, 42, 68)",
+        "ratio": 12.74,
+        "example": "Add item"
+      },
+      {
+        "fg": "rgb(95, 98, 107)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 5.44,
+        "example": "You entered"
+      },
+      {
+        "fg": "rgb(31, 42, 68)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 12.74,
+        "example": "Edit"
+      }
+    ],
+    "under45": [],
+    "controlsInContainer": [
+      {
+        "tag": "button",
+        "label": "Show whole photo",
+        "width": 135.7,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Edit",
+        "width": 47.6,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Back to clothes",
+        "width": 114.4,
+        "height": 44
+      }
+    ],
+    "controlsTopBar": [
+      {
+        "tag": "a",
+        "label": "StorageGenie",
+        "width": 131.8,
+        "height": 24
+      },
+      {
+        "tag": "a",
+        "label": "Catalog",
+        "width": 68.6,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Pantry",
+        "width": 61.3,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Capture",
+        "width": 70.7,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Inbox, 0 open review tasks",
+        "width": 83.9,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Planning",
+        "width": 74.9,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Chat",
+        "width": 51,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Analytics",
+        "width": 77.4,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Expiry",
+        "width": 59.8,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Settings",
+        "width": 72.1,
+        "height": 30
+      },
+      {
+        "tag": "button",
+        "label": "Switch to dark theme",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "label": "Add item",
+        "width": 101.9,
+        "height": 44
+      }
+    ],
+    "under44Height375": [],
+    "radiusTileOrPhoto": "0px",
+    "radiusButton": "0px",
+    "radiusSelect": null,
+    "tileBorder": "0px none",
+    "containerRect": {
+      "x": 453,
+      "y": 69,
+      "width": 520,
+      "height": 1048
+    },
+    "containerTestId": "form-container",
+    "containerClass": "page-container page-container--form text-foreground",
+    "gallery": null,
+    "viewer": {
+      "photoBoxRect": {
+        "x": 477,
+        "y": 134,
+        "width": 472,
+        "height": 428
+      },
+      "photoBoxRadius": "0px",
+      "img": {
+        "computedWidth": "983.328px",
+        "computedHeight": "737.5px",
+        "computedLeft": "-68.8281px",
+        "computedTop": "-258.109px",
+        "rect": {
+          "x": 408,
+          "y": -124,
+          "width": 983,
+          "height": 738
+        },
+        "naturalWidth": 512,
+        "naturalHeight": 384,
+        "complete": true
+      },
+      "factsRect": {
+        "x": 477,
+        "y": 630,
+        "width": 472,
+        "height": 407
+      },
+      "factsText": "Name\nNavy cardigan\nPart\nJacket\nMain colour\nNavy\nYou entered\nSecond colour\nBeige\nYou entered\nSize\nL\nYou entered\nWho wears it\nMihai\nYou entered\nPhoto\nYes\nYou entered",
+      "dtCount": 7,
+      "ddCount": 7
+    },
+    "bodyTextFirstLines": [
+      "StorageGenie",
+      "Catalog",
+      "Pantry",
+      "Capture",
+      "Inbox0",
+      "Planning",
+      "Chat",
+      "Analytics",
+      "Expiry",
+      "Settings",
+      "Add item",
+      "Navy cardigan",
+      "Show whole photo",
+      "Name",
+      "Navy cardigan",
+      "Part",
+      "Jacket",
+      "Main colour",
+      "Navy",
+      "You entered",
+      "Second colour",
+      "Beige",
+      "You entered",
+      "Size",
+      "L",
+      "You entered",
+      "Who wears it",
+      "Mihai",
+      "You entered",
+      "Photo"
+    ],
+    "forbiddenHits": [],
+    "isoDates": [],
+    "imgs": [
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf6d-7a33-bcd8-4a39232a6b62/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      }
+    ],
+    "garmentNamesPresent": [
+      "Navy cardigan"
+    ],
+    "selectOptions": null
+  },
+  {
+    "shot": "06",
+    "file": "06-viewer-navy-cardigan-dark-1440.png",
+    "screen": "viewer",
+    "theme": "dark",
+    "width": 1440,
+    "sha256_12": "8d2deeb24e02",
+    "sha256": "8d2deeb24e0260413e80fc9515fe1680ebfcdaad3a788407f1ff342243776304",
+    "bytes": 99013,
+    "contentSize": {
+      "width": 1425,
+      "height": 1117
+    },
+    "cropPosted": {
+      "x": 0.07,
+      "y": 0.35,
+      "w": 0.48,
+      "h": 0.58
+    },
+    "pathname": "/wardrobe/01a28dbb-bf77-7572-906d-b532a118accf",
+    "search": "",
+    "href": "http://127.0.0.1:14424/wardrobe/01a28dbb-bf77-7572-906d-b532a118accf",
+    "scrollWidth": 1425,
+    "clientWidth": 1425,
+    "bodyBg": "rgb(18, 20, 25)",
+    "h1Text": "Navy cardigan",
+    "h1Font": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "700"
+    },
+    "sampleText": {
+      "text": "StorageGenie",
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "20px"
+    },
+    "buttonFont": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "13px"
+    },
+    "fontsInstrumentSansVariable": true,
+    "smallestFontSize": 13,
+    "under13": [],
+    "contrastPairs": [
+      {
+        "fg": "rgb(232, 234, 240)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 15.32,
+        "example": "StorageGenie"
+      },
+      {
+        "fg": "rgb(18, 20, 25)",
+        "bg": "rgb(185, 199, 232)",
+        "ratio": 10.88,
+        "example": "Add item"
+      },
+      {
+        "fg": "rgb(162, 166, 177)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 7.57,
+        "example": "You entered"
+      },
+      {
+        "fg": "rgb(185, 199, 232)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 10.88,
+        "example": "Edit"
+      }
+    ],
+    "under45": [],
+    "controlsInContainer": [
+      {
+        "tag": "button",
+        "label": "Show whole photo",
+        "width": 135.7,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Edit",
+        "width": 47.6,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Back to clothes",
+        "width": 114.4,
+        "height": 44
+      }
+    ],
+    "controlsTopBar": [
+      {
+        "tag": "a",
+        "label": "StorageGenie",
+        "width": 131.8,
+        "height": 24
+      },
+      {
+        "tag": "a",
+        "label": "Catalog",
+        "width": 68.6,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Pantry",
+        "width": 61.3,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Capture",
+        "width": 70.7,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Inbox, 0 open review tasks",
+        "width": 83.9,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Planning",
+        "width": 74.9,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Chat",
+        "width": 51,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Analytics",
+        "width": 77.4,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Expiry",
+        "width": 59.8,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Settings",
+        "width": 72.1,
+        "height": 30
+      },
+      {
+        "tag": "button",
+        "label": "Switch to light theme",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "label": "Add item",
+        "width": 101.9,
+        "height": 44
+      }
+    ],
+    "under44Height375": [],
+    "radiusTileOrPhoto": "0px",
+    "radiusButton": "0px",
+    "radiusSelect": null,
+    "tileBorder": "0px none",
+    "containerRect": {
+      "x": 453,
+      "y": 69,
+      "width": 520,
+      "height": 1048
+    },
+    "containerTestId": "form-container",
+    "containerClass": "page-container page-container--form text-foreground",
+    "gallery": null,
+    "viewer": {
+      "photoBoxRect": {
+        "x": 477,
+        "y": 134,
+        "width": 472,
+        "height": 428
+      },
+      "photoBoxRadius": "0px",
+      "img": {
+        "computedWidth": "983.328px",
+        "computedHeight": "737.5px",
+        "computedLeft": "-68.8281px",
+        "computedTop": "-258.109px",
+        "rect": {
+          "x": 408,
+          "y": -124,
+          "width": 983,
+          "height": 738
+        },
+        "naturalWidth": 512,
+        "naturalHeight": 384,
+        "complete": true
+      },
+      "factsRect": {
+        "x": 477,
+        "y": 630,
+        "width": 472,
+        "height": 407
+      },
+      "factsText": "Name\nNavy cardigan\nPart\nJacket\nMain colour\nNavy\nYou entered\nSecond colour\nBeige\nYou entered\nSize\nL\nYou entered\nWho wears it\nMihai\nYou entered\nPhoto\nYes\nYou entered",
+      "dtCount": 7,
+      "ddCount": 7
+    },
+    "bodyTextFirstLines": [
+      "StorageGenie",
+      "Catalog",
+      "Pantry",
+      "Capture",
+      "Inbox0",
+      "Planning",
+      "Chat",
+      "Analytics",
+      "Expiry",
+      "Settings",
+      "Add item",
+      "Navy cardigan",
+      "Show whole photo",
+      "Name",
+      "Navy cardigan",
+      "Part",
+      "Jacket",
+      "Main colour",
+      "Navy",
+      "You entered",
+      "Second colour",
+      "Beige",
+      "You entered",
+      "Size",
+      "L",
+      "You entered",
+      "Who wears it",
+      "Mihai",
+      "You entered",
+      "Photo"
+    ],
+    "forbiddenHits": [],
+    "isoDates": [],
+    "imgs": [
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf6d-7a33-bcd8-4a39232a6b62/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      }
+    ],
+    "garmentNamesPresent": [
+      "Navy cardigan"
+    ],
+    "selectOptions": null
+  },
+  {
+    "shot": "07",
+    "file": "07-viewer-navy-cardigan-light-375.png",
+    "screen": "viewer",
+    "theme": "light",
+    "width": 375,
+    "sha256_12": "10470e78b59e",
+    "sha256": "10470e78b59e72a69599f82cdd2d313ebf0fae99926af7b82bde87b2d7d60c5f",
+    "bytes": 63393,
+    "contentSize": {
+      "width": 375,
+      "height": 986
+    },
+    "cropPosted": {
+      "x": 0.07,
+      "y": 0.35,
+      "w": 0.48,
+      "h": 0.58
+    },
+    "pathname": "/wardrobe/01a28dbb-bf77-7572-906d-b532a118accf",
+    "search": "",
+    "href": "http://127.0.0.1:14424/wardrobe/01a28dbb-bf77-7572-906d-b532a118accf",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "bodyBg": "rgb(243, 242, 239)",
+    "h1Text": "Navy cardigan",
+    "h1Font": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "700"
+    },
+    "sampleText": {
+      "text": "StorageGenie",
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "20px"
+    },
+    "buttonFont": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "13px"
+    },
+    "fontsInstrumentSansVariable": true,
+    "smallestFontSize": 13,
+    "under13": [],
+    "contrastPairs": [
+      {
+        "fg": "rgb(25, 27, 34)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 15.36,
+        "example": "StorageGenie"
+      },
+      {
+        "fg": "rgb(243, 242, 239)",
+        "bg": "rgb(31, 42, 68)",
+        "ratio": 12.74,
+        "example": "Add item"
+      },
+      {
+        "fg": "rgb(95, 98, 107)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 5.44,
+        "example": "You entered"
+      },
+      {
+        "fg": "rgb(31, 42, 68)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 12.74,
+        "example": "Edit"
+      }
+    ],
+    "under45": [],
+    "controlsInContainer": [
+      {
+        "tag": "button",
+        "label": "Show whole photo",
+        "width": 135.7,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Edit",
+        "width": 47.6,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Back to clothes",
+        "width": 114.4,
+        "height": 44
+      }
+    ],
+    "controlsTopBar": [
+      {
+        "tag": "a",
+        "label": "StorageGenie",
+        "width": 131.8,
+        "height": 24
+      },
+      {
+        "tag": "button",
+        "label": "Menu",
+        "width": 56.6,
+        "height": 30
+      },
+      {
+        "tag": "button",
+        "label": "Switch to dark theme",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "label": "Add item",
+        "width": 101.9,
+        "height": 44
+      }
+    ],
+    "under44Height375": [],
+    "radiusTileOrPhoto": "0px",
+    "radiusButton": "0px",
+    "radiusSelect": null,
+    "tileBorder": "0px none",
+    "containerRect": {
+      "x": 0,
+      "y": 69,
+      "width": 375,
+      "height": 917
+    },
+    "containerTestId": "form-container",
+    "containerClass": "page-container page-container--form text-foreground",
+    "gallery": null,
+    "viewer": {
+      "photoBoxRect": {
+        "x": 24,
+        "y": 134,
+        "width": 327,
+        "height": 296
+      },
+      "photoBoxRadius": "0px",
+      "img": {
+        "computedWidth": "681.234px",
+        "computedHeight": "510.938px",
+        "computedLeft": "-47.6719px",
+        "computedTop": "-178.812px",
+        "rect": {
+          "x": -24,
+          "y": -45,
+          "width": 681,
+          "height": 511
+        },
+        "naturalWidth": 512,
+        "naturalHeight": 384,
+        "complete": true
+      },
+      "factsRect": {
+        "x": 24,
+        "y": 498,
+        "width": 327,
+        "height": 407
+      },
+      "factsText": "Name\nNavy cardigan\nPart\nJacket\nMain colour\nNavy\nYou entered\nSecond colour\nBeige\nYou entered\nSize\nL\nYou entered\nWho wears it\nMihai\nYou entered\nPhoto\nYes\nYou entered",
+      "dtCount": 7,
+      "ddCount": 7
+    },
+    "bodyTextFirstLines": [
+      "StorageGenie",
+      "Menu",
+      "Add item",
+      "Navy cardigan",
+      "Show whole photo",
+      "Name",
+      "Navy cardigan",
+      "Part",
+      "Jacket",
+      "Main colour",
+      "Navy",
+      "You entered",
+      "Second colour",
+      "Beige",
+      "You entered",
+      "Size",
+      "L",
+      "You entered",
+      "Who wears it",
+      "Mihai",
+      "You entered",
+      "Photo",
+      "Yes",
+      "You entered",
+      "Edit",
+      "Back to clothes"
+    ],
+    "forbiddenHits": [],
+    "isoDates": [],
+    "imgs": [
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf6d-7a33-bcd8-4a39232a6b62/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      }
+    ],
+    "garmentNamesPresent": [
+      "Navy cardigan"
+    ],
+    "selectOptions": null
+  },
+  {
+    "shot": "08",
+    "file": "08-viewer-navy-cardigan-dark-375.png",
+    "screen": "viewer",
+    "theme": "dark",
+    "width": 375,
+    "sha256_12": "9e205ffe0cbc",
+    "sha256": "9e205ffe0cbcb38e49ecf8c0027e5fb88e76e1a0bad43479d7887ee65c74e3fc",
+    "bytes": 63073,
+    "contentSize": {
+      "width": 375,
+      "height": 986
+    },
+    "cropPosted": {
+      "x": 0.07,
+      "y": 0.35,
+      "w": 0.48,
+      "h": 0.58
+    },
+    "pathname": "/wardrobe/01a28dbb-bf77-7572-906d-b532a118accf",
+    "search": "",
+    "href": "http://127.0.0.1:14424/wardrobe/01a28dbb-bf77-7572-906d-b532a118accf",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "bodyBg": "rgb(18, 20, 25)",
+    "h1Text": "Navy cardigan",
+    "h1Font": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "700"
+    },
+    "sampleText": {
+      "text": "StorageGenie",
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "20px"
+    },
+    "buttonFont": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "13px"
+    },
+    "fontsInstrumentSansVariable": true,
+    "smallestFontSize": 13,
+    "under13": [],
+    "contrastPairs": [
+      {
+        "fg": "rgb(232, 234, 240)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 15.32,
+        "example": "StorageGenie"
+      },
+      {
+        "fg": "rgb(18, 20, 25)",
+        "bg": "rgb(185, 199, 232)",
+        "ratio": 10.88,
+        "example": "Add item"
+      },
+      {
+        "fg": "rgb(162, 166, 177)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 7.57,
+        "example": "You entered"
+      },
+      {
+        "fg": "rgb(185, 199, 232)",
+        "bg": "rgb(18, 20, 25)",
+        "ratio": 10.88,
+        "example": "Edit"
+      }
+    ],
+    "under45": [],
+    "controlsInContainer": [
+      {
+        "tag": "button",
+        "label": "Show whole photo",
+        "width": 135.7,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Edit",
+        "width": 47.6,
+        "height": 44
+      },
+      {
+        "tag": "a",
+        "label": "Back to clothes",
+        "width": 114.4,
+        "height": 44
+      }
+    ],
+    "controlsTopBar": [
+      {
+        "tag": "a",
+        "label": "StorageGenie",
+        "width": 131.8,
+        "height": 24
+      },
+      {
+        "tag": "button",
+        "label": "Menu",
+        "width": 56.6,
+        "height": 30
+      },
+      {
+        "tag": "button",
+        "label": "Switch to light theme",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "label": "Add item",
+        "width": 101.9,
+        "height": 44
+      }
+    ],
+    "under44Height375": [],
+    "radiusTileOrPhoto": "0px",
+    "radiusButton": "0px",
+    "radiusSelect": null,
+    "tileBorder": "0px none",
+    "containerRect": {
+      "x": 0,
+      "y": 69,
+      "width": 375,
+      "height": 917
+    },
+    "containerTestId": "form-container",
+    "containerClass": "page-container page-container--form text-foreground",
+    "gallery": null,
+    "viewer": {
+      "photoBoxRect": {
+        "x": 24,
+        "y": 134,
+        "width": 327,
+        "height": 296
+      },
+      "photoBoxRadius": "0px",
+      "img": {
+        "computedWidth": "681.234px",
+        "computedHeight": "510.938px",
+        "computedLeft": "-47.6719px",
+        "computedTop": "-178.812px",
+        "rect": {
+          "x": -24,
+          "y": -45,
+          "width": 681,
+          "height": 511
+        },
+        "naturalWidth": 512,
+        "naturalHeight": 384,
+        "complete": true
+      },
+      "factsRect": {
+        "x": 24,
+        "y": 498,
+        "width": 327,
+        "height": 407
+      },
+      "factsText": "Name\nNavy cardigan\nPart\nJacket\nMain colour\nNavy\nYou entered\nSecond colour\nBeige\nYou entered\nSize\nL\nYou entered\nWho wears it\nMihai\nYou entered\nPhoto\nYes\nYou entered",
+      "dtCount": 7,
+      "ddCount": 7
+    },
+    "bodyTextFirstLines": [
+      "StorageGenie",
+      "Menu",
+      "Add item",
+      "Navy cardigan",
+      "Show whole photo",
+      "Name",
+      "Navy cardigan",
+      "Part",
+      "Jacket",
+      "Main colour",
+      "Navy",
+      "You entered",
+      "Second colour",
+      "Beige",
+      "You entered",
+      "Size",
+      "L",
+      "You entered",
+      "Who wears it",
+      "Mihai",
+      "You entered",
+      "Photo",
+      "Yes",
+      "You entered",
+      "Edit",
+      "Back to clothes"
+    ],
+    "forbiddenHits": [],
+    "isoDates": [],
+    "imgs": [
+      {
+        "complete": true,
+        "naturalWidth": 512,
+        "src": "http://127.0.0.1:18424/v1/evidence/01a28dbb-bf6d-7a33-bcd8-4a39232a6b62/thumb/512?household_id=01a28dbb-bd1b-7a70-907d-b"
+      }
+    ],
+    "garmentNamesPresent": [
+      "Navy cardigan"
+    ],
+    "selectOptions": null
+  },
+  {
+    "shot": "09",
+    "file": "09-gallery-empty-shoes-green-light-375.png",
+    "screen": "empty",
+    "theme": "light",
+    "width": 375,
+    "sha256_12": "73188de84391",
+    "sha256": "73188de8439194fd724bf9b9d7587938606b8405e12ecc23f296343b2d881387",
+    "bytes": 35742,
+    "contentSize": {
+      "width": 375,
+      "height": 818
+    },
+    "cropPosted": null,
+    "pathname": "/wardrobe",
+    "search": "?part=shoes&colour=green",
+    "href": "http://127.0.0.1:14424/wardrobe?part=shoes&colour=green",
+    "scrollWidth": 375,
+    "clientWidth": 375,
+    "bodyBg": "rgb(243, 242, 239)",
+    "h1Text": "Your clothes",
+    "h1Font": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "700"
+    },
+    "sampleText": {
+      "text": "StorageGenie",
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "20px"
+    },
+    "buttonFont": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "13px"
+    },
+    "fontsInstrumentSansVariable": true,
+    "smallestFontSize": 13,
+    "under13": [],
+    "contrastPairs": [
+      {
+        "fg": "rgb(25, 27, 34)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 15.36,
+        "example": "StorageGenie"
+      },
+      {
+        "fg": "rgb(243, 242, 239)",
+        "bg": "rgb(31, 42, 68)",
+        "ratio": 12.74,
+        "example": "Add item"
+      },
+      {
+        "fg": "rgb(31, 42, 68)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 12.74,
+        "example": "Add clothing"
+      }
+    ],
+    "under45": [],
+    "controlsInContainer": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      },
+      {
+        "tag": "button",
+        "label": "All parts",
+        "width": 75.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Top",
+        "width": 48.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Jacket",
+        "width": 64.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Bottom",
+        "width": 71.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "One-piece",
+        "width": 90.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Shoes",
+        "width": 64.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Accessory",
+        "width": 88.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "All colours",
+        "width": 88,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Black",
+        "width": 80.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "White",
+        "width": 85.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Grey",
+        "width": 76.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Navy",
+        "width": 78,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Blue",
+        "width": 74.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Light blue",
+        "width": 107.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Green",
+        "width": 86.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Olive",
+        "width": 78.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Yellow",
+        "width": 86.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Orange",
+        "width": 92.8,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Red",
+        "width": 71.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Pink",
+        "width": 74.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Purple",
+        "width": 87.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Brown",
+        "width": 86.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Beige",
+        "width": 81.9,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Cream",
+        "width": 88.5,
+        "height": 44
+      },
+      {
+        "tag": "select",
+        "label": "Everyone Unassigned Ana Mihai",
+        "width": 327,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Clear filters",
+        "width": 94.2,
+        "height": 44
+      }
+    ],
+    "controlsTopBar": [
+      {
+        "tag": "a",
+        "label": "StorageGenie",
+        "width": 131.8,
+        "height": 24
+      },
+      {
+        "tag": "button",
+        "label": "Menu",
+        "width": 56.6,
+        "height": 30
+      },
+      {
+        "tag": "button",
+        "label": "Switch to dark theme",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "label": "Add item",
+        "width": 101.9,
+        "height": 44
+      }
+    ],
+    "under44Height375": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      }
+    ],
+    "radiusTileOrPhoto": "0px",
+    "radiusButton": "0px",
+    "radiusSelect": "0px",
+    "tileBorder": "0px none",
+    "containerRect": {
+      "x": 0,
+      "y": 69,
+      "width": 375,
+      "height": 749
+    },
+    "containerTestId": "form-container",
+    "containerClass": "page-container page-container--form text-foreground",
+    "gallery": null,
+    "viewer": null,
+    "bodyTextFirstLines": [
+      "StorageGenie",
+      "Menu",
+      "Add item",
+      "Your clothes",
+      "Add clothing",
+      "Part",
+      "All parts",
+      "Top",
+      "Jacket",
+      "Bottom",
+      "One-piece",
+      "Shoes",
+      "Accessory",
+      "Colour",
+      "All colours",
+      "Black",
+      "White",
+      "Grey",
+      "Navy",
+      "Blue",
+      "Light blue",
+      "Green",
+      "Olive",
+      "Yellow",
+      "Orange",
+      "Red",
+      "Pink",
+      "Purple",
+      "Brown",
+      "Beige"
+    ],
+    "forbiddenHits": [],
+    "isoDates": [],
+    "imgs": [],
+    "garmentNamesPresent": [],
+    "selectOptions": [
+      "Everyone",
+      "Unassigned",
+      "Ana",
+      "Mihai"
+    ]
+  },
+  {
+    "shot": "10",
+    "file": "10-gallery-empty-shoes-green-light-1440.png",
+    "screen": "empty",
+    "theme": "light",
+    "width": 1440,
+    "sha256_12": "d31cc76fcb0d",
+    "sha256": "d31cc76fcb0d1c8d4b84a017632cc16d86925e239b44baa0d43e58d4046ee3d4",
+    "bytes": 45542,
+    "contentSize": {
+      "width": 1440,
+      "height": 900
+    },
+    "cropPosted": null,
+    "pathname": "/wardrobe",
+    "search": "?part=shoes&colour=green",
+    "href": "http://127.0.0.1:14424/wardrobe?part=shoes&colour=green",
+    "scrollWidth": 1440,
+    "clientWidth": 1440,
+    "bodyBg": "rgb(243, 242, 239)",
+    "h1Text": "Your clothes",
+    "h1Font": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "24px",
+      "fontWeight": "700"
+    },
+    "sampleText": {
+      "text": "StorageGenie",
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "20px"
+    },
+    "buttonFont": {
+      "fontFamily": "\"Instrument Sans Variable\", system-ui, -apple-system, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+      "fontSize": "13px"
+    },
+    "fontsInstrumentSansVariable": true,
+    "smallestFontSize": 13,
+    "under13": [],
+    "contrastPairs": [
+      {
+        "fg": "rgb(25, 27, 34)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 15.36,
+        "example": "StorageGenie"
+      },
+      {
+        "fg": "rgb(243, 242, 239)",
+        "bg": "rgb(31, 42, 68)",
+        "ratio": 12.74,
+        "example": "Add item"
+      },
+      {
+        "fg": "rgb(31, 42, 68)",
+        "bg": "rgb(243, 242, 239)",
+        "ratio": 12.74,
+        "example": "Add clothing"
+      }
+    ],
+    "under45": [],
+    "controlsInContainer": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      },
+      {
+        "tag": "button",
+        "label": "All parts",
+        "width": 75.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Top",
+        "width": 48.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Jacket",
+        "width": 64.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Bottom",
+        "width": 71.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "One-piece",
+        "width": 90.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Shoes",
+        "width": 64.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Accessory",
+        "width": 88.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "All colours",
+        "width": 88,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Black",
+        "width": 80.2,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "White",
+        "width": 85.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Grey",
+        "width": 76.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Navy",
+        "width": 78,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Blue",
+        "width": 74.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Light blue",
+        "width": 107.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Green",
+        "width": 86.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Olive",
+        "width": 78.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Yellow",
+        "width": 86.5,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Orange",
+        "width": 92.8,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Red",
+        "width": 71.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Pink",
+        "width": 74.3,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Purple",
+        "width": 87.1,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Brown",
+        "width": 86.4,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Beige",
+        "width": 81.9,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Cream",
+        "width": 88.5,
+        "height": 44
+      },
+      {
+        "tag": "select",
+        "label": "Everyone Unassigned Ana Mihai",
+        "width": 472,
+        "height": 44
+      },
+      {
+        "tag": "button",
+        "label": "Clear filters",
+        "width": 94.2,
+        "height": 44
+      }
+    ],
+    "controlsTopBar": [
+      {
+        "tag": "a",
+        "label": "StorageGenie",
+        "width": 131.8,
+        "height": 24
+      },
+      {
+        "tag": "a",
+        "label": "Catalog",
+        "width": 68.6,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Pantry",
+        "width": 61.3,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Capture",
+        "width": 70.7,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Inbox, 0 open review tasks",
+        "width": 83.9,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Planning",
+        "width": 74.9,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Chat",
+        "width": 51,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Analytics",
+        "width": 77.4,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Expiry",
+        "width": 59.8,
+        "height": 30
+      },
+      {
+        "tag": "a",
+        "label": "Settings",
+        "width": 72.1,
+        "height": 30
+      },
+      {
+        "tag": "button",
+        "label": "Switch to dark theme",
+        "width": 32,
+        "height": 32
+      },
+      {
+        "tag": "a",
+        "label": "Add item",
+        "width": 101.9,
+        "height": 44
+      }
+    ],
+    "under44Height375": [
+      {
+        "tag": "a",
+        "label": "Add clothing",
+        "width": 94.2,
+        "height": 20
+      }
+    ],
+    "radiusTileOrPhoto": "0px",
+    "radiusButton": "0px",
+    "radiusSelect": "0px",
+    "tileBorder": "0px none",
+    "containerRect": {
+      "x": 460,
+      "y": 69,
+      "width": 520,
+      "height": 645
+    },
+    "containerTestId": "form-container",
+    "containerClass": "page-container page-container--form text-foreground",
+    "gallery": null,
+    "viewer": null,
+    "bodyTextFirstLines": [
+      "StorageGenie",
+      "Catalog",
+      "Pantry",
+      "Capture",
+      "Inbox0",
+      "Planning",
+      "Chat",
+      "Analytics",
+      "Expiry",
+      "Settings",
+      "Add item",
+      "Your clothes",
+      "Add clothing",
+      "Part",
+      "All parts",
+      "Top",
+      "Jacket",
+      "Bottom",
+      "One-piece",
+      "Shoes",
+      "Accessory",
+      "Colour",
+      "All colours",
+      "Black",
+      "White",
+      "Grey",
+      "Navy",
+      "Blue",
+      "Light blue",
+      "Green"
+    ],
+    "forbiddenHits": [],
+    "isoDates": [],
+    "imgs": [],
+    "garmentNamesPresent": [],
+    "selectOptions": [
+      "Everyone",
+      "Unassigned",
+      "Ana",
+      "Mihai"
+    ]
+  }
+]
