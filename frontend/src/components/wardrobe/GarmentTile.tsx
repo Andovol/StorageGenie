@@ -82,7 +82,7 @@ export function GarmentTile({
         backgroundColor: "hsl(var(--card))",
         border: "1px solid hsl(var(--line))",
         textDecoration: "none",
-        boxShadow: chosen ? "inset 0 0 0 2px hsl(var(--link))" : undefined,
+        position: chosen ? "relative" : undefined,
       }}
     >
       <div
@@ -172,6 +172,9 @@ export function GarmentTile({
           {colourLabel && wearerName ? <span aria-hidden="true">{" · "}</span> : null}
           {wearerName ? <span>{wearerName}</span> : null}
         </div>
+      ) : null}
+      {chosen ? (
+        <span aria-hidden="true" data-chosen-outline="" style={{ position: "absolute", inset: 0, border: "2px solid hsl(var(--link))", pointerEvents: "none" }} />
       ) : null}
     </Link>
   );

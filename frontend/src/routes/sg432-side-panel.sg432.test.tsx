@@ -381,3 +381,61 @@ describe("SG-432 P12 control standalone pages", () => {
     expect(screen.getByRole("link", { name: "Edit" })).toHaveAttribute("href", "/wardrobe/coat/edit");
   });
 });
+
+describe("SG-433 P13 wide panel sticks", () => {
+  test("panel sticky, grid has no align-items start", async () => {
+    renderApp("/wardrobe", true);
+    await untilCards();
+    fireEvent.click(screen.getByRole("link", { name: /Rain coat/ }));
+    const p = panel() as HTMLElement;
+    await within(p).findByRole("heading", { name: "Rain coat", level: 2 });
+    expect(p.style.position).toBe("sticky");
+    let grid: HTMLElement | null = p;
+    while (grid && grid.style.display !== "grid") grid = grid.parentElement;
+    expect(grid).not.toBeNull();
+    expect(grid!.style.alignItems).not.toBe("start");
+    expect((p.parentElement as HTMLElement).style.marginTop).toBe("32px");
+  });
+});
+
+describe("SG-433 P14 chosen card outline", () => {
+  test("chosen card last child is outline span, no box-shadow, others none", async () => {
+    renderApp("/wardrobe", true);
+    await untilCards();
+    fireEvent.click(screen.getByRole("link", { name: /Rain coat/ }));
+    await within(panel()).findByRole("heading", { name: "Rain coat", level: 2 });
+    const chosen = screen.getByRole("link", { name: /Rain coat/ }) as HTMLElement;
+    expect(chosen.getAttribute("aria-current")).toBe("true");
+    expect(chosen.style.position).toBe("relative");
+    expect(chosen.style.boxShadow).toBe("");
+    const last = chosen.lastElementChild as HTMLElement;
+    expect(last).not.toBeNull();
+    expect(last.tagName).toBe("SPAN");
+    expect(last.hasAttribute("data-chosen-outline")).toBe(true);
+    expect(last.getAttribute("aria-hidden")).toBe("true");
+    expect(last.style.border).toContain("2px solid");
+    expect(last.style.position).toBe("absolute");
+    expect(last.style.pointerEvents).toBe("none");
+    expect(document.querySelectorAll("[data-chosen-outline]")).toHaveLength(1);
+    for (const name of [/Tee/, /Jeans/]) {
+      const other = screen.getByRole("link", { name }) as HTMLElement;
+      expect(other.style.boxShadow).toBe("");
+      expect(other.querySelector("[data-chosen-outline]")).toBeNull();
+    }
+  });
+});
+
+describe("SG-433 P15 wide choosing/closing never scrollTo (control)", () => {
+  test("wide choose and close do not call window.scrollTo", async () => {
+    const scrollTo = vi.fn();
+    (window as unknown as { scrollTo: unknown }).scrollTo = scrollTo;
+    renderApp("/wardrobe", true);
+    await untilCards();
+    fireEvent.click(screen.getByRole("link", { name: /Rain coat/ }));
+    await within(panel()).findByRole("heading", { name: "Rain coat", level: 2 });
+    fireEvent.click(within(panel()).getByRole("link", { name: "Close" }));
+    await waitFor(() => expect(pathname()).toBe("/wardrobe"));
+    expect(screen.getByText("Choose a garment to see it here.")).toBeInTheDocument();
+    expect(scrollTo).not.toHaveBeenCalled();
+  });
+});

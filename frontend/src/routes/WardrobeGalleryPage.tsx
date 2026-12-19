@@ -695,11 +695,10 @@ export function WardrobeGalleryPage({
                 display: "grid",
                 gridTemplateColumns: "minmax(0, 1fr) clamp(380px, 32vw, 460px)",
                 columnGap: 32,
-                alignItems: "start",
               }}
             >
               <div style={{ minWidth: 0 }}>{listContent}</div>
-              <div style={{ minWidth: 0 }}>{panel}</div>
+              <div style={{ minWidth: 0, marginTop: 32 }}>{panel}</div>
             </div>
           ) : (
             listContent
