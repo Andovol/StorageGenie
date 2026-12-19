@@ -1,11 +1,12 @@
 import os
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException, Request, Response
+from fastapi import Depends, FastAPI, HTTPException, Request, Response
 from fastapi.exceptions import RequestValidationError
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 
+from app.api.hidden_garments import reject_hidden_garment
 from app.api.v1.analytics import router as analytics_router
 from app.api.v1.assets import router as assets_router
 from app.api.v1.candidates import router as candidates_router
@@ -70,16 +71,16 @@ app.include_router(health_router, prefix="/v1")
 app.include_router(households_router, prefix="/v1")
 app.include_router(users_router, prefix="/v1")
 app.include_router(evidence_router, prefix="/v1")
-app.include_router(assets_router, prefix="/v1")
-app.include_router(locations_router, prefix="/v1")
-app.include_router(relations_router, prefix="/v1")
+app.include_router(assets_router, prefix="/v1", dependencies=[Depends(reject_hidden_garment)])
+app.include_router(locations_router, prefix="/v1", dependencies=[Depends(reject_hidden_garment)])
+app.include_router(relations_router, prefix="/v1", dependencies=[Depends(reject_hidden_garment)])
 app.include_router(export_router, prefix="/v1")
 app.include_router(jobs_router, prefix="/v1")
 app.include_router(review_tasks_router, prefix="/v1")
 app.include_router(candidates_router, prefix="/v1")
 app.include_router(chat_router, prefix="/v1")
-app.include_router(enrich_router, prefix="/v1")
-app.include_router(plugins_router, prefix="/v1")
+app.include_router(enrich_router, prefix="/v1", dependencies=[Depends(reject_hidden_garment)])
+app.include_router(plugins_router, prefix="/v1", dependencies=[Depends(reject_hidden_garment)])
 app.include_router(planning_router, prefix="/v1")
 app.include_router(analytics_router, prefix="/v1")
 app.include_router(reminders_router, prefix="/v1")

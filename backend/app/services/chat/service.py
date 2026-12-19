@@ -147,12 +147,13 @@ def _source_attributions(db: Session, asset_id: str) -> list[dict[str, Any]]:
 
 def _active_assets(db: Session, household_id: str) -> list[Asset]:
     """The household's ACTIVE assets, the population every catalogue read uses."""
-    return (
-        db.query(Asset)
-        .filter(Asset.household_id == household_id, lifecycle.active_clause())
-        .order_by(Asset.display_name)
-        .all()
+    from app.services.asset_kind import exclude_hidden_garments
+
+    query = db.query(Asset).filter(
+        Asset.household_id == household_id, lifecycle.active_clause()
     )
+    query = exclude_hidden_garments(query, Asset.id)
+    return query.order_by(Asset.display_name).all()
 
 
 def _unclassified_count(db: Session, household_id: str) -> int:

@@ -32,6 +32,7 @@ ALEMBIC_HEAD = _alembic_head()
 @router.get("/export")
 def export_catalog(household_id: str = Query(...), db: Session = Depends(get_db)):  # type: ignore[no-untyped-def]
     with db.begin():
+        # SG-428 G5: the export stays complete by design, hidden garments included.
         assets = db.query(Asset).filter_by(household_id=household_id).all()
         evidence = db.query(Evidence).filter_by(household_id=household_id).all()
         # SG-399 W-a3b1: one batched asset_kind read for the household (never

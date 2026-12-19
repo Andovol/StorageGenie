@@ -1,0 +1,7 @@
+FAILED tests/test_sg428_hidden_garments.py::test_r1_general_part_items_visible_switch_off
+FAILED tests/test_sg428_hidden_garments.py::test_r2_garment_hidden_switch_off_shown_switch_on
+FAILED tests/test_sg428_hidden_garments.py::test_r3_every_asset_route_404_for_hidden
+FAILED tests/test_sg428_hidden_garments.py::test_r5_patched_colour_and_other_household
+FAILED tests/test_sg428_hidden_garments.py::test_r7_chat_leaves_hidden_out - ...
+FAILED tests/test_sg428_hidden_garments.py::test_r8_query_counts - ModuleNotF...
+6 failed, 2 passed, 2 warnings in 4.60s

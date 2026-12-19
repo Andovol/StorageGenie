@@ -65,6 +65,65 @@ def only_module(query, asset_id_column, module: str):  # type: ignore[no-untyped
     return query.filter(subq)
 
 
+def exclude_hidden_garments(query, asset_id_column):  # type: ignore[no-untyped-def]
+    """SG-428 G1: drop only Wardrobe-made garments while the switch is off.
+
+    Hidden = switch off AND an `asset_kind` row with module `clothing` AND
+    any `plugin:wardrobe/colour` assertion (whatever its review state).
+    Switch on returns the query unchanged. `FIELD_COLOUR` is imported
+    inside the function because `wardrobe.py` imports this module at the
+    top, so a top-level import here would be circular.
+    """
+    from app.config import settings
+
+    if settings.sg_wardrobe_enabled:
+        return query
+    from sqlalchemy import and_, select
+
+    from app.models.assertion import Assertion
+    from app.models.asset_kind import AssetKind
+    from app.services.wardrobe import FIELD_COLOUR
+
+    kind_exists = (
+        select(AssetKind.asset_id)
+        .where(AssetKind.asset_id == asset_id_column, AssetKind.module == "clothing")
+        .exists()
+    )
+    colour_exists = (
+        select(Assertion.asset_id)
+        .where(Assertion.asset_id == asset_id_column, Assertion.field_path == FIELD_COLOUR)
+        .exists()
+    )
+    return query.filter(~and_(kind_exists, colour_exists))
+
+
+def is_hidden_garment(db, asset_id) -> bool:  # type: ignore[no-untyped-def]
+    """SG-428 G1: True only for an existing hidden garment (missing id: False)."""
+    from app.config import settings
+
+    if settings.sg_wardrobe_enabled:
+        return False
+    from sqlalchemy import select
+
+    from app.models.assertion import Assertion
+    from app.models.asset_kind import AssetKind
+    from app.services.wardrobe import FIELD_COLOUR
+
+    colour_exists = (
+        select(Assertion.asset_id)
+        .where(Assertion.asset_id == asset_id, Assertion.field_path == FIELD_COLOUR)
+        .exists()
+    )
+    row = db.execute(
+        select(AssetKind.asset_id).where(
+            AssetKind.asset_id == asset_id,
+            AssetKind.module == "clothing",
+            colour_exists,
+        )
+    ).first()
+    return row is not None
+
+
 def refresh_asset_kind(db, asset) -> object:  # type: ignore[no-untyped-def]
     """Insert or update the item's one `asset_kind` row (same transaction).
 
