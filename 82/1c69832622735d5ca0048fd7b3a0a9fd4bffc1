@@ -3,3 +3,5 @@ Dispatch-ID: SG-426 | Report: docs/worklogs/SG-426_report.md | Work-HEAD: 821c69
 Timing: started_at=2026-12-19T10:19:18Z ended_at=2026-12-19T10:22:37Z
 
 Settings: coder=opencode coder_source=command model=opencode-go/muse-ember-1.1 model_source=command effort=xhigh effort_source=command
+
+published_head=yes
