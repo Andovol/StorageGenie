@@ -1,0 +1,29 @@
+Dispatch-ID: SG-429.dbg | Report: note
+Debug-Report-Begin
+STAGE: unit start
+CAUSE: unknown. The failed unit SG-429 never reached its main process: no exec timestamps, ExecMainPID=0, no journal lines, and no SG-429 packet, launcher, log, or receipt exists. The evidence does not show why the unit never started.
+EVIDENCE:
+- debug-evidence.txt (line 1): "DISPATCH_EVIDENCE instance=SG-429.dbg failed_id=SG-429 utc=2026-12-19T10:42:33Z"
+- debug-evidence.txt (line 5): "TimeoutStartUSec=35min"
+- debug-evidence.txt (line 7): "Result=success"
+- debug-evidence.txt (lines 8-17): "ExecMainStartTimestamp=", "ExecMainExitTimestamp=", "ExecMainPID=0", "ExecMainCode=0", "ExecMainStatus=0", "InvocationID=" (all empty or zero)
+- debug-evidence.txt (line 20): "(no journal lines retained)"
+- docs/packets: no file matching SG-429* (the last packet listed is SG-428-hidden-garments-rule.md, 10:32)
+- output/dispatch: no SG-429.log, SG-429.launcher.sh, SG-429.build-config.json, or SG-429.print-logs. The only SG-429 files are the SG-429.dbg.* files of this debug run itself (SG-429.dbg.log is 0 bytes).
+- notes ref refs/notes/storagegenie-coder-reports: the only SG-429-related receipt-shaped note is for SG-428 ("Dispatch-ID: SG-428 | Report: docs/worklogs/SG-428_report.md"). No SG-429 receipt note was found.
+- git status: "?? output/" (untracked output directory only); origin/automation..automation = 0 commits ahead.
+- Not checked: the root-owned source named in evidence_staged. That key is not in the evidence file header, so the staged copy is the only evidence read.
+STRANDED WORK:
+- none attributable to SG-429. Current branch automation has 0 commits ahead of origin.
+- Other preserved refs (not from SG-429, listed for reference, none modified):
+  - refs/quarantine/preserve-20260907T083833Z -> 6d968569 "receipt(SG-008)"
+  - refs/quarantine/preserve-20261017T171411Z -> 7a99fc74 "SG-208 G1: remove the household switching UI"
+  - refs/quarantine/preserve-20261102T163542Z -> a6bab9ae "SG-279 report"
+  - refs/quarantine/preserve-20261114T195905Z -> 2fcc629c "SG-321 the screenshots SG-304 owes"
+  - refs/quarantine/flag-SG-300-20261110T212535Z, flag-SG-301r1-20261112T141057Z, flag-SG-311-20261112T143120Z, and SG-025/SG-066/SG-088/SG-208/SG-324 "debris" refs: quarantined debris from earlier slices, not SG-429.
+NEXT ACTION: needs the desk
+CONFIDENCE: low
+Reason: no SG-429 packet, launcher, log, or journal exists to show why the unit never started. To settle the cause, the desk needs the root-owned staged evidence named in evidence_staged, plus the systemd journal for the SG-429 unit (journalctl -u for that unit), which would show whether the unit was queued, blocked, or failed before exec.
+
+Debug-Report-End
+moved=no
