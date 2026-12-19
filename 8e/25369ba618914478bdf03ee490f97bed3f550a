@@ -27,3 +27,5 @@ Reason: no SG-429 packet, launcher, log, or journal exists to show why the unit 
 
 Debug-Report-End
 moved=no
+
+Timing: started_at=2026-12-19T10:42:33Z ended_at=2026-12-19T10:43:19Z
