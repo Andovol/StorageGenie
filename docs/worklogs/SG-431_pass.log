@@ -1,0 +1,14 @@
+
+ RUN  v1.6.1 /home/andrei/StorageGenie/frontend
+
+stderr | src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U1 wide page, heading, count, Add garment > Wardrobe heading, 7 of 7, filled Add garment, wide container 1440
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/routes/sg430-gallery-look.sg430.test.tsx  (19 tests) 1442ms
+
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Start at  11:33:31
+   Duration  2.53s (transform 241ms, setup 82ms, collect 209ms, tests 1.44s, environment 448ms, prepare 92ms)
+

@@ -1,0 +1,12 @@
+# SG-431 runtime diff prev(release-sg429 image) -> new(latest) over /app
+changed:
+changed static/index.html prev=c3b4dbf1afb804f66e8274cb7cc1ae211d907f7c137357e1d1572370b9ac428e new=8c41b668ef84446207a130590b44b58d6310bf1293da912900772a95781eff0d
+added static/assets/index-2xVRZwx_.js new=c762d0be482d76864ceb26a781dddd33ac8ab8746a7e15449f86f9cf29c76005
+added static/assets/index-CzyKQYVA.css new=3f892e3e6472c030d63e90de47fe94d2b88cc9d8f54a39cd910ad2f9d2a9d699
+removed static/assets/index-BXTXSk01.js prev=a72b6f9ee568d4cd676114d8fc7ed05a7952c7d6ac341b4823703e0e750e4d5e
+removed static/assets/index-r9CAbGsf.css prev=c267c7fc8ba8df1a0ae0c59f5083ee54ae1e4ac8da80483150e23bfbbfa35ef7
+woff2 (byte-identical, same names/hashes both images):
+  static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 size=11144 sha256=c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2
+  static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 size=30092 sha256=2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971
+Derived backend runtime set (git diff release-2026-12-19-sg429..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'): empty. Architect expectation (labelled mine): empty — measured backend runtime diff outside static/: none.
+Derived CSS set: frontend/src/theme/tokens.css.

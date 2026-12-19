@@ -1,0 +1,41 @@
+
+ RUN  v1.6.1 /home/andrei/StorageGenie/frontend
+
+stderr | src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U1 wide page, heading, count, Add garment > Wardrobe heading, 7 of 7, filled Add garment, wide container 1440
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ❯ src/routes/sg430-gallery-look.sg430.test.tsx  (19 tests | 1 failed) 1534ms
+   ❯ src/routes/sg430-gallery-look.sg430.test.tsx > SG-431 grid rule: base gallery grid shrinks below content > first .sg414-gallery-grid block holds repeat(2, minmax(0, 1fr))
+     → expected '.sg414-gallery-grid {\n  display: gri…' to contain 'repeat(2, minmax(0, 1fr))'
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-431 grid rule: base gallery grid shrinks below content > first .sg414-gallery-grid block holds repeat(2, minmax(0, 1fr))
+AssertionError: expected '.sg414-gallery-grid {\n  display: gri…' to contain 'repeat(2, minmax(0, 1fr))'
+
+- Expected
++ Received
+
+- repeat(2, minmax(0, 1fr))
++ .sg414-gallery-grid {
++   display: grid;
++   gap: 16px;
++   grid-template-columns: repeat(2, 1fr);
++ }
+
+ ❯ src/routes/sg430-gallery-look.sg430.test.tsx:493:19
+    491|     const m = css.match(/\.sg414-gallery-grid\s*\{([\s\S]*?)\}/);
+    492|     expect(m).not.toBeNull();
+    493|     expect(m![0]).toContain("repeat(2, minmax(0, 1fr))");
+       |                   ^
+    494|   });
+    495| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 18 passed (19)
+   Start at  11:33:25
+   Duration  2.61s (transform 242ms, setup 73ms, collect 209ms, tests 1.53s, environment 457ms, prepare 91ms)
+

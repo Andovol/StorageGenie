@@ -1,0 +1,138 @@
+
+ RUN  v1.6.1 /home/andrei/StorageGenie/frontend
+
+stderr | src/routes/sg420-wardrobe-filters.sg420.test.tsx > SG-420 T1 filter row > Part counted radiogroup, closed Colour button panel, Who wears it buttons
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U1 wide page, heading, count, Add garment > Wardrobe heading, 7 of 7, filled Add garment, wide container 1440
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/routes/sg312-screens.sg312.test.tsx > SG-312 Inbox in plain words (I3) > the job card shows the date as 5 Mar, 14:42, never the ISO string
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/components/catalog/catalog.test.tsx > ProductCard > renders the name and the kind line with no status dots (SG-330 R5: micro-pill + color-dots -> kind line, no dots)
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/routes/sg414-wardrobe-gallery.sg414.test.tsx > SG-414 T3 probe 404 is a plain not-found page > heading plus Back to catalog; none of the six words; no garments request
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/routes/sg312-screens.sg312.test.tsx  (10 tests) 596ms
+ ✓ src/routes/sg414-wardrobe-gallery.sg414.test.tsx  (9 tests) 676ms
+ ✓ src/routes/sg430-gallery-look.sg430.test.tsx  (19 tests) 1782ms
+ ✓ src/routes/sg420-wardrobe-filters.sg420.test.tsx  (12 tests) 1932ms
+ ✓ src/components/catalog/catalog.test.tsx  (37 tests) 1685ms
+stderr | src/routes/PantryPage.sg300.test.tsx > PantryPage SG-300 order > expired first (most overdue first), then soonest, dateless last, then by name
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/routes/PantryPage.sg300.test.tsx > PantryPage SG-300 notice > the notice clears after about six seconds
+Warning: An update to PantryPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at PantryPage (/home/andrei/StorageGenie/frontend/src/routes/PantryPage.tsx:314:36)
+    at Router (/home/andrei/StorageGenie/frontend/node_modules/react-router/dist/umd/react-router.development.js:1203:17)
+    at MemoryRouter (/home/andrei/StorageGenie/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at ThemeProvider (/home/andrei/StorageGenie/frontend/src/theme/ThemeProvider.tsx:22:26)
+    at QueryClientProvider (file:///home/andrei/StorageGenie/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:12:32)
+Warning: An update to PantryPage inside a test was not wrapped in act(...).
+
+When testing, code that causes React state updates should be wrapped into act(...):
+
+act(() => {
+  /* fire events that update state */
+});
+/* assert on the output */
+
+This ensures that you're testing the behavior the user would see in the browser. Learn more at https://reactjs.org/link/wrap-tests-with-act
+    at PantryPage (/home/andrei/StorageGenie/frontend/src/routes/PantryPage.tsx:314:36)
+    at Router (/home/andrei/StorageGenie/frontend/node_modules/react-router/dist/umd/react-router.development.js:1203:17)
+    at MemoryRouter (/home/andrei/StorageGenie/frontend/node_modules/react-router/dist/umd/react-router.development.js:1097:7)
+    at ThemeProvider (/home/andrei/StorageGenie/frontend/src/theme/ThemeProvider.tsx:22:26)
+    at QueryClientProvider (file:///home/andrei/StorageGenie/frontend/node_modules/@tanstack/react-query/build/modern/QueryClientProvider.js:12:32)
+
+ ✓ src/theme/theme.test.tsx  (11 tests) 227ms
+ ✓ src/routes/PantryPage.sg300.test.tsx  (19 tests) 574ms
+stderr | src/routes/sg307r1-fixes.sg307r1.test.tsx > SG-307r1 fix 1: Pantry tile buttons paper at the source > no tile button inline style names --card; buttons stay >= 40px tall
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/routes/sg307r1-fixes.sg307r1.test.tsx  (4 tests) 381ms
+stderr | src/sg330-r4.sg330.test.tsx > SG-330 R4 items per row > wide screens offer 4/5/6 with 5 pressed and five columns
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/components/shell/panel.sg307.test.tsx > SG-307 paper controls and 375 header > the shared rule exists and the toolbar, toggle and review select come out of it
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/components/shell/panel.sg307.test.tsx  (6 tests) 426ms
+ ✓ src/components/wardrobe/garmentFilters.sg430.test.ts  (7 tests) 8ms
+ ✓ src/sg330-r1.sg330.test.tsx  (4 tests) 8ms
+stdout | src/sg330-r1.sg330.test.tsx > SG-330 R1 Midnight tokens > every text-on-ground pair clears WCAG AA 4.5:1, light and dark
+SG-330 contrast light ink on ground: 15.35:1
+SG-330 contrast light muted on ground: 5.44:1
+SG-330 contrast light link on ground: 12.74:1
+SG-330 contrast light on-primary: 12.74:1
+SG-330 contrast light past: 7.42:1
+SG-330 contrast light soon: 7.25:1
+SG-330 contrast dark ink on ground: 15.31:1
+SG-330 contrast dark muted on ground: 7.58:1
+SG-330 contrast dark link on ground: 10.90:1
+SG-330 contrast dark on-primary: 10.90:1
+SG-330 contrast dark past: 9.54:1
+SG-330 contrast dark soon: 9.23:1
+
+ ✓ src/sg330-r4.sg330.test.tsx  (4 tests) 845ms
+ ✓ src/components/catalog/catalog.sg307.test.tsx  (6 tests) 154ms
+stderr | src/components/catalog/catalog.sg307.test.tsx > SG-307 catalog plain words, no mono, square paper > no font-mono class and the card shows the date, never Photo only (SG-325 P8)
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/sg330-r5.sg330.test.tsx > SG-330 R5 photo-first card > a past date reads Past its date with the day and month, no status chrome
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/sg330-r5.sg330.test.tsx  (5 tests) 138ms
+stderr | src/routes/sg301-screens.sg301.test.tsx > SG-301 header sizes > header renders no text under 13px and no Phase 0
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+Query data cannot be undefined. Please make sure to return a value other than undefined from your query function. Affected query key: ["ai-settings"]
+
+ ✓ src/routes/sg301-screens.sg301.test.tsx  (12 tests) 124ms
+ ✓ src/theme/sg312-design.sg312.test.tsx  (7 tests) 225ms
+stderr | src/theme/sg312-design.sg312.test.tsx > SG-312 paper ground on every page (I1) > the app shell wrapper paints --paper inline, not the bg-background class
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+stderr | src/sg330-r2.sg330.test.tsx > SG-330 R2 header plain words > the header offers Add item, searches your things, and carries no count box
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/sg330-r2.sg330.test.tsx  (1 test) 362ms
+ ✓ src/lib/labels.sg312.test.ts  (10 tests) 5ms
+stderr | src/sg330-r3.sg330.test.tsx > SG-330 R3 catalog heading > the catalog opens with Your things and the live count
+⚠️ React Router Future Flag Warning: React Router will begin wrapping state updates in `React.startTransition` in v7. You can use the `v7_startTransition` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_starttransition.
+⚠️ React Router Future Flag Warning: Relative route resolution within Splat routes is changing in v7. You can use the `v7_relativeSplatPath` future flag to opt-in early. For more information, see https://reactrouter.com/v6/upgrading/future#v7_relativesplatpath.
+
+ ✓ src/sg330-r3.sg330.test.tsx  (1 test) 311ms
+ ✓ src/lib/labels.sg301.test.ts  (10 tests) 6ms
+ ✓ src/components/shell/ItemInspectorDrawer.sg300.test.tsx  (2 tests) 236ms
+ ✓ src/lib/quantityText.sg300.test.ts  (8 tests) 3ms
+
+ Test Files  22 passed (22)
+      Tests  204 passed (204)
+   Start at  11:33:34
+   Duration  8.27s (transform 1.93s, setup 1.71s, collect 7.97s, tests 10.70s, environment 11.57s, prepare 2.56s)
+
