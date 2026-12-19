@@ -154,3 +154,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-427 | ember-1.1 (paid), xhigh | deploy rider | 137 s | 98 | yes | control greps on the previous image; every id 12 chars | dense report; wrapper gap named without its seconds |
 | SG-428 | ember-1.1 (paid), xhigh | backend rule + 8 tests | 330 s | 97 | yes | took the routes from the app, not a hand list; stopped on an old test instead of editing it | multi-clause report lines |
 | SG-429 | ember-1.1 (paid), xhigh | deploy rider + two test lines | 144 s | 98 | yes | per-item status counts without an id; control on the previous image | ignored the one-fact-per-line limit |
+| SG-430 | ember-1.1 (paid), xhigh | whole page rebuilt, 25 new tests, 5 old test files realigned | 491 s | 94 | yes | every look row built; disclosed the one edit outside its list with the failing assertion | kept a bare `1fr` grid track, so one long word widened the phone page; dense report |
