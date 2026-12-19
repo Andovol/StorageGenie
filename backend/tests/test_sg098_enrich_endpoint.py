@@ -164,7 +164,7 @@ def test_router_registered_at_both_main_sites_and_served() -> None:
         encoding="utf-8"
     )
     assert "from app.api.v1.enrich import router as enrich_router" in source
-    assert 'app.include_router(enrich_router, prefix="/v1")' in source
+    assert "app.include_router(enrich_router, prefix=\"/v1\"" in source
 
 
 # --------------------------------------------------------------------------- #

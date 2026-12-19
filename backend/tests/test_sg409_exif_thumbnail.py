@@ -11,10 +11,10 @@ never exact values.
 
 import io
 import os
+import tempfile
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parents[2]
-TEST_ROOT = REPO_ROOT / "output" / "SG-409-scratch" / "sg409-exif"
+TEST_ROOT = Path(tempfile.mkdtemp(prefix="storagegenie-sg409-exif-"))
 TEST_STORAGE_ROOT = TEST_ROOT / "storage"
 TEST_ROOT.mkdir(parents=True, exist_ok=True)
 TEST_STORAGE_ROOT.mkdir(parents=True, exist_ok=True)
