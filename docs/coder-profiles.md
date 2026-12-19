@@ -152,3 +152,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-425 | ember-1.1 (paid), xhigh | 12 shots + measured mockup table | 304 s | 95 | yes | measured the crop outline 25.87 px off the photo; caught and retook its own two bad shots | missed the misplaced corner handles; overlong report paragraphs |
 | SG-426 | ember-1.1 (paid), xhigh | small frontend fix, 10 tests | 199 s | 97 | yes | exact to the packet; named what jsdom cannot prove | wall-of-text report; JSX left unindented |
 | SG-427 | ember-1.1 (paid), xhigh | deploy rider | 137 s | 98 | yes | control greps on the previous image; every id 12 chars | dense report; wrapper gap named without its seconds |
+| SG-428 | ember-1.1 (paid), xhigh | backend rule + 8 tests | 330 s | 97 | yes | took the routes from the app, not a hand list; stopped on an old test instead of editing it | multi-clause report lines |

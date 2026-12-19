@@ -48,3 +48,4 @@ Moved out of `STATE.md` at the 2026-12-18 close; the original wording is `git sh
 - Start scratch servers, Chrome and the driver with `setsid nohup … < /dev/null &`: SG-424's frontend died with the tool call that launched it (188 s).
 - A shots packet asks, per picture, whether the whole framed subject is visible and whether it looks soft, and per row of controls, whether its edges line up (SG-424 missed all three in its own images).
 - A screen packet carries every part of the approved mockup as a numbered row, built or deliberately not (I117: W-d's packets did not, and nine of nine points differ).
+- Before writing "expected old-test changes: none", grep the tests for the literal text of every line the packet changes, not only for function names: some tests read a source file and pin a line (`test_sg098_enrich_endpoint.py:167`, SG-428).
