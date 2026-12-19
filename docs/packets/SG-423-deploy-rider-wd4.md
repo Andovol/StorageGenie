@@ -17,7 +17,7 @@
 
 The live app serves `release-sg421` (`docs/releases/2026-12-12-sg421.md`), built at the commit tagged `release-2026-12-12-sg421`. Since then (SG-422) only the frontend changed, plus tests: the hidden editor `/wardrobe/:id/edit`, a `patchGarment` client function, and the add page's save sentences moved to a shared file. **This rider ships the switch off and never turns it on**; no `.env` or compose file is touched. Expected (`UNVERIFIED` — derive it): **backend runtime** empty (`git diff --name-only release-2026-12-12-sg421..HEAD -- backend/ ':!backend/alembic' ':!backend/tests'`); `static/` — the JS bundle and `index.html` change; the CSS as derived by `git diff --name-only release-2026-12-12-sg421..HEAD -- 'frontend/src/*.css' 'frontend/src/**/*.css'` (empty → unchanged); both Instrument Sans `.woff2` byte-identical; **no dependency**; **no migration**. Any backend runtime file outside the derived set is a STOP in S0.
 
-**Census:** enumerate from `sqlite_master` with `type IN ('table','view')`; diff the name list against `docs/worklogs/SG-421_census.txt` with a reason per difference (expected: none). Counts against SG-421's: expected identical apart from what six days of the app's own daily pass and the owner's use account for; any difference is reported with its reason, not a STOP.
+**Census:** enumerate from `sqlite_master` with `type IN ('table','view')`; diff the name list against `docs/worklogs/SG-421_census.txt` with a reason per difference (expected: none). Counts against SG-421's: expected identical apart from what seven days of the app's own daily pass and the owner's use account for; any difference is reported with its reason, not a STOP.
 
 ## The way back — binds every goal, wins over any other instruction here (`PG-IC-03`)
 

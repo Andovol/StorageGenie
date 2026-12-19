@@ -146,3 +146,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-419 | ember-1.1, xhigh | deploy rider | 152 s | 98 | yes | 12-char ids as asked; named the wrapper/stamp gap | grep proves one string only |
 | SG-420 | ember-1.1, xhigh | page state + client + 12 tests + 1 permitted old-test edit | 835 s | 95 | yes | T7b/T7c deferred-promise race tests; edited only the permitted lines | ran vitest from repo root first; refs read in render |
 | SG-421 | ember-1.1, xhigh | deploy rider | 142 s | 97 | yes | four bundle greps incl. the prior slice's string | full ids beside the 12-char forms |
+| SG-422 | ember-1.1 (paid), xhigh | new page + client + pure function + 39 tests | 308 s | 96 | yes | whole-body assertions; ran vitest from `frontend/` first time; one third of the expected time | names a substring path check as the catching assertion |
