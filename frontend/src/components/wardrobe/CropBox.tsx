@@ -17,6 +17,7 @@ type CropBoxProps = {
   value: Crop | null;
   onChange: (next: Crop | null) => void;
   onError?: () => void;
+  disabled?: boolean;
 };
 
 const MIN = 0.05;
@@ -78,7 +79,14 @@ const CORNERS = [
   { key: "br", label: "Bottom right corner" },
 ] as const;
 
-export function CropBox({ src, value, onChange, onError }: CropBoxProps) {
+const HANDLE_TRANSFORM: Record<Corner, string> = {
+  tl: "translate(-50%, -50%)",
+  tr: "translate(50%, -50%)",
+  bl: "translate(-50%, 50%)",
+  br: "translate(50%, 50%)",
+};
+
+export function CropBox({ src, value, onChange, onError, disabled = false }: CropBoxProps) {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const dragRef = useRef<Drag | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -95,7 +103,7 @@ export function CropBox({ src, value, onChange, onError }: CropBoxProps) {
   };
 
   const startCreate = (e: React.PointerEvent) => {
-    if (!loaded) return;
+    if (!loaded || disabled) return;
     const p = toFraction(e.clientX, e.clientY);
     dragRef.current = { kind: "create", ax: clamp01(p.fx), ay: clamp01(p.fy) };
     capture(e);
@@ -103,7 +111,7 @@ export function CropBox({ src, value, onChange, onError }: CropBoxProps) {
 
   const startMove = (e: React.PointerEvent) => {
     e.stopPropagation();
-    if (!loaded || !value) return;
+    if (!loaded || !value || disabled) return;
     const p = toFraction(e.clientX, e.clientY);
     dragRef.current = { kind: "move", ox: p.fx - value.x, oy: p.fy - value.y };
     capture(e);
@@ -111,13 +119,17 @@ export function CropBox({ src, value, onChange, onError }: CropBoxProps) {
 
   const startResize = (corner: Corner, right: number, bottom: number) => (e: React.PointerEvent) => {
       e.stopPropagation();
-      if (!loaded) return;
+      if (!loaded || disabled) return;
       dragRef.current = { kind: "resize", corner, right, bottom };
       capture(e);
     };
 
   const onMove = (e: React.PointerEvent) => {
     const d = dragRef.current;
+    if (disabled) {
+      dragRef.current = null;
+      return;
+    }
     if (!d || !loaded) return;
     if (d.kind === "move" && !value) return;
     if (d.kind === "resize" && !value) return;
@@ -161,7 +173,7 @@ export function CropBox({ src, value, onChange, onError }: CropBoxProps) {
   const step = (e: React.KeyboardEvent) => (e.shiftKey ? 0.1 : 0.01);
 
   const onAreaKey = (e: React.KeyboardEvent) => {
-    if (!value) return;
+    if (!value || disabled) return;
     const s = step(e);
     let { x, y } = value;
     if (e.key === "ArrowLeft") x -= s;
@@ -178,7 +190,7 @@ export function CropBox({ src, value, onChange, onError }: CropBoxProps) {
   };
 
   const onCornerKey = (corner: Corner) => (e: React.KeyboardEvent) => {
-      if (!value) return;
+      if (!value || disabled) return;
       // The handles live inside the crop area: stop the area's own arrow
       // handler from moving the whole rectangle on top of the corner move.
       e.stopPropagation();
@@ -225,8 +237,17 @@ export function CropBox({ src, value, onChange, onError }: CropBoxProps) {
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       onDragStart={(e) => e.preventDefault()}
-      style={{ position: "relative", display: "inline-block", maxWidth: "100%", touchAction: "none" }}
+      style={{ display: "inline-block", maxWidth: "100%", touchAction: "none" }}
     >
+      <div
+        data-testid="sg426-photo-frame"
+        style={{
+          position: "relative",
+          display: "block",
+          width: "fit-content",
+          maxWidth: "100%",
+        }}
+      >
       <img
         ref={imgRef}
         data-testid="sg409-photo"
@@ -261,6 +282,7 @@ export function CropBox({ src, value, onChange, onError }: CropBoxProps) {
             <button
               key={c.key}
               type="button"
+              disabled={disabled}
               aria-label={c.label}
               onPointerDown={startResize(c.key, right, bottom)}
               onKeyDown={onCornerKey(c.key)}
@@ -271,7 +293,7 @@ export function CropBox({ src, value, onChange, onError }: CropBoxProps) {
                 right: c.key === "tr" || c.key === "br" ? 0 : undefined,
                 top: c.key === "tl" || c.key === "tr" ? 0 : undefined,
                 bottom: c.key === "bl" || c.key === "br" ? 0 : undefined,
-                transform: "translate(-50%, -50%)",
+                transform: HANDLE_TRANSFORM[c.key],
                 marginLeft: c.key === "tl" || c.key === "bl" ? 0 : undefined,
                 backgroundColor: "hsl(var(--paper))",
                 border: "2px solid hsl(var(--ink))",
@@ -283,10 +305,12 @@ export function CropBox({ src, value, onChange, onError }: CropBoxProps) {
           ))}
         </div>
       ) : null}
+      </div>
       <div style={{ marginTop: 12 }}>
         {value ? (
           <button
             type="button"
+            disabled={disabled}
             onClick={() => onChange(null)}
             className={THEMED_CONTROL_CLASS}
             style={{ ...CONTROL_STYLE, minHeight: 44 }}
@@ -296,6 +320,7 @@ export function CropBox({ src, value, onChange, onError }: CropBoxProps) {
         ) : (
           <button
             type="button"
+            disabled={disabled}
             onClick={() => onChange({ x: 0.1, y: 0.1, w: 0.8, h: 0.8 })}
             className={THEMED_CONTROL_CLASS}
             style={{ ...CONTROL_STYLE, minHeight: 44 }}

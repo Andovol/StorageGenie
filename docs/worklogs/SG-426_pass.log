@@ -1,0 +1,29 @@
+SG-426 PASS (after G1-G5, first run)
+ Test Files  2 passed (2)
+      Tests  10 passed (10)
+SG-426 named files run 1
+frontend/src/components/wardrobe/ChoiceGroup.sg418.test.tsx
+frontend/src/components/wardrobe/CropBox.sg409.test.tsx
+frontend/src/components/wardrobe/CropBox.sg411.test.tsx
+frontend/src/components/wardrobe/CropBox.sg426.test.tsx
+frontend/src/components/wardrobe/garmentChanges.sg422.test.ts
+frontend/src/routes/sg409-wardrobe-add.sg409.test.tsx
+frontend/src/routes/sg411-wardrobe-add-fields.sg411.test.tsx
+frontend/src/routes/sg418-wardrobe-add-groups.sg418.test.tsx
+frontend/src/routes/sg422-wardrobe-editor.sg422.test.tsx
+frontend/src/routes/sg426-save-lock.sg426.test.tsx
+ Test Files  10 passed (10)
+      Tests  102 passed (102)
+SG-426 named files run 2
+frontend/src/components/wardrobe/ChoiceGroup.sg418.test.tsx
+frontend/src/components/wardrobe/CropBox.sg409.test.tsx
+frontend/src/components/wardrobe/CropBox.sg411.test.tsx
+frontend/src/components/wardrobe/CropBox.sg426.test.tsx
+frontend/src/components/wardrobe/garmentChanges.sg422.test.ts
+frontend/src/routes/sg409-wardrobe-add.sg409.test.tsx
+frontend/src/routes/sg411-wardrobe-add-fields.sg411.test.tsx
+frontend/src/routes/sg418-wardrobe-add-groups.sg418.test.tsx
+frontend/src/routes/sg422-wardrobe-editor.sg422.test.tsx
+frontend/src/routes/sg426-save-lock.sg426.test.tsx
+ Test Files  10 passed (10)
+      Tests  102 passed (102)

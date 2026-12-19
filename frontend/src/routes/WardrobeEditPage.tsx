@@ -236,6 +236,10 @@ function GarmentEditForm({
   return (
     <PageContainer variant="form" className="text-foreground">
       <h1 className="page-header text-foreground">Edit clothing</h1>
+      <fieldset
+        disabled={savePending}
+        style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}
+      >
       <label
         htmlFor="sg422-photo-input"
         className="file-pick"
@@ -264,6 +268,7 @@ function GarmentEditForm({
             src={thumbSrc}
             value={crop}
             onChange={setCrop}
+            disabled={savePending}
             onError={() => setPhotoError(true)}
           />
           <div style={{ marginTop: 12 }}>
@@ -419,6 +424,9 @@ function GarmentEditForm({
           />
         </div>
 
+      </div>
+      </fieldset>
+      <div style={{ marginTop: 20 }}>
         <div style={{ marginTop: 20 }}>
           <button
             type="button"

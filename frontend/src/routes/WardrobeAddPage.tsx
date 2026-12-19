@@ -222,10 +222,10 @@ export function WardrobeAddPage() {
 
   const photoReady = Boolean(evidenceId && !thumbError);
   const canSaveInputs = Boolean(photoReady && part && colour);
-  const saveDisabled = !canSaveInputs || savePending;
+  const saveDisabled = !canSaveInputs || savePending || uploading;
 
   const onSave = async () => {
-    if (!canSaveInputs || savePending || !evidenceId || !part || !colour) return;
+    if (!canSaveInputs || savePending || uploading || !evidenceId || !part || !colour) return;
     setSavePending(true);
     setSaveError(null);
     const body: GarmentCreateBody = { part, colour, evidence_id: evidenceId };
@@ -256,6 +256,10 @@ export function WardrobeAddPage() {
   return (
     <PageContainer variant="form" className="text-foreground">
       <h1 className="page-header text-foreground">Add clothing</h1>
+      <fieldset
+        disabled={savePending}
+        style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}
+      >
       <label
         htmlFor="sg409-photo-input"
         className="file-pick"
@@ -284,6 +288,7 @@ export function WardrobeAddPage() {
             src={buildUrl(`/v1/evidence/${evidenceId}/thumb/512`, { household_id: effective })}
             value={crop}
             onChange={setCrop}
+            disabled={savePending}
             onError={() => setThumbError(true)}
           />
           <div style={{ marginTop: 12 }}>
@@ -406,6 +411,9 @@ export function WardrobeAddPage() {
           />
         </div>
 
+      </div>
+      </fieldset>
+      <div style={{ marginTop: 20 }}>
         <div style={{ marginTop: 20 }}>
           <button
             type="button"

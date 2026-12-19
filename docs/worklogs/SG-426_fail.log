@@ -1,0 +1,13 @@
+SG-426 FAIL (before change)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/routes/sg426-save-lock.sg426.test.tsx > SG-426 T5 editor locks while PATCH held, unlocks after 422 > held save disables file/name/size/wearer/radios/Done/Use whole photo; Cancel live; 422 restores
+ FAIL  src/routes/sg426-save-lock.sg426.test.tsx > SG-426 T6 editor Keep the old photo locks during held save > new photo chosen, held save: Keep the old photo and file input disabled
+ FAIL  src/routes/sg426-save-lock.sg426.test.tsx > SG-426 T7 add page locks while save held; Save disabled during upload > held save disables file/radios/fields; 500 restores with values kept, Save enabled
+ FAIL  src/routes/sg426-save-lock.sg426.test.tsx > SG-426 T7 add page locks while save held; Save disabled during upload > everything chosen, second upload held: Save disabled until it resolves
+ FAIL  src/components/wardrobe/CropBox.sg426.test.tsx > SG-426 T1 frame is exactly the photo > frame holds photo and Crop area, not the button; nearest positioned ancestor is the frame
+ FAIL  src/components/wardrobe/CropBox.sg426.test.tsx > SG-426 T2 handles centred on their corners > each transform matches its corner anchor
+ FAIL  src/components/wardrobe/CropBox.sg426.test.tsx > SG-426 T3 disabled blocks gestures, keys and buttons > with a crop: no press/move/key changes anything; buttons and handles disabled
+ FAIL  src/components/wardrobe/CropBox.sg426.test.tsx > SG-426 T3 disabled blocks gestures, keys and buttons > without a crop: Add crop button disabled
+ FAIL  src/components/wardrobe/CropBox.sg426.test.tsx > SG-426 T3 disabled blocks gestures, keys and buttons > a drag started before disabled turns true changes nothing after it
+ Test Files  2 failed (2)
+      Tests  9 failed | 1 passed (10)
