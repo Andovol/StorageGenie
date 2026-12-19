@@ -12,6 +12,8 @@ import { MemoryRouter, Route, Routes, useLocation, useNavigationType } from "rea
 import { cropView } from "../components/wardrobe/cropView";
 import { ChoiceGroup } from "../components/wardrobe/ChoiceGroup";
 import { PARTS } from "../components/wardrobe/parts";
+// @ts-expect-error: node:fs is available in the vitest runtime; @types/node is intentionally not a project dependency
+import { readFileSync } from "node:fs";
 
 const householdCtl = { mode: "ok" as "ok" | "error" | "empty" };
 
@@ -480,5 +482,14 @@ describe("SG-430 U11 ChoiceGroup control: no new prop, markup unchanged", () => 
     expect(container.innerHTML).toBe(
       `<div role="radiogroup" aria-label="Part"><div style="margin-bottom: 8px; font-size: 13px;">Part</div><div style="display: flex; flex-wrap: wrap; gap: 8px;"><button type="button" role="radio" aria-checked="false" tabindex="0" class="sg-paper-control focus-ring" style="padding: 6px 12px; min-width: 44px; min-height: 44px; cursor: pointer; font-size: 13px; border-radius: 0; font-weight: 400; display: inline-flex; align-items: center;">Top</button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="sg-paper-control focus-ring" style="padding: 6px 12px; min-width: 44px; min-height: 44px; cursor: pointer; font-size: 13px; border-radius: 0; font-weight: 400; display: inline-flex; align-items: center;">Jacket</button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="sg-paper-control focus-ring" style="padding: 6px 12px; min-width: 44px; min-height: 44px; cursor: pointer; font-size: 13px; border-radius: 0; font-weight: 400; display: inline-flex; align-items: center;">Bottom</button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="sg-paper-control focus-ring" style="padding: 6px 12px; min-width: 44px; min-height: 44px; cursor: pointer; font-size: 13px; border-radius: 0; font-weight: 400; display: inline-flex; align-items: center;">One-piece</button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="sg-paper-control focus-ring" style="padding: 6px 12px; min-width: 44px; min-height: 44px; cursor: pointer; font-size: 13px; border-radius: 0; font-weight: 400; display: inline-flex; align-items: center;">Shoes</button><button type="button" role="radio" aria-checked="false" tabindex="-1" class="sg-paper-control focus-ring" style="padding: 6px 12px; min-width: 44px; min-height: 44px; cursor: pointer; font-size: 13px; border-radius: 0; font-weight: 400; display: inline-flex; align-items: center;">Accessory</button></div></div>`
     );
+  });
+});
+
+describe("SG-431 grid rule: base gallery grid shrinks below content", () => {
+  test("first .sg414-gallery-grid block holds repeat(2, minmax(0, 1fr))", () => {
+    const css = readFileSync("src/theme/tokens.css", "utf8");
+    const m = css.match(/\.sg414-gallery-grid\s*\{([\s\S]*?)\}/);
+    expect(m).not.toBeNull();
+    expect(m![0]).toContain("repeat(2, minmax(0, 1fr))");
   });
 });
