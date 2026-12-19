@@ -367,3 +367,7 @@ Read as: **D78** — every builder slice from SG-418 on runs on `opencode-go/mus
 **2026-12-18, verbatim:** *"D80 - use the Muse Ember 1.1 (not free) name now"*
 
 Read as: **D80** — every builder slice from SG-422 on runs on `opencode-go/muse-ember-1.1` effort `xhigh` (effort unchanged from D78), now, without first using the free sibling. It draws on the owner's OpenCode Go allowance. Replaces D78's model name, which the provider withdrew. Desk told on Launcher #125 (`D636`).
+
+**2026-12-19, verbatim:** *"D82 - as recommended."*
+
+Read as: **D82** — option A of the Wardrobe look plan: all four screens (gallery, garment page, add page, editor) are brought to the approved mockup (D57) before the owner's walk on mock clothes, about 14 runs by estimate; the colour filter, which the mockup does not have, stays, closed behind one *Colour* button that lists only colours owned. Reviews WLOOK-A (blind), WLOOK-B.

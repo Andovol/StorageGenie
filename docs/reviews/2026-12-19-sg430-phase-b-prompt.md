@@ -1,0 +1,10 @@
+Second opinion, critique + builder walk, for StorageGenie, review SG430-B. Read the packet `docs/packets/SG-430-look1-gallery.md`, `frontend/src/routes/WardrobeGalleryPage.tsx`, `frontend/src/components/wardrobe/ChoiceGroup.tsx`, `frontend/src/components/wardrobe/cropView.ts`, `frontend/src/components/wardrobe/parts.ts`, `frontend/src/components/wardrobe/palette.ts`, `frontend/src/components/shell/PageContainer.tsx`, `frontend/src/routes/sg420-wardrobe-filters.sg420.test.tsx`, `frontend/src/routes/sg414-wardrobe-gallery.sg414.test.tsx`, `docs/reviews/2026-12-19-wlook-phase-b-report.md`. List every file you read beyond those.
+
+The Architect's pick, verbatim: "Rebuild the gallery in one slice, not the two the look plan named: load the household's garments once without filters, filter and count in the page, and build the approved look row by row (L1-L10). The current builder finished a whole new page with 17 test groups in 308 s, so splitting would only add a deploy. The colour filter sits behind one closed button; above four people the wearer buttons fall back to the drop-down."
+
+1. Strongest case against the pick, with evidence (file:line, a quote, a measurement). What observation would settle it?
+2. **Walk the packet as the builder would** and name every STOP you would hit: two rows that contradict each other, a count that cannot be what a test expects (work U2, U4, U5 and U7 out by hand on the seven garments), an option or state with no rule, an accessible name a test cannot find, an old test outside the list that will fail, a file outside the ceiling that must change, a behaviour of T1-T10 that the new design cannot keep, a render loop from moving the refs into state.
+3. A person on a 375 px phone and a person using only the keyboard or a screen reader: what is worse than today?
+4. Is anything in the approved look (M1-M7 in `docs/packets/SG-424-we1-shots-gallery-viewer.md`) missing from L1-L10 and not named as left out?
+
+Label anything without evidence `opinion`. Under 500 words. Do not ask questions back.
