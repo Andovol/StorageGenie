@@ -10,10 +10,18 @@ export function GarmentTile({
   garment,
   householdId,
   wearerName,
+  search,
+  chosen,
+  replace,
+  onOpen,
 }: {
   garment: WardrobeGarment;
   householdId: string;
   wearerName: string | null;
+  search?: string;
+  chosen?: boolean;
+  replace?: boolean;
+  onOpen?: (id: string) => void;
 }) {
   const caption = garmentCaption(garment);
   const part = PARTS.find((p) => p.slug === garment.part)?.label ?? garment.part;
@@ -56,7 +64,11 @@ export function GarmentTile({
 
   return (
     <Link
-      to={`/wardrobe/${garment.id}`}
+      to={`/wardrobe/${garment.id}${search ?? ""}`}
+      replace={replace}
+      onClick={() => onOpen?.(garment.id)}
+      data-garment-id={garment.id}
+      aria-current={chosen ? "true" : undefined}
       aria-label={caption}
       aria-describedby={hasSub ? subId : undefined}
       className="focus-ring"
@@ -70,6 +82,7 @@ export function GarmentTile({
         backgroundColor: "hsl(var(--card))",
         border: "1px solid hsl(var(--line))",
         textDecoration: "none",
+        boxShadow: chosen ? "inset 0 0 0 2px hsl(var(--link))" : undefined,
       }}
     >
       <div

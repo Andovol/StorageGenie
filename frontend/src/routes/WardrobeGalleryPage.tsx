@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useState, type ReactNode, type Ref } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import { Plus } from "lucide-react";
 import { useHouseholdContext } from "../hooks/HouseholdContext";
@@ -27,9 +27,11 @@ const WEARER_KEY = "sg.wardrobe.wearer";
 const COLOUR_PANEL_ID = "sg430-colour-panel";
 const REMEMBERED = "Remembered on this device. Everyone can see every garment.";
 
-function GalleryTitle() {
+function GalleryTitle({ titleRef }: { titleRef?: Ref<HTMLHeadingElement> }) {
   return (
     <h1
+      ref={titleRef}
+      tabIndex={titleRef ? -1 : undefined}
       className="sg430-gallery-title text-foreground"
       style={{
         fontSize: 44,
@@ -71,7 +73,7 @@ function AddGarmentLink() {
   );
 }
 
-function GalleryHeader({ countText }: { countText: string | null }) {
+function GalleryHeader({ countText, titleRef }: { countText: string | null; titleRef?: Ref<HTMLHeadingElement> }) {
   return (
     <div
       style={{
@@ -83,7 +85,7 @@ function GalleryHeader({ countText }: { countText: string | null }) {
       }}
     >
       <div>
-        <GalleryTitle />
+        <GalleryTitle titleRef={titleRef} />
         {countText !== null ? (
           <div
             role="status"
@@ -98,7 +100,17 @@ function GalleryHeader({ countText }: { countText: string | null }) {
   );
 }
 
-export function WardrobeGalleryPage() {
+export function WardrobeGalleryPage({
+  chosenId,
+  panel,
+  onCardOpen,
+  titleRef,
+}: {
+  chosenId?: string | null;
+  panel?: ReactNode;
+  onCardOpen?: (id: string) => void;
+  titleRef?: Ref<HTMLHeadingElement>;
+} = {}) {
   const {
     households,
     isError: householdsIsError,
@@ -291,7 +303,7 @@ export function WardrobeGalleryPage() {
   if (householdsIsError) {
     return (
       <PageContainer variant="wide" className="text-foreground">
-        <GalleryTitle />
+        <GalleryTitle titleRef={titleRef} />
         <div role="alert" style={{ marginTop: 12 }}>
           Could not load households: {String(householdsError)}
         </div>
@@ -302,7 +314,7 @@ export function WardrobeGalleryPage() {
   if (!effective) {
     return (
       <PageContainer variant="wide" className="text-foreground">
-        <GalleryTitle />
+        <GalleryTitle titleRef={titleRef} />
         <div className="text-muted-foreground" style={{ marginTop: 12 }}>
           No household available — seed the database first.
         </div>
@@ -502,6 +514,63 @@ export function WardrobeGalleryPage() {
     }
   }
 
+  const searchSuffix = searchParams.toString() ? `?${searchParams.toString()}` : "";
+  const listContent = filtered.length === 0 ? (
+    <div
+      style={{
+        marginTop: 24,
+        border: "1px dashed hsl(var(--line))",
+        padding: 24,
+      }}
+    >
+      <div>No clothes match these filters.</div>
+      <button
+        type="button"
+        onClick={clearFilters}
+        className="sg-paper-control focus-ring"
+        style={{
+          marginTop: 12,
+          padding: "6px 12px",
+          minHeight: 44,
+          cursor: "pointer",
+          fontSize: 13,
+          borderRadius: 0,
+        }}
+      >
+        Clear filters
+      </button>
+    </div>
+  ) : (
+    groups.map((gr) => (
+      <section key={gr.slug} style={{ marginTop: 32 }}>
+        <h2 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>
+          {gr.label}{" "}
+          <span style={{ fontWeight: 400, color: "hsl(var(--muted-foreground))" }}>
+            {gr.items.length}
+          </span>
+        </h2>
+        <ul
+          className="sg414-gallery-grid"
+          style={{ listStyle: "none", margin: "12px 0 0", padding: 0 }}
+        >
+          {gr.items.map((g) => (
+            <li key={g.id}>
+              <GarmentTile
+                garment={g}
+                householdId={effective}
+                wearerName={wearerTextFor(g)}
+                search={searchSuffix}
+                chosen={chosenId === g.id}
+                replace={panel !== undefined && !!chosenId}
+                onOpen={onCardOpen}
+              />
+            </li>
+          ))}
+        </ul>
+      </section>
+    ))
+  );
+
   const countText =
     listState === "ok" && !waitingForPeople && !isEmptyWardrobe
       ? `${countMatching(all, filters)} of ${all.length} garments shown`
@@ -509,7 +578,7 @@ export function WardrobeGalleryPage() {
 
   return (
     <PageContainer variant="wide" className="text-foreground">
-      <GalleryHeader countText={countText} />
+      <GalleryHeader countText={countText} titleRef={titleRef} />
 
       {listState === "loading" ? (
         <div style={{ marginTop: 12 }}>Loading clothes…</div>
@@ -620,58 +689,20 @@ export function WardrobeGalleryPage() {
             ) : null}
           </div>
 
-          {filtered.length === 0 ? (
+          {panel !== undefined ? (
             <div
               style={{
-                marginTop: 24,
-                border: "1px dashed hsl(var(--line))",
-                padding: 24,
+                display: "grid",
+                gridTemplateColumns: "minmax(0, 1fr) clamp(380px, 32vw, 460px)",
+                columnGap: 32,
+                alignItems: "start",
               }}
             >
-              <div>No clothes match these filters.</div>
-              <button
-                type="button"
-                onClick={clearFilters}
-                className="sg-paper-control focus-ring"
-                style={{
-                  marginTop: 12,
-                  padding: "6px 12px",
-                  minHeight: 44,
-                  cursor: "pointer",
-                  fontSize: 13,
-                  borderRadius: 0,
-                }}
-              >
-                Clear filters
-              </button>
+              <div style={{ minWidth: 0 }}>{listContent}</div>
+              <div style={{ minWidth: 0 }}>{panel}</div>
             </div>
           ) : (
-            groups.map((gr) => (
-              <section key={gr.slug} style={{ marginTop: 32 }}>
-                <h2 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>
-                  {gr.label}{" "}
-                  <span
-                    style={{ fontWeight: 400, color: "hsl(var(--muted-foreground))" }}
-                  >
-                    {gr.items.length}
-                  </span>
-                </h2>
-                <ul
-                  className="sg414-gallery-grid"
-                  style={{ listStyle: "none", margin: "12px 0 0", padding: 0 }}
-                >
-                  {gr.items.map((g) => (
-                    <li key={g.id}>
-                      <GarmentTile
-                        garment={g}
-                        householdId={effective}
-                        wearerName={wearerTextFor(g)}
-                      />
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))
+            listContent
           )}
         </>
       ) : null}

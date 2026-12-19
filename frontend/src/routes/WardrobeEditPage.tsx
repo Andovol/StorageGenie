@@ -10,7 +10,7 @@
  * what changed (garmentChanges), guarded by If-Match with the loaded version.
  */
 import { useEffect, useRef, useState, type CSSProperties } from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useHouseholdContext } from "../hooks/HouseholdContext";
 import { PageContainer } from "../components/shell/PageContainer";
 import {
@@ -63,13 +63,13 @@ function PlainNotFound() {
   );
 }
 
-function ItemNotFound() {
+function ItemNotFound({ searchSuffix = "" }: { searchSuffix?: string }) {
   return (
     <PageContainer variant="form" className="text-foreground">
       <h1 className="page-header text-foreground">Page not found</h1>
       <div style={{ fontSize: 13, color: "hsl(var(--ink))" }}>This item is not in your clothes.</div>
       <div>
-        <Link to="/wardrobe" className="text-link focus-ring" style={LINK_STYLE}>
+        <Link to={`/wardrobe${searchSuffix}`} className="text-link focus-ring" style={LINK_STYLE}>
           Back to clothes
         </Link>
       </div>
@@ -87,8 +87,10 @@ function GarmentEditForm({
   peopleStatus,
   onReload,
   onGone,
+  searchSuffix = "",
 }: {
   garment: WardrobeGarment;
+  searchSuffix?: string;
   paletteItems: string[];
   householdId: string;
   users: HouseholdUser[];
@@ -188,7 +190,7 @@ function GarmentEditForm({
     setSaveError(null);
     try {
       await patchGarment(householdId, garment.id, garment.version as number, garmentChanges(garment, formValues));
-      if (liveRef.current) navigate(`/wardrobe/${garment.id}`, { replace: true });
+      if (liveRef.current) navigate(`/wardrobe/${garment.id}${searchSuffix}`, { replace: true });
     } catch (e) {
       if (e instanceof WardrobeSaveError && e.status === 404) {
         onGone(e.detail);
@@ -455,7 +457,7 @@ function GarmentEditForm({
             </div>
           ) : null}
           <div style={{ marginTop: 12 }}>
-            <Link to={`/wardrobe/${garment.id}`} className="text-link focus-ring" style={LINK_STYLE}>
+            <Link to={`/wardrobe/${garment.id}${searchSuffix}`} className="text-link focus-ring" style={LINK_STYLE}>
               Cancel
             </Link>
           </div>
@@ -474,6 +476,8 @@ export function WardrobeEditPage() {
   } = useHouseholdContext();
   const effective = householdId || households?.[0]?.id || "";
   const { id: garmentId } = useParams<{ id: string }>();
+  const [editorSearchParams] = useSearchParams();
+  const searchSuffix = editorSearchParams.toString() ? `?${editorSearchParams.toString()}` : "";
 
   const [probe, setProbe] = useState<"loading" | "notFound" | "error" | "ok">("loading");
   const [probeTick, setProbeTick] = useState(0);
@@ -613,7 +617,7 @@ export function WardrobeEditPage() {
   }
 
   if (gone) {
-    return gone.detail === "Not Found" ? <PlainNotFound /> : <ItemNotFound />;
+    return gone.detail === "Not Found" ? <PlainNotFound /> : <ItemNotFound searchSuffix={searchSuffix} />;
   }
 
   if (itemState.kind === "loading") {
@@ -629,7 +633,7 @@ export function WardrobeEditPage() {
   }
 
   if (itemState.kind === "notFound") {
-    return <ItemNotFound />;
+    return <ItemNotFound searchSuffix={searchSuffix} />;
   }
 
   if (itemState.kind === "error") {
@@ -658,6 +662,7 @@ export function WardrobeEditPage() {
       peopleStatus={peopleStatus}
       onReload={reloadGarment}
       onGone={(detail) => setGone({ detail })}
+      searchSuffix={searchSuffix}
     />
   );
 }

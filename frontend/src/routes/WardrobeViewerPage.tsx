@@ -8,7 +8,7 @@
  * never alerts. The crop box shows the whole crop exactly (cropView); Show
  * whole photo shows the whole picture instead.
  */
-import { useEffect, useState, type CSSProperties } from "react";
+import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useHouseholdContext } from "../hooks/HouseholdContext";
 import { PageContainer } from "../components/shell/PageContainer";
@@ -45,14 +45,49 @@ const BUTTON_STYLE: CSSProperties = {
   fontSize: 13,
 };
 
-function PlainNotFound() {
+type HeadingRef = (el: HTMLElement | null) => void;
+
+function Shell({ panel, children }: { panel: boolean; children: ReactNode }) {
+  if (panel) return <div>{children}</div>;
   return (
     <PageContainer variant="form" className="text-foreground">
-      <h1 className="page-header text-foreground">Page not found</h1>
+      {children}
+    </PageContainer>
+  );
+}
+
+function ViewerHeading({
+  panel,
+  headingRef,
+  children,
+}: {
+  panel: boolean;
+  headingRef?: HeadingRef;
+  children: ReactNode;
+}) {
+  const tabIndex = headingRef ? -1 : undefined;
+  if (panel) {
+    return (
+      <h2 ref={headingRef} tabIndex={tabIndex} className="page-header text-foreground">
+        {children}
+      </h2>
+    );
+  }
+  return (
+    <h1 ref={headingRef} tabIndex={tabIndex} className="page-header text-foreground">
+      {children}
+    </h1>
+  );
+}
+
+function PlainNotFound({ panel, headingRef }: { panel: boolean; headingRef?: HeadingRef }) {
+  return (
+    <Shell panel={panel}>
+      <ViewerHeading panel={panel} headingRef={headingRef}>Page not found</ViewerHeading>
       <Link to="/" className="text-link focus-ring" style={LINK_STYLE}>
         Back to catalog
       </Link>
-    </PageContainer>
+    </Shell>
   );
 }
 
@@ -116,7 +151,17 @@ function ColourValue({ slug }: { slug: string }) {
   );
 }
 
-export function WardrobeViewerPage() {
+export function WardrobeViewerPage({
+  garmentId: garmentIdProp,
+  panel = false,
+  search = "",
+  headingRef,
+}: {
+  garmentId?: string;
+  panel?: boolean;
+  search?: string;
+  headingRef?: HeadingRef;
+} = {}) {
   // Household exactly as frontend/src/routes/CapturePage.tsx:10-44 does (via the add page).
   const {
     households,
@@ -125,7 +170,10 @@ export function WardrobeViewerPage() {
     householdId,
   } = useHouseholdContext();
   const effective = householdId || households?.[0]?.id || "";
-  const { id: garmentId } = useParams<{ id: string }>();
+  const { id: paramId } = useParams<{ id: string }>();
+  const garmentId = garmentIdProp ?? paramId;
+  const suffix = search.startsWith("?") || search === "" ? search : `?${search}`;
+  const backLabel = panel ? "Close" : "Back to clothes";
 
   const [probe, setProbe] = useState<"loading" | "notFound" | "error" | "ok">("loading");
   const [probeTick, setProbeTick] = useState(0);
@@ -203,37 +251,37 @@ export function WardrobeViewerPage() {
 
   if (householdsIsError) {
     return (
-      <PageContainer variant="form" className="text-foreground">
-        <h1 className="page-header text-foreground">Your clothes</h1>
+      <Shell panel={panel}>
+        <ViewerHeading panel={panel} headingRef={headingRef}>Your clothes</ViewerHeading>
         <div role="alert">Could not load households: {String(householdsError)}</div>
-      </PageContainer>
+      </Shell>
     );
   }
 
   if (!effective) {
     return (
-      <PageContainer variant="form" className="text-foreground">
-        <h1 className="page-header text-foreground">Your clothes</h1>
+      <Shell panel={panel}>
+        <ViewerHeading panel={panel} headingRef={headingRef}>Your clothes</ViewerHeading>
         <div className="text-muted-foreground">No household available — seed the database first.</div>
-      </PageContainer>
+      </Shell>
     );
   }
 
   if (probe === "loading") {
     return (
-      <PageContainer variant="form" className="text-foreground">
+      <Shell panel={panel}>
         <div>Loading…</div>
-      </PageContainer>
+      </Shell>
     );
   }
 
   if (probe === "notFound") {
-    return <PlainNotFound />;
+    return <PlainNotFound panel={panel} headingRef={headingRef} />;
   }
 
   if (probe === "error") {
     return (
-      <PageContainer variant="form" className="text-foreground">
+      <Shell panel={panel}>
         <div role="alert">Could not load this page.</div>
         <button
           type="button"
@@ -246,43 +294,43 @@ export function WardrobeViewerPage() {
         >
           Try again
         </button>
-      </PageContainer>
+      </Shell>
     );
   }
 
   if (itemState.kind === "loading") {
     return (
-      <PageContainer variant="form" className="text-foreground">
+      <Shell panel={panel}>
         <div>Loading…</div>
-      </PageContainer>
+      </Shell>
     );
   }
 
   // The switch went off between the probe and this request: the section is
   // hidden again, so the plain page names nothing.
   if (itemState.kind === "notFound" && itemState.detail === "Not Found") {
-    return <PlainNotFound />;
+    return <PlainNotFound panel={panel} headingRef={headingRef} />;
   }
 
   if (itemState.kind === "notFound") {
     return (
-      <PageContainer variant="form" className="text-foreground">
-        <h1 className="page-header text-foreground">Page not found</h1>
+      <Shell panel={panel}>
+        <ViewerHeading panel={panel} headingRef={headingRef}>Page not found</ViewerHeading>
         <div style={{ fontSize: 13, color: "hsl(var(--ink))" }}>
           This item is not in your clothes.
         </div>
         <div>
-          <Link to="/wardrobe" className="text-link focus-ring" style={LINK_STYLE}>
-            Back to clothes
+          <Link to={`/wardrobe${suffix}`} className="text-link focus-ring" style={LINK_STYLE}>
+            {backLabel}
           </Link>
         </div>
-      </PageContainer>
+      </Shell>
     );
   }
 
   if (itemState.kind === "error") {
     return (
-      <PageContainer variant="form" className="text-foreground">
+      <Shell panel={panel}>
         <div role="alert">Could not load this item.</div>
         <button
           type="button"
@@ -295,7 +343,7 @@ export function WardrobeViewerPage() {
         >
           Try again
         </button>
-      </PageContainer>
+      </Shell>
     );
   }
 
@@ -350,8 +398,8 @@ export function WardrobeViewerPage() {
       : "Not set";
 
   return (
-    <PageContainer variant="form" className="text-foreground">
-      <h1 className="page-header text-foreground">{caption}</h1>
+    <Shell panel={panel}>
+      <ViewerHeading panel={panel} headingRef={headingRef}>{caption}</ViewerHeading>
       {photo != null ? (
         <div
           role="img"
@@ -478,16 +526,16 @@ export function WardrobeViewerPage() {
       </dl>
       <div style={{ marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap" }}>
         <Link
-          to={`/wardrobe/${garment.id}/edit`}
+          to={`/wardrobe/${garment.id}/edit${suffix}`}
           className="text-link focus-ring"
           style={LINK_STYLE}
         >
           Edit
         </Link>
-        <Link to="/wardrobe" className="text-link focus-ring" style={LINK_STYLE}>
-          Back to clothes
+        <Link to={`/wardrobe${suffix}`} className="text-link focus-ring" style={LINK_STYLE}>
+          {backLabel}
         </Link>
       </div>
-    </PageContainer>
+    </Shell>
   );
 }

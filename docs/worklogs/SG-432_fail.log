@@ -1,0 +1,12 @@
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-432 P1 wide gallery hint > hint line, no garment aside, three cards
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-432 P2 wide open > panel h2, one h1, aria-current, focus, PUSH, one list request
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-432 P3 wide replace then close > Jeans REPLACE, Close focuses jeans card, hint returns
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-432 P4 wide filters travel > query in address, Edit/Close addresses, filter hides card but panel stays
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-432 P5 wide direct + remembered wearer > direct: gallery+panel no focus; wearer u2 joins query, path stays
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-432 P6 wide unknown id > not-in-clothes in panel, three cards beside
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-432 P8 narrow open/back scroll+focus > card opens full page h1, hidden gallery, back restores scroll, one list; same via Back
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-432 P10 crossing widths > wide->narrow->wide garment stays, no new list request
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-432 P11 editor returns with query > Cancel and save both return to /wardrobe/coat?part=jacket
+ Test Files  1 failed (1)
+      Tests  9 failed | 6 passed (15)

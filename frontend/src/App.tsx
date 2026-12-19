@@ -5,8 +5,7 @@ import { CatalogPage } from "./routes/CatalogPage";
 import { PantryPage } from "./routes/PantryPage";
 import { CapturePage } from "./routes/CapturePage";
 import { WardrobeAddPage } from "./routes/WardrobeAddPage";
-import { WardrobeGalleryPage } from "./routes/WardrobeGalleryPage";
-import { WardrobeViewerPage } from "./routes/WardrobeViewerPage";
+import { WardrobeSection } from "./routes/WardrobeSection";
 import { WardrobeEditPage } from "./routes/WardrobeEditPage";
 import { AssetDetailPage } from "./routes/AssetDetailPage";
 import { SettingsPage } from "./routes/SettingsPage";
@@ -193,10 +192,11 @@ export default function App() {
           <Route path="/capture" element={<CapturePage />} />
           {/* SG-409 W-c2: hidden Wardrobe add flow — no menu, nav or link points here. */}
           <Route path="/wardrobe/add" element={<WardrobeAddPage />} />
-          {/* SG-414 W-d1: hidden Wardrobe gallery — no menu, nav or link points here. */}
-          <Route path="/wardrobe" element={<WardrobeGalleryPage />} />
-          {/* SG-416 W-d2: hidden Wardrobe viewer — no menu, nav or link points here. */}
-          <Route path="/wardrobe/:id" element={<WardrobeViewerPage />} />
+          {/* SG-432: hidden Wardrobe section (gallery + garment) — no menu, nav or link points here. */}
+          <Route path="/wardrobe" element={<WardrobeSection />}>
+            <Route index element={null} />
+            <Route path=":id" element={null} />
+          </Route>
           {/* SG-422 W-d4: hidden Wardrobe editor — no menu, nav or link points here. */}
           <Route path="/wardrobe/:id/edit" element={<WardrobeEditPage />} />
           <Route path="/assets/:id" element={<AssetDetailPage />} />
