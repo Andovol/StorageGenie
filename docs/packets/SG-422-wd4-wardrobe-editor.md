@@ -7,7 +7,7 @@
 **Restart: none.** No deploy; a rider follows.
 **Provider: none.** No key is read or printed, no `.env` is opened, **no spend**.
 
-**Contract:** recorded `0.79.0` (`AGENTS.md`). **This lane denies reading the contract folder; do not try.** Your **own** contract's version line, as you received it, is the host evidence: echo it — **never the project file's line (`AGENTS.md`); if you received none, say exactly that.** A denial on that folder is expected and is not a STOP.
+**Contract:** recorded `0.79.1` (`AGENTS.md`). **This lane denies reading the contract folder; do not try.** Your **own** contract's version line, as you received it, is the host evidence: echo it — **never the project file's line (`AGENTS.md`); if you received none, say exactly that.** A denial on that folder is expected and is not a STOP.
 
 **Authority:** D49, D54 (design § Slices: W-d), D76, D77; plan `docs/plans/2026-12-11-w-d-slicing.md` (W-d4 row); reviews SG422-A (blind) and SG422-B. **The only allowed stops are the ones this packet names; every stop names the check that failed and the value observed.**
 

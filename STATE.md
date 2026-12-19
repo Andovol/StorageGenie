@@ -1,6 +1,6 @@
 # StorageGenie — State
 
-## RESUME — updated 2026-12-19 (rules 0.79.0, `auto`, adopted 2026-12-18; `AGENTS.md:4`)
+## RESUME — updated 2026-12-19 (rules 0.79.1, `auto`, adopted 2026-12-19; `AGENTS.md:4`)
 
 **Live: `release-sg421`** (`docs/releases/2026-12-12-sg421.md`, 2026-12-12): hidden Wardrobe add page, gallery with filters, viewer; `sg_wardrobe_enabled` OFF. Container `7d47cd7f`, image `6b6fc710`, schema head `20261205_sg385_asset_kind`.
 

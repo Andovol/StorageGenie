@@ -9,7 +9,7 @@
 **Restart: one recreate of the backend container**, as the standing rider does.
 **Provider: none.** No provider is called, no key is read or printed, no `.env` is opened by you, **no spend**.
 
-**Contract:** recorded `0.79.0` (`AGENTS.md`). **This lane denies reading the contract folder; do not try.** Your **own** contract's version line, as you received it, is the host evidence: echo it — **never the project file's line (`AGENTS.md`); if you received none, say exactly that.** A denial on that folder is expected and is not a STOP.
+**Contract:** recorded `0.79.1` (`AGENTS.md`). **This lane denies reading the contract folder; do not try.** Your **own** contract's version line, as you received it, is the host evidence: echo it — **never the project file's line (`AGENTS.md`); if you received none, say exactly that.** A denial on that folder is expected and is not a STOP.
 
 **Authority:** D49, D54, D76, D77; W-d plan `docs/plans/2026-12-11-w-d-slicing.md` (W-d4: rider after it); the standing deploy rule (`AGENTS.md`: every app-changing slice deployed right after it is rated). SG-422's rating is its row in `docs/ratings.md`.
 
