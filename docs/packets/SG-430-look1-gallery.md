@@ -43,6 +43,20 @@ Text is 13 px or more; controls 44 px tall; `.focus-ring` on everything focusabl
 | **G5** | **States:** household error, no household, loading, not found, error, as today in behaviour and words, under the heading *Wardrobe* instead of *Your clothes*. **The not-found page stays wordless** (no word of the hidden section). An empty wardrobe: heading, *0 of 0 garments shown* left out, *Add garment*, *Nothing here yet.*, and no filter rows. While the list loads or failed: heading and *Add garment*, no filter rows, no count. |
 | **G6** | **`cropFrame.ts` goes** with its test file `cropFrame.sg414.test.ts`, once nothing imports it (`cropView.ts` has its own type). |
 
+**Details settled here; where a row above is silent, these decide:**
+
+- **D-a, names for tests and screen readers.** The groups are named *Part*, *Colour* and *Who wears it* (the drop-down keeps its label *Who wears it*); all three use `hideLabel` except the drop-down. A counted option shows *Tops 3* and is named *Tops, 3*. A card's link keeps today's name, the garment's caption alone; its colour-and-wearer line is tied to it by `aria-describedby`.
+- **D-b, zero counts.** A part button always shows, with 0 when nothing matches. A garment in a part outside `PARTS` counts in *All parts* only. *All colours* counts the garments matching part and wearer, each once, colourless ones included.
+- **D-c, the *Colour* button** depends on the whole list, not on the other filters: it shows when any garment has a colour or a colour is in the address. Its panel is always in the page and carries `hidden` when closed, so `aria-controls` points at something.
+- **D-d, an unknown part or colour in the address** gets one extra chosen option at the end of its row, named by its slug, so *All parts* or *All colours* is never shown chosen while something filters.
+- **D-e, while a remembered person waits for the people list** (garments already here): the wearer row shows, with *Current person* chosen, and can be used; the part and colour rows and the count line do not show yet; the garments area reads *Loading clothes…*. When the people request fails, the remembered person filters.
+- **D-f, the drop-down** (above four people) carries the same extra option as G3 and the same remembered sentence.
+- **D-g, the joined row when it wraps:** each button keeps its own 1 px border and overlaps its neighbour by 1 px (`margin: 0 -1px -1px 0`), so a second line stays joined to the first; the focus ring is never hidden under a neighbour.
+- **D-i, which colours are listed:** G1 decides over L6. A colour is listed when its count (garments matching part and wearer) is above 0, or when it is the chosen one. With *Tops* chosen on the seven garments below: *All colours 2, Black 1, White 1*, no *Navy*.
+- **D-j, no loop between the address and the memory.** What was in the address and in storage **when the page opened** is captured once (a lazy `useState`), and one state value records that the person chose or the stale id was dropped. The effect that copies the remembered wearer into the address, and the one that drops a stale id, test that captured value and that state, never the live address alone: otherwise each undoes the other.
+- **D-k, the card's name** is 15 px (the mockup's written points give no size; judgement).
+- **D-h, an empty wardrobe with a filter in the address** reads *Nothing here yet.*, not the no-match box.
+
 **Not in this slice:** the side panel (look 2: a card still opens `/wardrobe/:id`), the garment page, the add page and the editor; the top bar's *Add item* at the screen edge.
 
 ## Old tests — the only ones you may edit, and only for these removals
@@ -50,7 +64,7 @@ Text is 13 px or more; controls 44 px tall; `.focus-ring` on everything focusabl
 | File | May change because |
 |---|---|
 | `sg414-wardrobe-gallery.sg414.test.tsx` | heading, *Add clothing* → *Add garment*, one list → one per part, `cropFrame` → the inner box, wearer text |
-| `sg420-wardrobe-filters.sg420.test.tsx` | a filter change no longer sends a request: assert the cards shown, the address and the storage instead; drop-down → buttons; counts in names; the closed *Colour* button. **Every behaviour T1–T10 protects must still be asserted**: list each test with what it asserts now |
+| `sg420-wardrobe-filters.sg420.test.tsx` | a filter change no longer sends a request: assert the cards shown, the address and the storage instead; drop-down → buttons; counts in names; the closed *Colour* button. **Every behaviour T1–T10 protects must still be asserted**: list each test with what it asserts now. Fixtures may change where the page now filters for itself: T3's garment must match its three filters, T8 needs one garment that does not match (an empty list reads *Nothing here yet.*, D-h), T7b now sees the garments request at once and asserts *Loading clothes…*, no card and no no-match box instead |
 | `cropFrame.sg414.test.ts` | deleted with its subject |
 | `sg422-wardrobe-editor.sg422.test.tsx` | only the heading in T13 (`:464`, `:470`) |
 | `PageContainer.test.tsx` | additions only |
@@ -84,7 +98,7 @@ Write the new tests first and run them (FAIL), then change the code and run them
 - **U2** groups in order with headings and counts — *Tops 2, Jackets 1, Bottoms 1, One-pieces 1, Shoes 1, cape 1*, no *Accessories* — and the right cards in each.
 - **U3** exactly **one** garments request, with no filter in it, after clicking a part, a colour and a wearer.
 - **U4** *Tops*: cards *Tee*, *Shirt* only; *2 of 7 garments shown*; part counts unchanged; colour counts narrowed; address `?part=top`, navigation `REPLACE`.
-- **U5** the *Colour* button: closed on load and with `?colour=navy` (reads *Colour: Navy*, cards *Rain coat*, *Jeans*); opens with `aria-expanded`; lists *All colours* and only owned colours in palette order; `?colour=white` shows *Rain coat* by its second colour.
+- **U5** the *Colour* button: closed on load and with `?colour=navy` (reads *Colour: Navy*, cards *Rain coat*, *Jeans*); opens with `aria-expanded`; lists *All colours* and only owned colours in palette order; `?colour=white` shows *Rain coat* (by its second colour) and *Tee*, no other.
 - **U6** wearer buttons *Everyone, Alice, Sam, Unassigned* in one group, the chosen one `aria-checked`; choosing stores and sets the address; the remembered sentence present; with five people a drop-down with the same choices in its place.
 - **U7** remembered `u9`: people pending → *Loading clothes…*, no cards, no no-match box; people loaded → all cards, key removed; people failed → filtered to `u9` with *Current person* chosen, key kept. `?wearer=u9` with people loaded → *Someone not in this household's list* chosen.
 - **U8** the card: name weight 600; *Navy · Sam* with the square's fill; *White · Unassigned*; *Old thing* shows no square and no wearer text.
