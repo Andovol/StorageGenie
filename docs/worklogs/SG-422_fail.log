@@ -1,0 +1,32 @@
+ FAIL  src/components/wardrobe/garmentChanges.sg422.test.ts [ src/components/wardrobe/garmentChanges.sg422.test.ts ]
+Error: Failed to resolve import "./garmentChanges" from "src/components/wardrobe/garmentChanges.sg422.test.ts". Does the file exist?
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T1 stored values shown > every field shows the stored value; Save disabled; no CropBox; no capture
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T2 name save > one PATCH {display_name} with If-Match 3; viewer shows Parka via REPLACE
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T3 clear fields > cleared name/size, None, Unassigned send nulls
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T4 trimmed-equal name > surrounding spaces alone: Nothing changed yet, Save disabled
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T5 crop edits > Use whole photo then Done sends {crop:null}
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T5 crop edits > Use whole photo then Add crop sends the default crop
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T6 photo replacement > upload opens CropBox on ev-9; Save sends evidence_id only
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T6 photo replacement > upload + Add crop sends both keys
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T6 photo replacement > upload then Keep the old photo restores Nothing changed yet
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T7 upload failure keeps old photo > 413 shows the add-page sentence; old photo shown; name saves without evidence_id
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T8 upload in flight disables Save > Save disabled while the upload promise is held; enabled after
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T9 conflict and Reload > 409 sentences + Reload; Reload resets to version 4 Coat two; next save sends If-Match 4
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T10 save errors > 422 unknown wearer: sentence, typed name kept, Save enabled
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T10 save errors > PATCH 404 Not Found: the wordless page
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T10 save errors > PATCH 404 Garment not found: item page
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T11 wearer outside the list > stored u9 with people loaded: extra option; name-only save sends no wearer_id
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T11 wearer outside the list > people 500: Current person + sentence; same save sends no wearer_id
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T12 probe and household > palette 404: Page not found, no garment request
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T12 probe and household > no household: Edit clothing heading + SG-416 sentence
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T13 late save does not pull back > double click = one PATCH; Cancel, Back to clothes, resolve: gallery stays
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T14 photo load failures > stored photo error: sentence, no Edit crop, name still saves
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T14 photo load failures > new photo error: Choose another sentence and Save disabled
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T15 no photo / colour not in palette > photo null, colour null: Add a photo, no Main colour checked, name-only body
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T15 no photo / colour not in palette > colour teal not in palette: none checked, nothing sent for it
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T16 load and save failures > garment GET 500: Could not load this item; Try again shows the form
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T16 load and save failures > garment without version: Could not load this item; Try again shows the form
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T16 load and save failures > PATCH 500: Could not save. Try again.; typed name kept; Save enabled
+ FAIL  src/routes/sg422-wardrobe-editor.sg422.test.tsx > SG-422 T17 stored picture hidden until load > hidden first; after load shows cropView 200% / -50%
+ Test Files  2 failed (2)
+      Tests  28 failed (28)
