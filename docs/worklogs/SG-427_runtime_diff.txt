@@ -1,0 +1,32 @@
+# SG-427 runtime diff old image(release-sg423) -> new image(latest) over /app (fresh images, docker run hash)
+changed:
+static/index.html old=f3a934f4c9a39dd1d4ba3290cdd3ebc6276a22a613c5efac4b1c2b44a4865f61 new=c3b4dbf1afb804f66e8274cb7cc1ae211d907f7c137357e1d1572370b9ac428e
+added:
+static/assets/index-BXTXSk01.js new=a72b6f9ee568d4cd676114d8fc7ed05a7952c7d6ac341b4823703e0e750e4d5e
+removed:
+static/assets/index-BCWoV-rV.js old=d2acbb12b99bab21ad80735022f6933782432eb9b8a2f668d4fc827aea369a7f
+woff2 (name hash):
+old static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 sha256=c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2
+old static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 sha256=2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971
+new static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 sha256=c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2
+new static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 sha256=2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971
+static:
+old static/assets/index-BCWoV-rV.js sha256=d2acbb12b99bab21ad80735022f6933782432eb9b8a2f668d4fc827aea369a7f
+old static/assets/index-r9CAbGsf.css sha256=c267c7fc8ba8df1a0ae0c59f5083ee54ae1e4ac8da80483150e23bfbbfa35ef7
+old static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 sha256=c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2
+old static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 sha256=2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971
+old static/index.html sha256=f3a934f4c9a39dd1d4ba3290cdd3ebc6276a22a613c5efac4b1c2b44a4865f61
+new static/assets/index-BXTXSk01.js sha256=a72b6f9ee568d4cd676114d8fc7ed05a7952c7d6ac341b4823703e0e750e4d5e
+new static/assets/index-r9CAbGsf.css sha256=c267c7fc8ba8df1a0ae0c59f5083ee54ae1e4ac8da80483150e23bfbbfa35ef7
+new static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 sha256=c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2
+new static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 sha256=2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971
+new static/index.html sha256=c3b4dbf1afb804f66e8274cb7cc1ae211d907f7c137357e1d1572370b9ac428e
+woff2 sizes (both images):
+old static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 11144 bytes
+new static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 11144 bytes
+old static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 30092 bytes
+new static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 30092 bytes
+CSS: static/assets/index-r9CAbGsf.css sha256=c267c7fc8ba8df1a0ae0c59f5083ee54ae1e4ac8da80483150e23bfbbfa35ef7 both images (unchanged, derived set empty).
+Derived backend set (git): (empty). Derived CSS set (git): (empty).
+Worktree check: backend runtime files in new image matched worktree hashes (mismatches=[]).
+
