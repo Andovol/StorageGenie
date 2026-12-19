@@ -1,17 +1,9 @@
-/**
- * SG-414 W-d1: the hidden gallery listing the household's garments.
- * Route /wardrobe (hidden like /wardrobe/add — no menu, nav or link points here
- * outside the Wardrobe pages). Probe GET /v1/wardrobe/palette like the add page;
- * 404 while the switch is off answers the same plain not-found page. Probe OK
- * lists GET /v1/wardrobe/garments (newest first) with wearer names from
- * fetchHouseholdUsers; people failing hides names but never alerts.
- */
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
+import { Plus } from "lucide-react";
 import { useHouseholdContext } from "../hooks/HouseholdContext";
 import { PageContainer } from "../components/shell/PageContainer";
 import {
-  buildUrl,
   fetchGarments,
   fetchHouseholdUsers,
   fetchWardrobePalette,
@@ -19,113 +11,94 @@ import {
   type WardrobeGarment,
 } from "../api/client";
 import { PARTS } from "../components/wardrobe/parts";
-import { cropFrame } from "../components/wardrobe/cropFrame";
-import { garmentCaption } from "../components/wardrobe/caption";
 import { ChoiceGroup } from "../components/wardrobe/ChoiceGroup";
-import { paletteLabel } from "../components/wardrobe/palette";
+import { GarmentTile } from "../components/wardrobe/GarmentTile";
+import { paletteFill, paletteLabel } from "../components/wardrobe/palette";
+import {
+  colourCount,
+  coloursOf,
+  countMatching,
+  matchingGarments,
+  partCount,
+  type GarmentFilterValues,
+} from "../components/wardrobe/garmentFilters";
 
 const WEARER_KEY = "sg.wardrobe.wearer";
+const COLOUR_PANEL_ID = "sg430-colour-panel";
+const REMEMBERED = "Remembered on this device. Everyone can see every garment.";
 
-function GarmentTile({
-  garment,
-  householdId,
-  wearerName,
-}: {
-  garment: WardrobeGarment;
-  householdId: string;
-  wearerName: string | null;
-}) {
-  const caption = garmentCaption(garment);
-  const part = PARTS.find((p) => p.slug === garment.part)?.label ?? garment.part;
-  const photo = garment.photo;
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
-  const [dims, setDims] = useState<{ W: number; H: number } | null>(null);
-
-  const showImg = photo && !failed;
-  let imgStyle: CSSProperties = { position: "absolute", visibility: "hidden" };
-  if (showImg && loaded && dims && dims.W > 0 && dims.H > 0) {
-    const frame = cropFrame(photo.crop, dims.W, dims.H);
-    imgStyle = {
-      position: "absolute",
-      visibility: "visible",
-      width: frame.width,
-      height: frame.height,
-      left: frame.left,
-      top: frame.top,
-    };
-  }
-
+function GalleryTitle() {
   return (
-    <Link
-      to={`/wardrobe/${garment.id}`}
-      aria-label={caption}
-      className="focus-ring"
+    <h1
+      className="sg430-gallery-title text-foreground"
       style={{
-        display: "block",
-        minWidth: 44,
-        minHeight: 44,
-        borderRadius: 0,
-        fontSize: 13,
-        color: "hsl(var(--ink))",
-        backgroundColor: "hsl(var(--paper))",
-        textDecoration: "none",
+        fontSize: 44,
+        lineHeight: 1.05,
+        fontWeight: 700,
+        letterSpacing: "-0.02em",
+        margin: 0,
       }}
     >
-      <div
-        role="img"
-        aria-label={caption}
-        style={{
-          aspectRatio: "1",
-          position: "relative",
-          overflow: "hidden",
-          backgroundColor: "hsl(var(--tile))",
-          borderRadius: 0,
-        }}
-      >
-        {showImg ? (
-          <img
-            alt=""
-            draggable={false}
-            src={buildUrl(`/v1/evidence/${photo.evidence_id}/thumb/512`, {
-              household_id: householdId,
-            })}
-            style={imgStyle}
-            onLoad={(e) => {
-              const el = e.currentTarget as HTMLImageElement;
-              setDims({ W: el.naturalWidth, H: el.naturalHeight });
-              setLoaded(true);
-            }}
-            onError={() => setFailed(true)}
-          />
-        ) : (
-          <span
-            style={{
-              position: "absolute",
-              inset: 0,
-              display: "flex",
-              alignItems: "center",
-              justifyContent: "center",
-              fontSize: 13,
-              color: "hsl(var(--ink))",
-            }}
-          >
-            {part}
-          </span>
-        )}
-      </div>
-      <div style={{ marginTop: 4, fontSize: 13, color: "hsl(var(--ink))", borderRadius: 0 }}>
-        {caption}
-      </div>
-      {wearerName ? (
-        <div style={{ fontSize: 13, color: "hsl(var(--muted-foreground))" }}>{wearerName}</div>
-      ) : null}
+      Wardrobe
+    </h1>
+  );
+}
+
+function AddGarmentLink() {
+  return (
+    <Link
+      to="/wardrobe/add"
+      className="focus-ring"
+      style={{
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 8,
+        height: 44,
+        minHeight: 44,
+        padding: "0 20px",
+        backgroundColor: "hsl(var(--primary))",
+        color: "hsl(var(--primary-foreground))",
+        fontWeight: 600,
+        fontSize: 13,
+        borderRadius: 0,
+        textDecoration: "none",
+        flexShrink: 0,
+      }}
+    >
+      <Plus size={16} aria-hidden="true" />
+      Add garment
     </Link>
   );
 }
 
+function GalleryHeader({ countText }: { countText: string | null }) {
+  return (
+    <div
+      style={{
+        display: "flex",
+        flexWrap: "wrap",
+        alignItems: "baseline",
+        justifyContent: "space-between",
+        gap: 12,
+      }}
+    >
+      <div>
+        <GalleryTitle />
+        {countText !== null ? (
+          <div
+            role="status"
+            style={{ marginTop: 6, fontSize: 14, color: "hsl(var(--muted-foreground))" }}
+          >
+            {countText}
+          </div>
+        ) : null}
+      </div>
+      <AddGarmentLink />
+    </div>
+  );
+}
+
 export function WardrobeGalleryPage() {
-  // Household exactly as frontend/src/routes/CapturePage.tsx:10-44 does (via the add page).
   const {
     households,
     isError: householdsIsError,
@@ -142,50 +115,51 @@ export function WardrobeGalleryPage() {
   const [users, setUsers] = useState<HouseholdUser[]>([]);
   const [paletteItems, setPaletteItems] = useState<string[]>([]);
   const [peopleStatus, setPeopleStatus] = useState<"pending" | "ok" | "failed">("pending");
+  const [colourOpen, setColourOpen] = useState(false);
+  const [userActed, setUserActed] = useState(false);
 
   const [searchParams, setSearchParams] = useSearchParams();
-  const initialRef = useRef<{ urlWearer: string | null; stored: string | null } | null>(null);
-  if (initialRef.current === null) {
+  const [initial] = useState(() => {
     let stored: string | null = null;
     try {
       stored = window.localStorage.getItem(WEARER_KEY);
     } catch {
       stored = null;
     }
-    initialRef.current = { urlWearer: searchParams.get("wearer"), stored };
-  }
-  const userChoseWearerRef = useRef(false);
-  const dismissedRef = useRef(false);
+    return { urlWearer: searchParams.get("wearer"), stored };
+  });
+  const initialStored = initial.stored ?? "";
+  const initialUrlWearer = initial.urlWearer;
 
   const urlPart = searchParams.get("part") ?? "";
   const urlColour = searchParams.get("colour") ?? "";
   const urlWearerRaw = searchParams.get("wearer");
-  const storedInitial = initialRef.current.stored ?? "";
-  const fromStorageCandidate =
-    initialRef.current.urlWearer === null &&
-    !!storedInitial &&
-    !userChoseWearerRef.current &&
-    !dismissedRef.current;
-  const rawWearer = urlWearerRaw || (fromStorageCandidate ? storedInitial : "");
+
+  const candidateStored =
+    !userActed && initialUrlWearer === null && initialStored !== "" ? initialStored : null;
+  const rawWearer = urlWearerRaw ?? candidateStored ?? "";
   const staleStored =
-    fromStorageCandidate &&
-    rawWearer === storedInitial &&
-    storedInitial !== "unassigned" &&
     peopleStatus === "ok" &&
-    !users.some((u) => u.id === storedInitial);
-  const droppedStored =
-    dismissedRef.current &&
-    initialRef.current.urlWearer === null &&
-    !!storedInitial &&
-    rawWearer === storedInitial;
-  const fetchWearer = staleStored || droppedStored ? "" : rawWearer;
-  const waitForPeople =
-    fromStorageCandidate &&
-    rawWearer === storedInitial &&
-    rawWearer !== "" &&
-    rawWearer !== "unassigned" &&
-    peopleStatus === "pending";
-  const hasFilter = !!(urlPart || urlColour || fetchWearer);
+    !userActed &&
+    initialUrlWearer === null &&
+    initialStored !== "" &&
+    initialStored !== "unassigned" &&
+    rawWearer === initialStored &&
+    !users.some((u) => u.id === initialStored);
+  const activeWearer = staleStored ? "" : rawWearer;
+  const waitingForPeople =
+    peopleStatus === "pending" &&
+    !!candidateStored &&
+    candidateStored !== "unassigned" &&
+    rawWearer === candidateStored;
+
+  const activePart: string | null = urlPart || null;
+  const activeColour: string | null = urlColour || null;
+  const filters: GarmentFilterValues = {
+    part: activePart,
+    colour: activeColour,
+    wearer: activeWearer || null,
+  };
 
   const setParam = (key: string, value: string | null) => {
     setSearchParams(
@@ -199,8 +173,7 @@ export function WardrobeGalleryPage() {
     );
   };
   const onWearerChange = (value: string) => {
-    userChoseWearerRef.current = true;
-    dismissedRef.current = value === "";
+    setUserActed(true);
     try {
       if (value === "") window.localStorage.removeItem(WEARER_KEY);
       else window.localStorage.setItem(WEARER_KEY, value);
@@ -210,8 +183,7 @@ export function WardrobeGalleryPage() {
     setParam("wearer", value === "" ? null : value);
   };
   const clearFilters = () => {
-    userChoseWearerRef.current = true;
-    dismissedRef.current = true;
+    setUserActed(true);
     try {
       window.localStorage.removeItem(WEARER_KEY);
     } catch {
@@ -264,22 +236,23 @@ export function WardrobeGalleryPage() {
   }, [effective, probe]);
 
   useEffect(() => {
-    if (!fromStorageCandidate) return;
+    if (userActed) return;
+    if (initialUrlWearer !== null || initialStored === "") return;
     if (urlWearerRaw !== null) return;
     setSearchParams(
       (prev) => {
         const next = new URLSearchParams(prev);
         if (next.get("wearer") !== null) return next;
-        next.set("wearer", storedInitial);
+        next.set("wearer", initialStored);
         return next;
       },
       { replace: true }
     );
-  }, [fromStorageCandidate, urlWearerRaw, storedInitial, setSearchParams]);
+  }, [userActed, initialUrlWearer, initialStored, urlWearerRaw, setSearchParams]);
 
   useEffect(() => {
     if (!staleStored) return;
-    dismissedRef.current = true;
+    setUserActed(true);
     try {
       window.localStorage.removeItem(WEARER_KEY);
     } catch {
@@ -297,14 +270,9 @@ export function WardrobeGalleryPage() {
 
   useEffect(() => {
     if (!effective || probe !== "ok") return;
-    if (waitForPeople) return;
     let live = true;
     setListState("loading");
-    fetchGarments(effective, {
-      part: urlPart || undefined,
-      colour: urlColour || undefined,
-      wearer: fetchWearer || undefined,
-    }).then(
+    fetchGarments(effective).then(
       (items) => {
         if (!live) return;
         setGarments(items);
@@ -318,29 +286,33 @@ export function WardrobeGalleryPage() {
     return () => {
       live = false;
     };
-  }, [effective, probe, listTick, urlPart, urlColour, fetchWearer, waitForPeople]);
+  }, [effective, probe, listTick]);
 
   if (householdsIsError) {
     return (
-      <PageContainer variant="form" className="text-foreground">
-        <h1 className="page-header text-foreground">Your clothes</h1>
-        <div role="alert">Could not load households: {String(householdsError)}</div>
+      <PageContainer variant="wide" className="text-foreground">
+        <GalleryTitle />
+        <div role="alert" style={{ marginTop: 12 }}>
+          Could not load households: {String(householdsError)}
+        </div>
       </PageContainer>
     );
   }
 
   if (!effective) {
     return (
-      <PageContainer variant="form" className="text-foreground">
-        <h1 className="page-header text-foreground">Your clothes</h1>
-        <div className="text-muted-foreground">No household available — seed the database first.</div>
+      <PageContainer variant="wide" className="text-foreground">
+        <GalleryTitle />
+        <div className="text-muted-foreground" style={{ marginTop: 12 }}>
+          No household available — seed the database first.
+        </div>
       </PageContainer>
     );
   }
 
   if (probe === "loading") {
     return (
-      <PageContainer variant="form" className="text-foreground">
+      <PageContainer variant="wide" className="text-foreground">
         <div>Loading…</div>
       </PageContainer>
     );
@@ -348,7 +320,7 @@ export function WardrobeGalleryPage() {
 
   if (probe === "notFound") {
     return (
-      <PageContainer variant="form" className="text-foreground">
+      <PageContainer variant="wide" className="text-foreground">
         <h1 className="page-header text-foreground">Page not found</h1>
         <Link to="/" className="text-link focus-ring">
           Back to catalog
@@ -359,7 +331,7 @@ export function WardrobeGalleryPage() {
 
   if (probe === "error") {
     return (
-      <PageContainer variant="form" className="text-foreground">
+      <PageContainer variant="wide" className="text-foreground">
         <div role="alert">Could not load this page.</div>
         <button
           type="button"
@@ -376,59 +348,173 @@ export function WardrobeGalleryPage() {
     );
   }
 
+  const all = garments ?? [];
+  const isEmptyWardrobe = listState === "ok" && all.length === 0;
+  const filtered = matchingGarments(all, filters);
   const usersById = new Map(users.map((u) => [u.id, u.display_name]));
 
-  return (
-    <PageContainer variant="form" className="text-foreground">
-      <h1 className="page-header text-foreground">Your clothes</h1>
-      <Link to="/wardrobe/add" className="text-link focus-ring">
-        Add clothing
-      </Link>
-      <div style={{ display: "flex", flexDirection: "column", gap: 12, marginTop: 12 }}>
-        <ChoiceGroup
-          label="Part"
-          options={[
-            { value: null, label: "All parts" },
-            ...PARTS.map((p) => ({ value: p.slug as string | null, label: p.label })),
-          ]}
-          value={urlPart || null}
-          onChange={(v) => setParam("part", v)}
-        />
-        <ChoiceGroup
-          label="Colour"
-          options={[
-            { value: null, label: "All colours" },
-            ...paletteItems.map((slug) => ({
-              value: slug as string | null,
-              label: paletteLabel(slug),
-              swatch: slug,
-            })),
-          ]}
-          value={urlColour || null}
-          onChange={(v) => setParam("colour", v)}
-        />
-        <div>
-          <label htmlFor="sg420-wearer-filter" style={{ display: "block", marginBottom: 8, fontSize: 13 }}>
-            Who wears it
-          </label>
-          <select
-            id="sg420-wearer-filter"
-            className="sg-paper-control focus-ring"
-            style={{ minHeight: 44, height: 44, width: "100%", fontSize: 13, borderRadius: 0 }}
-            value={fetchWearer}
-            onChange={(e) => onWearerChange(e.target.value)}
-          >
-            <option value="">Everyone</option>
-            <option value="unassigned">Unassigned</option>
-            {users.map((u) => (
-              <option key={u.id} value={u.id}>
-                {u.display_name}
-              </option>
-            ))}
-          </select>
+  const wearerTextFor = (g: WardrobeGarment): string | null => {
+    if (!g.wearer_id) return "Unassigned";
+    return usersById.get(g.wearer_id) ?? null;
+  };
+
+  const extraWearerNeeded =
+    !!activeWearer &&
+    activeWearer !== "unassigned" &&
+    !users.some((u) => u.id === activeWearer);
+  const extraWearerLabel =
+    peopleStatus === "ok"
+      ? "Someone not in this household's list"
+      : "Current person";
+
+  const rememberedSentence = (
+    <span style={{ fontSize: 13, color: "hsl(var(--muted-foreground))" }}>{REMEMBERED}</span>
+  );
+
+  const wearerRow = (() => {
+    if (users.length > 4) {
+      return (
+        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+          <div>
+            <label
+              htmlFor="sg430-wearer-filter"
+              style={{ display: "block", marginBottom: 8, fontSize: 13 }}
+            >
+              Who wears it
+            </label>
+            <select
+              id="sg430-wearer-filter"
+              className="sg-paper-control focus-ring"
+              style={{ minHeight: 44, height: 44, width: "100%", minWidth: 200, fontSize: 13, borderRadius: 0 }}
+              value={activeWearer}
+              onChange={(e) => onWearerChange(e.target.value)}
+            >
+              <option value="">Everyone</option>
+              {users.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.display_name}
+                </option>
+              ))}
+              <option value="unassigned">Unassigned</option>
+              {extraWearerNeeded ? (
+                <option value={activeWearer}>{extraWearerLabel}</option>
+              ) : null}
+            </select>
+          </div>
+          {rememberedSentence}
         </div>
+      );
+    }
+    return (
+      <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 12 }}>
+        <ChoiceGroup
+          label="Who wears it"
+          hideLabel
+          tone="filled"
+          joined
+          options={[
+            { value: "", label: "Everyone" },
+            ...users.map((u) => ({ value: u.id as string | null, label: u.display_name })),
+            { value: "unassigned", label: "Unassigned" },
+            ...(extraWearerNeeded
+              ? [{ value: activeWearer as string | null, label: extraWearerLabel }]
+              : []),
+          ]}
+          value={activeWearer || ""}
+          onChange={(v) => onWearerChange(v ?? "")}
+        />
+        {rememberedSentence}
       </div>
-      {listState === "loading" ? <div style={{ marginTop: 12 }}>Loading clothes…</div> : null}
+    );
+  })();
+
+  const partOptions = [
+    { value: null, label: "All parts", count: partCount(all, null, filters) },
+    ...PARTS.map((p) => ({
+      value: p.slug as string | null,
+      label: p.pluralLabel,
+      count: partCount(all, p.slug, filters),
+    })),
+  ];
+  const knownPartSlugs = PARTS.map((p) => p.slug);
+  if (activePart && !knownPartSlugs.includes(activePart)) {
+    partOptions.push({
+      value: activePart,
+      label: activePart,
+      count: partCount(all, activePart, filters),
+    });
+  }
+
+  const colourCountsBase = { part: filters.part, wearer: filters.wearer };
+  const paletteOrderedColours = paletteItems.filter(
+    (slug) => colourCount(all, slug, colourCountsBase) > 0 || slug === activeColour
+  );
+  const extraColours: string[] = [];
+  for (const g of all) {
+    for (const c of coloursOf(g)) {
+      if (
+        !paletteItems.includes(c) &&
+        !extraColours.includes(c) &&
+        (colourCount(all, c, colourCountsBase) > 0 || c === activeColour)
+      ) {
+        extraColours.push(c);
+      }
+    }
+  }
+  if (
+    activeColour &&
+    !paletteOrderedColours.includes(activeColour) &&
+    !extraColours.includes(activeColour)
+  ) {
+    extraColours.push(activeColour);
+  }
+  const colourOptions = [
+    {
+      value: null,
+      label: "All colours",
+      count: colourCount(all, null, colourCountsBase),
+    },
+    ...[...paletteOrderedColours, ...extraColours].map((slug) => ({
+      value: slug as string | null,
+      label: paletteOrderedColours.includes(slug) || paletteItems.includes(slug)
+        ? paletteLabel(slug)
+        : slug,
+      swatch: slug,
+      count: colourCount(all, slug, colourCountsBase),
+    })),
+  ];
+
+  const showColourButton =
+    all.some((g) => g.colour || g.colour2) || !!activeColour;
+
+  const groups: Array<{ slug: string; label: string; items: WardrobeGarment[] }> = [];
+  for (const p of PARTS) {
+    const items = filtered.filter((g) => g.part === p.slug);
+    if (items.length > 0) groups.push({ slug: p.slug, label: p.pluralLabel, items });
+  }
+  for (const g of filtered) {
+    if (!knownPartSlugs.includes(g.part) && !groups.some((gr) => gr.slug === g.part)) {
+      groups.push({
+        slug: g.part,
+        label: g.part,
+        items: filtered.filter((x) => x.part === g.part),
+      });
+    }
+  }
+
+  const countText =
+    listState === "ok" && !waitingForPeople && !isEmptyWardrobe
+      ? `${countMatching(all, filters)} of ${all.length} garments shown`
+      : null;
+
+  return (
+    <PageContainer variant="wide" className="text-foreground">
+      <GalleryHeader countText={countText} />
+
+      {listState === "loading" ? (
+        <div style={{ marginTop: 12 }}>Loading clothes…</div>
+      ) : null}
+
       {listState === "error" ? (
         <div style={{ marginTop: 12 }}>
           <div role="alert">Could not load your clothes.</div>
@@ -445,34 +531,149 @@ export function WardrobeGalleryPage() {
           </button>
         </div>
       ) : null}
-      {listState === "ok" && garments && garments.length === 0 && !hasFilter ? (
-        <div style={{ marginTop: 12 }}>Nothing here yet.</div>
+
+      {isEmptyWardrobe ? <div style={{ marginTop: 12 }}>Nothing here yet.</div> : null}
+
+      {listState === "ok" && !isEmptyWardrobe && waitingForPeople ? (
+        <>
+          <div style={{ marginTop: 12 }}>{wearerRow}</div>
+          <div style={{ marginTop: 12 }}>Loading clothes…</div>
+        </>
       ) : null}
-      {listState === "ok" && garments && garments.length === 0 && hasFilter ? (
-        <div style={{ marginTop: 12 }}>
-          <div>No clothes match these filters.</div>
-          <button
-            type="button"
-            onClick={clearFilters}
-            className="sg-paper-control focus-ring"
-            style={{ marginTop: 12, padding: "6px 12px", minHeight: 44, cursor: "pointer", fontSize: 13, borderRadius: 0 }}
+
+      {listState === "ok" && !isEmptyWardrobe && !waitingForPeople ? (
+        <>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "column",
+              gap: 12,
+              marginTop: 12,
+            }}
           >
-            Clear filters
-          </button>
-        </div>
-      ) : null}
-      {listState === "ok" && garments && garments.length > 0 ? (
-        <ul className="sg414-gallery-grid" style={{ listStyle: "none", margin: "12px 0 0", padding: 0 }}>
-          {garments.map((g) => (
-            <li key={g.id}>
-              <GarmentTile
-                garment={g}
-                householdId={effective}
-                wearerName={g.wearer_id ? usersById.get(g.wearer_id) ?? null : null}
-              />
-            </li>
-          ))}
-        </ul>
+            {wearerRow}
+            <ChoiceGroup
+              label="Part"
+              hideLabel
+              tone="filled"
+              options={partOptions}
+              value={activePart}
+              onChange={(v) => setParam("part", v)}
+            />
+            {showColourButton ? (
+              <div>
+                <button
+                  type="button"
+                  aria-expanded={colourOpen}
+                  aria-controls={COLOUR_PANEL_ID}
+                  onClick={() => setColourOpen((o) => !o)}
+                  className="sg-paper-control focus-ring"
+                  style={{
+                    display: "inline-flex",
+                    alignItems: "center",
+                    gap: 8,
+                    padding: "0 14px",
+                    minHeight: 44,
+                    height: 44,
+                    cursor: "pointer",
+                    fontSize: 13,
+                    borderRadius: 0,
+                    ...(activeColour
+                      ? {
+                          backgroundColor: "hsl(var(--primary))",
+                          color: "hsl(var(--primary-foreground))",
+                          borderColor: "hsl(var(--primary))",
+                        }
+                      : {}),
+                  }}
+                >
+                  {activeColour ? (
+                    <>
+                      <span
+                        aria-hidden="true"
+                        style={{
+                          width: 16,
+                          height: 16,
+                          flexShrink: 0,
+                          display: "inline-block",
+                          backgroundColor: paletteFill(activeColour),
+                          border: "1px solid hsl(var(--ink))",
+                        }}
+                      />
+                      Colour: {paletteLabel(activeColour)}
+                    </>
+                  ) : (
+                    "Colour"
+                  )}
+                </button>
+                <div id={COLOUR_PANEL_ID} hidden={!colourOpen} style={{ marginTop: 8 }}>
+                  <ChoiceGroup
+                    label="Colour"
+                    hideLabel
+                    tone="filled"
+                    options={colourOptions}
+                    value={activeColour}
+                    onChange={(v) => setParam("colour", v)}
+                  />
+                </div>
+              </div>
+            ) : null}
+          </div>
+
+          {filtered.length === 0 ? (
+            <div
+              style={{
+                marginTop: 24,
+                border: "1px dashed hsl(var(--line))",
+                padding: 24,
+              }}
+            >
+              <div>No clothes match these filters.</div>
+              <button
+                type="button"
+                onClick={clearFilters}
+                className="sg-paper-control focus-ring"
+                style={{
+                  marginTop: 12,
+                  padding: "6px 12px",
+                  minHeight: 44,
+                  cursor: "pointer",
+                  fontSize: 13,
+                  borderRadius: 0,
+                }}
+              >
+                Clear filters
+              </button>
+            </div>
+          ) : (
+            groups.map((gr) => (
+              <section key={gr.slug} style={{ marginTop: 32 }}>
+                <h2 style={{ fontSize: 20, fontWeight: 600, margin: 0 }}>
+                  {gr.label}{" "}
+                  <span
+                    style={{ fontWeight: 400, color: "hsl(var(--muted-foreground))" }}
+                  >
+                    {gr.items.length}
+                  </span>
+                </h2>
+                <ul
+                  className="sg414-gallery-grid"
+                  style={{ listStyle: "none", margin: "12px 0 0", padding: 0 }}
+                >
+                  {gr.items.map((g) => (
+                    <li key={g.id}>
+                      <GarmentTile
+                        garment={g}
+                        householdId={effective}
+                        wearerName={wearerTextFor(g)}
+                      />
+                    </li>
+                  ))}
+                </ul>
+              </section>
+            ))
+          )}
+        </>
       ) : null}
     </PageContainer>
   );

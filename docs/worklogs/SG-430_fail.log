@@ -1,0 +1,39 @@
+ FAIL  src/components/wardrobe/garmentFilters.sg430.test.ts [ src/components/wardrobe/garmentFilters.sg430.test.ts ]
+Error: Failed to resolve import "./garmentFilters" from "frontend/src/components/wardrobe/garmentFilters.sg430.test.ts". Does the file exist?
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U1 wide page, heading, count, Add garment > Wardrobe heading, 7 of 7, filled Add garment, wide container 1440
+TestingLibraryElementError: Unable to find role="heading" and name "Wardrobe"
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U2 groups by part > headings and counts in PARTS order, cape last, no Accessories, right cards
+TestingLibraryElementError: Unable to find an accessible element with the role "heading"
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U3 one request only > exactly one unfiltered garments request after part, colour and wearer clicks
+TestingLibraryElementError: Unable to find an accessible element with the role "radio" and name "Tops, 2"
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U4 part filter > Tops: Tee+Shirt, 2 of 7, part counts unchanged, colour counts narrowed, replace URL
+TestingLibraryElementError: Unable to find an accessible element with the role "radio" and name "Tops, 2"
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U5 Colour button > closed on load, opens, palette order, second colour match, ?colour=navy filled button
+TestingLibraryElementError: Unable to find an accessible element with the role "button" and name "Colour"
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U5 Colour button > ?colour=navy on load: button closed, reads Colour: Navy, Rain coat + Jeans
+AssertionError: expected <a aria-label="Tee" …(3)>…(2)</a> to be null
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U5 Colour button > ?colour=white shows Rain coat by second colour and Tee
+AssertionError: expected <a aria-label="Shirt" …(3)>…(3)</a> to be null
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U6 wearer joined buttons and drop-down over four people > Everyone, Alice, Sam, Unassigned in one group; choosing stores and sets URL; remembered sentence
+TestingLibraryElementError: Unable to find an accessible element with the role "radiogroup" and name "Who wears it"
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U6 wearer joined buttons and drop-down over four people > five people: drop-down with same choices in its place
+AssertionError: expected [ 'Everyone', 'Unassigned', …(5) ] to deeply equal [ 'Everyone', 'Alice', 'Sam', …(4) ]
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U7 remembered wearer waiting / dropped / kept / unknown in URL > u9 remembered, people pending: Loading clothes…, no cards, no no-match, Current person; then all cards, key removed
+AssertionError: expected 0 to be greater than or equal to 1
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U7 remembered wearer waiting / dropped / kept / unknown in URL > u9 remembered, people failed: filtered to u9, Current person chosen, key kept
+AssertionError: expected <a aria-label="Rain coat" …(3)>…(2)</a> to be null
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U7 remembered wearer waiting / dropped / kept / unknown in URL > ?wearer=u9 with people loaded: Someone not in this household's list chosen
+TestingLibraryElementError: Unable to find an accessible element with the role "radiogroup" and name "Who wears it"
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U8 card colour square and wearer text > Navy · Sam with fill, White · Unassigned, Old thing no square no wearer text
+AssertionError: expected '' to be '600' // Object.is equality
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U9 whole framed garment, inner box + cropView image > tall photo inner 75% x 100%; wide crop inner 100% x 37.5%; image equals cropView
+AssertionError: expected '133.3333%' to be '100%' // Object.is equality
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U10 empty, error, no-match > empty wardrobe: heading, Add garment, Nothing here yet., no filters, no count
+TestingLibraryElementError: Unable to find role="link" and name "Add garment"
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U10 empty, error, no-match > list error with Try again re-requests once unfiltered
+TestingLibraryElementError: Unable to find role="heading" and name "Wardrobe"
+ FAIL  src/routes/sg430-gallery-look.sg430.test.tsx > SG-430 U10 empty, error, no-match > no match: dashed box, Clear filters clears all three and memory
+TestingLibraryElementError: Unable to find an element with the text: No clothes match these filters.. This could be because the text is broken up by multiple elements. In this case, you can provide a function for your text matcher to make your matcher more flexible.
+ Test Files  2 failed (2)
+      Tests  17 failed | 1 passed (18)

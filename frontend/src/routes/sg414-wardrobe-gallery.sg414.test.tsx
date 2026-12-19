@@ -145,7 +145,7 @@ describe("SG-414 T3 probe 404 is a plain not-found page", () => {
 });
 
 describe("SG-414 T4 probe failure retries", () => {
-  test("500 -> alert plus Try again; clicking re-requests and OK shows Your clothes", async () => {
+  test("500 -> alert plus Try again; clicking re-requests and OK shows Wardrobe", async () => {
     const fetchMock = vi.fn(async (url: string) => {
       const u = String(url);
       if (u.includes("/v1/wardrobe/palette")) {
@@ -161,14 +161,14 @@ describe("SG-414 T4 probe failure retries", () => {
     await renderGallery();
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not load this page.");
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-    expect(await screen.findByRole("heading", { name: "Your clothes" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Wardrobe", level: 1 })).toBeInTheDocument();
     const paletteCalls = fetchMock.mock.calls.filter(([u]) => String(u).includes("/v1/wardrobe/palette"));
     expect(paletteCalls.length).toBe(2);
   });
 });
 
 describe("SG-414 T5 three garments render in API order with crops", () => {
-  test("captions, links, srcs, hidden-until-load, cropFrame styles, null photo", async () => {
+  test("captions, links, srcs, hidden-until-load, cropView inner-box styles, null photo", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string) => {
@@ -180,26 +180,28 @@ describe("SG-414 T5 three garments render in API order with crops", () => {
       })
     );
     const { container } = await renderGallery();
-    expect(await screen.findByRole("heading", { name: "Your clothes" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Wardrobe", level: 1 })).toBeInTheDocument();
     const items = await screen.findAllByRole("listitem");
     expect(items.length).toBe(3);
     const names = ["Rain coat", "Jacket · Light blue", "Shoes · White"];
     for (const n of names) expect(screen.getByText(n, { exact: false })).toBeInTheDocument();
-    // API order: Rain coat first, then Jacket, then Shoes
-    const list = screen.getByRole("list");
-    const listText = list.textContent ?? "";
-    expect(listText.indexOf("Rain coat")).toBeLessThan(listText.indexOf("Jacket"));
-    expect(listText.indexOf("Jacket")).toBeLessThan(listText.indexOf("Shoes"));
-    expect(within(list).getByText("Bob")).toBeInTheDocument();
+    // Grouped by part in PARTS order, server order inside a group:
+    // Tops (Rain coat), Jackets (Jacket · Light blue), Shoes (Shoes · White).
+    const groupHeads = screen.getAllByRole("heading", { level: 2 }).map((h) => h.textContent?.trim());
+    expect(groupHeads).toEqual(["Tops 1", "Jackets 1", "Shoes 1"]);
+    const bodyText = document.body.textContent ?? "";
+    expect(bodyText.indexOf("Rain coat")).toBeLessThan(bodyText.indexOf("Jacket · Light blue"));
+    expect(bodyText.indexOf("Jacket · Light blue")).toBeLessThan(bodyText.indexOf("Shoes · White"));
     const linkA = screen.getByRole("link", { name: "Rain coat" });
     const linkB = screen.getByRole("link", { name: "Jacket · Light blue" });
     const linkC = screen.getByRole("link", { name: "Shoes · White" });
     expect(linkA).toHaveAttribute("href", "/wardrobe/g-a");
     expect(linkB).toHaveAttribute("href", "/wardrobe/g-b");
     expect(linkC).toHaveAttribute("href", "/wardrobe/g-c");
-    // grid rule present (class from tokens.css)
-    const grid = container.querySelector("ul.sg414-gallery-grid") ?? document.querySelector("ul");
-    expect(grid).not.toBeNull();
+    expect(within(linkB).getByText("Bob")).toBeInTheDocument();
+    // grid rule present (class from tokens.css), one grid per part group
+    const grids = container.querySelectorAll("ul.sg414-gallery-grid");
+    expect(grids.length).toBe(3);
     // boxes
     const boxes = screen.getAllByRole("img");
     expect(boxes.length).toBe(3);
@@ -219,10 +221,10 @@ describe("SG-414 T5 three garments render in API order with crops", () => {
     const srcs = Array.from(imgs).map((el) => el.getAttribute("src") ?? "");
     expect(srcs[0].endsWith("/v1/evidence/ev-a/thumb/512?household_id=h1")).toBe(true);
     expect(srcs[1].endsWith("/v1/evidence/ev-b/thumb/512?household_id=h1")).toBe(true);
-    const cropPath = "../components/wardrobe/cropFrame";
-    const { cropFrame } = await import(/* @vite-ignore */ cropPath);
-    const expA = cropFrame({ x: 0.25, y: 0.25, w: 0.5, h: 0.5 }, 384, 512);
-    const expB = cropFrame(null, 384, 512);
+    const cropPath = "../components/wardrobe/cropView";
+    const { cropView } = await import(/* @vite-ignore */ cropPath);
+    const expA = cropView({ x: 0.25, y: 0.25, w: 0.5, h: 0.5 }, 384, 512);
+    const expB = cropView(null, 384, 512);
     for (const img of Array.from(imgs)) {
       Object.defineProperty(img, "naturalWidth", { value: 384, configurable: true });
       Object.defineProperty(img, "naturalHeight", { value: 512, configurable: true });
@@ -238,6 +240,14 @@ describe("SG-414 T5 three garments render in API order with crops", () => {
     expect((imgs[1] as HTMLElement).style.height).toBe(expB.height);
     expect((imgs[1] as HTMLElement).style.left).toBe(expB.left);
     expect((imgs[1] as HTMLElement).style.top).toBe(expB.top);
+    // Whole framed garment: each image sits in a centred inner box of the
+    // crop's own shape (aspect 0.75 for both) inside the square tile box.
+    for (const img of Array.from(imgs)) {
+      const inner = (img as HTMLElement).parentElement as HTMLElement;
+      expect(inner.style.overflow).toBe("hidden");
+      expect(parseFloat(inner.style.width)).toBeCloseTo(75, 4);
+      expect(inner.style.height).toBe("100%");
+    }
     // C renders no img and shows Shoes
     const tileC = linkC as HTMLElement;
     expect(tileC.querySelector("img")).toBeNull();
@@ -261,7 +271,7 @@ describe("SG-414 T6 image error shows the fallback", () => {
       })
     );
     const { container } = await renderGallery();
-    await screen.findByRole("heading", { name: "Your clothes" });
+    await screen.findByRole("heading", { name: "Wardrobe", level: 1 });
     const img = container.querySelector("img");
     expect(img).not.toBeNull();
     fireEvent.error(img!);
@@ -271,7 +281,7 @@ describe("SG-414 T6 image error shows the fallback", () => {
 });
 
 describe("SG-414 T7 empty list", () => {
-  test("Nothing here yet plus Add clothing to /wardrobe/add", async () => {
+  test("Nothing here yet plus Add garment to /wardrobe/add", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: string) => {
@@ -284,7 +294,7 @@ describe("SG-414 T7 empty list", () => {
     );
     await renderGallery();
     expect(await screen.findByText("Nothing here yet.")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Add clothing" })).toHaveAttribute("href", "/wardrobe/add");
+    expect(screen.getByRole("link", { name: "Add garment" })).toHaveAttribute("href", "/wardrobe/add");
   });
 });
 

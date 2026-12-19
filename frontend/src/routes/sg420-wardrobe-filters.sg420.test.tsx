@@ -1,5 +1,9 @@
 /**
- * SG-420 G7 tests-first (FAIL before, PASS after).
+ * SG-420 G7 tests-first (FAIL before, PASS after), realigned by SG-430:
+ * a filter change no longer sends a request — the page fetches once
+ * unfiltered and filters in the page; the drop-down is wearer buttons
+ * (two people); counts ride in radio names; colour sits behind its button.
+ * Every behaviour T1-T10 protected is still asserted (see SG-430 report table).
  * Rendered UI, lang/frontend.md binds (PG-SC-16); this repo has no DESIGN.md —
  * values are frontend/src/theme/tokens.css (Midnight), Instrument Sans, square corners.
  * Mocks reuse sg414-wardrobe-gallery.sg414.test.tsx (household h1, useAssets mock,
@@ -61,11 +65,13 @@ const USERS = [
   { id: "u2", household_id: "h1", display_name: "Sam", email: null, created_at: "2026-01-02T00:00:00Z", updated_at: "2026-01-02T00:00:00Z" },
 ];
 
+// SG-430: the one garment matches T3's three URL filters (shoes/white/u2)
+// so the page's own filtering shows it there.
 const GARMENT = {
   id: "g1",
   display_name: "Rain coat",
-  part: "jacket",
-  colour: "black",
+  part: "shoes",
+  colour: "white",
   colour2: null,
   size: null,
   wearer_id: "u2",
@@ -135,17 +141,23 @@ async function flush(ms = 30) {
   });
 }
 async function waitForPeople() {
-  await waitFor(() => {
-    const sel = screen.getByLabelText("Who wears it") as HTMLSelectElement;
-    const texts = Array.from(sel.querySelectorAll("option")).map((o) => o.textContent);
-    expect(texts).toContain("Sam");
-  });
-}
-function getSelect(): HTMLSelectElement {
-  return screen.getByLabelText("Who wears it") as HTMLSelectElement;
+  await screen.findByRole("radio", { name: "Sam" });
 }
 function radio(groupName: string, optionName: string) {
   return within(screen.getByRole("radiogroup", { name: groupName })).getByRole("radio", { name: optionName });
+}
+async function openColour() {
+  const btn = screen.getByRole("button", { name: /^Colour/ });
+  if (btn.getAttribute("aria-expanded") !== "true") fireEvent.click(btn);
+  return btn;
+}
+function expectOneUnfilteredRequest(calls: string[]) {
+  const g = garmentCalls(calls);
+  expect(g.length).toBe(1);
+  expect(paramsOf(g[0]).get("part")).toBeNull();
+  expect(paramsOf(g[0]).get("colour")).toBeNull();
+  expect(paramsOf(g[0]).get("wearer")).toBeNull();
+  expect(paramsOf(g[0]).get("household_id")).toBe("h1");
 }
 
 beforeEach(() => {
@@ -158,79 +170,75 @@ afterEach(() => {
 });
 
 describe("SG-420 T1 filter row", () => {
-  test("Part and Colour radiogroups plus Who wears it select", async () => {
+  test("Part counted radiogroup, closed Colour button panel, Who wears it buttons", async () => {
     stubFetch();
     await renderAt("/wardrobe");
     await waitForPeople();
     const partGroup = screen.getByRole("radiogroup", { name: "Part" });
     const partRadios = within(partGroup).getAllByRole("radio");
-    expect(partRadios.map((r) => r.textContent)).toEqual([
-      "All parts",
-      "Top",
-      "Jacket",
-      "Bottom",
-      "One-piece",
-      "Shoes",
-      "Accessory",
+    expect(partRadios.map((r) => r.textContent?.trim())).toEqual([
+      "All parts 1",
+      "Tops 0",
+      "Jackets 0",
+      "Bottoms 0",
+      "One-pieces 0",
+      "Shoes 1",
+      "Accessories 0",
     ]);
-    const colourGroup = screen.getByRole("radiogroup", { name: "Colour" });
-    const colourRadios = within(colourGroup).getAllByRole("radio");
-    expect(colourRadios.map((r) => r.textContent)).toEqual(["All colours", "Black", "Navy", "White"]);
-    const sel = getSelect();
-    const opts = Array.from(sel.querySelectorAll("option"));
-    expect(opts.map((o) => o.textContent)).toEqual(["Everyone", "Unassigned", "Alice", "Sam"]);
-    expect(opts.map((o) => o.value)).toEqual(["", "unassigned", "u1", "u2"]);
+    expect(radio("Part", "Shoes, 1")).toBeInTheDocument();
+    const colourBtn = screen.getByRole("button", { name: "Colour" });
+    expect(colourBtn).toHaveAttribute("aria-expanded", "false");
+    expect(document.getElementById(colourBtn.getAttribute("aria-controls") ?? "")).toHaveAttribute("hidden");
+    await openColour();
+    const colourRadios = within(screen.getByRole("radiogroup", { name: "Colour" })).getAllByRole("radio");
+    expect(colourRadios.map((r) => r.textContent?.trim())).toEqual(["All colours 1", "White 1"]);
+    const wearerGroup = screen.getByRole("radiogroup", { name: "Who wears it" });
+    expect(within(wearerGroup).getAllByRole("radio").map((r) => r.textContent?.trim())).toEqual([
+      "Everyone",
+      "Alice",
+      "Sam",
+      "Unassigned",
+    ]);
+    expect(radio("Who wears it", "Everyone")).toHaveAttribute("aria-checked", "true");
   });
 });
 
-describe("SG-420 T2 part filter in URL and request, replace navigation", () => {
-  test("first request unfiltered; Jacket sends part=jacket and REPLACE; All parts clears", async () => {
+describe("SG-420 T2 part filter in URL, replace navigation, no new request", () => {
+  test("first request unfiltered; Jackets filters in the page and REPLACE; All parts clears", async () => {
     const { calls } = stubFetch();
     await renderAt("/wardrobe");
     await waitForPeople();
     expect(await screen.findByRole("link", { name: "Rain coat" })).toBeInTheDocument();
     await flush();
-    let g = garmentCalls(calls);
-    expect(g.length).toBeGreaterThanOrEqual(1);
-    expect(paramsOf(g[0]).get("part")).toBeNull();
-    expect(paramsOf(g[0]).get("colour")).toBeNull();
-    expect(paramsOf(g[0]).get("wearer")).toBeNull();
-    expect(paramsOf(g[0]).get("household_id")).toBe("h1");
+    expectOneUnfilteredRequest(calls);
 
-    fireEvent.click(radio("Part", "Jacket"));
-    await waitFor(() => {
-      const last = garmentCalls(calls)[garmentCalls(calls).length - 1];
-      expect(paramsOf(last).get("part")).toBe("jacket");
-    });
+    fireEvent.click(radio("Part", "Jackets, 0"));
+    await waitFor(() => expect(screen.queryByRole("link", { name: "Rain coat" })).toBeNull());
+    expect(screen.getByText("No clothes match these filters.")).toBeInTheDocument();
     expect(screen.getByTestId("loc-search").textContent).toContain("part=jacket");
     expect(screen.getByTestId("loc-navtype").textContent).toBe("REPLACE");
+    expectOneUnfilteredRequest(calls);
 
-    fireEvent.click(radio("Part", "All parts"));
-    await waitFor(() => {
-      const last = garmentCalls(calls)[garmentCalls(calls).length - 1];
-      expect(paramsOf(last).get("part")).toBeNull();
-    });
+    fireEvent.click(radio("Part", "All parts, 1"));
+    expect(await screen.findByRole("link", { name: "Rain coat" })).toBeInTheDocument();
     expect(screen.getByTestId("loc-search").textContent).not.toContain("part=");
-    g = garmentCalls(calls);
-    expect(g.length).toBeGreaterThanOrEqual(3);
+    expectOneUnfilteredRequest(calls);
   });
 });
 
 describe("SG-420 T3 filters from URL, exactly one request", () => {
-  test("at ?part=shoes&colour=white&wearer=u2 one request carries all three", async () => {
+  test("at ?part=shoes&colour=white&wearer=u2 one unfiltered request, all three applied in the page", async () => {
     const { calls } = stubFetch();
     await renderAt("/wardrobe?part=shoes&colour=white&wearer=u2");
     await waitForPeople();
     expect(await screen.findByRole("link", { name: "Rain coat" })).toBeInTheDocument();
     await flush(50);
-    const g = garmentCalls(calls);
-    expect(g.length).toBe(1);
-    expect(paramsOf(g[0]).get("part")).toBe("shoes");
-    expect(paramsOf(g[0]).get("colour")).toBe("white");
-    expect(paramsOf(g[0]).get("wearer")).toBe("u2");
-    expect(radio("Part", "Shoes")).toHaveAttribute("aria-checked", "true");
-    expect(radio("Colour", "White")).toHaveAttribute("aria-checked", "true");
-    expect(getSelect().value).toBe("u2");
+    expectOneUnfilteredRequest(calls);
+    expect(radio("Part", "Shoes, 1")).toHaveAttribute("aria-checked", "true");
+    await openColour();
+    expect(radio("Colour", "White, 1")).toHaveAttribute("aria-checked", "true");
+    expect(radio("Who wears it", "Sam")).toHaveAttribute("aria-checked", "true");
+    expect(screen.getByRole("status")).toHaveTextContent("1 of 1 garments shown");
   });
 });
 
@@ -241,79 +249,73 @@ describe("SG-420 T4 wearer memory choices", () => {
     await waitForPeople();
     expect(await screen.findByRole("link", { name: "Rain coat" })).toBeInTheDocument();
 
-    fireEvent.change(getSelect(), { target: { value: "u2" } });
-    await waitFor(() => {
-      const last = garmentCalls(calls)[garmentCalls(calls).length - 1];
-      expect(paramsOf(last).get("wearer")).toBe("u2");
-    });
+    fireEvent.click(radio("Who wears it", "Sam"));
+    await waitFor(() => expect(radio("Who wears it", "Sam")).toHaveAttribute("aria-checked", "true"));
     expect(window.localStorage.getItem("sg.wardrobe.wearer")).toBe("u2");
+    expect(screen.getByTestId("loc-search").textContent).toContain("wearer=u2");
+    expect(screen.getByRole("link", { name: "Rain coat" })).toBeInTheDocument();
 
-    fireEvent.change(getSelect(), { target: { value: "unassigned" } });
-    await waitFor(() => {
-      const last = garmentCalls(calls)[garmentCalls(calls).length - 1];
-      expect(paramsOf(last).get("wearer")).toBe("unassigned");
-    });
+    fireEvent.click(radio("Who wears it", "Unassigned"));
+    await waitFor(() => expect(radio("Who wears it", "Unassigned")).toHaveAttribute("aria-checked", "true"));
     expect(window.localStorage.getItem("sg.wardrobe.wearer")).toBe("unassigned");
+    expect(screen.getByTestId("loc-search").textContent).toContain("wearer=unassigned");
+    await waitFor(() => expect(screen.queryByRole("link", { name: "Rain coat" })).toBeNull());
 
-    fireEvent.change(getSelect(), { target: { value: "" } });
-    await waitFor(() => {
-      const last = garmentCalls(calls)[garmentCalls(calls).length - 1];
-      expect(paramsOf(last).get("wearer")).toBeNull();
-    });
+    fireEvent.click(radio("Who wears it", "Everyone"));
+    await waitFor(() => expect(radio("Who wears it", "Everyone")).toHaveAttribute("aria-checked", "true"));
     expect(window.localStorage.getItem("sg.wardrobe.wearer")).toBeNull();
+    expect(screen.getByTestId("loc-search").textContent).not.toContain("wearer=");
+    expect(await screen.findByRole("link", { name: "Rain coat" })).toBeInTheDocument();
+    expectOneUnfilteredRequest(calls);
   });
 });
 
 describe("SG-420 T5 stored wearer applied on load, one request", () => {
-  test("stored u2 at /wardrobe: first request carries wearer=u2, one total, URL gains it", async () => {
+  test("stored u2 at /wardrobe: one unfiltered request, URL gains it, Sam checked", async () => {
     window.localStorage.setItem("sg.wardrobe.wearer", "u2");
     const { calls } = stubFetch();
     await renderAt("/wardrobe");
     await waitForPeople();
     expect(await screen.findByRole("link", { name: "Rain coat" })).toBeInTheDocument();
     await flush(50);
-    const g = garmentCalls(calls);
-    expect(g.length).toBe(1);
-    expect(paramsOf(g[0]).get("wearer")).toBe("u2");
+    expectOneUnfilteredRequest(calls);
     expect(screen.getByTestId("loc-search").textContent).toContain("wearer=u2");
+    expect(radio("Who wears it", "Sam")).toHaveAttribute("aria-checked", "true");
   });
 });
 
 describe("SG-420 T6 stale stored wearer dropped when people load OK", () => {
-  test("stored u9, users OK: request without wearer, key removed, URL without wearer", async () => {
+  test("stored u9, users OK: key removed, URL without wearer, Everyone shows the garment", async () => {
     window.localStorage.setItem("sg.wardrobe.wearer", "u9");
     const { calls } = stubFetch();
     await renderAt("/wardrobe");
     await waitForPeople();
-    await waitFor(() => {
-      const last = garmentCalls(calls)[garmentCalls(calls).length - 1];
-      expect(paramsOf(last).get("wearer")).toBeNull();
-    });
+    expect(await screen.findByRole("link", { name: "Rain coat" })).toBeInTheDocument();
+    await waitFor(() => expect(window.localStorage.getItem("sg.wardrobe.wearer")).toBeNull());
     await flush(50);
-    expect(window.localStorage.getItem("sg.wardrobe.wearer")).toBeNull();
     expect(screen.getByTestId("loc-search").textContent).not.toContain("wearer=");
-    for (const u of garmentCalls(calls)) expect(paramsOf(u).get("wearer")).toBeNull();
+    expect(radio("Who wears it", "Everyone")).toHaveAttribute("aria-checked", "true");
+    expectOneUnfilteredRequest(calls);
   });
 });
 
 describe("SG-420 T7 stored wearer kept when people fail", () => {
-  test("stored u9, users 500: key kept, request with wearer=u9 stands, no request without", async () => {
+  test("stored u9, users 500: key kept, filters to u9 in the page, Current person chosen", async () => {
     window.localStorage.setItem("sg.wardrobe.wearer", "u9");
     const { calls } = stubFetch({ usersStatus: 500 });
     await renderAt("/wardrobe");
-    expect(await screen.findByRole("link", { name: "Rain coat" })).toBeInTheDocument();
-    await waitFor(() => {
-      const last = garmentCalls(calls)[garmentCalls(calls).length - 1];
-      expect(paramsOf(last).get("wearer")).toBe("u9");
-    });
-    await flush(50);
+    await waitFor(() => expect(radio("Who wears it", "Current person")).toHaveAttribute("aria-checked", "true"));
     expect(window.localStorage.getItem("sg.wardrobe.wearer")).toBe("u9");
-    for (const u of garmentCalls(calls)) expect(paramsOf(u).get("wearer")).toBe("u9");
+    expect(screen.queryByRole("link", { name: "Rain coat" })).toBeNull();
+    expect(screen.getByText("No clothes match these filters.")).toBeInTheDocument();
+    expect(radio("Who wears it", "Everyone")).toHaveAttribute("aria-checked", "false");
+    await flush(50);
+    expectOneUnfilteredRequest(calls);
   });
 });
 
 describe("SG-420 T7b no flash while people pending", () => {
-  test("stored u9, users deferred: no garments request and no filtered-empty while pending; then one without wearer", async () => {
+  test("stored u9, users deferred: garments request at once, Loading clothes…, no card and no no-match while pending; then Everyone after the drop", async () => {
     window.localStorage.setItem("sg.wardrobe.wearer", "u9");
     let resolveUsers!: (r: Response) => void;
     const usersPromise = new Promise<Response>((res) => {
@@ -322,16 +324,19 @@ describe("SG-420 T7b no flash while people pending", () => {
     const { calls } = stubFetch({ usersPromise });
     await renderAt("/wardrobe");
     await flush(50);
-    expect(garmentCalls(calls).length).toBe(0);
+    expect(garmentCalls(calls).length).toBe(1);
+    expect(screen.getByText("Loading clothes…")).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Rain coat" })).toBeNull();
     expect(screen.queryByText("No clothes match these filters.")).toBeNull();
+    expect(radio("Who wears it", "Current person")).toHaveAttribute("aria-checked", "true");
     await act(async () => {
       resolveUsers(okJson(USERS));
     });
-    await waitForPeople();
-    await waitFor(() => expect(garmentCalls(calls).length).toBe(1));
+    expect(await screen.findByRole("link", { name: "Rain coat" })).toBeInTheDocument();
+    await waitFor(() => expect(window.localStorage.getItem("sg.wardrobe.wearer")).toBeNull());
     await flush(50);
     expect(garmentCalls(calls).length).toBe(1);
-    expect(paramsOf(garmentCalls(calls)[0]).get("wearer")).toBeNull();
+    expect(screen.getByTestId("loc-search").textContent).not.toContain("wearer=");
   });
 });
 
@@ -345,39 +350,34 @@ describe("SG-420 T7c no clobber by late people answer", () => {
     const { calls } = stubFetch({ usersPromise });
     await renderAt("/wardrobe");
     await flush(50);
-    fireEvent.change(getSelect(), { target: { value: "unassigned" } });
+    fireEvent.click(radio("Who wears it", "Unassigned"));
+    await waitFor(() => expect(radio("Who wears it", "Unassigned")).toHaveAttribute("aria-checked", "true"));
     await act(async () => {
       resolveUsers(okJson([USERS[0]]));
     });
-    await waitFor(() => {
-      const last = garmentCalls(calls)[garmentCalls(calls).length - 1];
-      expect(paramsOf(last).get("wearer")).toBe("unassigned");
-    });
     await flush(50);
-    const last = garmentCalls(calls)[garmentCalls(calls).length - 1];
-    expect(paramsOf(last).get("wearer")).toBe("unassigned");
+    expect(radio("Who wears it", "Unassigned")).toHaveAttribute("aria-checked", "true");
     expect(window.localStorage.getItem("sg.wardrobe.wearer")).toBe("unassigned");
+    expect(screen.getByTestId("loc-search").textContent).toContain("wearer=unassigned");
+    expect(screen.queryByRole("link", { name: "Rain coat" })).toBeNull();
+    expectOneUnfilteredRequest(calls);
   });
 });
 
 describe("SG-420 T8 URL wearer kept and filtered-empty with Clear filters", () => {
-  test("at ?wearer=u9 garments [] shows filtered-empty; Clear filters removes all", async () => {
+  test("at ?wearer=u9 the one garment does not match: filtered-empty; Clear filters removes all", async () => {
     window.localStorage.setItem("sg.wardrobe.wearer", "u9");
-    const { calls } = stubFetch({ garments: [] });
+    const { calls } = stubFetch();
     await renderAt("/wardrobe?wearer=u9");
     await waitForPeople();
     expect(await screen.findByText("No clothes match these filters.")).toBeInTheDocument();
     expect(screen.queryByText("Nothing here yet.")).toBeNull();
     expect(screen.getByTestId("loc-search").textContent).toContain("wearer=u9");
     fireEvent.click(screen.getByRole("button", { name: "Clear filters" }));
-    await waitFor(() => {
-      const last = garmentCalls(calls)[garmentCalls(calls).length - 1];
-      expect(paramsOf(last).get("wearer")).toBeNull();
-      expect(paramsOf(last).get("part")).toBeNull();
-      expect(paramsOf(last).get("colour")).toBeNull();
-    });
-    expect(screen.getByTestId("loc-search").textContent).toBe("");
+    await waitFor(() => expect(screen.getByTestId("loc-search").textContent).toBe(""));
     expect(window.localStorage.getItem("sg.wardrobe.wearer")).toBeNull();
+    expect(await screen.findByRole("link", { name: "Rain coat" })).toBeInTheDocument();
+    expectOneUnfilteredRequest(calls);
   });
 });
 
@@ -392,20 +392,20 @@ describe("SG-420 T9 unfiltered empty state unchanged", () => {
 });
 
 describe("SG-420 T10 keyboard in Colour group", () => {
-  test("exactly one tabIndex 0; ArrowRight checks Black and requests colour=black", async () => {
+  test("exactly one tabIndex 0; ArrowRight checks White and sets colour=white in the address with no new request", async () => {
     const { calls } = stubFetch();
     await renderAt("/wardrobe");
     await waitForPeople();
     expect(await screen.findByRole("link", { name: "Rain coat" })).toBeInTheDocument();
+    await openColour();
     const colourGroup = screen.getByRole("radiogroup", { name: "Colour" });
     const radios = within(colourGroup).getAllByRole("radio");
     const tabbable = radios.filter((r) => (r as HTMLElement).tabIndex === 0);
     expect(tabbable.length).toBe(1);
     fireEvent.keyDown(tabbable[0], { key: "ArrowRight" });
-    await waitFor(() => expect(radio("Colour", "Black")).toHaveAttribute("aria-checked", "true"));
-    await waitFor(() => {
-      const last = garmentCalls(calls)[garmentCalls(calls).length - 1];
-      expect(paramsOf(last).get("colour")).toBe("black");
-    });
+    await waitFor(() => expect(radio("Colour", "White, 1")).toHaveAttribute("aria-checked", "true"));
+    expect(screen.getByTestId("loc-search").textContent).toContain("colour=white");
+    expect(screen.getByRole("link", { name: "Rain coat" })).toBeInTheDocument();
+    expectOneUnfilteredRequest(calls);
   });
 });

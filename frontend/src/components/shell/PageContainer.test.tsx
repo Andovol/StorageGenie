@@ -3,6 +3,7 @@ import { render, screen } from "@testing-library/react";
 import {
   FORM_MAX_WIDTH,
   PAGE_MAX_WIDTH,
+  WIDE_MAX_WIDTH,
   PAGE_CONTAINER_CLASS,
   PageContainer,
   pageContainerStyle,
@@ -41,6 +42,17 @@ describe("pageContainerStyle", () => {
       padding: 24,
     });
   });
+
+  test("returns style for wide variant with 1440 max width, otherwise as page", () => {
+    expect(WIDE_MAX_WIDTH).toBe(1440);
+    expect(pageContainerStyle("wide")).toEqual({
+      width: "100%",
+      maxWidth: 1440,
+      marginLeft: "auto",
+      marginRight: "auto",
+      padding: 24,
+    });
+  });
 });
 
 describe("PageContainer component", () => {
@@ -73,6 +85,16 @@ describe("PageContainer component", () => {
     expect(container).toHaveStyle({
       maxWidth: `${FORM_MAX_WIDTH}px`,
     });
+  });
+
+  test("renders wide variant container with 1440 styles and class modifier", () => {
+    render(<PageContainer variant="wide">Wide Content</PageContainer>);
+    const container = screen.getByTestId("page-container");
+    expect(container).toHaveAttribute("data-variant", "wide");
+    expect(container).toHaveClass(PAGE_CONTAINER_CLASS);
+    expect(container).toHaveClass("page-container--wide");
+    expect(container).toHaveStyle({ maxWidth: "1440px", padding: "24px" });
+    expect(container).toHaveTextContent("Wide Content");
   });
 
   test("renders custom tag element and handles custom className", () => {

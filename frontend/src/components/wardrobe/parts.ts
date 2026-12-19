@@ -4,13 +4,13 @@
  * The six parts are written in the frontend (no parts endpoint exists); the
  * single source is backend/app/services/asset_kind.py:19-24.
  */
-export const PARTS: ReadonlyArray<{ slug: string; label: string }> = [
-  { slug: "top", label: "Top" },
-  { slug: "jacket", label: "Jacket" },
-  { slug: "bottom", label: "Bottom" },
-  { slug: "one-piece", label: "One-piece" },
-  { slug: "shoes", label: "Shoes" },
-  { slug: "accessory", label: "Accessory" },
+export const PARTS: ReadonlyArray<{ slug: string; label: string; pluralLabel: string }> = [
+  { slug: "top", label: "Top", pluralLabel: "Tops" },
+  { slug: "jacket", label: "Jacket", pluralLabel: "Jackets" },
+  { slug: "bottom", label: "Bottom", pluralLabel: "Bottoms" },
+  { slug: "one-piece", label: "One-piece", pluralLabel: "One-pieces" },
+  { slug: "shoes", label: "Shoes", pluralLabel: "Shoes" },
+  { slug: "accessory", label: "Accessory", pluralLabel: "Accessories" },
 ];
 
 export function partLabel(slug: string): string {

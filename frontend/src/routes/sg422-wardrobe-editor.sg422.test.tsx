@@ -461,13 +461,13 @@ describe("SG-422 T13 late save does not pull back", () => {
     fireEvent.click(screen.getByRole("link", { name: "Cancel" }));
     expect(await screen.findByRole("heading", { name: "Rain coat" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("link", { name: "Back to clothes" }));
-    expect(await screen.findByRole("heading", { name: "Your clothes" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Wardrobe" })).toBeInTheDocument();
     await act(async () => {
       held.resolve(okJson(garmentA({ display_name: "Parka", version: 4 })));
     });
     await new Promise((r) => setTimeout(r, 50));
     expect(screen.getByTestId("sg422-pathname")).toHaveTextContent("/wardrobe");
-    expect(screen.getByRole("heading", { name: "Your clothes" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Wardrobe" })).toBeInTheDocument();
   });
 });
 

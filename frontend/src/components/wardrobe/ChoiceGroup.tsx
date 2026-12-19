@@ -5,6 +5,7 @@ export type ChoiceGroupOption = {
   value: string | null;
   label: string;
   swatch?: string;
+  count?: number;
 };
 
 export type ChoiceGroupProps = {
@@ -13,9 +14,21 @@ export type ChoiceGroupProps = {
   value: string | null;
   onChange: (value: string | null) => void;
   style?: CSSProperties;
+  tone?: "ring" | "filled";
+  joined?: boolean;
+  hideLabel?: boolean;
 };
 
-export function ChoiceGroup({ label, options, value, onChange, style }: ChoiceGroupProps) {
+export function ChoiceGroup({
+  label,
+  options,
+  value,
+  onChange,
+  style,
+  tone,
+  joined,
+  hideLabel,
+}: ChoiceGroupProps) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const checkedIndex = options.findIndex((o) => o.value === value);
   const tabStopIndex = checkedIndex >= 0 ? checkedIndex : 0;
@@ -58,12 +71,20 @@ export function ChoiceGroup({ label, options, value, onChange, style }: ChoiceGr
     }
   };
 
+  const filled = tone === "filled";
+
   return (
-    <div role="radiogroup" aria-label={label} style={style}>
-      <div style={{ marginBottom: 8, fontSize: 13 }}>{label}</div>
-      <div style={{ display: "flex", flexWrap: "wrap", gap: 8 }}>
+    <div
+      role="radiogroup"
+      aria-label={label}
+      className={joined ? "sg430-joined" : undefined}
+      style={style}
+    >
+      {hideLabel ? null : <div style={{ marginBottom: 8, fontSize: 13 }}>{label}</div>}
+      <div style={{ display: "flex", flexWrap: "wrap", gap: joined ? 0 : 8 }}>
         {options.map((option, index) => {
           const selected = option.value === value;
+          const isFilledSelected = filled && selected;
           return (
             <button
               key={`${String(option.value)}-${option.label}`}
@@ -73,19 +94,31 @@ export function ChoiceGroup({ label, options, value, onChange, style }: ChoiceGr
               type="button"
               role="radio"
               aria-checked={selected ? "true" : "false"}
+              aria-label={
+                option.count !== undefined ? `${option.label}, ${option.count}` : undefined
+              }
               tabIndex={index === tabStopIndex ? 0 : -1}
               onClick={() => onChange(option.value)}
               onKeyDown={(e) => onKeyDown(e, index)}
               className="sg-paper-control focus-ring"
               style={{
-                padding: "6px 12px",
+                padding: joined ? "0 16px" : filled ? "0 14px" : "6px 12px",
                 minWidth: 44,
                 minHeight: 44,
                 cursor: "pointer",
                 fontSize: 13,
                 borderRadius: 0,
                 fontWeight: selected ? 700 : 400,
-                boxShadow: selected ? "inset 0 0 0 2px hsl(var(--link))" : undefined,
+                ...(isFilledSelected
+                  ? {
+                      backgroundColor: "hsl(var(--primary))",
+                      color: "hsl(var(--primary-foreground))",
+                      borderColor: "hsl(var(--primary))",
+                    }
+                  : filled
+                    ? {}
+                    : { boxShadow: selected ? "inset 0 0 0 2px hsl(var(--link))" : undefined }),
+                ...(joined ? { margin: "0 -1px -1px 0" } : {}),
                 display: "inline-flex",
                 alignItems: "center",
               }}
@@ -105,6 +138,21 @@ export function ChoiceGroup({ label, options, value, onChange, style }: ChoiceGr
                 />
               ) : null}
               {option.label}
+              {option.count !== undefined ? (
+                <span
+                  aria-hidden="true"
+                  style={{
+                    marginLeft: 6,
+                    color: isFilledSelected
+                      ? "hsl(var(--primary-foreground))"
+                      : "hsl(var(--ink-muted))",
+                    opacity: isFilledSelected ? 0.75 : undefined,
+                  }}
+                >
+                  {" "}
+                  {option.count}
+                </span>
+              ) : null}
             </button>
           );
         })}

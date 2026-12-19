@@ -391,7 +391,7 @@ describe("SG-416 T11 image error fallback", () => {
 });
 
 describe("SG-416 T12 gallery I110 headings", () => {
-  test("households error and no household both read Your clothes", async () => {
+  test("households error and no household both read Wardrobe", async () => {
     const { WardrobeGalleryPage } = await import("./WardrobeGalleryPage");
     stubFetch(async () => okJson({ items: [] }));
     householdCtl.mode = "error";
@@ -400,7 +400,7 @@ describe("SG-416 T12 gallery I110 headings", () => {
         <WardrobeGalleryPage />
       </MemoryRouter>
     );
-    expect(await screen.findByRole("heading", { name: "Your clothes" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Wardrobe", level: 1 })).toBeInTheDocument();
     unmount();
     householdCtl.mode = "empty";
     render(
@@ -408,7 +408,7 @@ describe("SG-416 T12 gallery I110 headings", () => {
         <WardrobeGalleryPage />
       </MemoryRouter>
     );
-    expect(await screen.findByRole("heading", { name: "Your clothes" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Wardrobe", level: 1 })).toBeInTheDocument();
   });
 });
 

@@ -511,18 +511,39 @@ input[type="file"] {
   overflow-wrap: anywhere;
 }
 
-/* SG-414 W-d1: the gallery grid — 2 columns at 375 px wide,
-   repeat(auto-fill, minmax(160px, 1fr)) from 600 px up (judgement; one rule).
+/* SG-414 W-d1 gallery grid, SG-430: tiles at least 150px wide, 16px apart —
+   2 columns at 375px, repeat(auto-fill, minmax(150px, 1fr)) from 600px up.
    Tile box/caption colours, 13px+ text, square corners and focus live inline
    from tokens.css roles; this class only carries the grid. */
 .sg414-gallery-grid {
   display: grid;
-  gap: 8px;
+  gap: 16px;
   grid-template-columns: repeat(2, 1fr);
 }
 
 @media (min-width: 600px) {
   .sg414-gallery-grid {
-    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
   }
+}
+
+/* SG-430 L2: the gallery heading — 44px/700, 32px under 600px wide. */
+.sg430-gallery-title {
+  font-size: 44px;
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+@media (max-width: 599px) {
+  .sg430-gallery-title {
+    font-size: 32px !important;
+  }
+}
+
+/* SG-430 D-g: a focused joined button's ring is never hidden under a neighbour. */
+.sg430-joined button:focus-visible {
+  position: relative;
+  z-index: 1;
 }
