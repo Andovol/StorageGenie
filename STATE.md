@@ -2,11 +2,11 @@
 
 ## RESUME — updated 2026-12-19 (rules 0.79.1, `auto`, adopted 2026-12-19; `AGENTS.md:4`)
 
-**Live: `release-sg421`** (`docs/releases/2026-12-12-sg421.md`, 2026-12-12): hidden Wardrobe add page, gallery with filters, viewer; `sg_wardrobe_enabled` OFF. Container `7d47cd7f`, image `6b6fc710`, schema head `20261205_sg385_asset_kind`.
+**Live: `release-sg423`** (`docs/releases/2026-12-19-sg423.md`, 2026-12-19): hidden Wardrobe add page, gallery with filters, viewer, editor; `sg_wardrobe_enabled` OFF. Container `3c6737dd`, image `d3b96439`, schema head `20261205_sg385_asset_kind`. Builder: `opencode-go/muse-ember-1.1` xhigh (D80; Launcher #125 answered, D81 moot).
 
-**Next step — deploy W-d4.** SG-422, the garment editor, is built and rated 96 (2026-12-19, `docs/worklogs/SG-422_audit.md`) on `opencode-go/muse-ember-1.1` xhigh (D80), the first slice on the paid name. I112 closed and D81 moot (Launcher #125, contract 0.79.1). Rider `docs/packets/SG-423-deploy-rider-wd4.md`: dispatch, audit, rate, release record; then W-e.
+**Next step — W-e**, the Wardrobe screenshots: write its packet (SG-424), review, dispatch.
 
-**Then, to the mock-clothes walk** (≈11 runs, estimate `UNVERIFIED`: W-d4 2, W-e 2, I101 2, I104 2, drill ≈3). W-d: 4 of 5 build-and-deploy pairs done (`docs/plans/2026-12-11-w-d-slicing.md`).
+**Then, to the mock-clothes walk** (≈9 runs, estimate `UNVERIFIED`: W-e 2, I101 2, I104 2, drill ≈3). W-d: all 5 build-and-deploy pairs done (`docs/plans/2026-12-11-w-d-slicing.md`).
 - **W-e:** shots of every Wardrobe screen, 375 and 1440, light and dark, against the approved mockup https://claude.ai/artifact/2nc68gAkBkkYNLmJfmDEnx (D57).
 - **I101:** with the switch off, `GET /v1/assets/{id}`, exports and `POST /v1/assets` still see clothing. Before the switch flips.
 - **I104** (D74 approved, O1): per-household unique `(household_id, sha256)` index, index swap only, own slice + rider (reviews I104-A/B). Live schema change. Before the switch flips.
@@ -26,4 +26,4 @@
 
 **Reports:** one report per rated slice as soon as it is rated, with next steps and step 1 started (D-1024-14); Wardrobe slices also state slices done and left toward the walk and switch-on (D73). The parked list is never shown. No decision items in a closing turn.
 
-**Launcher:** session reports #62; open filing **#125**. Context size: the desktop app's `get_usage` tool.
+**Launcher:** session reports #62; filing #125 answered 2026-12-18 (nothing owed; the desk closes it). Context size: the desktop app's `get_usage` tool.
