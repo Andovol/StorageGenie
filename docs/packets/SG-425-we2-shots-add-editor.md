@@ -25,9 +25,9 @@ SG-424 showed the gallery and viewer differ from the approved look on all nine p
 | **N4** | Part: six equal buttons, three per row; the chosen one filled | buttons of different widths that wrap; the chosen one outlined and bold (`ChoiceGroup.tsx`) |
 | **N5** | Main colour: sixteen swatches, eight per row, 36 px tall, the chosen name beside the label | sixteen labelled buttons, each with a 16 px square |
 | **N6** | Second colour: one line with an *Add* button; closed until asked for | seventeen buttons always open |
-| **N7** | *Label size* and *Whose* side by side | each on its own line, full width |
+| **N7** | *Label size* and *Whose* side by side | *Label size* and *Wearer*, each on its own line, full width |
 | **N8** | *Save garment*: filled, full width, 48 px tall, at the bottom | *Save*: a small outlined button at the left |
-| **N9** | The whole form fits one phone screen (844 px) | several screens: measure the page height |
+| **N9** | The whole form fits one phone screen (390 × 844) | several screens: the page height at 375, as a multiple of 844 |
 
 ## G0 — Preflight
 
@@ -66,7 +66,7 @@ setsid nohup <command> > "$S/logs/<name>.log" 2>&1 < /dev/null &
 echo $! > "$S/<name>.pid"
 ```
 
-**The clothes, through the scratch API only** (status codes quoted): one household; people *Ana* and *Mihai*; one garment *Wrap dress*: part `one-piece`, colour `green`, second `black`, size `38`, wearer Ana, with a **portrait** photo (600 × 800, drawn with Pillow: a plain table-coloured background, one simple dress shape off centre, no text) and a crop that frames the whole shape with a small margin. One more drawn photo, a landscape 800 × 600 jumper shape, stays a file in `$S` for the add page. **Immediately before the first shot, probe both servers for 200.**
+**The clothes, through the scratch API only** (status codes quoted): one household; people *Ana* and *Mihai*; one garment *Wrap dress*: part `one-piece`, colour `green`, second `black`, size `38`, wearer Ana (her user id, from the people call), with a **portrait** photo (600 × 800, drawn with Pillow: a plain table-coloured background, one simple dress shape off centre, no text) and a crop that frames the whole shape with a small margin. One more drawn photo, a landscape 800 × 600 jumper shape, stays a file in `$S` for the add page. **Immediately before the first shot, probe both servers for 200.**
 
 ## G2 — The shots
 
@@ -89,12 +89,13 @@ Theme by `localStorage["sg-theme"]`, household by `localStorage["household_id"]`
 | 11 | editor, conflict (below) | light | 375 |
 | 12 | editor, conflict | light | 1440 |
 
-**Filled:** the jumper photo uploaded, *Add crop* pressed, *Top*, *Red*, second colour left at *None*, size `M`, wearer *Mihai*, name *Merino crew*. **Never press *Save* on the add page.**
-**Conflict:** open the editor; then change the name once through the scratch API (`PATCH /v1/wardrobe/garments/{id}?household_id=`, no `If-Match`); then type another name in the page and press *Save*: *This item changed elsewhere. Reload to see the latest.* shows. Quote the 409. For shot 12 do the same again from a fresh page load.
+**Every shot: set the theme and the width, load the page fresh, then do its steps, then shoot.** A reload empties the add form, so 02–05 each fill it again after their own load.
+**Filled:** the jumper photo uploaded (wait until it has loaded), *Add crop* pressed, *Top*, *Red*, second colour left at *None*, size `M`, wearer *Mihai*, name *Merino crew*. **Never press *Save* on the add page.**
+**Conflict:** open the editor; then change the name once through the scratch API (`PATCH /v1/wardrobe/garments/{id}?household_id=`, no `If-Match`); then type another name in the page and press *Save*: *This item changed elsewhere. Reload to see the latest.* shows. Quote the 409. For shot 12 do the same again from a fresh page load. **Four different names:** the API sets *Dress A1* then *Dress A2*; the page types *Dress B1* then *Dress B2* — typing the name the item already has leaves *Save* disabled. **Shot 10:** after *Edit crop*, wait until the photo has loaded and the element labelled *Crop area* is present.
 
 **Read from the DOM for every shot, written by the driver itself** to `docs/worklogs/SG-425_shots/proofs.json` and, from that JSON, `INDEX.md` (one section per shot, **under 40 lines each**):
 
-- sha256 (12) and size; the on-screen text that proves the state; `location.pathname`.
+- sha256 (12) and size; the on-screen text that proves the state; `location.pathname`. For the form: each group's button with `aria-checked="true"`, and each input's and select's value.
 - `documentElement.scrollWidth` and `clientWidth` (expected equal); the page container's rectangle; **the full page height**.
 - Computed background of `body`; font family of the heading, one text node and one button; `document.fonts.check('16px "Instrument Sans Variable"')`.
 - **Smallest computed `font-size`**; every text under 13 px quoted; **every distinct font size on the page with one example** (the form mixes sizes: name where).
@@ -128,7 +129,7 @@ Stop Chrome, the driver and both servers by the PIDs in the `.pid` files, never 
 
 - **Written:** `docs/worklogs/SG-425*` and `docs/worklogs/SG-425_shots/` only; `output/SG-425-scratch/`. **Any product or test file change is a STOP.**
 - **Stage only by exact paths**, never `git add -A` or `git add .`; never `git stash`.
-- **Authorised runtimes:** the preflight; the migrations on the scratch file; one seeding script; the frontend build into scratch; the two scratch servers, headless Chrome and the Node driver on the ports named, detached; `curl` to `127.0.0.1`; `kill <pid>` from the `.pid` files; plain read and text tools (`date`, `ls`, `test`, `grep`, `rg`, `wc`, `tail`, `sha256sum`) and your file tools on the paths above; `rm -rf output/SG-425-scratch` (exactly that path); git as in § Report. No install, no other port, no image build, no Docker command.
+- **Authorised runtimes:** the preflight; the migrations on the scratch file; Python scripts in scratch for the seed and the photos; `setsid nohup` as written; `mkdir -p` under `$S` and `docs/worklogs/SG-425_shots/`; `git log`, `git diff`, `git status --short`, `git add <exact paths>`, `git commit`; the frontend build into scratch; the two scratch servers, headless Chrome and the Node driver on the ports named, detached; `curl` to `127.0.0.1`; `kill <pid>` from the `.pid` files; plain read and text tools (`date`, `ls`, `test`, `grep`, `rg`, `wc`, `tail`, `sha256sum`) and your file tools on the paths above; `rm -rf output/SG-425-scratch` (exactly that path); git as in § Report. No install, no other port, no image build, no Docker command.
 - **A denied privileged operation is a STOP** (`PB-2`, `PG-PR-03`).
 
 ## Hang bounds
