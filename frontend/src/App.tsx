@@ -7,6 +7,7 @@ import { CapturePage } from "./routes/CapturePage";
 import { WardrobeAddPage } from "./routes/WardrobeAddPage";
 import { WardrobeGalleryPage } from "./routes/WardrobeGalleryPage";
 import { WardrobeViewerPage } from "./routes/WardrobeViewerPage";
+import { WardrobeEditPage } from "./routes/WardrobeEditPage";
 import { AssetDetailPage } from "./routes/AssetDetailPage";
 import { SettingsPage } from "./routes/SettingsPage";
 import { InboxPage } from "./routes/InboxPage";
@@ -196,6 +197,8 @@ export default function App() {
           <Route path="/wardrobe" element={<WardrobeGalleryPage />} />
           {/* SG-416 W-d2: hidden Wardrobe viewer — no menu, nav or link points here. */}
           <Route path="/wardrobe/:id" element={<WardrobeViewerPage />} />
+          {/* SG-422 W-d4: hidden Wardrobe editor — no menu, nav or link points here. */}
+          <Route path="/wardrobe/:id/edit" element={<WardrobeEditPage />} />
           <Route path="/assets/:id" element={<AssetDetailPage />} />
           <Route path="/settings" element={<SettingsPage />} />
           <Route path="/inbox" element={<InboxPage />} />

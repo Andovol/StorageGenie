@@ -14,7 +14,7 @@
  */
 import type { ReactNode } from "react";
 import { afterEach, beforeEach, describe, expect, test, vi } from "vitest";
-import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { MemoryRouter, useLocation, useNavigationType } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { ThemeProvider } from "../theme/ThemeProvider";
@@ -194,9 +194,9 @@ describe("SG-422 T1 stored values shown", () => {
   test("every field shows the stored value; Save disabled; no CropBox; no capture", async () => {
     const { container } = await renderEditor();
     await waitFor(() => expect(screen.getByLabelText("Wearer")).toHaveValue("u2"));
-    expect(screen.getByRole("radio", { name: "Jacket" })).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByRole("radio", { name: "Navy" })).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByRole("radio", { name: "White" })).toHaveAttribute("aria-checked", "true");
+    expect(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Jacket" })).toHaveAttribute("aria-checked", "true");
+    expect(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Navy" })).toHaveAttribute("aria-checked", "true");
+    expect(within(screen.getByRole("radiogroup", { name: "Second colour" })).getByRole("radio", { name: "White" })).toHaveAttribute("aria-checked", "true");
     expect(screen.getByLabelText("Label size")).toHaveValue("M");
     expect(screen.getByLabelText("Wearer")).toHaveValue("u2");
     await waitFor(() => expect(screen.getByLabelText("Wearer")).toHaveTextContent("Bob"));
@@ -386,7 +386,11 @@ describe("SG-422 T10 save errors", () => {
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
     fireEvent.click(screen.getByRole("button", { name: "Save" }));
     expect(await screen.findByRole("heading", { name: "Page not found" })).toBeInTheDocument();
-    const text = (document.body.textContent ?? "").toLowerCase();
+    // Page text outside the app navigation bar and this test's own location
+    // probe (which prints the pathname): strip the probe testids first.
+    const clone = document.body.cloneNode(true) as HTMLElement;
+    clone.querySelectorAll('[data-testid="sg422-pathname"],[data-testid="sg422-navtype"]').forEach((el) => el.remove());
+    const text = (clone.textContent ?? "").toLowerCase();
     for (const w of ["wardrobe", "garment", "photo", "crop", "clothing", "clothes"]) expect(text).not.toContain(w);
   });
 

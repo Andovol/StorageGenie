@@ -344,6 +344,45 @@ export async function fetchGarment(
   return { notFound: false, garment };
 }
 
+// SG-422 W-d4 additions only: one garment edit, guarded by the version the
+// page loaded (`If-Match` always sent); a failure throws WardrobeSaveError
+// with status and detail exactly as createGarment does.
+export type GarmentPatchBody = {
+  part?: string;
+  colour?: string;
+  colour2?: string | null;
+  size?: string | null;
+  wearer_id?: string | null;
+  display_name?: string | null;
+  evidence_id?: string;
+  crop?: { x: number; y: number; w: number; h: number } | null;
+};
+
+export async function patchGarment(
+  householdId: string,
+  garmentId: string,
+  version: number,
+  body: GarmentPatchBody
+): Promise<WardrobeGarment> {
+  const r = await fetch(buildUrl(`/v1/wardrobe/garments/${garmentId}`, { household_id: householdId }), {
+    method: "PATCH",
+    headers: { "Content-Type": "application/json", "If-Match": String(version) },
+    body: JSON.stringify(body),
+  });
+  if (!r.ok) {
+    const parsed = (await r.json().catch(() => ({ detail: r.statusText }))) as {
+      detail?: unknown;
+    };
+    const detail = typeof parsed.detail === "string" ? parsed.detail : null;
+    throw new WardrobeSaveError(
+      detail ?? `PATCH /v1/wardrobe/garments/${garmentId} failed: ${r.status}`,
+      r.status,
+      detail
+    );
+  }
+  return (await r.json()) as WardrobeGarment;
+}
+
 // SG-272 G1/G2: one all-or-nothing Gone action with a reason, and its Put-back undo.
 export function markGone(assetId: string, householdId: string, reason: string) {
   return apiPost<import("./types").Asset>(
