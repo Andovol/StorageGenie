@@ -148,3 +148,4 @@ Earlier slices (before D25) are in `docs/ratings.md`; recent ratings: SG-279 90,
 | SG-421 | ember-1.1, xhigh | deploy rider | 142 s | 97 | yes | four bundle greps incl. the prior slice's string | full ids beside the 12-char forms |
 | SG-422 | ember-1.1 (paid), xhigh | new page + client + pure function + 39 tests | 308 s | 96 | yes | whole-body assertions; ran vitest from `frontend/` first time; one third of the expected time | names a substring path check as the catching assertion |
 | SG-423 | ember-1.1 (paid), xhigh | deploy rider | 121 s | 98 | yes | 12-char ids throughout; exact integer phases; wrapper gap explained | grep proves strings only |
+| SG-424 | ember-1.1 (paid), xhigh | 10 shots + measured mockup table | 613 s | 91 | yes | every row with a number; corrected three of the packet's expectations | missed tall garments cut in four tiles and a soft photo; server died with its launching call |

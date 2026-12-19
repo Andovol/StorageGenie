@@ -4,8 +4,9 @@
 
 **Live: `release-sg423`** (`docs/releases/2026-12-19-sg423.md`, 2026-12-19): hidden Wardrobe add page, gallery with filters, viewer, editor; `sg_wardrobe_enabled` OFF. Container `3c6737dd`, image `d3b96439`, schema head `20261205_sg385_asset_kind`. Builder: `opencode-go/muse-ember-1.1` xhigh (D80; Launcher #125 answered, D81 moot).
 
-**Next step — W-e**, the Wardrobe screenshots, in two slices: SG-424 gallery and viewer (`docs/packets/SG-424-we1-shots-gallery-viewer.md`, review SG424-B, dispatched 2026-12-19: check `--status` first), then the add page and editor.
-- **I117 open:** the built gallery and viewer differ from the approved mockup (D57): narrow column at 1440, no grouping by part, no counts, text links for *Add* and *Edit*; the build packets did not carry those parts (Architect miss). SG-424 measures it as M1–M9; then a plan for the owner.
+**Next step — W-e**, the Wardrobe screenshots, in two slices: SG-424 gallery and viewer, rated 91 (`docs/worklogs/SG-424_audit.md`); then SG-425, the add page and editor (`docs/packets/SG-425-we2-shots-add-editor.md`, review SG425-B). **After SG-425: one look plan for the owner** (blind review first, T1), covering I117–I120 and what SG-425 finds.
+- **I117 open:** the built gallery and viewer differ from the approved mockup (D57) on all nine measured points (M1–M9): narrow column at 1440, no grouping by part, no counts, text links for *Add* and *Edit*; the build packets did not carry those parts (Architect miss). The colour filter and the wearer select were built on purpose (SG-420).
+- **I118 open:** gallery tiles cut the top and bottom off tall garments (`cropFrame` covers the square). **I119 open:** the viewer enlarges the 512 px thumbnail, so a tight crop is soft. **I120 open:** *Edit* row 12 px off the text edge; top bar *Add item* touches the screen edge at 375; navy square nearly invisible on dark.
 
 **Then, to the mock-clothes walk** (≈9 runs, estimate `UNVERIFIED`: W-e 2, I101 2, I104 2, drill ≈3). W-d: all 5 build-and-deploy pairs done (`docs/plans/2026-12-11-w-d-slicing.md`).
 - **W-e:** shots of every Wardrobe screen, 375 and 1440, light and dark, against the approved mockup https://claude.ai/artifact/2nc68gAkBkkYNLmJfmDEnx (D57).

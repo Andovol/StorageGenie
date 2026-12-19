@@ -45,3 +45,6 @@ Moved out of `STATE.md` at the 2026-12-18 close; the original wording is `git sh
 - A packet renumbered by search is grepped for every old ID, lowercase file names included (I55).
 - Second opinion: plant a probe file for Phase A blindness when the include/exclude lists change; a read-only lane review keeps only 200 lines, so keep review reports short.
 - Each audit adds a row to `docs/coder-profiles.md`; model issues go to the owner and the desk (D25).
+- Start scratch servers, Chrome and the driver with `setsid nohup … < /dev/null &`: SG-424's frontend died with the tool call that launched it (188 s).
+- A shots packet asks, per picture, whether the whole framed subject is visible and whether it looks soft, and per row of controls, whether its edges line up (SG-424 missed all three in its own images).
+- A screen packet carries every part of the approved mockup as a numbered row, built or deliberately not (I117: W-d's packets did not, and nine of nine points differ).
