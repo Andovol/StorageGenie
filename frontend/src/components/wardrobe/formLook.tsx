@@ -31,7 +31,7 @@ export function FormBar({
       <Link
         to={cancelTo}
         className="text-link focus-ring"
-        style={{ fontSize: 13, height: 44, display: "inline-flex", alignItems: "center", padding: 0 }}
+        style={{ fontSize: 13, height: 44, display: "inline-flex", alignItems: "center", padding: 0, justifySelf: "start" }}
       >
         Cancel
       </Link>
