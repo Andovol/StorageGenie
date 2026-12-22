@@ -1,0 +1,10 @@
+SG-437 test and build summary (failure list and summary only)
+G0a FAIL before fix (single file sg436-add-look.sg436.test.tsx, vitest rc 1):
+ FAIL SG-437 X12 photo tile above its sentence and buttons: Unable to find an element with the data-testid sg436-photo-tile (findByTestId at test line 479)
+ FAIL SG-437 X13 a photo chosen after a broken one is not lost: AssertionError expected false to be true at expect(document.contains(input)).toBe(true) (test line 514)
+ Test Files 1 failed (1); Tests 2 failed | 19 passed (21); Duration 4.00s
+G0a PASS after fix (vitest run sg436 sg434 sg430 sg426 sg422 sg418 sg414 sg411 sg409 from frontend/, tools node_modules/.bin/):
+ Test Files 15 passed (15); Tests 173 passed (173); 0 failed; Duration 7.81s; rc 0
+G0a eslint src/routes/WardrobeAddPage.tsx src/components/wardrobe/CropBox.tsx src/routes/sg436-add-look.sg436.test.tsx: rc 0, no output
+G1 build: docker compose build backend rc 0; frontend-build npm run build DONE 16.9s; backend stages CACHED; latest before d90fb21ca8e4 -> after 86c13c604543
+G1 image-to-image runtime diff: see SG-437_runtime-diff.txt (JS+CSS bundles and index.html only; fonts identical; backend empty)

@@ -1,0 +1,15 @@
+prev_image_files=4097 new_image_files=4097
+ADDED 2
+ + ./static/assets/index-BnCriO_x.js size=453540 sha256=d4033484d968e9c2d3f94f33543180064d844973b7e3962e8b5292b4e729bcdb
+ + ./static/assets/index-Ig_jXBY3.css size=7986 sha256=ff99f93f8830934b10319819417da5808d78adaa25d5e9b06f0befa5bec0c174
+REMOVED 2
+ - ./static/assets/index-CzyKQYVA.css size=7889 sha256=3f892e3e6472c030d63e90de47fe94d2b88cc9d8f54a39cd910ad2f9d2a9d699
+ - ./static/assets/index-Q5Qnrnff.js size=448560 sha256=9b28c277ee901a06286dbbc53e10c0ac8f4779989d161662dc415a1fc7a57c26
+CHANGED 1
+ ~ ./static/index.html size 944->944 prev_sha256=08dfe98eed6c6a44446959c99acde9a081130ed9c1d9a3c95258277171b3fae6 new_sha256=d391d3e11c08fd97cf5a81d6024ff285e65f11c55205995044396b47ef004f79
+FONT ./static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 identical=True size=11144 sha256=c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2
+FONT ./static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 identical=True size=30092 sha256=2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971
+non_static_differences=0 []
+CSS bundle diff: common prefix 7130 chars, common suffix 760 chars; only added middle in new CSS:
+NEW_MID: .sg436-framed-img{max-height:230px}@media (min-width: 640px){.sg436-framed-img{max-height:420px}
+Running-container tree had 114 __pycache__/*.pyc generated at runtime, absent in both images; image-to-image diff above excludes them by construction (both images hashed with same docker run command).
