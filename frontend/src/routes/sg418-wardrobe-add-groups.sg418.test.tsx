@@ -105,6 +105,8 @@ describe("SG-418 T6 one Tab stop per group on add page", () => {
   test("each radiogroup has exactly one radio with tabIndex 0", async () => {
     stubFetch([]);
     renderPage();
+    await screen.findByRole("radiogroup", { name: "Part" });
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
     for (const name of ["Part", "Main colour", "Second colour"]) {
       const group = await screen.findByRole("radiogroup", { name });
       const radios = within(group).getAllByRole("radio") as HTMLElement[];
@@ -126,14 +128,14 @@ describe("SG-418 T7 keyboard save", () => {
     fireEvent.keyDown(document.activeElement as HTMLElement, { key: "ArrowRight" });
     fireEvent.keyDown(document.activeElement as HTMLElement, { key: "ArrowRight" });
     expect(within(mainGroup).getByRole("radio", { name: "Cream" })).toHaveAttribute("aria-checked", "true");
-    fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(seen.length).toBe(1));
     expect(JSON.parse(String(seen[0].init?.body))).toMatchObject({ part: "top", colour: "cream" });
   });
 });
 
-describe("SG-418 T8 swatch beside label on page (I109)", () => {
-  test("main radios: own background differs from paletteFill control; swatch span present with fill", async () => {
+describe("SG-418 T8 swatch-only button on page (SG-436)", () => {
+  test("main radios: the button carries the fill itself, the name in aria-label and title", async () => {
     const palette = ["black", "light-blue", "cream"];
     stubFetch([], palette);
     renderPage();
@@ -147,10 +149,10 @@ describe("SG-418 T8 swatch beside label on page (I109)", () => {
       document.body.appendChild(control);
       const expected = control.style.backgroundColor;
       expect(expected).not.toBe("");
-      expect(radio.style.backgroundColor).not.toBe(expected);
-      const span = radio.querySelector('span[aria-hidden="true"]') as HTMLElement | null;
-      expect(span).not.toBeNull();
-      expect((span as HTMLElement).style.backgroundColor).toBe(expected);
+      expect(radio.style.backgroundColor).toBe(expected);
+      expect(radio.getAttribute("title")).toBe(radio.getAttribute("aria-label"));
+      expect(radio.getAttribute("aria-label")).toBeTruthy();
+      expect(radio.style.minHeight).toBe("36px");
       control.remove();
     });
   });

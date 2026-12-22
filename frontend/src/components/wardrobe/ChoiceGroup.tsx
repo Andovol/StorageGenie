@@ -17,6 +17,8 @@ export type ChoiceGroupProps = {
   tone?: "ring" | "filled";
   joined?: boolean;
   hideLabel?: boolean;
+  columns?: number;
+  swatchOnly?: boolean;
 };
 
 export function ChoiceGroup({
@@ -28,6 +30,8 @@ export function ChoiceGroup({
   tone,
   joined,
   hideLabel,
+  columns,
+  swatchOnly,
 }: ChoiceGroupProps) {
   const refs = useRef<Array<HTMLButtonElement | null>>([]);
   const checkedIndex = options.findIndex((o) => o.value === value);
@@ -72,6 +76,7 @@ export function ChoiceGroup({
   };
 
   const filled = tone === "filled";
+  const useGrid = columns !== undefined;
 
   return (
     <div
@@ -81,10 +86,54 @@ export function ChoiceGroup({
       style={style}
     >
       {hideLabel ? null : <div style={{ marginBottom: 8, fontSize: 13 }}>{label}</div>}
-      <div style={{ display: "flex", flexWrap: "wrap", gap: joined ? 0 : 8 }}>
+      <div
+        style={
+          useGrid
+            ? {
+                display: "grid",
+                gridTemplateColumns: `repeat(${columns}, minmax(0, 1fr))`,
+                gap: swatchOnly ? 6 : 8,
+              }
+            : { display: "flex", flexWrap: "wrap", gap: joined ? 0 : 8 }
+        }
+      >
         {options.map((option, index) => {
           const selected = option.value === value;
           const isFilledSelected = filled && selected;
+          if (swatchOnly) {
+            return (
+              <button
+                key={`${String(option.value)}-${option.label}`}
+                ref={(el) => {
+                  refs.current[index] = el;
+                }}
+                type="button"
+                role="radio"
+                aria-checked={selected ? "true" : "false"}
+                aria-label={
+                  option.count !== undefined ? `${option.label}, ${option.count}` : option.label
+                }
+                title={option.label}
+                tabIndex={index === tabStopIndex ? 0 : -1}
+                onClick={() => onChange(option.value)}
+                onKeyDown={(e) => onKeyDown(e, index)}
+                className="sg-paper-control focus-ring"
+                style={{
+                  padding: 0,
+                  minWidth: 0,
+                  minHeight: 36,
+                  cursor: "pointer",
+                  borderRadius: 0,
+                  backgroundColor: paletteFill(option.swatch ?? String(option.value ?? "")),
+                  border: "1px solid hsl(var(--ink-muted))",
+                  boxShadow: selected
+                    ? "inset 0 0 0 2px hsl(var(--paper)), 0 0 0 2px hsl(var(--link))"
+                    : undefined,
+                  display: "block",
+                }}
+              />
+            );
+          }
           return (
             <button
               key={`${String(option.value)}-${option.label}`}
@@ -101,27 +150,52 @@ export function ChoiceGroup({
               onClick={() => onChange(option.value)}
               onKeyDown={(e) => onKeyDown(e, index)}
               className="sg-paper-control focus-ring"
-              style={{
-                padding: joined ? "0 16px" : filled ? "0 14px" : "6px 12px",
-                minWidth: 44,
-                minHeight: 44,
-                cursor: "pointer",
-                fontSize: 13,
-                borderRadius: 0,
-                fontWeight: selected ? 700 : 400,
-                ...(isFilledSelected
+              style={
+                useGrid
                   ? {
-                      backgroundColor: "hsl(var(--primary))",
-                      color: "hsl(var(--primary-foreground))",
-                      borderColor: "hsl(var(--primary))",
+                      padding: "0 4px",
+                      minWidth: 0,
+                      minHeight: 44,
+                      cursor: "pointer",
+                      fontSize: 13,
+                      borderRadius: 0,
+                      fontWeight: selected ? 700 : 400,
+                      ...(isFilledSelected
+                        ? {
+                            backgroundColor: "hsl(var(--primary))",
+                            color: "hsl(var(--primary-foreground))",
+                            borderColor: "hsl(var(--primary))",
+                          }
+                        : filled
+                          ? {}
+                          : { boxShadow: selected ? "inset 0 0 0 2px hsl(var(--link))" : undefined }),
+                      display: "inline-flex",
+                      alignItems: "center",
+                      justifyContent: "center",
+                      textAlign: "center",
                     }
-                  : filled
-                    ? {}
-                    : { boxShadow: selected ? "inset 0 0 0 2px hsl(var(--link))" : undefined }),
-                ...(joined ? { margin: "0 -1px -1px 0" } : {}),
-                display: "inline-flex",
-                alignItems: "center",
-              }}
+                  : {
+                      padding: joined ? "0 16px" : filled ? "0 14px" : "6px 12px",
+                      minWidth: 44,
+                      minHeight: 44,
+                      cursor: "pointer",
+                      fontSize: 13,
+                      borderRadius: 0,
+                      fontWeight: selected ? 700 : 400,
+                      ...(isFilledSelected
+                        ? {
+                            backgroundColor: "hsl(var(--primary))",
+                            color: "hsl(var(--primary-foreground))",
+                            borderColor: "hsl(var(--primary))",
+                          }
+                        : filled
+                          ? {}
+                          : { boxShadow: selected ? "inset 0 0 0 2px hsl(var(--link))" : undefined }),
+                      ...(joined ? { margin: "0 -1px -1px 0" } : {}),
+                      display: "inline-flex",
+                      alignItems: "center",
+                    }
+              }
             >
               {option.swatch ? (
                 <span

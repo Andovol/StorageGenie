@@ -106,15 +106,17 @@ describe("SG-411 T1 fields from the API", () => {
     const partNames = within(partGroup).getAllByRole("radio").map((el) => el.textContent?.trim());
     expect(partNames).toEqual(["Top", "Jacket", "Bottom", "One-piece", "Shoes", "Accessory"]);
     const mainGroup = await screen.findByRole("radiogroup", { name: "Main colour" });
-    const mainNames = within(mainGroup).getAllByRole("radio").map((el) => el.textContent?.trim());
+    const mainNames = within(mainGroup).getAllByRole("radio").map((el) => el.getAttribute("aria-label"));
     expect(mainNames).toEqual(["Black", "Light blue", "Cream"]);
+    expect(screen.queryByRole("radiogroup", { name: "Second colour" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
     const secondGroup = await screen.findByRole("radiogroup", { name: "Second colour" });
-    const secondNames = within(secondGroup).getAllByRole("radio").map((el) => el.textContent?.trim());
-    expect(secondNames).toEqual(["None", "Black", "Light blue", "Cream"]);
-    expect(within(secondGroup).getByRole("radio", { name: "None" })).toHaveAttribute("aria-checked", "true");
+    const secondNames = within(secondGroup).getAllByRole("radio").map((el) => el.getAttribute("aria-label"));
+    expect(secondNames).toEqual(["Black", "Light blue", "Cream"]);
+    for (const r of within(secondGroup).getAllByRole("radio")) expect(r).toHaveAttribute("aria-checked", "false");
     const size = screen.getByLabelText(/Label size/i) as HTMLInputElement;
     expect(size.getAttribute("maxlength")).toBe("12");
-    const sel = screen.getByLabelText(/Wearer/i) as HTMLSelectElement;
+    const sel = screen.getByLabelText(/Whose/i) as HTMLSelectElement;
     const opts = Array.from(sel.querySelectorAll("option")).map((o) => o.textContent?.trim());
     expect(opts).toEqual(["Unassigned", "Alice", "Bob"]);
     first.unmount();
@@ -148,17 +150,17 @@ describe("SG-411 T2 save gating", () => {
       })
     );
     renderPage();
-    const save = (await screen.findByRole("button", { name: "Save" })) as HTMLButtonElement;
+    const save = (await screen.findByRole("button", { name: "Save garment" })) as HTMLButtonElement;
     expect(save.disabled).toBe(true);
     expect(screen.getByText("Choose a photo, a part and a main colour to save.")).toBeInTheDocument();
     await uploadOnePhoto("ev-1");
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" }));
-    expect((await screen.findByRole("button", { name: "Save" }) as HTMLButtonElement).disabled).toBe(true);
+    expect((await screen.findByRole("button", { name: "Save garment" }) as HTMLButtonElement).disabled).toBe(true);
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" }));
-    await waitFor(() => expect((screen.getByRole("button", { name: "Save" }) as HTMLButtonElement).disabled).toBe(false));
+    await waitFor(() => expect((screen.getByRole("button", { name: "Save garment" }) as HTMLButtonElement).disabled).toBe(false));
     const img = screen.getByTestId("sg409-photo");
     fireEvent.error(img);
-    await waitFor(() => expect((screen.getByRole("button", { name: "Save" }) as HTMLButtonElement).disabled).toBe(true));
+    await waitFor(() => expect((screen.getByRole("button", { name: "Save garment" }) as HTMLButtonElement).disabled).toBe(true));
   });
 });
 
@@ -184,11 +186,12 @@ describe("SG-411 T3 full body", () => {
     fireEvent.click(await screen.findByRole("button", { name: "Add crop" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Jacket" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Light blue" }));
+    fireEvent.click(screen.getByRole("button", { name: "Add" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Second colour" })).getByRole("radio", { name: "Cream" }));
     fireEvent.change(screen.getByLabelText(/Label size/i), { target: { value: "  M  " } });
-    fireEvent.change(screen.getByLabelText(/Wearer/i), { target: { value: "u2" } });
+    fireEvent.change(screen.getByLabelText(/Whose/i), { target: { value: "u2" } });
     fireEvent.change(screen.getByLabelText(/^Name/i), { target: { value: "  Rain coat  " } });
-    fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(seen.length).toBe(1));
     const [call] = seen;
     expect(call.url).toContain("/v1/wardrobe/garments?household_id=h1");
@@ -230,7 +233,7 @@ describe("SG-411 T4 minimal body", () => {
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" }));
     fireEvent.change(screen.getByLabelText(/Label size/i), { target: { value: "   " } });
     fireEvent.change(screen.getByLabelText(/^Name/i), { target: { value: "   " } });
-    fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(seen.length).toBe(1));
     expect(JSON.parse(String(seen[0].init?.body))).toEqual({ part: "top", colour: "black", evidence_id: "ev-1" });
   });
@@ -261,11 +264,11 @@ describe("SG-411 T5 double submit", () => {
     await uploadOnePhoto("ev-1");
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" }));
-    const save = (await screen.findByRole("button", { name: "Save" })) as HTMLButtonElement;
+    const save = (await screen.findByRole("button", { name: "Save garment" })) as HTMLButtonElement;
     fireEvent.click(save);
     fireEvent.click(save);
     await screen.findByText("Saving…");
-    expect((screen.getByRole("button", { name: "Save" }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByRole("button", { name: "Save garment" }) as HTMLButtonElement).disabled).toBe(true);
     expect(seen.length).toBe(1);
     release(okJson(garmentOk(), 201));
     await screen.findByText("Saved.");
@@ -305,7 +308,7 @@ describe("SG-411 T6 saved and add another", () => {
     await uploadOnePhoto("ev-1");
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Jacket" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Light blue" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save garment" }));
     expect(await screen.findByText("Saved.")).toBeInTheDocument();
     expect(screen.getByText("Jacket · Light blue")).toBeInTheDocument();
     expect(document.body.textContent).not.toContain("g-xyz-123-unique");
@@ -320,18 +323,20 @@ describe("SG-411 T6 saved and add another", () => {
     for (const r of within(partGroup).getAllByRole("radio")) expect(r).toHaveAttribute("aria-checked", "false");
     const mainGroup = screen.getByRole("radiogroup", { name: "Main colour" });
     for (const r of within(mainGroup).getAllByRole("radio")) expect(r).toHaveAttribute("aria-checked", "false");
-    expect(within(screen.getByRole("radiogroup", { name: "Second colour" })).getByRole("radio", { name: "None" })).toHaveAttribute("aria-checked", "true");
+    expect(screen.queryByRole("radiogroup", { name: "Second colour" })).toBeNull();
+    expect(screen.getByRole("button", { name: "Add" })).toHaveAttribute("aria-expanded", "false");
+    expect(screen.getByText("None")).toBeInTheDocument();
     expect((screen.getByLabelText(/Label size/i) as HTMLInputElement).value).toBe("");
     expect((screen.getByLabelText(/^Name/i) as HTMLInputElement).value).toBe("");
-    expect((screen.getByLabelText(/Wearer/i) as HTMLSelectElement).value).toBe("");
-    expect((screen.getByRole("button", { name: "Save" }) as HTMLButtonElement).disabled).toBe(true);
+    expect((screen.getByLabelText(/Whose/i) as HTMLSelectElement).value).toBe("");
+    expect((screen.getByRole("button", { name: "Save garment" }) as HTMLButtonElement).disabled).toBe(true);
     expect(paletteCalls).toBe(beforePalette);
     expect(usersCalls).toBe(beforeUsers);
     await uploadOnePhoto("ev-2");
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" }));
     fireEvent.change(screen.getByLabelText(/^Name/i), { target: { value: "  Tee  " } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(garmentPosts.length).toBe(2));
     expect(garmentPosts[1].body).toMatchObject({ evidence_id: "ev-2" });
     expect(await screen.findByText("Tee")).toBeInTheDocument();
@@ -364,14 +369,14 @@ describe("SG-411 T7 save 422s", () => {
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" }));
     fireEvent.change(screen.getByLabelText(/Label size/i), { target: { value: "ABC" } });
     fireEvent.change(screen.getByLabelText(/^Name/i), { target: { value: "Tee" } });
-    fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save garment" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(sentence);
     expect(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" })).toHaveAttribute("aria-checked", "true");
     expect(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" })).toHaveAttribute("aria-checked", "true");
     expect((screen.getByLabelText(/Label size/i) as HTMLInputElement).value).toBe("ABC");
     expect((screen.getByLabelText(/^Name/i) as HTMLInputElement).value).toBe("Tee");
     expect(screen.getByTestId("sg409-photo")).toBeInTheDocument();
-    expect((screen.getByRole("button", { name: "Save" }) as HTMLButtonElement).disabled).toBe(false);
+    expect((screen.getByRole("button", { name: "Save garment" }) as HTMLButtonElement).disabled).toBe(false);
     pg.unmount();
   });
   test("list detail shows the generic sentence", async () => {
@@ -391,7 +396,7 @@ describe("SG-411 T7 save 422s", () => {
     await uploadOnePhoto("ev-1");
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save garment" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Some details were not accepted. Check them and try again.");
   });
 });
@@ -418,10 +423,10 @@ describe("SG-411 T8 save 413, 500, household 404, network; switch-off 404", () =
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" }));
     fireEvent.change(screen.getByLabelText(/Label size/i), { target: { value: "M" } });
-    fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save garment" }));
     expect(await screen.findByRole("alert")).toHaveTextContent(sentence);
     expect(screen.getByTestId("sg409-photo")).toBeInTheDocument();
-    expect((screen.getByRole("button", { name: "Save" }) as HTMLButtonElement).disabled).toBe(false);
+    expect((screen.getByRole("button", { name: "Save garment" }) as HTMLButtonElement).disabled).toBe(false);
     pg.unmount();
   });
   test("network failure shows the generic sentence", async () => {
@@ -440,7 +445,7 @@ describe("SG-411 T8 save 413, 500, household 404, network; switch-off 404", () =
     await uploadOnePhoto("ev-1");
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save garment" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not save. Try again.");
   });
   test("switch-off 404 goes to Page not found with no Wardrobe words", async () => {
@@ -459,7 +464,7 @@ describe("SG-411 T8 save 413, 500, household 404, network; switch-off 404", () =
     await uploadOnePhoto("ev-1");
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save garment" }));
     expect(await screen.findByRole("heading", { name: "Page not found" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Back to catalog" })).toHaveAttribute("href", "/");
     const text = (document.body.textContent ?? "").toLowerCase();
@@ -486,14 +491,14 @@ describe("SG-411 T9 users failure", () => {
       })
     );
     renderPage();
-    const sel = (await screen.findByLabelText(/Wearer/i)) as HTMLSelectElement;
+    const sel = (await screen.findByLabelText(/Whose/i)) as HTMLSelectElement;
     await waitFor(() => expect(sel.querySelectorAll("option").length).toBe(1));
     expect(sel.querySelector("option")?.textContent).toBe("Unassigned");
     expect(screen.getByText("Could not load people. The item will be saved as Unassigned.")).toBeInTheDocument();
     await uploadOnePhoto("ev-1");
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(seen.length).toBe(1));
     expect(seen[0].body).not.toHaveProperty("wearer_id");
   });

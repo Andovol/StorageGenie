@@ -1,0 +1,7 @@
+SG-436 PASS runs (after implementation, twice; second run is one of the two named-file gate runs)
+run1 single file:
+10: Test Files  1 passed (1)
+11:      Tests  19 passed (19)
+run2 named files incl sg436:
+56: Test Files  15 passed (15)
+57:      Tests  171 passed (171)

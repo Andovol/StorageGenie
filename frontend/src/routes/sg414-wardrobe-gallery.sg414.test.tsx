@@ -390,7 +390,7 @@ describe("SG-414 T10 add page Saved gains See your clothes", () => {
     await screen.findByTestId("sg409-photo");
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" }));
     fireEvent.click(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Black" }));
-    fireEvent.click(await screen.findByRole("button", { name: "Save" }));
+    fireEvent.click(await screen.findByRole("button", { name: "Save garment" }));
     expect(await screen.findByText("Saved.")).toBeInTheDocument();
     const link = screen.getByRole("link", { name: "See your clothes" });
     expect(link).toHaveAttribute("href", "/wardrobe");

@@ -127,7 +127,7 @@ describe("SG-409 T1 probe 404 shows a plain not-found page", () => {
 });
 
 describe("SG-409 T2 probe failure shows an alert and retries", () => {
-  test("500 -> alert plus Try again; clicking re-requests and OK shows Add clothing", async () => {
+  test("500 -> alert plus Try again; clicking re-requests and OK shows Add garment", async () => {
     let calls = 0;
     const fetchMock = vi.fn(async (url: string) => {
       if (String(url).includes("/users")) return okJson([]);
@@ -140,7 +140,7 @@ describe("SG-409 T2 probe failure shows an alert and retries", () => {
     renderPage();
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not load this page.");
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-    expect(await screen.findByRole("heading", { name: "Add clothing" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Add garment" })).toBeInTheDocument();
     const paletteCalls = fetchMock.mock.calls.filter(([u]) =>
       String(u).includes("/v1/wardrobe/palette")
     );
@@ -149,7 +149,7 @@ describe("SG-409 T2 probe failure shows an alert and retries", () => {
 });
 
 describe("SG-409 T3 probe OK and the hidden route", () => {
-  test("Add clothing with accept/capture input; App at / links nowhere to /wardrobe/add", async () => {
+  test("Add garment with accept/capture input; App at / links nowhere to /wardrobe/add", async () => {
     vi.stubGlobal(
       "fetch",
       vi.fn(async (url: unknown) => {
@@ -161,7 +161,7 @@ describe("SG-409 T3 probe OK and the hidden route", () => {
       })
     );
     const first = renderPage();
-    expect(await screen.findByRole("heading", { name: "Add clothing" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Add garment" })).toBeInTheDocument();
     const input = screen.getByLabelText("Take or choose a photo") as HTMLInputElement;
     expect(input.getAttribute("accept")).toBe("image/*");
     expect(input.getAttribute("capture")).toBe("environment");
@@ -298,7 +298,7 @@ describe("SG-409 T14 a new photo resets the crop", () => {
     await screen.findByTestId("sg409-photo");
     fireEvent.click(await screen.findByRole("button", { name: "Add crop" }));
     expect(await screen.findByRole("button", { name: "Use whole photo" })).toBeInTheDocument();
-    fireEvent.change(screen.getByLabelText("Take or choose a photo"), {
+    fireEvent.change(screen.getByLabelText("Choose another photo"), {
       target: { files: [new File(["two"], "two.jpg", { type: "image/jpeg" })] },
     });
     expect(await screen.findByRole("button", { name: "Add crop" })).toBeInTheDocument();

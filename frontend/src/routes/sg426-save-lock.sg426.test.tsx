@@ -306,7 +306,7 @@ describe("SG-426 T7 add page locks while save held; Save disabled during upload"
     const held = deferred<Response>();
     createHandler = async () => held.promise;
     renderAddPage();
-    const input = await uploadAddPhoto();
+    await uploadAddPhoto();
     fireEvent.click(
       within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" })
     );
@@ -317,28 +317,28 @@ describe("SG-426 T7 add page locks while save held; Save disabled during upload"
     );
     fireEvent.change(screen.getByLabelText(/Label size/i), { target: { value: "M" } });
     fireEvent.change(screen.getByLabelText(/^Name/i), { target: { value: "Tee" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await screen.findByText("Saving…");
 
-    expect(input).toBeDisabled();
+    expect(screen.getByLabelText("Choose another photo")).toBeDisabled();
     for (const r of screen.getAllByRole("radio")) expect(r).toBeDisabled();
     expect(screen.getByLabelText(/Label size/i)).toBeDisabled();
-    expect(screen.getByLabelText(/Wearer/i)).toBeDisabled();
+    expect(screen.getByLabelText(/Whose/i)).toBeDisabled();
     expect(screen.getByLabelText(/^Name/i)).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeDisabled();
 
     await act(async () => {
       held.resolve(errJson(500, { detail: "boom" }));
     });
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not save. Try again.");
-    expect(input).not.toBeDisabled();
+    expect(screen.getByLabelText("Choose another photo")).not.toBeDisabled();
     for (const r of screen.getAllByRole("radio")) expect(r).not.toBeDisabled();
     expect(screen.getByLabelText(/Label size/i)).toHaveValue("M");
     expect(screen.getByLabelText(/^Name/i)).toHaveValue("Tee");
     expect(
       within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Top" })
     ).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeEnabled();
   });
 
   test("everything chosen, second upload held: Save disabled until it resolves", async () => {
@@ -352,21 +352,21 @@ describe("SG-426 T7 add page locks while save held; Save disabled during upload"
         name: "Black",
       })
     );
-    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeEnabled();
 
     const held = deferred<Response>();
     uploadHandler = async () => held.promise;
-    const input = screen.getByLabelText("Take or choose a photo") as HTMLInputElement;
+    const input = screen.getByLabelText("Choose another photo") as HTMLInputElement;
     fireEvent.change(input, {
       target: { files: [new File(["bytes2"], "p2.jpg", { type: "image/jpeg" })] },
     });
     await waitFor(() => expect(screen.getByText("Uploading…")).toBeInTheDocument());
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeDisabled();
 
     await act(async () => {
       held.resolve(okJson({ id: "ev-10", sha256: "y", storage_key: "k2", size_bytes: 2 }, 201));
     });
     await waitFor(() => expect(screen.queryByText("Uploading…")).toBeNull());
-    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeEnabled();
   });
 });

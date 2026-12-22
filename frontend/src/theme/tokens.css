@@ -547,3 +547,15 @@ input[type="file"] {
   position: relative;
   z-index: 1;
 }
+
+/* SG-436 G3: the framed add-page photo is never taller than 230px (420px from
+   640px of screen width); its own shape is kept and it is never enlarged. */
+.sg436-framed-img {
+  max-height: 230px;
+}
+
+@media (min-width: 640px) {
+  .sg436-framed-img {
+    max-height: 420px;
+  }
+}

@@ -1,0 +1,22 @@
+SG-436 FAIL run (before implementation)
+command: (cd frontend && ./node_modules/.bin/vitest run src/routes/sg436-add-look.sg436.test.tsx)  [npx absent on this lane; same tool from frontend/node_modules/.bin/]
+4342: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X1 the slim bar > Cancel to /wardrobe, one h1 Add garment at 18px, counts 3 to go down to Ready
+4626: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X2 choosing a photo > input inside Take-or-choose label, not display:none, not hidden, focusable; one input with a photo
+4638: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X3 the sentence > verbatim sentence only with a photo
+4934: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X4 framed crop shade and marks > Add crop: shade layer pointer-events none over crop percentages, four marks inside handles; Use whole photo removes; no crop none
+5077: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X5 part three columns filled > three-column grid, six options, chosen filled and aria-checked
+5090: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X6 main colour swatches > eight columns, sixteen 36px swatches with name and title, Not chosen then the name; ArrowRight chooses next
+5103: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X7 second colour > closed with None and no radiogroup; Add opens sixteen, Remove keeps focus; Cream saves as colour2
+5115: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X7 second colour > Remove closes, clears to None, and a save then sends no colour2
+5787: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X8 label size and whose side by side > both fields share a two-column grid
+5938: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X8 label size and whose side by side > failed people line sits outside that grid
+6089: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X9 save garment > nothing chosen: disabled look and all-missing line
+6373: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X9 save garment > photo only: part and main colour missing line
+6669: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X9 save garment > photo and part: main colour missing line
+6963: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X9 save garment > part and colour without a photo: photo missing line
+7243: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X9 save garment > ready: enabled look, 48px, no missing line
+7537: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X9 save garment > while held: disabled look, words stay Save garment, Saving… exactly once
+8209: FAIL  src/routes/sg436-add-look.sg436.test.tsx > SG-436 X10 add another resets > everything empty, second colour closed, 3 to go
+4340:⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+8881: Test Files  1 failed (1)
+8882:      Tests  17 failed | 2 passed (19)

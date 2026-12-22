@@ -1,4 +1,4 @@
-import { useRef, useState } from "react";
+import { useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CONTROL_STYLE, THEMED_CONTROL_CLASS } from "../shell/CatalogToolbar";
 
 /**
@@ -18,6 +18,55 @@ type CropBoxProps = {
   onChange: (next: Crop | null) => void;
   onError?: () => void;
   disabled?: boolean;
+  framed?: boolean;
+  extra?: ReactNode;
+};
+
+const MARK_STYLE: Record<Corner, CSSProperties> = {
+  tl: {
+    position: "absolute",
+    left: "50%",
+    top: "50%",
+    width: 18,
+    height: 18,
+    boxSizing: "border-box",
+    borderTop: "4px solid #FFFFFF",
+    borderLeft: "4px solid #FFFFFF",
+    pointerEvents: "none",
+  },
+  tr: {
+    position: "absolute",
+    right: "50%",
+    top: "50%",
+    width: 18,
+    height: 18,
+    boxSizing: "border-box",
+    borderTop: "4px solid #FFFFFF",
+    borderRight: "4px solid #FFFFFF",
+    pointerEvents: "none",
+  },
+  bl: {
+    position: "absolute",
+    left: "50%",
+    bottom: "50%",
+    width: 18,
+    height: 18,
+    boxSizing: "border-box",
+    borderBottom: "4px solid #FFFFFF",
+    borderLeft: "4px solid #FFFFFF",
+    pointerEvents: "none",
+  },
+  br: {
+    position: "absolute",
+    right: "50%",
+    bottom: "50%",
+    width: 18,
+    height: 18,
+    boxSizing: "border-box",
+    borderBottom: "4px solid #FFFFFF",
+    borderRight: "4px solid #FFFFFF",
+    pointerEvents: "none",
+  },
 };
 
 const MIN = 0.05;
@@ -86,7 +135,7 @@ const HANDLE_TRANSFORM: Record<Corner, string> = {
   br: "translate(50%, 50%)",
 };
 
-export function CropBox({ src, value, onChange, onError, disabled = false }: CropBoxProps) {
+export function CropBox({ src, value, onChange, onError, disabled = false, framed = false, extra }: CropBoxProps) {
   const imgRef = useRef<HTMLImageElement | null>(null);
   const dragRef = useRef<Drag | null>(null);
   const [loaded, setLoaded] = useState(false);
@@ -237,16 +286,35 @@ export function CropBox({ src, value, onChange, onError, disabled = false }: Cro
       onPointerUp={endDrag}
       onPointerCancel={endDrag}
       onDragStart={(e) => e.preventDefault()}
-      style={{ display: "inline-block", maxWidth: "100%", touchAction: "none" }}
+      style={
+        framed
+          ? {
+              width: "100%",
+              backgroundColor: "hsl(var(--tile))",
+              display: "flex",
+              justifyContent: "center",
+            }
+          : { display: "inline-block", maxWidth: "100%", touchAction: "none" }
+      }
     >
       <div
         data-testid="sg426-photo-frame"
-        style={{
-          position: "relative",
-          display: "block",
-          width: "fit-content",
-          maxWidth: "100%",
-        }}
+        style={
+          framed
+            ? {
+                position: "relative",
+                display: "block",
+                width: "fit-content",
+                maxWidth: "100%",
+                touchAction: "none",
+              }
+            : {
+                position: "relative",
+                display: "block",
+                width: "fit-content",
+                maxWidth: "100%",
+              }
+        }
       >
       <img
         ref={imgRef}
@@ -257,8 +325,30 @@ export function CropBox({ src, value, onChange, onError, disabled = false }: Cro
         onLoad={() => setLoaded(true)}
         onError={onError}
         onPointerDown={startCreate}
-        style={{ display: "block", maxWidth: "100%", height: "auto" }}
+        className={framed ? "sg436-framed-img" : undefined}
+        style={
+          framed
+            ? { display: "block", maxWidth: "100%", height: "auto", width: "auto" }
+            : { display: "block", maxWidth: "100%", height: "auto" }
+        }
       />
+      {framed && value && loaded ? (
+        <div
+          aria-hidden="true"
+          style={{ position: "absolute", inset: 0, overflow: "hidden", pointerEvents: "none" }}
+        >
+          <div
+            style={{
+              position: "absolute",
+              left: `${value.x * 100}%`,
+              top: `${value.y * 100}%`,
+              width: `${value.w * 100}%`,
+              height: `${value.h * 100}%`,
+              boxShadow: "0 0 0 9999px rgb(0 0 0 / 0.55)",
+            }}
+          />
+        </div>
+      ) : null}
       {value && loaded ? (
         <div
           tabIndex={0}
@@ -272,7 +362,7 @@ export function CropBox({ src, value, onChange, onError, disabled = false }: Cro
             top: `${value.y * 100}%`,
             width: `${value.w * 100}%`,
             height: `${value.h * 100}%`,
-            border: "2px solid hsl(var(--link))",
+            border: framed ? "1px solid #FFFFFF" : "2px solid hsl(var(--link))",
             borderRadius: 0,
             boxSizing: "border-box",
             touchAction: "none",
@@ -295,18 +385,31 @@ export function CropBox({ src, value, onChange, onError, disabled = false }: Cro
                 bottom: c.key === "bl" || c.key === "br" ? 0 : undefined,
                 transform: HANDLE_TRANSFORM[c.key],
                 marginLeft: c.key === "tl" || c.key === "bl" ? 0 : undefined,
-                backgroundColor: "hsl(var(--paper))",
-                border: "2px solid hsl(var(--ink))",
+                backgroundColor: framed ? "transparent" : "hsl(var(--paper))",
+                border: framed ? "none" : "2px solid hsl(var(--ink))",
                 borderRadius: 0,
                 padding: 0,
                 cursor: "pointer",
               }}
-            />
+            >
+              {framed ? <span aria-hidden="true" style={MARK_STYLE[c.key]} /> : null}
+            </button>
           ))}
         </div>
       ) : null}
       </div>
-      <div style={{ marginTop: 12 }}>
+      {framed ? (
+        <div style={{ marginTop: 12, fontSize: 13, color: "hsl(var(--ink-muted))" }}>
+          Drag the corners. Cropping changes only what the gallery shows; the original photo is kept unchanged.
+        </div>
+      ) : null}
+      <div
+        style={
+          extra !== undefined
+            ? { marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap", alignItems: "center" }
+            : { marginTop: 12 }
+        }
+      >
         {value ? (
           <button
             type="button"
@@ -328,6 +431,7 @@ export function CropBox({ src, value, onChange, onError, disabled = false }: Cro
             Add crop
           </button>
         )}
+        {extra ?? null}
       </div>
     </div>
   );
