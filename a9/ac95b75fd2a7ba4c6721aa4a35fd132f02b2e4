@@ -3,3 +3,5 @@ Dispatch-ID: SG-437 | Report: docs/worklogs/SG-437_report.md | Work-HEAD: a9ac95
 Timing: started_at=2026-12-22T22:40:40Z ended_at=2026-12-22T22:43:54Z
 
 Settings: coder=opencode coder_source=command model=opencode-go/muse-ember-1.1 model_source=command effort=xhigh effort_source=command
+
+published_head=yes
