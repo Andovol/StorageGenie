@@ -240,8 +240,14 @@ describe("SG-416 T7 full garment A", () => {
     const box = screen.getByRole("img", { name: "Rain coat" });
     expect((box as HTMLElement).style.overflow).toBe("hidden");
     const exp = cropView({ x: 0.25, y: 0.25, w: 0.5, h: 0.5 }, 384, 512);
-    // square with the neutral fill until the picture loads
-    expect(box).toHaveAttribute("data-aspect", "1.0000");
+    // square outer box; inner box fills it and reads 1.0000 until load (SG-434)
+    expect((box as HTMLElement).style.aspectRatio).toBe("1");
+    expect((box as HTMLElement).style.maxWidth).toContain("480px");
+    const inner0 = box.querySelector("[data-aspect]") as HTMLElement;
+    expect(inner0).not.toBeNull();
+    expect(inner0).toHaveAttribute("data-aspect", "1.0000");
+    expect(inner0.style.width).toBe("100%");
+    expect(inner0.style.height).toBe("100%");
     const img = container.querySelector("img") as HTMLImageElement;
     expect(img).not.toBeNull();
     expect(img.getAttribute("src") ?? "").toContain("/v1/evidence/evA/thumb/512?household_id=h1");
@@ -254,9 +260,10 @@ describe("SG-416 T7 full garment A", () => {
     Object.defineProperty(img, "naturalHeight", { value: 512, configurable: true });
     fireEvent.load(img);
     await waitFor(() => expect((img as HTMLElement).style.visibility).not.toBe("hidden"));
-    expect(box).toHaveAttribute("data-aspect", exp.aspect.toFixed(4));
-    // jsdom keeps aspect-ratio/max-width here (first run showed non-empty) — assert them.
-    expect((box as HTMLElement).style.aspectRatio).toBe(String(exp.aspect));
+    expect(inner0).toHaveAttribute("data-aspect", exp.aspect.toFixed(4));
+    expect(inner0.style.width).toBe("75%");
+    expect(inner0.style.height).toBe("100%");
+    expect((box as HTMLElement).style.aspectRatio).toBe("1");
     expect((box as HTMLElement).style.maxWidth).toContain("480px");
     expect((img as HTMLElement).style.width).toBe(exp.width);
     expect((img as HTMLElement).style.height).toBe(exp.height);
@@ -282,7 +289,7 @@ describe("SG-416 T7 full garment A", () => {
 });
 
 describe("SG-416 T8 whole-photo toggle", () => {
-  test("aria-pressed toggles; whole img has no crop style; B has no button", async () => {
+  test("aria-pressed toggles in same box; one img; crop geometry back; B has no button", async () => {
     stubFetch(async (url: string) => {
       const u = String(url);
       if (u.includes("/v1/wardrobe/palette")) return okJson({ items: ["navy"] });
@@ -290,19 +297,31 @@ describe("SG-416 T8 whole-photo toggle", () => {
       if (u.includes("/users")) return okJson(USERS);
       return errJson(404, { detail: "Not Found" });
     });
-    const { unmount } = await renderViewer("A");
+    const { container, unmount } = await renderViewer("A");
     await screen.findByRole("heading", { name: "Rain coat" });
-    const btn = screen.getByRole("button", { name: "Show whole photo" });
+    const imgEl = container.querySelector("img") as HTMLImageElement;
+    Object.defineProperty(imgEl, "naturalWidth", { value: 384, configurable: true });
+    Object.defineProperty(imgEl, "naturalHeight", { value: 512, configurable: true });
+    fireEvent.load(imgEl);
+    const expT8 = cropView({ x: 0.25, y: 0.25, w: 0.5, h: 0.5 }, 384, 512);
+    await waitFor(() => expect((imgEl as HTMLElement).style.width).toBe(expT8.width));
+    const btn = screen.getByRole("button", { name: "Show original photo" });
     expect(btn).toHaveAttribute("aria-pressed", "false");
     fireEvent.click(btn);
     expect(btn).toHaveAttribute("aria-pressed", "true");
-    const whole = screen.getByAltText("Whole photo: Rain coat") as HTMLElement;
-    expect(whole.tagName.toLowerCase()).toBe("img");
-    expect(whole.style.left).toBe("");
-    expect(whole.style.top).toBe("");
+    expect(container.querySelectorAll("img").length).toBe(1);
+    expect(screen.getByRole("img", { name: "Whole photo: Rain coat" })).toBeInTheDocument();
+    expect((imgEl as HTMLElement).style.width).toBe("100%");
+    expect((imgEl as HTMLElement).style.height).toBe("100%");
+    expect((imgEl as HTMLElement).style.left).toBe("0%");
+    expect((imgEl as HTMLElement).style.top).toBe("0%");
     fireEvent.click(btn);
     expect(btn).toHaveAttribute("aria-pressed", "false");
-    expect(screen.queryByAltText("Whole photo: Rain coat")).toBeNull();
+    expect(screen.getByRole("img", { name: "Rain coat" })).toBeInTheDocument();
+    expect((imgEl as HTMLElement).style.width).toBe(expT8.width);
+    expect((imgEl as HTMLElement).style.height).toBe(expT8.height);
+    expect((imgEl as HTMLElement).style.left).toBe(expT8.left);
+    expect((imgEl as HTMLElement).style.top).toBe(expT8.top);
     unmount();
     vi.unstubAllGlobals();
     stubFetch(async (url: string) => {
@@ -314,7 +333,7 @@ describe("SG-416 T8 whole-photo toggle", () => {
     });
     await renderViewer("B");
     await screen.findByRole("heading", { name: "Jacket · Navy" });
-    expect(screen.queryByRole("button", { name: "Show whole photo" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Show original photo" })).toBeNull();
   });
 });
 
@@ -338,7 +357,7 @@ describe("SG-416 T9 garment C without photo", () => {
     expect(ddText[5]).toContain("Unassigned");
     expect(ddText[6]).toContain("No photo");
     expect(screen.getAllByText("You entered").length).toBe(1);
-    expect(screen.queryByRole("button", { name: "Show whole photo" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Show original photo" })).toBeNull();
   });
 });
 

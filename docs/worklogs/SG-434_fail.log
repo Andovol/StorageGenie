@@ -1,0 +1,15 @@
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V1 DOM order > way out, photo, heading, Edit, toggle, dl; panel same with Close h2
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V2 square box and inner crop box > outer square before/after; inner 75%x100% for A, 100%x66.6667% for crop 1x0.5
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V3 name 32px > garment heading 32px weight600; not-there heading keeps class, no inline size
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V4 buttons > Edit filled with query; toggle outlined; both minHeight44; B,C no toggle
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V5 toggle same box > pressed: one img, whole geometry, box name Whole photo; again: crop restored
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V6 facts rows > seven rows, top border, two minmax tracks; source inside dd
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V7 link padding and colour square > no horizontal padding in garment/not-there/not-found; square border --ink-muted
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V8 canReplace worked cases > five cases
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V9 swap to sharp original > one request after copy load; swap keeps geometry; later load ignored
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V10 copy stays > onerror; rotated size; same size; no alert
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V11 visible error after swap reverts > returns to copy, part name not shown
+FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-434 V12 garment change and unmount drop pending load > A late onload changes nothing for B; B gets own request; unmount safe
+Test Files  1 failed (1)
+Tests  12 failed | 2 passed (14)

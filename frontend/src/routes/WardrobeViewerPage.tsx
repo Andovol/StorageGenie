@@ -8,7 +8,7 @@
  * never alerts. The crop box shows the whole crop exactly (cropView); Show
  * whole photo shows the whole picture instead.
  */
-import { useEffect, useState, type CSSProperties, type ReactNode } from "react";
+import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useHouseholdContext } from "../hooks/HouseholdContext";
 import { PageContainer } from "../components/shell/PageContainer";
@@ -24,12 +24,13 @@ import { partLabel } from "../components/wardrobe/parts";
 import { paletteFill, paletteLabel } from "../components/wardrobe/palette";
 import { cropView } from "../components/wardrobe/cropView";
 import { garmentCaption } from "../components/wardrobe/caption";
+import { canReplace } from "../components/wardrobe/sharpPhoto";
 
 const LINK_STYLE: CSSProperties = {
   display: "inline-flex",
   alignItems: "center",
   minHeight: 44,
-  padding: "6px 12px",
+  padding: "6px 0",
   borderRadius: 0,
   fontSize: 13,
   color: "hsl(var(--link))",
@@ -43,6 +44,30 @@ const BUTTON_STYLE: CSSProperties = {
   cursor: "pointer",
   borderRadius: 0,
   fontSize: 13,
+};
+
+const EDIT_STYLE: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  minHeight: 44,
+  padding: "10px 16px",
+  borderRadius: 0,
+  fontSize: 13,
+  fontWeight: 600,
+  border: "none",
+  textDecoration: "none",
+};
+
+const TOGGLE_STYLE: CSSProperties = {
+  display: "inline-flex",
+  alignItems: "center",
+  minHeight: 44,
+  padding: "10px 16px",
+  borderRadius: 0,
+  fontSize: 13,
+  fontWeight: 600,
+  cursor: "pointer",
+  border: "1px solid hsl(var(--ink-muted))",
 };
 
 type HeadingRef = (el: HTMLElement | null) => void;
@@ -60,21 +85,23 @@ function ViewerHeading({
   panel,
   headingRef,
   children,
+  style,
 }: {
   panel: boolean;
   headingRef?: HeadingRef;
   children: ReactNode;
+  style?: CSSProperties;
 }) {
   const tabIndex = headingRef ? -1 : undefined;
   if (panel) {
     return (
-      <h2 ref={headingRef} tabIndex={tabIndex} className="page-header text-foreground">
+      <h2 ref={headingRef} tabIndex={tabIndex} className="page-header text-foreground" style={style}>
         {children}
       </h2>
     );
   }
   return (
-    <h1 ref={headingRef} tabIndex={tabIndex} className="page-header text-foreground">
+    <h1 ref={headingRef} tabIndex={tabIndex} className="page-header text-foreground" style={style}>
       {children}
     </h1>
   );
@@ -106,27 +133,35 @@ function Field({
   children: React.ReactNode;
 }) {
   return (
-    <>
+    <div
+      style={{
+        display: "grid",
+        gridTemplateColumns: "minmax(0, 112px) minmax(0, 1fr)",
+        columnGap: 16,
+        padding: "10px 0",
+        borderTop: "1px solid hsl(var(--line))",
+      }}
+    >
       <dt
         style={{
           fontSize: 13,
-          fontWeight: 600,
-          color: "hsl(var(--ink))",
-          marginTop: 12,
+          color: "hsl(var(--muted-foreground))",
+          margin: 0,
         }}
       >
         {label}
       </dt>
       <dd
         style={{
-          fontSize: 13,
+          fontSize: 15,
           color: "hsl(var(--ink))",
-          margin: "4px 0 0",
+          margin: 0,
+          overflowWrap: "anywhere",
         }}
       >
         {children}
       </dd>
-    </>
+    </div>
   );
 }
 
@@ -143,7 +178,7 @@ function ColourValue({ slug }: { slug: string }) {
           marginLeft: 8,
           verticalAlign: "middle",
           backgroundColor: paletteFill(slug),
-          border: "1px solid hsl(var(--line))",
+          border: "1px solid hsl(var(--ink-muted))",
           borderRadius: 0,
         }}
       />
@@ -188,10 +223,20 @@ export function WardrobeViewerPage({
 
   // Photo presentation: natural size once loaded, fallback on error, and the
   // whole-picture toggle. Reset whenever a different garment loads.
-  const [dims, setDims] = useState<{ W: number; H: number } | null>(null);
-  const [loaded, setLoaded] = useState(false);
-  const [failed, setFailed] = useState(false);
+  const [dims, setDims] = useState<{ W: number; H: number; key: string } | null>(null);
+  const [loadedKey, setLoadedKey] = useState<string | null>(null);
+  const [failedKey, setFailedKey] = useState<string | null>(null);
   const [whole, setWhole] = useState(false);
+  const [swappedKey, setSwappedKey] = useState<string | null>(null);
+  const currentEvidenceId =
+    itemState.kind === "ok" ? itemState.garment.photo?.evidence_id ?? "" : "";
+  const photoKey = `${garmentId ?? ""}|${effective}|${currentEvidenceId}`;
+  const dimsNow = dims && dims.key === photoKey ? dims : null;
+  const loaded = loadedKey === photoKey;
+  const failed = failedKey === photoKey;
+  const swapped = swappedKey === photoKey;
+  const sharpKeyRef = useRef("");
+  const sharpImgRef = useRef<InstanceType<typeof Image> | null>(null);
 
   useEffect(() => {
     if (!effective) return;
@@ -243,11 +288,32 @@ export function WardrobeViewerPage({
   }, [effective, probe, garmentId, itemTick]);
 
   useEffect(() => {
-    setDims(null);
-    setLoaded(false);
-    setFailed(false);
     setWhole(false);
   }, [garmentId]);
+
+  useEffect(() => {
+    if (!loaded || !dimsNow || failed || !effective || !currentEvidenceId) return;
+    const key = photoKey;
+    if (sharpKeyRef.current === key) return;
+    sharpKeyRef.current = key;
+    const copyW = dimsNow.W;
+    const copyH = dimsNow.H;
+    const img = new Image();
+    sharpImgRef.current = img;
+    img.onload = () => {
+      if (sharpImgRef.current !== img) return;
+      if (canReplace(img.naturalWidth, img.naturalHeight, copyW, copyH)) setSwappedKey(key);
+    };
+    img.onerror = () => {};
+    img.src = buildUrl(`/v1/evidence/${currentEvidenceId}/file`, { household_id: effective });
+    return () => {
+      img.onload = null;
+      img.onerror = null;
+      img.src = "";
+      if (sharpImgRef.current === img) sharpImgRef.current = null;
+      if (sharpKeyRef.current === key) sharpKeyRef.current = "";
+    };
+  }, [loaded, dimsNow, failed, effective, currentEvidenceId, photoKey]);
 
   if (householdsIsError) {
     return (
@@ -358,21 +424,36 @@ export function WardrobeViewerPage({
     : "Unassigned";
 
   const showToggle = photo != null && photo.crop != null;
+  const effectiveCrop = whole ? null : photo?.crop ?? null;
   const view =
-    loaded && dims && dims.W > 0 && dims.H > 0
-      ? cropView(photo?.crop ?? null, dims.W, dims.H)
+    loaded && dimsNow && dimsNow.W > 0 && dimsNow.H > 0
+      ? cropView(effectiveCrop, dimsNow.W, dimsNow.H)
       : null;
-  const aspect = view?.aspect ?? 1;
-  const aspectStr = aspect.toFixed(4);
+  const aspectStr = (view?.aspect ?? 1).toFixed(4);
   const boxStyle: CSSProperties = {
     width: "100%",
-    maxWidth: view ? `min(480px, calc(70vh * ${aspect}))` : "min(480px, 70vh)",
-    aspectRatio: String(aspect),
+    maxWidth: "min(480px, 70vh)",
+    aspectRatio: "1",
     position: "relative",
     overflow: "hidden",
     backgroundColor: "hsl(var(--tile))",
     borderRadius: 0,
   };
+  let innerStyle: CSSProperties = {
+    position: "absolute",
+    left: "50%",
+    top: "50%",
+    transform: "translate(-50%, -50%)",
+    overflow: "hidden",
+    width: "100%",
+    height: "100%",
+  };
+  if (view) {
+    innerStyle =
+      view.aspect >= 1
+        ? { ...innerStyle, width: "100%", height: `${100 / view.aspect}%` }
+        : { ...innerStyle, width: `${100 * view.aspect}%`, height: "100%" };
+  }
   const showImg = photo != null && !failed;
   const imgStyle: CSSProperties = showImg
     ? view
@@ -392,6 +473,13 @@ export function WardrobeViewerPage({
           household_id: effective,
         })
       : "";
+  const originalSrc =
+    photo != null
+      ? buildUrl(`/v1/evidence/${photo.evidence_id}/file`, {
+          household_id: effective,
+        })
+      : "";
+  const visibleSrc = swapped ? originalSrc : thumbSrc;
   const nameValue =
     garment.display_name && garment.display_name.trim() !== ""
       ? garment.display_name
@@ -399,27 +487,34 @@ export function WardrobeViewerPage({
 
   return (
     <Shell panel={panel}>
-      <ViewerHeading panel={panel} headingRef={headingRef}>{caption}</ViewerHeading>
+      <Link to={`/wardrobe${suffix}`} className="text-link focus-ring" style={LINK_STYLE}>
+        {backLabel}
+      </Link>
       {photo != null ? (
         <div
           role="img"
-          aria-label={caption}
-          data-aspect={aspectStr}
+          aria-label={whole ? `Whole photo: ${caption}` : caption}
           style={boxStyle}
         >
           {showImg ? (
-            <img
-              alt=""
-              draggable={false}
-              src={thumbSrc}
-              style={imgStyle}
-              onLoad={(e) => {
-                const el = e.currentTarget as HTMLImageElement;
-                setDims({ W: el.naturalWidth, H: el.naturalHeight });
-                setLoaded(true);
-              }}
-              onError={() => setFailed(true)}
-            />
+            <div data-aspect={aspectStr} style={innerStyle}>
+              <img
+                alt=""
+                draggable={false}
+                src={visibleSrc}
+                style={imgStyle}
+                onLoad={(e) => {
+                  if (swapped || loaded) return;
+                  const el = e.currentTarget as HTMLImageElement;
+                  setDims({ W: el.naturalWidth, H: el.naturalHeight, key: photoKey });
+                  setLoadedKey(photoKey);
+                }}
+                onError={() => {
+                  if (swapped) setSwappedKey(null);
+                  else setFailedKey(photoKey);
+                }}
+              />
+            </div>
           ) : (
             <span
               style={{
@@ -437,20 +532,7 @@ export function WardrobeViewerPage({
           )}
         </div>
       ) : (
-        <div
-          role="img"
-          aria-label={caption}
-          data-aspect="1.0000"
-          style={{
-            width: "100%",
-            maxWidth: "min(480px, 70vh)",
-            aspectRatio: "1",
-            position: "relative",
-            overflow: "hidden",
-            backgroundColor: "hsl(var(--tile))",
-            borderRadius: 0,
-          }}
-        >
+        <div role="img" aria-label={caption} style={boxStyle}>
           <span
             style={{
               position: "absolute",
@@ -466,34 +548,33 @@ export function WardrobeViewerPage({
           </span>
         </div>
       )}
-      {showToggle && photo != null ? (
-        <div>
+      <ViewerHeading
+        panel={panel}
+        headingRef={headingRef}
+        style={{ fontSize: 32, fontWeight: 600, lineHeight: 1.15, margin: "16px 0 12px", overflowWrap: "anywhere" }}
+      >
+        {caption}
+      </ViewerHeading>
+      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
+        <Link
+          to={`/wardrobe/${garment.id}/edit${suffix}`}
+          className="bg-primary text-primary-foreground focus-ring"
+          style={EDIT_STYLE}
+        >
+          Edit
+        </Link>
+        {showToggle && photo != null ? (
           <button
             type="button"
             aria-pressed={whole ? "true" : "false"}
             onClick={() => setWhole((w) => !w)}
             className="sg-paper-control focus-ring"
-            style={BUTTON_STYLE}
+            style={TOGGLE_STYLE}
           >
-            Show whole photo
+            Show original photo
           </button>
-          {whole ? (
-            <img
-              alt={`Whole photo: ${caption}`}
-              draggable={false}
-              src={thumbSrc}
-              style={{
-                width: "100%",
-                height: "auto",
-                maxWidth: 480,
-                display: "block",
-                marginTop: 12,
-                borderRadius: 0,
-              }}
-            />
-          ) : null}
-        </div>
-      ) : null}
+        ) : null}
+      </div>
       <dl style={{ margin: "12px 0 0" }}>
         <Field label="Name">
           {nameValue}
@@ -524,18 +605,6 @@ export function WardrobeViewerPage({
           {sources["photo"] !== undefined ? <SourceLine value={sources["photo"]} /> : null}
         </Field>
       </dl>
-      <div style={{ marginTop: 12, display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <Link
-          to={`/wardrobe/${garment.id}/edit${suffix}`}
-          className="text-link focus-ring"
-          style={LINK_STYLE}
-        >
-          Edit
-        </Link>
-        <Link to={`/wardrobe${suffix}`} className="text-link focus-ring" style={LINK_STYLE}>
-          {backLabel}
-        </Link>
-      </div>
     </Shell>
   );
 }
