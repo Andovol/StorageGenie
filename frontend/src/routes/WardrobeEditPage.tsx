@@ -4,7 +4,7 @@
  * nav or link outside the Wardrobe pages points here. Household, probe,
  * loading, error and not-found pages behave and read exactly as the viewer's,
  * except the household-error / no-household headings and the heading above
- * the form read `Edit clothing`. The form is an inner component whose state
+ * the form read `Edit garment`. The form is an inner component whose state
  * starts from the loaded garment, remounted on every (re)load by a key that
  * includes a load counter, so Reload resets every field. PATCH sends only
  * what changed (garmentChanges), guarded by If-Match with the loaded version.
@@ -27,11 +27,11 @@ import {
 import { CropBox, type Crop } from "../components/wardrobe/CropBox";
 import { cropView } from "../components/wardrobe/cropView";
 import { garmentCaption } from "../components/wardrobe/caption";
-import { paletteLabel } from "../components/wardrobe/palette";
 import { PARTS } from "../components/wardrobe/parts";
 import { ChoiceGroup } from "../components/wardrobe/ChoiceGroup";
 import { garmentChanges, type GarmentFormValues } from "../components/wardrobe/garmentChanges";
 import { saveSentence } from "../components/wardrobe/saveSentence";
+import { ColourFields, FormBar, saveButtonStyle } from "../components/wardrobe/formLook";
 
 const LINK_STYLE: CSSProperties = {
   display: "inline-flex",
@@ -105,6 +105,7 @@ function GarmentEditForm({
   const [part, setPart] = useState<string | null>(garment.part ?? null);
   const [colour, setColour] = useState<string | null>(garment.colour ?? null);
   const [colour2, setColour2] = useState<string | null>(garment.colour2 ?? null);
+  const [secondOpen, setSecondOpen] = useState<boolean>(garment.colour2 ? true : false);
   const [size, setSize] = useState(garment.size ?? "");
   const [wearerId, setWearerId] = useState(garment.wearer_id ?? "");
   const [name, setName] = useState(garment.display_name ?? "");
@@ -213,7 +214,7 @@ function GarmentEditForm({
   const aspect = view?.aspect ?? 1;
   const boxStyle: CSSProperties = {
     width: "100%",
-    maxWidth: view ? `min(240px, calc(70vh * ${aspect}))` : "min(240px, 70vh)",
+    maxWidth: `calc(var(--sg438-photo) * ${aspect})`,
     aspectRatio: String(aspect),
     position: "relative",
     overflow: "hidden",
@@ -235,57 +236,59 @@ function GarmentEditForm({
       ? buildUrl(`/v1/evidence/${evidenceId}/thumb/512`, { household_id: householdId })
       : "";
 
+  const photoLocked = uploading || savePending;
+  const showable = Boolean(evidenceId && !photoError);
+  const abovePhotoRow = Boolean(evidenceId || uploading || uploadError);
+  const keepOldApplies = storedEvidence !== null && evidenceId !== storedEvidence;
+  const photoLabelStyle: CSSProperties = evidenceId
+    ? {
+        position: "relative",
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        minHeight: 44,
+        padding: "0 12px",
+        fontSize: 13,
+        cursor: photoLocked ? "not-allowed" : "pointer",
+        color: photoLocked ? "hsl(var(--muted-foreground))" : undefined,
+      }
+    : {
+        position: "relative",
+        display: "flex",
+        alignItems: "center",
+        justifyContent: "center",
+        width: "100%",
+        height: 230,
+        border: "1px dashed hsl(var(--ink-muted))",
+        backgroundColor: "hsl(var(--tile))",
+        fontSize: 15,
+        cursor: photoLocked ? "not-allowed" : "pointer",
+        color: photoLocked ? "hsl(var(--muted-foreground))" : undefined,
+      };
+
   return (
     <PageContainer variant="form" className="text-foreground">
-      <h1 className="page-header text-foreground">Edit clothing</h1>
+      <FormBar
+        cancelTo={`/wardrobe/${garment.id}${searchSuffix}`}
+        title="Edit garment"
+        hint={hasChanges ? "Changed" : "No changes"}
+      />
       <fieldset
         disabled={savePending}
         style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}
       >
-      <label
-        htmlFor="sg422-photo-input"
-        className="file-pick"
-        style={{ display: "inline-block", cursor: "pointer", minHeight: 44 }}
-      >
-        {evidenceId ? "Change photo" : "Add a photo"}
-      </label>
-      <input
-        ref={inputRef}
-        id="sg422-photo-input"
-        type="file"
-        accept="image/*"
-        disabled={uploading}
-        onChange={(e) => {
-          void onPick(e.target.files?.[0]);
-          e.target.value = "";
-        }}
-        style={{ display: "block", marginTop: 8 }}
-      />
-      {uploading ? <div role="status">Uploading…</div> : null}
-      {uploadError ? <div role="alert">{uploadError}</div> : null}
-      {evidenceId && cropEditing ? (
-        <div style={{ marginTop: 16 }}>
-          <CropBox
-            key={evidenceId}
-            src={thumbSrc}
-            value={crop}
-            onChange={setCrop}
-            disabled={savePending}
-            onError={() => setPhotoError(true)}
-          />
-          <div style={{ marginTop: 12 }}>
-            <button
-              type="button"
-              onClick={() => setCropEditing(false)}
-              className="sg-paper-control focus-ring"
-              style={BUTTON_STYLE}
-            >
-              Done
-            </button>
-          </div>
-        </div>
+      {evidenceId && !photoError && cropEditing ? (
+        <CropBox
+          framed
+          key={evidenceId}
+          src={thumbSrc}
+          value={crop}
+          onChange={setCrop}
+          disabled={savePending}
+          onError={() => setPhotoError(true)}
+        />
       ) : evidenceId && !photoError ? (
-        <div style={{ marginTop: 16 }}>
+        <div className="sg438-photo-band">
           <div role="img" aria-label={caption} data-aspect={aspect.toFixed(4)} style={boxStyle}>
             <img
               alt=""
@@ -300,27 +303,62 @@ function GarmentEditForm({
               onError={() => setPhotoError(true)}
             />
           </div>
-          <div style={{ marginTop: 12 }}>
-            <button
-              type="button"
-              onClick={() => setCropEditing(true)}
-              className="sg-paper-control focus-ring"
-              style={BUTTON_STYLE}
-            >
-              Edit crop
-            </button>
-          </div>
+        </div>
+      ) : evidenceId && photoError ? (
+        <div role="alert">
+          {isNewPhoto ? "This photo could not be shown. Choose another." : "This photo could not be shown."}
         </div>
       ) : null}
-      {photoError && evidenceId ? (
-        <div style={{ marginTop: 16 }}>
-          <div role="alert">
-            {isNewPhoto ? "This photo could not be shown. Choose another." : "This photo could not be shown."}
-          </div>
-        </div>
-      ) : null}
-      {storedEvidence !== null && evidenceId !== storedEvidence ? (
-        <div style={{ marginTop: 12 }}>
+      {uploading ? <div role="status">Uploading…</div> : null}
+      {uploadError ? <div role="alert">{uploadError}</div> : null}
+      <div
+        style={{
+          display: "flex",
+          gap: 8,
+          flexWrap: "wrap",
+          marginTop: abovePhotoRow ? 12 : 0,
+        }}
+      >
+        <label
+          className={evidenceId ? "sg-paper-control file-pick focus-ring" : "file-pick"}
+          style={photoLabelStyle}
+        >
+          <span>{evidenceId ? "Change photo" : "Add a photo"}</span>
+          <input
+            ref={inputRef}
+            id="sg422-photo-input"
+            type="file"
+            accept="image/*"
+            disabled={uploading}
+            onChange={(e) => {
+              void onPick(e.target.files?.[0]);
+              e.target.value = "";
+            }}
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: 1,
+              height: 1,
+              opacity: 0,
+              overflow: "hidden",
+              margin: -1,
+              padding: 0,
+              border: 0,
+            }}
+          />
+        </label>
+        {showable ? (
+          <button
+            type="button"
+            onClick={() => setCropEditing((v) => !v)}
+            className="sg-paper-control focus-ring"
+            style={BUTTON_STYLE}
+          >
+            {cropEditing ? "Done" : "Edit crop"}
+          </button>
+        ) : null}
+        {keepOldApplies ? (
           <button
             type="button"
             onClick={keepOldPhoto}
@@ -329,8 +367,8 @@ function GarmentEditForm({
           >
             Keep the old photo
           </button>
-        </div>
-      ) : null}
+        ) : null}
+      </div>
 
       <div style={{ marginTop: 20 }}>
         <ChoiceGroup
@@ -338,79 +376,73 @@ function GarmentEditForm({
           options={PARTS.map((p) => ({ value: p.slug, label: p.label }))}
           value={part}
           onChange={(v) => setPart(v)}
+          columns={3}
+          tone="filled"
         />
 
-        <ChoiceGroup
-          label="Main colour"
-          style={{ marginTop: 16 }}
-          options={paletteItems.map((slug) => ({
-            value: slug,
-            label: paletteLabel(slug),
-            swatch: slug,
-          }))}
-          value={colour}
-          onChange={(v) => setColour(v)}
+        <ColourFields
+          paletteItems={paletteItems}
+          colour={colour}
+          onColour={setColour}
+          colour2={colour2}
+          onColour2={setColour2}
+          secondOpen={secondOpen}
+          onSecondOpen={setSecondOpen}
         />
 
-        <ChoiceGroup
-          label="Second colour"
-          style={{ marginTop: 16 }}
-          options={[
-            { value: null, label: "None" },
-            ...paletteItems.map((slug) => ({
-              value: slug,
-              label: paletteLabel(slug),
-              swatch: slug,
-            })),
-          ]}
-          value={colour2}
-          onChange={(v) => setColour2(v)}
-        />
+        <div
+          style={{
+            marginTop: 16,
+            display: "grid",
+            gridTemplateColumns: "minmax(0, 1fr) minmax(0, 1fr)",
+            gap: 12,
+          }}
+        >
+          <div>
+            <label htmlFor="sg422-size" style={{ display: "block", fontSize: 13, marginBottom: 4 }}>
+              Label size
+            </label>
+            <input
+              id="sg422-size"
+              type="text"
+              maxLength={12}
+              value={size}
+              onChange={(e) => setSize(e.target.value)}
+              className="sg-paper-control focus-ring"
+              style={{ display: "block", width: "100%", minHeight: 44, padding: "6px 10px" }}
+            />
+          </div>
 
-        <div style={{ marginTop: 16 }}>
-          <label htmlFor="sg422-size" style={{ display: "block", fontSize: 13, marginBottom: 4 }}>
-            Label size
-          </label>
-          <input
-            id="sg422-size"
-            type="text"
-            maxLength={12}
-            value={size}
-            onChange={(e) => setSize(e.target.value)}
-            className="sg-paper-control focus-ring"
-            style={{ display: "block", width: "100%", minHeight: 44, padding: "6px 10px" }}
-          />
+          <div>
+            <label htmlFor="sg422-wearer" style={{ display: "block", fontSize: 13, marginBottom: 4 }}>
+              Whose
+            </label>
+            <select
+              id="sg422-wearer"
+              value={wearerId}
+              onChange={(e) => setWearerId(e.target.value)}
+              className="sg-paper-control focus-ring"
+              style={{ display: "block", width: "100%", minHeight: 44, padding: "6px 10px" }}
+            >
+              <option value="">Unassigned</option>
+              {showExtraWearer ? (
+                <option value={storedWearer as string}>
+                  {peopleStatus === "ok" ? "Someone not in this household's list" : "Current person"}
+                </option>
+              ) : null}
+              {users.map((u) => (
+                <option key={u.id} value={u.id}>
+                  {u.display_name}
+                </option>
+              ))}
+            </select>
+          </div>
         </div>
-
-        <div style={{ marginTop: 16 }}>
-          <label htmlFor="sg422-wearer" style={{ display: "block", fontSize: 13, marginBottom: 4 }}>
-            Wearer
-          </label>
-          <select
-            id="sg422-wearer"
-            value={wearerId}
-            onChange={(e) => setWearerId(e.target.value)}
-            className="sg-paper-control focus-ring"
-            style={{ display: "block", width: "100%", minHeight: 44, padding: "6px 10px" }}
-          >
-            <option value="">Unassigned</option>
-            {showExtraWearer ? (
-              <option value={storedWearer as string}>
-                {peopleStatus === "ok" ? "Someone not in this household's list" : "Current person"}
-              </option>
-            ) : null}
-            {users.map((u) => (
-              <option key={u.id} value={u.id}>
-                {u.display_name}
-              </option>
-            ))}
-          </select>
-          {peopleStatus === "failed" ? (
-            <div style={{ marginTop: 4, fontSize: 13, color: "hsl(var(--muted-foreground))" }}>
-              Could not load people. The wearer stays the same unless you choose Unassigned.
-            </div>
-          ) : null}
-        </div>
+        {peopleStatus === "failed" ? (
+          <div style={{ marginTop: 4, fontSize: 13, color: "hsl(var(--muted-foreground))" }}>
+            Could not load people. The wearer stays the same unless you choose Unassigned.
+          </div>
+        ) : null}
 
         <div style={{ marginTop: 16 }}>
           <label htmlFor="sg422-name" style={{ display: "block", fontSize: 13, marginBottom: 4 }}>
@@ -429,39 +461,32 @@ function GarmentEditForm({
       </div>
       </fieldset>
       <div style={{ marginTop: 20 }}>
-        <div style={{ marginTop: 20 }}>
-          <button
-            type="button"
-            onClick={() => void onSave()}
-            disabled={!canSave}
-            className="sg-paper-control focus-ring"
-            style={BUTTON_STYLE}
-          >
-            Save
-          </button>
-          {!hasChanges ? <span style={{ marginLeft: 12, fontSize: 13 }}>Nothing changed yet.</span> : null}
-          {savePending ? <div role="status">Saving…</div> : null}
-          {saveError ? <div role="alert">{saveError}</div> : null}
-          {conflict ? (
-            <div style={{ marginTop: 12 }}>
-              <div role="alert">This item changed elsewhere. Reload to see the latest.</div>
-              <div style={{ marginTop: 8, fontSize: 13 }}>Reloading replaces what you typed here.</div>
-              <button
-                type="button"
-                onClick={onReload}
-                className="sg-paper-control focus-ring"
-                style={{ ...BUTTON_STYLE, marginTop: 12 }}
-              >
-                Reload
-              </button>
-            </div>
-          ) : null}
+        {saveError ? <div role="alert">{saveError}</div> : null}
+        <button
+          type="button"
+          onClick={() => void onSave()}
+          disabled={!canSave}
+          className={!canSave ? "focus-ring" : "bg-primary text-primary-foreground focus-ring"}
+          style={saveButtonStyle(!canSave)}
+        >
+          Save garment
+        </button>
+        {!hasChanges ? <div style={{ marginTop: 8, fontSize: 13 }}>Nothing changed yet.</div> : null}
+        {savePending ? <div role="status">Saving…</div> : null}
+        {conflict ? (
           <div style={{ marginTop: 12 }}>
-            <Link to={`/wardrobe/${garment.id}${searchSuffix}`} className="text-link focus-ring" style={LINK_STYLE}>
-              Cancel
-            </Link>
+            <div role="alert">This item changed elsewhere. Reload to see the latest.</div>
+            <div style={{ marginTop: 8, fontSize: 13 }}>Reloading replaces what you typed here.</div>
+            <button
+              type="button"
+              onClick={onReload}
+              className="sg-paper-control focus-ring"
+              style={{ ...BUTTON_STYLE, marginTop: 12 }}
+            >
+              Reload
+            </button>
           </div>
-        </div>
+        ) : null}
       </div>
     </PageContainer>
   );
@@ -570,7 +595,7 @@ export function WardrobeEditPage() {
   if (householdsIsError) {
     return (
       <PageContainer variant="form" className="text-foreground">
-        <h1 className="page-header text-foreground">Edit clothing</h1>
+        <h1 className="page-header text-foreground">Edit garment</h1>
         <div role="alert">Could not load households: {String(householdsError)}</div>
       </PageContainer>
     );
@@ -579,7 +604,7 @@ export function WardrobeEditPage() {
   if (!effective) {
     return (
       <PageContainer variant="form" className="text-foreground">
-        <h1 className="page-header text-foreground">Edit clothing</h1>
+        <h1 className="page-header text-foreground">Edit garment</h1>
         <div className="text-muted-foreground">No household available — seed the database first.</div>
       </PageContainer>
     );

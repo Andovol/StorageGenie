@@ -337,7 +337,7 @@ describe("SG-432 P11 editor returns with query", () => {
     fireEvent.click(screen.getByRole("link", { name: /Rain coat/ }));
     await within(panel()).findByRole("heading", { name: "Rain coat", level: 2 });
     fireEvent.click(within(panel()).getByRole("link", { name: "Edit" }));
-    expect(await screen.findByRole("heading", { name: "Edit clothing" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Edit garment" })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Cancel" })).toHaveAttribute("href", "/wardrobe/coat?part=jacket");
     fireEvent.click(screen.getByRole("link", { name: "Cancel" }));
     await within(await screen.findByRole("complementary", { name: "Chosen garment" })).findByRole("heading", { name: "Rain coat", level: 2 });
@@ -347,7 +347,7 @@ describe("SG-432 P11 editor returns with query", () => {
     fireEvent.click(within(panel()).getByRole("link", { name: "Edit" }));
     const size = await screen.findByLabelText("Label size");
     fireEvent.change(size, { target: { value: "L" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await within(await screen.findByRole("complementary", { name: "Chosen garment" })).findByRole("heading", { name: "Rain coat", level: 2 });
     await waitFor(() => expect(pathname()).toBe("/wardrobe/coat"));
     expect(search()).toContain("part=jacket");

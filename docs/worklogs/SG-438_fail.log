@@ -1,0 +1,17 @@
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y1 the bar > Cancel keeps search, one h1 Edit garment at 18px, No changes then Changed, exactly one Cancel link
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y2 the band > band class in tokens.css; role=img inside it, maxWidth holds var(--sg438-photo) and aspect, no 240px
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y3 Edit crop > framed CropBox with shade, four marks, N3 sentence; same button reads Done and keeps focus; Done brings band back
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y4 the file input never moves > same element before Edit crop, while editing, after Done, after label press, after upload; inside label, focusable, no capture
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y5 no photo / broken photos > no photo: dashed Add a photo box, no band, no Edit crop
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y5 no photo / broken photos > stored photo fails: sentence, Change photo still there, no Edit crop
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y5 no photo / broken photos > new photo fails while editing: Choose another sentence, no CropBox/Done, Keep+Change there; next pick on same input shown
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y6 Part > three columns, stored one filled
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y7 colours > stored names in words beside both labels; second open at start checked; Remove closes, None, save sends colour2 null
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y7 colours > garment without a second colour starts closed with Add
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y8 Label size and Whose > share a two-column grid; failed-people line outside it, words unchanged
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y9 Save garment > disabled look with Nothing changed yet on its own 13px line; enabled look after a change
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y9 Save garment > while held: disabled look and Saving… exactly once
+ FAIL  src/routes/sg438-editor-look.sg438.test.tsx > SG-438 Y9 Save garment > after a failed save the sentence stands before the button; typed value kept
+ Test Files  1 failed (1)
+      Tests  14 failed | 2 passed (16)

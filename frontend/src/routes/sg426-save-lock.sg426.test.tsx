@@ -162,7 +162,7 @@ function renderApp() {
 
 async function renderEditor() {
   const utils = renderApp();
-  expect(await screen.findByRole("heading", { name: "Edit clothing" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Edit garment" })).toBeInTheDocument();
   await waitFor(() => expect(screen.getByLabelText("Name")).toHaveValue("Rain coat"));
   return utils;
 }
@@ -240,20 +240,20 @@ describe("SG-426 T5 editor locks while PATCH held, unlocks after 422", () => {
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
     fireEvent.click(screen.getByRole("button", { name: "Edit crop" }));
     await screen.findByTestId("sg409-cropbox");
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await screen.findByText("Saving…");
 
     const file = container.querySelector('input[type="file"]') as HTMLInputElement;
     expect(file).toBeDisabled();
     expect(screen.getByLabelText("Name")).toBeDisabled();
     expect(screen.getByLabelText("Label size")).toBeDisabled();
-    expect(screen.getByLabelText("Wearer")).toBeDisabled();
+    expect(screen.getByLabelText("Whose")).toBeDisabled();
     const radios = screen.getAllByRole("radio");
     expect(radios.length).toBeGreaterThan(0);
     for (const r of radios) expect(r).toBeDisabled();
     expect(screen.getByRole("button", { name: "Done" })).toBeDisabled();
     expect(screen.getByRole("button", { name: "Use whole photo" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeDisabled();
     const cancel = screen.getByRole("link", { name: "Cancel" });
     expect(cancel).not.toHaveAttribute("disabled");
     expect(cancel).toHaveAttribute("href", "/wardrobe/A");
@@ -270,11 +270,11 @@ describe("SG-426 T5 editor locks while PATCH held, unlocks after 422", () => {
     expect(screen.getByLabelText("Name")).toHaveValue("Parka");
     expect(screen.getByLabelText("Name")).not.toBeDisabled();
     expect(screen.getByLabelText("Label size")).not.toBeDisabled();
-    expect(screen.getByLabelText("Wearer")).not.toBeDisabled();
+    expect(screen.getByLabelText("Whose")).not.toBeDisabled();
     for (const r of screen.getAllByRole("radio")) expect(r).not.toBeDisabled();
     expect(screen.getByRole("button", { name: "Done" })).not.toBeDisabled();
     expect(screen.getByRole("button", { name: "Use whole photo" })).not.toBeDisabled();
-    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeEnabled();
   });
 });
 
@@ -288,7 +288,7 @@ describe("SG-426 T6 editor Keep the old photo locks during held save", () => {
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
     const file = container.querySelector('input[type="file"]') as HTMLInputElement;
     expect(screen.getByRole("button", { name: "Keep the old photo" })).not.toBeDisabled();
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await screen.findByText("Saving…");
     expect(screen.getByRole("button", { name: "Keep the old photo" })).toBeDisabled();
     expect(file).toBeDisabled();

@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import { useHouseholdContext } from "../hooks/HouseholdContext";
 import { PageContainer } from "../components/shell/PageContainer";
@@ -17,6 +17,7 @@ import { paletteLabel } from "../components/wardrobe/palette";
 import { PARTS } from "../components/wardrobe/parts";
 import { ChoiceGroup } from "../components/wardrobe/ChoiceGroup";
 import { saveSentence } from "../components/wardrobe/saveSentence";
+import { ColourFields, FormBar, saveButtonStyle } from "../components/wardrobe/formLook";
 
 /**
  * SG-409 W-c2 + SG-411 W-c3: the hidden Wardrobe add flow. Probe
@@ -241,32 +242,6 @@ export function WardrobeAddPage() {
               ? `${missingParts[0]} and ${missingParts[1]}`
               : `${missingParts[0]}, ${missingParts[1]} and ${missingParts[2]}`
         } to save.`;
-  const saveButtonStyle: CSSProperties = saveDisabled
-    ? {
-        width: "100%",
-        minHeight: 48,
-        height: 48,
-        fontSize: 15,
-        fontWeight: 600,
-        border: "none",
-        borderRadius: 0,
-        cursor: "not-allowed",
-        backgroundColor: "hsl(var(--tile))",
-        color: "hsl(var(--muted-foreground))",
-      }
-    : {
-        width: "100%",
-        minHeight: 48,
-        height: 48,
-        fontSize: 15,
-        fontWeight: 600,
-        border: "none",
-        borderRadius: 0,
-        cursor: "pointer",
-        backgroundColor: "hsl(var(--primary))",
-        color: "hsl(var(--primary-foreground))",
-      };
-
   const onSave = async () => {
     if (!canSaveInputs || savePending || uploading || !evidenceId || !part || !colour) return;
     setSavePending(true);
@@ -366,25 +341,7 @@ export function WardrobeAddPage() {
 
   return (
     <PageContainer variant="form" className="text-foreground">
-      <div
-        style={{
-          display: "grid",
-          gridTemplateColumns: "minmax(0, 1fr) auto minmax(0, 1fr)",
-          minHeight: 44,
-          alignItems: "center",
-          marginBottom: 12,
-        }}
-      >
-        <Link
-          to="/wardrobe"
-          className="text-link focus-ring"
-          style={{ fontSize: 13, height: 44, display: "inline-flex", alignItems: "center", padding: 0 }}
-        >
-          Cancel
-        </Link>
-        <h1 style={{ fontSize: 18, fontWeight: 600, margin: 0 }}>Add garment</h1>
-        <div style={{ justifySelf: "end", fontSize: 13, color: "hsl(var(--ink-muted))" }}>{barHint}</div>
-      </div>
+      <FormBar cancelTo="/wardrobe" title="Add garment" hint={barHint} />
       <fieldset
         disabled={savePending}
         style={{ border: 0, padding: 0, margin: 0, minWidth: 0 }}
@@ -422,76 +379,15 @@ export function WardrobeAddPage() {
           tone="filled"
         />
 
-        <div style={{ marginTop: 16 }}>
-          <div style={{ marginBottom: 8, fontSize: 13 }}>
-            Main colour{" "}
-            {colour ? (
-              <span style={{ fontWeight: 600 }}>{paletteLabel(colour)}</span>
-            ) : (
-              <span style={{ color: "hsl(var(--ink-muted))" }}>Not chosen</span>
-            )}
-          </div>
-          <ChoiceGroup
-            hideLabel
-            label="Main colour"
-            columns={8}
-            swatchOnly
-            options={(paletteItems ?? []).map((slug) => ({
-              value: slug,
-              label: paletteLabel(slug),
-              swatch: slug,
-            }))}
-            value={colour}
-            onChange={(v) => setColour(v)}
-          />
-        </div>
-
-        <div style={{ marginTop: 16 }}>
-          <div style={{ display: "flex", alignItems: "center", minHeight: 44, fontSize: 13 }}>
-            <span>Second colour</span>
-            <span
-              style={{
-                marginLeft: 8,
-                fontWeight: colour2 ? 600 : 400,
-                color: colour2 ? undefined : "hsl(var(--ink-muted))",
-              }}
-            >
-              {colour2 ? paletteLabel(colour2) : "None"}
-            </span>
-            <button
-              type="button"
-              aria-expanded={secondOpen}
-              onClick={() => {
-                if (secondOpen) {
-                  setSecondOpen(false);
-                  setColour2(null);
-                } else {
-                  setSecondOpen(true);
-                }
-              }}
-              className="sg-paper-control focus-ring"
-              style={{ marginLeft: "auto", minHeight: 44, padding: "0 12px", cursor: "pointer" }}
-            >
-              {secondOpen ? "Remove" : "Add"}
-            </button>
-          </div>
-          {secondOpen ? (
-            <ChoiceGroup
-              hideLabel
-              label="Second colour"
-              style={{ marginTop: 8 }}
-              columns={8}
-              swatchOnly
-              options={(paletteItems ?? []).map((slug) => ({
-                value: slug,
-                label: paletteLabel(slug),
-                swatch: slug,
-              }))}
-              value={colour2}
-              onChange={(v) => setColour2(v)}
-            />
-          ) : null}
-        </div>
+        <ColourFields
+          paletteItems={paletteItems ?? []}
+          colour={colour}
+          onColour={setColour}
+          colour2={colour2}
+          onColour2={setColour2}
+          secondOpen={secondOpen}
+          onSecondOpen={setSecondOpen}
+        />
 
         <div
           style={{
@@ -565,7 +461,7 @@ export function WardrobeAddPage() {
           onClick={() => void onSave()}
           disabled={saveDisabled}
           className={saveDisabled ? "focus-ring" : "bg-primary text-primary-foreground focus-ring"}
-          style={saveButtonStyle}
+          style={saveButtonStyle(saveDisabled)}
         >
           Save garment
         </button>

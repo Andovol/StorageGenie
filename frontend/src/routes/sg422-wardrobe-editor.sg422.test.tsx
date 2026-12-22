@@ -153,7 +153,7 @@ function renderApp() {
 
 async function renderEditor() {
   const utils = renderApp();
-  expect(await screen.findByRole("heading", { name: "Edit clothing" })).toBeInTheDocument();
+  expect(await screen.findByRole("heading", { name: "Edit garment" })).toBeInTheDocument();
   return utils;
 }
 
@@ -193,15 +193,15 @@ afterEach(() => {
 describe("SG-422 T1 stored values shown", () => {
   test("every field shows the stored value; Save disabled; no CropBox; no capture", async () => {
     const { container } = await renderEditor();
-    await waitFor(() => expect(screen.getByLabelText("Wearer")).toHaveValue("u2"));
+    await waitFor(() => expect(screen.getByLabelText("Whose")).toHaveValue("u2"));
     expect(within(screen.getByRole("radiogroup", { name: "Part" })).getByRole("radio", { name: "Jacket" })).toHaveAttribute("aria-checked", "true");
     expect(within(screen.getByRole("radiogroup", { name: "Main colour" })).getByRole("radio", { name: "Navy" })).toHaveAttribute("aria-checked", "true");
     expect(within(screen.getByRole("radiogroup", { name: "Second colour" })).getByRole("radio", { name: "White" })).toHaveAttribute("aria-checked", "true");
     expect(screen.getByLabelText("Label size")).toHaveValue("M");
-    expect(screen.getByLabelText("Wearer")).toHaveValue("u2");
-    await waitFor(() => expect(screen.getByLabelText("Wearer")).toHaveTextContent("Bob"));
+    expect(screen.getByLabelText("Whose")).toHaveValue("u2");
+    await waitFor(() => expect(screen.getByLabelText("Whose")).toHaveTextContent("Bob"));
     expect(screen.getByLabelText("Name")).toHaveValue("Rain coat");
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeDisabled();
     expect(screen.getByText("Nothing changed yet.")).toBeInTheDocument();
     expect(screen.queryByTestId("sg409-cropbox")).toBeNull();
     const file = container.querySelector('input[type="file"]') as HTMLInputElement;
@@ -219,7 +219,7 @@ describe("SG-422 T2 name save", () => {
     };
     await renderEditor();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     expect(await screen.findByRole("heading", { name: "Parka" })).toBeInTheDocument();
     expect(patchCalls.length).toBe(1);
     expect(patchCalls[0].body).toEqual({ display_name: "Parka" });
@@ -235,9 +235,9 @@ describe("SG-422 T3 clear fields", () => {
     await renderEditor();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "" } });
     fireEvent.change(screen.getByLabelText("Label size"), { target: { value: "" } });
-    fireEvent.click(screen.getByRole("radio", { name: "None" }));
-    fireEvent.change(screen.getByLabelText("Wearer"), { target: { value: "" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove" }));
+    fireEvent.change(screen.getByLabelText("Whose"), { target: { value: "" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(1));
     expect(patchCalls[0].body).toEqual({ display_name: null, size: null, colour2: null, wearer_id: null });
   });
@@ -248,7 +248,7 @@ describe("SG-422 T4 trimmed-equal name", () => {
     await renderEditor();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "  Rain coat  " } });
     expect(screen.getByText("Nothing changed yet.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeDisabled();
   });
 });
 
@@ -259,7 +259,7 @@ describe("SG-422 T5 crop edits", () => {
     expect(await screen.findByTestId("sg409-cropbox")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Use whole photo" }));
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(1));
     expect(patchCalls[0].body).toEqual({ crop: null });
   });
@@ -271,7 +271,7 @@ describe("SG-422 T5 crop edits", () => {
     fireEvent.click(screen.getByRole("button", { name: "Use whole photo" }));
     fireEvent.click(screen.getByRole("button", { name: "Add crop" }));
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(1));
     expect(patchCalls[0].body).toEqual({ crop: { x: 0.1, y: 0.1, w: 0.8, h: 0.8 } });
   });
@@ -284,7 +284,7 @@ describe("SG-422 T6 photo replacement", () => {
     const box = await screen.findByTestId("sg409-cropbox");
     expect(box.querySelector("img")?.getAttribute("src") ?? "").toContain("ev-9");
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(1));
     expect(patchCalls[0].body).toEqual({ evidence_id: "ev-9" });
   });
@@ -295,7 +295,7 @@ describe("SG-422 T6 photo replacement", () => {
     await screen.findByTestId("sg409-cropbox");
     fireEvent.click(screen.getByRole("button", { name: "Add crop" }));
     fireEvent.click(screen.getByRole("button", { name: "Done" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(1));
     expect(patchCalls[0].body).toEqual({ evidence_id: "ev-9", crop: { x: 0.1, y: 0.1, w: 0.8, h: 0.8 } });
   });
@@ -306,7 +306,7 @@ describe("SG-422 T6 photo replacement", () => {
     await screen.findByTestId("sg409-cropbox");
     fireEvent.click(screen.getByRole("button", { name: "Keep the old photo" }));
     expect(screen.getByText("Nothing changed yet.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeDisabled();
     expect(container.querySelector('[data-testid="sg409-photo"]')).toBeNull();
   });
 });
@@ -320,7 +320,7 @@ describe("SG-422 T7 upload failure keeps old photo", () => {
     const img = container.querySelector("img") as HTMLImageElement;
     expect(img.getAttribute("src") ?? "").toContain("evA");
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(1));
     expect(patchCalls[0].body).toEqual({ display_name: "Parka" });
   });
@@ -332,13 +332,13 @@ describe("SG-422 T8 upload in flight disables Save", () => {
     uploadHandler = async () => held.promise;
     await renderEditor();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeEnabled();
     pickPhoto();
-    await waitFor(() => expect(screen.getByRole("button", { name: "Save" })).toBeDisabled());
+    await waitFor(() => expect(screen.getByRole("button", { name: "Save garment" })).toBeDisabled());
     await act(async () => {
       held.resolve(okJson({ id: "ev-9", sha256: "x", storage_key: "k", size_bytes: 1 }));
     });
-    await waitFor(() => expect(screen.getByRole("button", { name: "Save" })).toBeEnabled());
+    await waitFor(() => expect(screen.getByRole("button", { name: "Save garment" })).toBeEnabled());
   });
 });
 
@@ -352,15 +352,15 @@ describe("SG-422 T9 conflict and Reload", () => {
     };
     await renderEditor();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     expect(await screen.findByText("This item changed elsewhere. Reload to see the latest.")).toBeInTheDocument();
     expect(screen.getByText("Reloading replaces what you typed here.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeDisabled();
     currentGarment = () => garmentA({ display_name: "Coat two", version: 4 });
     fireEvent.click(screen.getByRole("button", { name: "Reload" }));
     await waitFor(() => expect(screen.getByLabelText("Name")).toHaveValue("Coat two"));
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Coat three" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(2));
     expect(patchCalls[1].headers["If-Match"]).toBe("4");
     expect(patchCalls[1].body).toEqual({ display_name: "Coat three" });
@@ -372,19 +372,19 @@ describe("SG-422 T10 save errors", () => {
     patchHandler = async () => errJson(422, { detail: "unknown wearer" });
     await renderEditor();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     expect(
       await screen.findByText("That person is not in this household any more. Choose another or Unassigned.")
     ).toBeInTheDocument();
     expect(screen.getByLabelText("Name")).toHaveValue("Parka");
-    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeEnabled();
   });
 
   test("PATCH 404 Not Found: the wordless page", async () => {
     patchHandler = async () => errJson(404, { detail: "Not Found" });
     await renderEditor();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     expect(await screen.findByRole("heading", { name: "Page not found" })).toBeInTheDocument();
     // Page text outside the app navigation bar and this test's own location
     // probe (which prints the pathname): strip the probe testids first.
@@ -398,7 +398,7 @@ describe("SG-422 T10 save errors", () => {
     patchHandler = async () => errJson(404, { detail: "Garment not found" });
     await renderEditor();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     expect(await screen.findByText("This item is not in your clothes.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Back to clothes" })).toHaveAttribute("href", "/wardrobe");
   });
@@ -408,11 +408,11 @@ describe("SG-422 T11 wearer outside the list", () => {
   test("stored u9 with people loaded: extra option; name-only save sends no wearer_id", async () => {
     currentGarment = () => garmentA({ wearer_id: "u9" });
     await renderEditor();
-    const wearer = screen.getByLabelText("Wearer") as HTMLSelectElement;
+    const wearer = screen.getByLabelText("Whose") as HTMLSelectElement;
     await waitFor(() => expect(wearer.value).toBe("u9"));
     expect(wearer).toHaveTextContent("Someone not in this household's list");
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(1));
     expect(patchCalls[0].body).toEqual({ display_name: "Parka" });
   });
@@ -423,11 +423,11 @@ describe("SG-422 T11 wearer outside the list", () => {
     expect(
       await screen.findByText("Could not load people. The wearer stays the same unless you choose Unassigned.")
     ).toBeInTheDocument();
-    const wearer = screen.getByLabelText("Wearer") as HTMLSelectElement;
+    const wearer = screen.getByLabelText("Whose") as HTMLSelectElement;
     expect(wearer.value).toBe("u2");
     expect(wearer).toHaveTextContent("Current person");
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(1));
     expect(patchCalls[0].body).toEqual({ display_name: "Parka" });
   });
@@ -441,10 +441,10 @@ describe("SG-422 T12 probe and household", () => {
     expect(garmentCallCount).toBe(0);
   });
 
-  test("no household: Edit clothing heading + SG-416 sentence", async () => {
+  test("no household: Edit garment heading + SG-416 sentence", async () => {
     householdCtl.mode = "empty";
     renderApp();
-    expect(await screen.findByRole("heading", { name: "Edit clothing" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Edit garment" })).toBeInTheDocument();
     expect(screen.getByText("No household available — seed the database first.")).toBeInTheDocument();
   });
 });
@@ -455,8 +455,8 @@ describe("SG-422 T13 late save does not pull back", () => {
     patchHandler = async () => held.promise;
     await renderEditor();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     expect(patchCalls.length).toBe(1);
     fireEvent.click(screen.getByRole("link", { name: "Cancel" }));
     expect(await screen.findByRole("heading", { name: "Rain coat" })).toBeInTheDocument();
@@ -480,7 +480,7 @@ describe("SG-422 T14 photo load failures", () => {
     expect(await screen.findByText("This photo could not be shown.")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Edit crop" })).toBeNull();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(1));
     expect(patchCalls[0].body).toEqual({ display_name: "Parka" });
   });
@@ -492,7 +492,7 @@ describe("SG-422 T14 photo load failures", () => {
     const img = container.querySelector('[data-testid="sg409-photo"]') as HTMLImageElement;
     fireEvent.error(img);
     expect(await screen.findByText("This photo could not be shown. Choose another.")).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Save" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeDisabled();
   });
 });
 
@@ -506,7 +506,7 @@ describe("SG-422 T15 no photo / colour not in palette", () => {
       expect(btn).toHaveAttribute("aria-checked", "false");
     }
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(1));
     expect(patchCalls[0].body).toEqual({ display_name: "Parka" });
   });
@@ -519,7 +519,7 @@ describe("SG-422 T15 no photo / colour not in palette", () => {
       expect(btn).toHaveAttribute("aria-checked", "false");
     }
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     await waitFor(() => expect(patchCalls.length).toBe(1));
     expect(patchCalls[0].body).toEqual({ display_name: "Parka" });
   });
@@ -536,7 +536,7 @@ describe("SG-422 T16 load and save failures", () => {
     renderApp();
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not load this item.");
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-    expect(await screen.findByRole("heading", { name: "Edit clothing" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Edit garment" })).toBeInTheDocument();
     expect(screen.getByLabelText("Name")).toHaveValue("Rain coat");
   });
 
@@ -554,17 +554,17 @@ describe("SG-422 T16 load and save failures", () => {
     renderApp();
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not load this item.");
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
-    expect(await screen.findByRole("heading", { name: "Edit clothing" })).toBeInTheDocument();
+    expect(await screen.findByRole("heading", { name: "Edit garment" })).toBeInTheDocument();
   });
 
   test("PATCH 500: Could not save. Try again.; typed name kept; Save enabled", async () => {
     patchHandler = async () => errJson(500, { detail: "boom" });
     await renderEditor();
     fireEvent.change(screen.getByLabelText("Name"), { target: { value: "Parka" } });
-    fireEvent.click(screen.getByRole("button", { name: "Save" }));
+    fireEvent.click(screen.getByRole("button", { name: "Save garment" }));
     expect(await screen.findByRole("alert")).toHaveTextContent("Could not save. Try again.");
     expect(screen.getByLabelText("Name")).toHaveValue("Parka");
-    expect(screen.getByRole("button", { name: "Save" })).toBeEnabled();
+    expect(screen.getByRole("button", { name: "Save garment" })).toBeEnabled();
   });
 });
 

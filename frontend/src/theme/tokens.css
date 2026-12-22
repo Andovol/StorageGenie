@@ -559,3 +559,21 @@ input[type="file"] {
     max-height: 420px;
   }
 }
+
+/* SG-438 G3: the editor photo band — --tile ground, full width, centred
+   content; height 230px, 420px from 640px (one class with its media rule). */
+.sg438-photo-band {
+  --sg438-photo: 230px;
+  height: var(--sg438-photo);
+  width: 100%;
+  background-color: hsl(var(--tile));
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@media (min-width: 640px) {
+  .sg438-photo-band {
+    --sg438-photo: 420px;
+  }
+}
