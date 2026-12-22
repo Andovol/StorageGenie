@@ -29,7 +29,7 @@ The add page has the approved look since SG-436/SG-437. The editor (`frontend/sr
 
 | ID | Change |
 |---|---|
-| **G1** | **Share, do not copy.** New file `frontend/src/components/wardrobe/formLook.tsx` with three exports, their markup and styles **moved** out of `WardrobeAddPage.tsx`: `FormBar({ cancelTo, title, hint })` · `ColourFields({ paletteItems, colour, onColour, colour2, onColour2, secondOpen, onSecondOpen })` (the main colour's label row and swatches, the second colour's row, button and swatches) · `saveButtonStyle(disabled)`. The add page uses them and **renders the same HTML as before**. |
+| **G1** | **Share, do not copy.** New file `frontend/src/components/wardrobe/formLook.tsx` with three exports, their markup and styles **moved** out of `WardrobeAddPage.tsx`: `FormBar({ cancelTo, title, hint })` · `ColourFields({ paletteItems, colour, onColour, colour2, onColour2, secondOpen, onSecondOpen })` (the main colour's label row and swatches, the second colour's row, button and swatches) · `saveButtonStyle(disabled)`. The add page uses them and **renders the same HTML as before, with one addition:** the words *Second colour* get an `id` and the *Add* / *Remove* button an `aria-describedby` naming it, so a screen reader says what is added; its name stays *Add* or *Remove*. |
 | **G2** | **The bar:** `FormBar`, *Cancel* to `/wardrobe/<id><searchSuffix>`, title *Edit garment*, hint *No changes* or *Changed* (from `hasChanges`). The old *Cancel* link at the bottom goes. The two other *Edit clothing* headings (household error, no household) read *Edit garment* in their present class; so does the file's header comment. |
 | **G3** | **The preview** (no crop editing): a full-width band, `--tile` ground, its height `var(--sg438-photo)`: 230 px, 420 px from 640 px of screen width, by one class in `tokens.css`. In it, centred both ways, today's inner box (`role="img"`, `aria-label`, `data-aspect`, the picture placed by `cropView`, hidden until loaded), with `width: "100%"`, its `aspectRatio`, and `maxWidth: calc(var(--sg438-photo) * <aspect>)` instead of today's 240 px rule. So the whole crop shows, as large as the band allows, and the band does not change its height when the picture loads. |
 | **G4** | **Editing the crop:** `CropBox` with `framed` (no `extra`). Its own row keeps *Add crop* / *Use whole photo*. |
@@ -42,8 +42,8 @@ The add page has the approved look since SG-436/SG-437. The editor (`frontend/sr
 - **D-a** — The crop stays behind *Edit crop*: a finger that scrolls past the photo never changes a stored crop.
 - **D-b** — `CropBox`, `ChoiceGroup`, `cropView`, `garmentChanges` and `saveSentence` do not change. What a save sends does not change.
 - **D-c** — A new upload still opens the crop editing at once. *Keep the old photo* keeps its behaviour.
-- **D-d** — A photo that cannot be shown: today's sentences, no band, no *Edit crop*; the row with *Change photo* stays.
-- **D-e** — *Uploading…* and the upload errors stand between the band and the row.
+- **D-d** — A photo that cannot be shown, stored or new, **also while its crop is being edited**: today's sentence alone, no band, no `CropBox`, no *Edit crop* or *Done*; the row with *Change photo* (and *Keep the old photo* when it applies) stays.
+- **D-e** — Inside the fieldset the places are fixed, so React never moves the label: (1) the band, or `CropBox`, or the sentence of D-d, or nothing; (2) *Uploading…*; (3) the upload error; (4) the photo row, its label always first. The row's margin-top is 12 px, or 0 when nothing stands above it (no photo, no message). While uploading, only the label is locked, as today.
 - **D-f** — A stored colour outside the palette: its name in words in the label row, no swatch checked, nothing sent for it.
 - **D-g** — `FormBar`'s *Cancel* lies outside the locked fieldset and stays live during a save, as today's does.
 - **D-h** — Every grid track is `minmax(0, 1fr)`. Nothing is wider than its column at 375 px.
@@ -70,15 +70,15 @@ Write the new tests first and run them (FAIL: assertion failures, not a missing 
 
 **New `frontend/src/routes/sg438-editor-look.sg438.test.tsx`** (mocks as `sg422`; the palette with all sixteen names):
 - **Y1** the bar: *Cancel* to `/wardrobe/A` with the search kept, one `<h1>` *Edit garment* at 18 px, *No changes*; after typing a name, *Changed*. Exactly one link named *Cancel*.
-- **Y2** the band: has the class; the `role="img"` box is inside it, its `maxWidth` holds `var(--sg438-photo)` and the crop's aspect; no `240px` anywhere in it.
+- **Y2** the band: has the class; the `role="img"` box is inside it, its `maxWidth` holds `var(--sg438-photo)` and the crop's aspect; no `240px` anywhere in it. (If jsdom drops that `calc`, say so and assert on the function that builds the style.)
 - **Y3** *Edit crop*: the framed `CropBox` with shade and four marks and the N3 sentence; the same button element then reads *Done* and keeps focus; *Done* brings the band back.
 - **Y4** the file input is **the same element** before *Edit crop*, while editing, after *Done*, after pressing the label's text, and after an upload; it lies inside its label, focusable, no `capture`.
-- **Y5** no photo: the dashed box *Add a photo*, no band, no *Edit crop*. A stored photo that fails: the sentence, *Change photo* still there.
+- **Y5** no photo: the dashed box *Add a photo*, no band, no *Edit crop*. A stored photo that fails: the sentence, *Change photo* still there. A new photo that fails while its crop is edited: the sentence *… Choose another.*, no `CropBox`, no *Done*, *Keep the old photo* and *Change photo* there; the next photo picked on the same input is uploaded and shown.
 - **Y6** Part: three columns, the stored one filled.
 - **Y7** colours: the stored names in words beside both labels; the second colour open at the start with its swatch checked, *Remove* → closed, *None*, and the save sends `colour2: null`; a garment without one starts closed with *Add*.
 - **Y8** *Label size* and *Whose* share a two-column grid; the failed-people line is outside it.
 - **Y9** *Save garment*: the disabled look with *Nothing changed yet.*; the enabled look after a change; while held, the disabled look and *Saving…* exactly once; after a failed save the sentence stands before the button in the document.
-- **Y10** control, passes before and after: the add page's form HTML (no photo; and with a photo, a crop and the second colour open) equals BASE's. Take the two strings from BASE's code by running it, and pin them.
+- **Y10** control, passes before and after: the add page's form HTML (no photo; and with a photo, a crop and the second colour open) equals BASE's, G1's two new attributes removed before comparing. Take the two strings from BASE's code by running it, and pin them.
 
 ## Old tests
 
@@ -97,7 +97,7 @@ Every other old test passes **unchanged** — `sg436`, `sg411`, `sg409` and `sg4
 
 - **A1** — Preflight literal; health 200 start and end; **every phase's seconds computed from the stamps, exact integers**.
 - **A2** — G1–G8 and D-a to D-h, **one line each with its exact file and line**: built, or not, with the reason.
-- **A3** — FAIL log: Y1–Y9 fail before the change (name any part that cannot; Y10 passes before and after: it is the control); all PASS after, twice.
+- **A3** — FAIL log: Y1–Y9 fail before the change (expected parts that cannot: Y4's same input across *Edit crop* and *Done* and its missing `capture`, Y5's stored-photo sentence; name any other; Y10 passes before and after: it is the control); all PASS after, twice.
 - **A4** — Gate exact counts, 0 failed; lint clean on changed files; build OK.
 - **A5** — Old tests changed: only those § Old tests names, each changed assertion listed old → new; or a further failing one quoted as that section orders.
 - **A6** — `git diff --stat origin/automation..HEAD` quoted **before the push**: only files in the ceiling. No dependency, lockfile, backend, migration, Dockerfile, compose, `.env`, live database, stored file, host, container or deploy bytes; no `/tmp`; no `frontend/output/`; scratch removed by exact path (`rm -rf output/SG-438-scratch`) before the report, the removal shown; `git status --short` clean.
