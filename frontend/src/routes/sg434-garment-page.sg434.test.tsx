@@ -454,3 +454,22 @@ describe("SG-434 V13 control no photo", () => {
     expect(StubImage.instances.length).toBe(0);
   });
 });
+
+describe("SG-435 V14 pressed toggle looks pressed", () => {
+  test("pressed shows tile/link/box-shadow; pressed again reverts", async () => {
+    stubFetch("A");
+    await renderViewer("A");
+    await screen.findByRole("heading", { name: "Rain coat" });
+    const btn = screen.getByRole("button", { name: "Show original photo" }) as HTMLElement;
+    fireEvent.click(btn);
+    expect(btn.getAttribute("aria-pressed")).toBe("true");
+    expect(btn.style.backgroundColor).toContain("var(--tile)");
+    expect(btn.style.border).toContain("var(--link)");
+    expect(btn.style.boxShadow).toContain("var(--link)");
+    expect(btn.style.boxShadow).toContain("inset");
+    fireEvent.click(btn);
+    expect(btn.getAttribute("aria-pressed")).toBe("false");
+    expect(btn.style.border).toContain("var(--ink-muted)");
+    expect(btn.style.boxShadow).toBe("");
+  });
+});

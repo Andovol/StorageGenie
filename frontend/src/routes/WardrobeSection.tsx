@@ -39,6 +39,7 @@ const PANEL_STYLE: CSSProperties = {
   maxHeight: "calc(100vh - 32px)",
   overflowY: "auto",
   minWidth: 0,
+  scrollbarColor: "hsl(var(--ink-muted)) transparent",
 };
 
 const HINT_STYLE: CSSProperties = {

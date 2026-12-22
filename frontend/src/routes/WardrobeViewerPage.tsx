@@ -6,7 +6,7 @@
  * the same plain not-found page. Probe OK loads one garment via fetchGarment
  * with wearer names from fetchHouseholdUsers; people failing hides names but
  * never alerts. The crop box shows the whole crop exactly (cropView); Show
- * whole photo shows the whole picture instead.
+ * original photo shows the whole picture instead.
  */
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { Link, useParams } from "react-router-dom";
@@ -569,7 +569,16 @@ export function WardrobeViewerPage({
             aria-pressed={whole ? "true" : "false"}
             onClick={() => setWhole((w) => !w)}
             className="sg-paper-control focus-ring"
-            style={TOGGLE_STYLE}
+            style={
+              whole
+                ? {
+                    ...TOGGLE_STYLE,
+                    backgroundColor: "hsl(var(--tile))",
+                    border: "1px solid hsl(var(--link))",
+                    boxShadow: "inset 0 0 0 1px hsl(var(--link))",
+                  }
+                : TOGGLE_STYLE
+            }
           >
             Show original photo
           </button>

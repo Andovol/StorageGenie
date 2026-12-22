@@ -439,3 +439,14 @@ describe("SG-433 P15 wide choosing/closing never scrollTo (control)", () => {
     expect(scrollTo).not.toHaveBeenCalled();
   });
 });
+
+describe("SG-435 P16 panel scrollbar follows theme", () => {
+  test("wide, garment chosen, panel scrollbarColor names --ink-muted", async () => {
+    renderApp("/wardrobe", true);
+    await untilCards();
+    fireEvent.click(screen.getByRole("link", { name: /Rain coat/ }));
+    await within(panel()).findByRole("heading", { name: "Rain coat", level: 2 });
+    const sc = (panel().style as unknown as Record<string, string>).scrollbarColor ?? "";
+    expect(sc).toContain("var(--ink-muted)");
+  });
+});
