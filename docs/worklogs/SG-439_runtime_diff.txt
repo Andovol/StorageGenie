@@ -1,0 +1,12 @@
+# SG-439 runtime diff: running image (release-sg437) vs new image (worktree HEAD)
+before_files=4097 after_files=4097 changed_paths=5
+path | before_size | before_sha256 | after_size | after_sha256
+./static/assets/index-BnCriO_x.js | 453540 | d4033484d968e9c2d3f94f33543180064d844973b7e3962e8b5292b4e729bcdb | - | -
+./static/assets/index-CFiKER38.css | - | - | 8217 | 650ab62c33e41893c00f68a60fdc4116baea811c431877c5dcf691473444f958
+./static/assets/index-Ig_jXBY3.css | 7986 | ff99f93f8830934b10319819417da5808d78adaa25d5e9b06f0befa5bec0c174 | - | -
+./static/assets/index-z5vD87LX.js | - | - | 454159 | 12ff3db718fc0bff5f505b906add86f09230da457b6145b7919eecfba6fc97f2
+./static/index.html | 944 | d391d3e11c08fd97cf5a81d6024ff285e65f11c55205995044396b47ef004f79 | 944 | e9f19d7ca0f1aae1896f04762b96403d6b85dddee1466378c07778bda7c9e947
+non_static_changed=0
+fonts:
+FONT ./static/assets/instrument-sans-latin-ext-wght-normal-B5bTHO_g.woff2 identical=True hash=c4fcfea41f2c1cfeea9211fa43679845454a1d0e0d7e95e069c7e73c4ae302d2
+FONT ./static/assets/instrument-sans-latin-wght-normal-BbzFLZTg.woff2 identical=True hash=2ee17598a98d8a59e4df8152d015bec9ab8e4d5672cc0ab42bef806b568e3971

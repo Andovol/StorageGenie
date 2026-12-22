@@ -1,0 +1,161 @@
+# SG-439 census before - read-only, enumerated from sqlite_master
+enumerated_total=31 tables=30 views=1
+table alembic_version
+table assertion
+table asset
+table asset_evidence
+table asset_fts
+table asset_fts_config
+view asset_fts_content
+table asset_fts_data
+table asset_fts_docsize
+table asset_fts_idx
+table asset_kind
+table asset_location
+table asset_relation
+table audit_event
+table candidate
+table enrich_snapshot
+table evidence
+table guardrail_event
+table household
+table idempotency_key
+table job
+table job_step
+table location
+table observation
+table planning_suggestion
+table provider_call
+table reminder
+table review_task
+table saved_search
+table source_attribution
+table user
+Counts:
+alembic_version=1, assertion=44, asset=7, asset_evidence=20, asset_fts=7, asset_fts_config=1, asset_fts_content=7, asset_fts_data=9, asset_fts_docsize=7, asset_fts_idx=7, asset_kind=7, asset_location=1, asset_relation=1, audit_event=109, candidate=10, enrich_snapshot=4, evidence=27, guardrail_event=2, household=1, idempotency_key=11, job=11, job_step=72, location=1, observation=20, planning_suggestion=0, provider_call=39, reminder=4, review_task=9, saved_search=0, source_attribution=0, user=2
+alembic_version=[('20261205_sg385_asset_kind',)]
+Module pairs:
+None=3
+pantry=4
+household COUNT(*)=1
+## Name diff vs SG-437 census before
+SG-437 enumerated 31 names; SG-439 before enumerated 31 names.
+Differences: (none) Reason: expected none; no migration since SG-437.
+--- surfaces before ---
+GET /v1/analytics/summary status=200
+stat id=assets.total value=7
+stat id=assets.active value=7
+stat id=assets.by_status value={'ACTIVE': 7}
+stat id=category.food_beverages value=1
+stat id=category.medicine_pharma value=0
+stat id=category.cosmetics_personal_care value=0
+stat id=category.household_chemicals value=0
+stat id=category.documents_other value=0
+stat id=category.non_perishable value=0
+stat id=category.uncategorized value=6
+stat id=expiry.expired value=1
+stat id=expiry.within_7_days value=0
+stat id=expiry.within_30_days value=0
+stat id=expiry.safe value=0
+stat id=expiry.unknown value=6
+stat id=waste.expired_untouched value=1
+stat id=adherence.suggestions.pending value=0
+stat id=adherence.suggestions.confirmed value=0
+stat id=adherence.suggestions.dismissed value=0
+stat id=adherence.review_tasks.open value=0
+stat id=adherence.review_tasks.resolved value=9
+analytics_stat_count=21
+GET /v1/assets/facets status=200
+facets kind={'food_beverages': 4, 'meat': 1, 'medicine': 1, 'unknown': 1}
+facets asset_type={'food_beverages': 3, 'meat': 1, 'medicine': 1, 'soup': 1, 'unknown': 1}
+facets status={'ACTIVE': 7}
+GET /v1/assets status=200
+GET /v1/assets count=7
+GET /v1/taxonomy status=200
+GET /v1/taxonomy count=6
+GET /v1/wardrobe/palette status=404
+GET /v1/wardrobe/garments status=404
+GET /v1/wardrobe/garments/x status=404
+# SG-439 census after - read-only, enumerated from sqlite_master
+enumerated_total=31 tables=30 views=1
+table alembic_version
+table assertion
+table asset
+table asset_evidence
+table asset_fts
+table asset_fts_config
+view asset_fts_content
+table asset_fts_data
+table asset_fts_docsize
+table asset_fts_idx
+table asset_kind
+table asset_location
+table asset_relation
+table audit_event
+table candidate
+table enrich_snapshot
+table evidence
+table guardrail_event
+table household
+table idempotency_key
+table job
+table job_step
+table location
+table observation
+table planning_suggestion
+table provider_call
+table reminder
+table review_task
+table saved_search
+table source_attribution
+table user
+Counts:
+alembic_version=1, assertion=44, asset=7, asset_evidence=20, asset_fts=7, asset_fts_config=1, asset_fts_content=7, asset_fts_data=9, asset_fts_docsize=7, asset_fts_idx=7, asset_kind=7, asset_location=1, asset_relation=1, audit_event=109, candidate=10, enrich_snapshot=4, evidence=27, guardrail_event=2, household=1, idempotency_key=11, job=11, job_step=72, location=1, observation=20, planning_suggestion=0, provider_call=39, reminder=4, review_task=9, saved_search=0, source_attribution=0, user=2
+alembic_version=[('20261205_sg385_asset_kind',)]
+Module pairs:
+None=3
+pantry=4
+household COUNT(*)=1
+--- surfaces after ---
+GET /v1/analytics/summary status=200
+stat id=assets.total value=7
+stat id=assets.active value=7
+stat id=assets.by_status value={'ACTIVE': 7}
+stat id=category.food_beverages value=1
+stat id=category.medicine_pharma value=0
+stat id=category.cosmetics_personal_care value=0
+stat id=category.household_chemicals value=0
+stat id=category.documents_other value=0
+stat id=category.non_perishable value=0
+stat id=category.uncategorized value=6
+stat id=expiry.expired value=1
+stat id=expiry.within_7_days value=0
+stat id=expiry.within_30_days value=0
+stat id=expiry.safe value=0
+stat id=expiry.unknown value=6
+stat id=waste.expired_untouched value=1
+stat id=adherence.suggestions.pending value=0
+stat id=adherence.suggestions.confirmed value=0
+stat id=adherence.suggestions.dismissed value=0
+stat id=adherence.review_tasks.open value=0
+stat id=adherence.review_tasks.resolved value=9
+analytics_stat_count=21
+GET /v1/assets/facets status=200
+facets kind={'food_beverages': 4, 'meat': 1, 'medicine': 1, 'unknown': 1}
+facets asset_type={'food_beverages': 3, 'meat': 1, 'medicine': 1, 'soup': 1, 'unknown': 1}
+facets status={'ACTIVE': 7}
+GET /v1/assets status=200
+GET /v1/assets count=7
+GET /v1/taxonomy status=200
+GET /v1/taxonomy count=6
+GET /v1/wardrobe/palette status=404
+GET /v1/wardrobe/garments status=404
+GET /v1/wardrobe/garments/x status=404
+## Counts diff SG-439 after vs before
+Differences: (none) identical for all enumerated names
+Must-not-move check: asset G0=7 after=7 UNCHANGED
+Must-not-move check: assertion G0=44 after=44 UNCHANGED
+Must-not-move check: asset_kind G0=7 after=7 UNCHANGED
+Must-not-move check: evidence G0=27 after=27 UNCHANGED
+Must-not-move check: audit_event G0=109 after=109 UNCHANGED
+Surfaces before==after: True

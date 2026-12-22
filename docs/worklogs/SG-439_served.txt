@@ -1,0 +1,16 @@
+SG-439 served-proof greps (counts quoted)
+Previous image, running container before recreate, /app/static/assets/index-BnCriO_x.js (453540 bytes):
+Edit garment=0
+sg438-photo-band=0
+New served container, /app/static/assets/index-z5vD87LX.js (454159 bytes):
+Edit garment=1
+sg438-photo-band=1
+sg436-photo-tile=1
+Show original photo=1
+data-chosen-outline=1
+garments shown=1
+This item changed elsewhere=1
+Served index.html names: assets/index-z5vD87LX.js and assets/index-CFiKER38.css
+Switch in running app: docker exec python -c print(settings.sg_wardrobe_enabled) -> False
+Hidden pages: /wardrobe 200; /wardrobe/add 200; /wardrobe/x 200; /wardrobe/x/edit 200
+Palette after recreate: GET /v1/wardrobe/palette 404

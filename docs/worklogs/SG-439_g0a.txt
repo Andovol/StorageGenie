@@ -1,0 +1,13 @@
+SG-439 G0a evidence (failure list and summary lines only)
+Y11 pre-fix FAIL (sg438 file only): SG-439 Y11 Cancel width > Cancel link justifySelf is start on the editor and on the add page
+Y11 pre-fix failure: AssertionError: expected '' to be 'start' // Object.is equality
+Y11 pre-fix counts: Test Files 1 failed (1); Tests 1 failed | 16 passed (17); vitest rc=1 (expected FAIL before the product change)
+PASS named suite (sg438 sg436 sg432 sg426 sg422 sg418 sg414 sg411 sg409): Test Files 14 passed (14); Tests 168 passed (168); rc=0
+eslint frontend/src/components/wardrobe/formLook.tsx frontend/src/routes/sg438-editor-look.sg438.test.tsx: rc=0, no output (clean)
+Product diff frontend/src/components/wardrobe/formLook.tsx FormBar Cancel link:
+- style={{ fontSize: 13, height: 44, display: "inline-flex", alignItems: "center", padding: 0 }}
++ style={{ fontSize: 13, height: 44, display: "inline-flex", alignItems: "center", padding: 0, justifySelf: "start" }}
+Test diff stripNewAttrs: gains .replace(/ justify-self: start;/g, "") so Y10 pinned BASE strings stay unchanged
+Test diff: describe "SG-439 Y11 Cancel width" added at end of sg438-editor-look.sg438.test.tsx (editor and add page justifySelf is start)
+Commit: abb0d0e716919ac4140d0fd0eaf874edd73a5af1 (2 files changed, 14 insertions(+), 2 deletions(-))
+Full suite not rerun (packet: SG-438 gate passed 874 tests on this same code)
