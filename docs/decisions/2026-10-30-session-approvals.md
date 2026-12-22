@@ -371,3 +371,7 @@ Read as: **D80** — every builder slice from SG-422 on runs on `opencode-go/mus
 **2026-12-19, verbatim:** *"D82 - as recommended."*
 
 Read as: **D82** — option A of the Wardrobe look plan: all four screens (gallery, garment page, add page, editor) are brought to the approved mockup (D57) before the owner's walk on mock clothes, about 14 runs by estimate; the colour filter, which the mockup does not have, stays, closed behind one *Colour* button that lists only colours owned. Reviews WLOOK-A (blind), WLOOK-B.
+
+**2026-12-23, verbatim:** *"D84 approved, close the session and give me the starter"*
+
+Read as: **D84** — the session that built looks 3 to 5 closes here; the final pictures (SG-440) start in a fresh one.
