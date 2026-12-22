@@ -1,0 +1,10 @@
+Second opinion, critique + builder walk, for StorageGenie, review SG436-B. Read the packet `docs/packets/SG-436-look4-add-page.md`, `frontend/src/routes/WardrobeAddPage.tsx`, `frontend/src/components/wardrobe/CropBox.tsx`, `frontend/src/components/wardrobe/ChoiceGroup.tsx`, `frontend/src/routes/sg409-wardrobe-add.sg409.test.tsx`, `frontend/src/routes/sg411-wardrobe-add-fields.sg411.test.tsx`, `frontend/src/routes/sg418-wardrobe-add-groups.sg418.test.tsx`, `frontend/src/components/wardrobe/CropBox.sg426.test.tsx`. List every file you read beyond those.
+
+The Architect's pick, verbatim: "The add page takes the approved look in one slice, through optional props on the two components it shares with the editor and the gallery, so neither of those changes yet. The photo sits in a full-width band at most 230 px tall on a phone, with everything outside the crop darkened and thick corner marks. Colours become sixteen swatches with the chosen name in words; the second colour stays closed until *Add*. *Save garment* fills the width and looks disabled when it is. The page will not fit one phone screen, because the top bar, the *Name* field and the photo's two buttons stay."
+
+1. Strongest case against the pick, with evidence (file:line, a quote, a measurement). What observation would settle it?
+2. **Walk the packet as the builder would** and name every STOP you would hit: two rows that contradict each other, a test that cannot pass or cannot fail, a state with no rule, a file outside the ceiling that must change, an old test not listed that will fail, a listed one that need not change.
+3. `CropBox`: with a portrait photo 230 px tall and about 172 px wide on a phone, do 44 px handles still leave room to move the crop and to draw a new one? Give the numbers. Does the shade layer as described ever swallow a press?
+4. A person using only the keyboard or a screen reader, a person who cannot tell colours apart, and a person on a 375 px phone: what is worse than today?
+
+Label anything without evidence `opinion`. Under 500 words. Do not ask questions back.

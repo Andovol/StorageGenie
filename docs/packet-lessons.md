@@ -13,7 +13,9 @@ Moved out of `STATE.md` at the 2026-12-18 close; the original wording is `git sh
 - Full-suite runs use a tool timeout equal to the hang bound (SG-390 lost 240 s to two 120 s kills).
 - The lane's ID pattern refuses letters after the number (`SG-389a` → `bad_id`, I89); a rerun of a finished ID takes a suffix (`SG-301r1`) and `--quarantine`.
 - A run lost to the provider with a clean tree is retried by `<ID> … --force` after `<ID> --debug` says *retry as is* (SG-337). `--debug` cannot diagnose a dead default model (SG-422, 2026-12-18).
-- `packet_check.sh` and `dispatch_preflight.sh` need templates: `LAUNCHER_REPORT_PATH='docs/worklogs/<ID>_report.md'` (literal `<ID>`, I76) and `LAUNCHER_PACKET_PATH='docs/packets/<ID>-<name>.md'`. `lane_idle` always fails here (I113): check `<last ID> --status` instead.
+- `packet_check.sh` and `dispatch_preflight.sh` need templates: `LAUNCHER_REPORT_PATH='docs/worklogs/<ID>_report.md'` (literal `<ID>`, I76) and `LAUNCHER_PACKET_PATH='docs/packets/<ID>-<name>.md'`. Since 0.79.2 the preflight answers HOLD on `lane_idle`: send `<last ID> --status`, then run it again with `--lane-confirmed-idle`.
+- The local browser audit: Instrument Sans is not in this computer's `node_modules`, so vite runs on a scratch config that points the font at an empty file; text widths are then the system font's (SG-434).
+- A toggle button's packet names its pressed look; `aria-pressed` alone shows nothing on screen (SG-434, I133).
 - The dispatch call: `ssh -i ~/.ssh/storagegenie-architect-dispatch -p 2222 -o BatchMode=yes -o ServerAliveInterval=60 andrei@87.106.66.242 "<ID> coder=opencode model=<m> effort=<e>"`, backgrounded, cap 2220 s.
 
 **Live data and deploys**
