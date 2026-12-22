@@ -470,3 +470,53 @@ describe("SG-436 X11 control: shared components without new props match BASE HTM
     );
   });
 });
+
+describe("SG-437 X12 photo tile above its sentence and buttons", () => {
+  test("tile holds only the photo frame, outer display empty, wrapper has no margin-top", async () => {
+    stubFetch([]);
+    renderPage();
+    await uploadOnePhoto();
+    const tile = await screen.findByTestId("sg436-photo-tile");
+    expect(tile).toBeInTheDocument();
+    expect(tile.childElementCount).toBe(1);
+    const frame = within(tile).getByTestId("sg426-photo-frame");
+    expect(frame).toBeInTheDocument();
+    expect(within(tile).queryByText(SENTENCE)).toBeNull();
+    expect(within(tile).queryByRole("button", { name: "Add crop" })).toBeNull();
+    expect(within(tile).queryByText("Choose another photo")).toBeNull();
+    expect(tile.style.width).toBe("100%");
+    expect(tile.style.backgroundColor).toContain("--tile");
+    expect(tile.style.display).toBe("flex");
+    expect(tile.style.justifyContent).toBe("center");
+    expect(tile.style.alignItems).toBe("flex-start");
+    const outer = screen.getByTestId("sg409-cropbox") as HTMLElement;
+    expect(outer.style.display).toBe("");
+    const wrapper = outer.parentElement as HTMLElement;
+    expect(wrapper.style.marginTop).toBe("");
+  });
+});
+
+describe("SG-437 X13 a photo chosen after a broken one is not lost", () => {
+  test("clicking Choose another photo keeps the same input and the error; a change on it uploads again", async () => {
+    stubFetch([]);
+    renderPage();
+    const img = await uploadOnePhoto();
+    fireEvent.error(img);
+    expect(await screen.findByText("This photo could not be shown. Choose another.")).toBeInTheDocument();
+    const input = (await screen.findByLabelText("Choose another photo")) as HTMLInputElement;
+    const uploadCount = () =>
+      vi
+        .mocked(fetch)
+        .mock.calls.filter(([url, init]) => String(url).includes("/v1/evidence") && (init as RequestInit | undefined)?.method === "POST")
+        .length;
+    expect(uploadCount()).toBe(1);
+    fireEvent.click(screen.getByText("Choose another photo"));
+    expect(document.contains(input)).toBe(true);
+    expect(screen.getByLabelText("Choose another photo")).toBe(input);
+    expect(screen.getByText("This photo could not be shown. Choose another.")).toBeInTheDocument();
+    fireEvent.change(input, { target: { files: [new File(["bytes2"], "p2.jpg", { type: "image/jpeg" })] } });
+    await waitFor(() => expect(uploadCount()).toBe(2));
+    expect(await screen.findByTestId("sg409-photo")).toBeInTheDocument();
+    await waitFor(() => expect(screen.queryByText("This photo could not be shown. Choose another.")).toBeNull());
+  });
+});

@@ -346,7 +346,6 @@ export function WardrobeAddPage() {
   );
   const anotherPhotoLabel = (
     <label
-      onClick={() => setThumbError(false)}
       className="sg-paper-control file-pick focus-ring"
       style={{
         position: "relative",
@@ -394,7 +393,7 @@ export function WardrobeAddPage() {
       {uploading ? <div role="status">Uploading…</div> : null}
       {uploadError ? <div role="alert">{uploadError}</div> : null}
       {evidenceId && !thumbError ? (
-        <div style={{ marginTop: 16 }}>
+        <div>
           <CropBox
             framed
             extra={anotherPhotoLabel}
@@ -407,7 +406,7 @@ export function WardrobeAddPage() {
         </div>
       ) : null}
       {thumbError ? (
-        <div style={{ marginTop: 16 }}>
+        <div>
           <div role="alert">This photo could not be shown. Choose another.</div>
           <div style={{ marginTop: 12 }}>{anotherPhotoLabel}</div>
         </div>

@@ -279,24 +279,7 @@ export function CropBox({ src, value, onChange, onError, disabled = false, frame
   const right = value ? value.x + value.w : 0;
   const bottom = value ? value.y + value.h : 0;
 
-  return (
-    <div
-      data-testid="sg409-cropbox"
-      onPointerMove={onMove}
-      onPointerUp={endDrag}
-      onPointerCancel={endDrag}
-      onDragStart={(e) => e.preventDefault()}
-      style={
-        framed
-          ? {
-              width: "100%",
-              backgroundColor: "hsl(var(--tile))",
-              display: "flex",
-              justifyContent: "center",
-            }
-          : { display: "inline-block", maxWidth: "100%", touchAction: "none" }
-      }
-    >
+  const photoFrame = (
       <div
         data-testid="sg426-photo-frame"
         style={
@@ -398,6 +381,39 @@ export function CropBox({ src, value, onChange, onError, disabled = false, frame
         </div>
       ) : null}
       </div>
+  );
+
+  return (
+    <div
+      data-testid="sg409-cropbox"
+      onPointerMove={onMove}
+      onPointerUp={endDrag}
+      onPointerCancel={endDrag}
+      onDragStart={(e) => e.preventDefault()}
+      style={
+        framed
+          ? {
+              width: "100%",
+            }
+          : { display: "inline-block", maxWidth: "100%", touchAction: "none" }
+      }
+    >
+      {framed ? (
+        <div
+          data-testid="sg436-photo-tile"
+          style={{
+            width: "100%",
+            backgroundColor: "hsl(var(--tile))",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "flex-start",
+          }}
+        >
+          {photoFrame}
+        </div>
+      ) : (
+        photoFrame
+      )}
       {framed ? (
         <div style={{ marginTop: 12, fontSize: 13, color: "hsl(var(--ink-muted))" }}>
           Drag the corners. Cropping changes only what the gallery shows; the original photo is kept unchanged.
