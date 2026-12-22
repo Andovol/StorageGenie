@@ -28,8 +28,8 @@ One component, `WardrobeViewerPage`, serves two places since SG-432: its own pag
 
 | ID | Change |
 |---|---|
-| **G1** | **Order, top to bottom:** the way out (*Back to clothes* / *Close*), the photo, the name, the two buttons, the facts. The DOM order is the visual order. |
-| **G2** | **The photo box is a square**, always: `width: 100%`, `max-width: min(480px, 70vh)`, `aspect-ratio: 1`, `--tile` ground. The whole crop is centred inside it, never cut, with the tile colour around it: the same inner box as the gallery's card (`components/wardrobe/GarmentTile.tsx`, `innerStyle`). `data-aspect` moves to the inner box, with the crop's aspect; before load it is `1.0000`. |
+| **G1** | **Order, top to bottom:** the way out (*Back to clothes* / *Close*), the photo, the name, the two buttons, the facts. The DOM order is the visual order. This is the garment itself; the not-there and not-found pages keep their order (heading, line, link). |
+| **G2** | **The photo box is a square**, always: `width: 100%`, `max-width: min(480px, 70vh)`, `aspect-ratio: 1`, `--tile` ground. The whole crop is centred inside it, never cut, with the tile colour around it: the same inner box as the gallery's card (`components/wardrobe/GarmentTile.tsx`, `innerStyle`). The inner box is sized by percentages like the card's, with no `aspect-ratio` of its own; `data-aspect` moves to it, with the crop's aspect. Before the copy loads it fills the square and reads `1.0000`. With no photo, or a failed copy, there is no inner box and no `data-aspect`: the part name is centred in the square, as today. |
 | **G3** | **The name** is the heading: 32 px, weight 600, line-height 1.15, margin `16px 0 12px`, `overflow-wrap: anywhere`. Only the garment's name changes; every other heading this component draws stays as it is. |
 | **G4** | **Two buttons side by side** under the name: a flex row, `gap: 8px`, wrapping. *Edit*: the existing link, filled (`bg-primary text-primary-foreground`, no border, no underline). *Show original photo*: the existing toggle, outlined (`sg-paper-control`, border `--ink-muted`). Both: min height 44 px, padding `10px 16px`, 13 px, weight 600, `focus-ring`. No crop, no toggle, as today. |
 | **G5** | **The toggle works in the same box.** Pressed, the square shows the whole picture (crop `null` in `cropView`) instead of the crop; pressed again, the crop. No second image appears and nothing below moves. The label stays *Show original photo* in both states; `aria-pressed` tells which. The box's `aria-label` is the caption, and `Whole photo: <caption>` while pressed. |
@@ -43,17 +43,18 @@ The 512 px copy (`/v1/evidence/{id}/thumb/512`, upright, the picture the crop fr
 
 - **Swap rule:** a pure exported function in a new `frontend/src/components/wardrobe/sharpPhoto.ts`: `canReplace(oW, oH, cW, cH)` is true when all four are > 0, `max(oW, oH) > max(cW, cH)`, and `Math.abs(cW * oH - cH * oW) <= Math.max(oW, oH)` (the shapes agree within one pixel of the copy's rounding). Worked cases, original then copy: `4032×3024, 512×384` true · `1000×333, 512×170` true · `3024×4032, 512×384` false (an original not turned upright) · `400×300, 400×300` false (nothing gained) · any 0 false.
 - **The geometry never changes on the swap.** The box and the picture's place are computed from the copy's natural size only; the visible `<img>`'s later `load` events do not change it.
+- **Whose state it is.** What has loaded, failed or been swapped belongs to one household and one `photo.evidence_id`: when either changes, it starts again from the copy (today's reset watches only `garmentId`). The toggle resets when the garment changes, as today. The off-screen load must not depend on state that the swap itself changes, or it would run again.
 - **Silent.** On an error, an unshowable type (TIFF, HEIC), or a mismatch, the copy stays. No message, no spinner, no retry.
 - **If the visible `<img>` fails after the swap**, it goes back to the copy; the part-name fallback stays for a copy that fails.
 - **One request per garment shown.** The toggle uses whatever source is showing and starts nothing. When the garment changes, the household changes or the component goes away, the pending off-screen load is dropped (`onload`/`onerror` cleared, `src` emptied), and its late answer never touches another garment's picture.
-- Named limits, no work here: the original can be 20 MB and the server hashes it in full on each read (`backend/app/api/v1/evidence.py`, `get_evidence_file`); a browser that ignores a photo's orientation mark cannot be told apart from one that honours it when the turn is 180° or the photo is square.
+- Named limits, no work here: the original is asked for whatever the crop or type, because the garment's data does not name the type; it can be 20 MB and the server hashes it in full on each read (`backend/app/api/v1/evidence.py`, `get_evidence_file`); a browser that ignores a photo's orientation mark cannot be told apart from one that honours it when the turn is 180° or the photo is square.
 
 **Not in this slice:** the gallery, the section and panel around this component, the add page, the editor, the top bar, any backend file, any new stored size.
 
 ## Old tests
 
 **Expected changes, only in `frontend/src/routes/sg416-wardrobe-viewer.sg416.test.tsx`:**
-- **T7:** `data-aspect` and `aspectRatio` are read on the inner box; the outer box's `aspectRatio` is `1`; the `img` geometry, the seven `dt`, the `dd` texts, five *You entered* and the two links stay asserted.
+- **T7:** `data-aspect` is read on the inner box, whose width and height percentages replace the old `aspectRatio` assertion; the outer box's `aspectRatio` is `1` and keeps the `480px` assertion; the `img` geometry, the seven `dt`, the `dd` texts, five *You entered* and the two links stay asserted.
 - **T8 and T9:** the button's name is *Show original photo*; T8's whole-photo assertions follow G5: one `<img>` in all, `Whole photo: Rain coat` as the box's name while pressed, the crop's geometry back afterwards.
 
 T10, T11 and every other old test pass unchanged, `sg432` and `sg422` included. A garment's first `<img>` in the DOM stays the visible one, and an off-screen `Image` is never put in the DOM. **If another old test fails, quote its first assertion, say which rule here causes it, and do not edit it.**
@@ -101,7 +102,7 @@ Write the new tests first and run them (FAIL: assertion failures, not a missing 
 
 - **A1** — Preflight literal; health 200 start and end; **every phase's seconds computed from the stamps, exact integers**.
 - **A2** — G1–G8 and each line of § The sharp photo, **one line each with its exact file and line**: built, or not, with the reason.
-- **A3** — FAIL log: V1–V12 fail before the change (a part of one that cannot fail is named; V13 passes before and after: it is the control); all PASS after, twice.
+- **A3** — FAIL log: V1–V12 fail before the change (parts that cannot fail before the change, expected: V3's not-there heading, V4's *B and C have no toggle*, V6's source inside its `dd`, V10's *no alert*, V12's unmount; name any other; V13 passes before and after: it is the control); all PASS after, twice.
 - **A4** — Gate exact counts, 0 failed; lint clean on changed files; build OK.
 - **A5** — Old tests changed: only T7, T8, T9 of `sg416`, each changed assertion listed old → new; or a further failing one quoted as § Old tests orders.
 - **A6** — `git diff --stat origin/automation..HEAD` quoted **before the push**: only files in the ceiling. No dependency, lockfile, backend, migration, Dockerfile, compose, `.env`, live database, stored file, host, container or deploy bytes; no `/tmp`; no `frontend/output/`; scratch removed by exact path (`rm -rf output/SG-434-scratch`) before the report, the removal shown; `git status --short` clean.
