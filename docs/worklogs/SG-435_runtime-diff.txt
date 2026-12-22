@@ -1,0 +1,7 @@
+# SG-435 runtime diff running image (release-sg433) vs new image (latest/release-sg435), whole /app tree
+# derived set: backend empty; static JS bundle + index.html; CSS and fonts byte-identical
+CHANGED ./static/assets/index-D6CPwsnt.js size_new_or_944=446931 old_sha256=21b256b02b092669d4ae39c392ffd3a3898930edb14c72ee4c09f47dc8f521ad new_sha256=ABSENT
+CHANGED ./static/assets/index-Q5Qnrnff.js size_new_or_944=448560 old_sha256=ABSENT new_sha256=9b28c277ee901a06286dbbc53e10c0ac8f4779989d161662dc415a1fc7a57c26
+CHANGED ./static/index.html size_new_or_944=944 old_sha256=e02036aa4c97bf2403cacece5f851114df169a3d707c1632e75574b6925c42ec new_sha256=08dfe98eed6c6a44446959c99acde9a081130ed9c1d9a3c95258277171b3fae6
+Unchanged: all backend files, static/assets/index-CzyKQYVA.css, both Instrument Sans .woff2
+Worktree check: backend worktree files vs new image mismatches=0 (local venv/caches absent in image per dockerignore, 40 files)

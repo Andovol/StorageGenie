@@ -1,0 +1,16 @@
+# SG-435 G0a test FAIL before product change (vitest sg434+sg432)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  src/routes/sg432-side-panel.sg432.test.tsx > SG-435 P16 panel scrollbar follows theme > wide, garment chosen, panel scrollbarColor names --ink-muted
+ FAIL  src/routes/sg434-garment-page.sg434.test.tsx > SG-435 V14 pressed toggle looks pressed > pressed shows tile/link/box-shadow; pressed again reverts
+ Test Files  2 failed (2)
+      Tests  2 failed | 32 passed (34)
+# SG-435 G0a PASS after (vitest sg434 sg432 sg430 sg426 sg422 sg416 sg414)
+ Test Files  11 passed (11)
+      Tests  131 passed (131)
+eslint four files rc=0 (empty log)
+# SG-435 build summary
+#22 exporting manifest sha256:33b8eefaa9c38d3c345ac333d21bceab73ad147e6ee6876dd517321c7af1eadb done
+#22 exporting manifest list sha256:d90fb21ca8e41ca953485ec8d146d71fe76bf7c1d79691d8b4975ee1551a0677 done
+#22 naming to docker.io/library/storagegenie-backend:latest done
+ Image storagegenie-backend Built 
+rc_build=0
